@@ -100,13 +100,14 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // themselves, put it in one"). parts: it stands for these researches and opens them (the Exalted troop and its pieces).
 // opens: what tapping it shows, the pieces or the tree.
 interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][]; tile?: boolean; parts?: string[]; opens?: string }
-// big: how many times its usual size it may grow to fill its place (the five pieces alone have the room).
-interface TreeShape { title: string; tone: string; line: string; width: number; height: number; head: boolean; big?: number; places: TreePlace[]; paths: string }
+// lay: a tree given by its rows places them anew each time, by which rows have an upgrade planned.
+interface TreeLaid { places: TreePlace[]; paths: string[]; height: number }
+interface TreeShape extends TreeLaid { title: string; tone: string; line: string; width: number; head: boolean; lay?: (open: (name: string) => boolean) => TreeLaid }
 const TREE = { width: 260, node: 45, top: 43 };
 // A line through its points. A turn is rounded; where it meets another line, splitting or joining, it is square (her,
 // 25 Dec 15:21: "I only want rounded corners like at the edges ... when they split ... I don't want the rounded edges
 // there"). It meets one when another line goes on from that point in a direction this line does not take.
-const linePaths = (routes: [number, number][][]): string => routes.map((points, which) => points.map(([x, y], at) => {
+const linePaths = (routes: [number, number][][]): string[] => routes.map((points, which) => points.map(([x, y], at) => {
   if (!at) return `M${x} ${y}`;
   if (at === points.length - 1) return `L${x} ${y}`;
   const [px, py] = points[at - 1], [nx, ny] = points[at + 1];
@@ -120,18 +121,18 @@ const linePaths = (routes: [number, number][][]): string => routes.map((points, 
   if (meets) return `L${x} ${y}`;
   const back = Math.min(7, Math.hypot(x - px, y - py) / 2), on = Math.min(7, Math.hypot(nx - x, ny - y) / 2);
   return `L${x - Math.sign(x - px) * back} ${y - Math.sign(y - py) * back}Q${x} ${y} ${x + Math.sign(nx - x) * on} ${y + Math.sign(ny - y) * on}`;
-}).join('')).map(path => `<path d="${path}"/>`).join('');
+}).join(''));
 // A troop's Helios tree, top to bottom as the War Academy draws it, the three troops side by side (her, 25 Dec 14:12: "I
 // think we can put them from top to bottom for all three"; 15:21: "we can actually do it on the vertical with all three").
-const HELIOS_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 43], lethality: [-60, 83], health: [60, 83], legion: [0, 123], attack: [-102, 163], defense: [102, 163],
-  unlock: [0, 203], healing: [-66, 243], firstAid: [66, 243], training: [0, 283] };
+const HELIOS_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 43], lethality: [-60, 81.5], health: [60, 81.5], legion: [0, 120], attack: [-102, 158.5], defense: [102, 158.5],
+  unlock: [0, 197], healing: [-66, 235.5], firstAid: [66, 235.5], training: [0, 274] };
 // over: out of the side, across, then down onto the next one's head; a number: out of the side, down, into the next one's
 // side, turning at that distance from the middle; down: straight down. The two numbers after it move where the line leaves
 // and arrives, up or down, so that two lines never run over each other.
 const HELIOS_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number, number?, number?][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 31], ['health', 'legion', 31],
   ['lethality', 'attack', 'over'], ['health', 'defense', 'over'], ['legion', 'unlock', 'down'], ['attack', 'unlock', 44, 0, -8], ['defense', 'unlock', 44, 0, -8],
   ['unlock', 'healing', 'over', 8], ['unlock', 'firstAid', 'over', 8], ['unlock', 'training', 'down']];
-const HELIOS_PATHS: string = linePaths(HELIOS_LINES.map(([from, to, how, leave = 0, arrive = 0]) => {
+const HELIOS_PATHS: string[] = linePaths(HELIOS_LINES.map(([from, to, how, leave = 0, arrive = 0]) => {
   const half = TREE.node / 2 - 2, middle = TREE.width / 2;
   const [x1, y1] = HELIOS_PLACES[from], [x2, y2] = HELIOS_PLACES[to];
   const side = Math.sign(x2 - x1 || x1) || 1;
@@ -140,7 +141,7 @@ const HELIOS_PATHS: string = linePaths(HELIOS_LINES.map(([from, to, how, leave =
   const turn = Math.sign(x1) * how;
   return [[middle + x1 - Math.sign(x1) * half, y1 + leave], [middle + turn, y1 + leave], [middle + turn, y2 + arrive], [middle + x2 + Math.sign(x1) * half, y2 + arrive]];
 }));
-const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> }): TreeShape => ({ title: tree.troop, tone: tree.troop.toLowerCase(), line: '', width: TREE.width, height: 336, head: true, paths: HELIOS_PATHS,
+const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> }): TreeShape => ({ title: tree.troop, tone: tree.troop.toLowerCase(), line: '', width: TREE.width, height: 327, head: true, paths: HELIOS_PATHS,
   places: (Object.keys(HELIOS_PLACES) as HeliosRole[]).map(role => { const plain = tree.roles[role].replace(/^\w+: /, '');
     return { name: tree.roles[role], x: TREE.width / 2 + HELIOS_PLACES[role][0], y: HELIOS_PLACES[role][1], box: 53, picture: `research/helios-${tree.troop.toLowerCase()}-${role === 'firstAid' ? 'first-aid' : role}`,
       short: role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : role === 'squad' || role === 'legion' || role === 'unlock' ? plain : plain.split(' ').pop() ?? plain,
@@ -149,21 +150,26 @@ const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> })
 // by a bar between the rows, as the game draws the Exalted trees (her screenshots, 25 Dec 14:59); or only the pairs given.
 // Top to bottom, the bar midway between the rows (a pitch of 104 keeps it clear of the words under the row above); or across, left to right, the rows then being columns and the
 // lines leaving by the pictures' sides, clear of the words under them.
-interface RowsPlan { width: number; step: number; pitch: number; across?: boolean; head?: boolean; big?: number; shift?: number }
+// The rows sit close when nothing in them is planned; a row with an upgrade planned gets the room for its words, and the
+// rows under it move down, the lines growing with them (her, 25 Dec 16:04: "If we're not upgrading anything, why do we have
+// so much space? Why can't we just have an animation that moves things a little lower and makes the line longer when
+// we're upgrading something?"). The bar between two rows is midway in the room left between them.
+interface RowsPlan { width: number; step: number; head?: boolean }
+const ROWS = { gap: 24, words: 30 };
 const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePlace, 'x' | 'y'>[][], plan: RowsPlan, pairs?: [string, string][]): TreeShape => {
-  const half = TREE.node / 2 - 2, most = Math.max(...rows.map(row => row.length));
-  const top = plan.head === false ? TREE.node / 2 + 2 : TREE.top;
-  const places: TreePlace[] = rows.flatMap((row, at) => row.map((one, index) => plan.across
-    ? { ...one, x: plan.step / 2 + at * plan.step, y: top + ((most - 1) / 2 + index - (row.length - 1) / 2) * plan.pitch }
-    : { ...one, x: plan.width / 2 + (plan.shift ?? 0) + (index - (row.length - 1) / 2) * plan.step, y: top + at * plan.pitch }));
-  const at = new Map(places.map(place => [place.name, place]));
-  const links: [TreePlace, TreePlace][] = pairs ? pairs.flatMap(([from, to]) => at.has(from) && at.has(to) ? [[at.get(from)!, at.get(to)!] as [TreePlace, TreePlace]] : [])
-    : rows.slice(0, -1).flatMap((row, index) => row.flatMap(from => rows[index + 1].map(to => [at.get(from.name)!, at.get(to.name)!] as [TreePlace, TreePlace])));
-  const route = ([from, to]: [TreePlace, TreePlace]): [number, number][] => plan.across
-    ? from.y === to.y ? [[from.x + half, from.y], [to.x - half, to.y]] : [[from.x + half, from.y], [to.x - half - 12, from.y], [to.x - half - 12, to.y], [to.x - half, to.y]]
-    : from.x === to.x ? [[from.x, from.y + half], [to.x, to.y - half]] : [[from.x, from.y + half], [from.x, (from.y + to.y) / 2], [to.x, (from.y + to.y) / 2], [to.x, to.y - half]];
-  return { title, tone, line, places, width: plan.width, head: plan.head !== false, big: plan.big, paths: linePaths(links.map(route)),
-    height: (plan.across ? top + (most - 1) * plan.pitch : top + (rows.length - 1) * plan.pitch) + TREE.node / 2 + 34 };
+  const half = TREE.node / 2 - 2, top = plan.head === false ? TREE.node / 2 + 2 : TREE.top;
+  const lay = (open: (name: string) => boolean): TreeLaid => {
+    const words = rows.map(row => row.some(one => open(one.name)));
+    const downs: number[] = []; rows.forEach((_, at) => downs.push(at ? downs[at - 1] + TREE.node + ROWS.gap + (words[at - 1] ? ROWS.words : 0) : top));
+    const places: TreePlace[] = rows.flatMap((row, at) => row.map((one, index) => ({ ...one, x: plan.width / 2 + (index - (row.length - 1) / 2) * plan.step, y: downs[at] })));
+    const by = new Map(places.map(place => [place.name, place]));
+    const links: [TreePlace, TreePlace][] = pairs ? pairs.flatMap(([from, to]) => by.has(from) && by.has(to) ? [[by.get(from)!, by.get(to)!] as [TreePlace, TreePlace]] : [])
+      : rows.slice(0, -1).flatMap((row, index) => row.flatMap(from => rows[index + 1].map(to => [by.get(from.name)!, by.get(to.name)!] as [TreePlace, TreePlace])));
+    const bar = (to: TreePlace) => to.y - TREE.node / 2 - ROWS.gap / 2;
+    return { places, height: downs[downs.length - 1] + TREE.node / 2 + (words[words.length - 1] ? ROWS.words : 0) + 8,
+      paths: linePaths(links.map(([from, to]) => from.x === to.x ? [[from.x, from.y + half], [to.x, to.y - half]] : [[from.x, from.y + half], [from.x, bar(to)], [to.x, bar(to)], [to.x, to.y - half]])) };
+  };
+  return { title, tone, line, width: plan.width, head: plan.head !== false, lay, ...lay(() => false) };
 };
 // A troop's Exalted research, the three troops side by side, top to bottom (her, 25 Dec 15:57: "I do not want them on the
 // horizontal ever"; "why can't we make it fit on 3 columns for each type?"). Two things stand in a troop's column, one at
@@ -184,8 +190,8 @@ const exaltedShapes = (troop: string): { tree: TreeShape; pieces: TreeShape } =>
     asks: parts[index].levels.slice(1).map(() => index ? [[parts[index - 1].name, parts[index - 1].levels.length - 1] as [string, number]] : []) });
   const whole = (opens: string): Omit<TreePlace, 'x' | 'y'> => ({ ...piece(0), asks: [], name: `Exalted ${troop}`, short: `Exalted ${troop}`, parts: parts.map(one => one.name), opens });
   const skill = (index: number) => ({ name: own[index].name, box: 54, short: own[index].name.replace(/^\w+: /, ''), picture: picture(own[index].name), asks: own[index].levels.slice(1).map(() => unlock) });
-  return { tree: rowsShape(troop, troop.toLowerCase(), 'exalted', [[whole('pieces')], ...EXALTED_ROWS.map(row => row.map(skill))], { width: TREE.width, step: 64, pitch: 104 }),
-    pieces: rowsShape(troop, troop.toLowerCase(), 'exalted', [...parts.map((_, index) => [piece(index)]), [whole('tree')]], { width: TREE.width, step: 64, pitch: 88 }) };
+  return { tree: rowsShape(troop, troop.toLowerCase(), 'exalted', [[whole('pieces')], ...EXALTED_ROWS.map(row => row.map(skill))], { width: TREE.width, step: 64 }),
+    pieces: rowsShape(troop, troop.toLowerCase(), 'exalted', [...parts.map((_, index) => [piece(index)]), [whole('tree')]], { width: TREE.width, step: 64 }) };
 };
 // A Research Center tree (Growth, Economy, Battle): its rows and what opens what from WOS Nerds' data, where a research
 // is always opened by ones in the row above it. Its pictures have no frame, so each is put in one and the lines take the
@@ -194,7 +200,7 @@ const centerShape = (tree: string): TreeShape => {
   const own = RESEARCH_CENTER.filter(one => one.tree === tree), rows: Omit<TreePlace, 'x' | 'y'>[][] = [];
   own.forEach(one => { (rows[one.row - 1] ??= []).push({ name: one.name, box: 54, tile: true, short: one.name, picture: `research/center-${one.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     asks: one.seconds.map((_, level) => one.needs.filter(need => need[0] === level + 1).map(need => [need[1], need[2]] as [string, number])) }); });
-  return rowsShape(tree, 'center', '', rows.filter(Boolean), { width: TREE.width, step: 86, pitch: 104 }, own.flatMap(one => one.needs.filter(need => need[0] === 1).map(need => [need[1], one.name] as [string, string])));
+  return rowsShape(tree, 'center', '', rows.filter(Boolean), { width: TREE.width, step: 86 }, own.flatMap(one => one.needs.filter(need => need[0] === 1).map(need => [need[1], one.name] as [string, string])));
 };
 const TREE_SHAPES = new Map<string, TreeShape[]>();
 const EXALTED_SHAPES = new Map<string, { tree: TreeShape; pieces: TreeShape }>();
@@ -205,6 +211,7 @@ const treesOf = (kind: string): TreeShape[] => {
   return TREE_SHAPES.get(kind)!;
 };
 const RESEARCH_AT = new Map<string, number>();
+const TREE_WAS = new Map<string, { tops: Map<string, number>; paths: string[] }>();
 
 abstract class BuffKind {
   abstract readonly id: Buff;
@@ -475,12 +482,17 @@ class ResearchBuff extends UpgradeKind {
     const rowOf = (name: string) => { const what = RESEARCH_AT.get(name) ?? -1; const index = rows.findIndex(row => row.what === what); return { what, index, row: index < 0 ? { what, from: 0, to: 0 } : rows[index] }; };
     const reached = (name: string) => { const { row } = rowOf(name); return Math.max(row.from, row.to); };
     const shortOf = new Map(shape.places.map(place => [place.name, place.short]));
+    // Where everything stands now, and where it stood when the tree was last drawn: what has moved slides from there.
+    const laid: TreeLaid = shape.lay ? shape.lay(name => { const { row } = rowOf(name); return row.to > row.from; }) : shape;
+    const id = `${prep.researchGroup.split(', ')[0]}|${shape.title}|${shape.places.length}`, was = TREE_WAS.get(id);
+    TREE_WAS.set(id, { tops: new Map(laid.places.map(place => [place.name, place.y])), paths: laid.paths });
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
-    const nodes = shape.places.map(place => {
-      const at = `left:calc(var(--u) * ${place.x - TREE.node / 2});top:calc(var(--u) * ${place.y - TREE.node / 2})`;
+    const nodes = laid.places.map(place => {
+      const from = was?.tops.get(place.name), moved = from !== undefined && from !== place.y;
+      const at = `left:calc(var(--u) * ${place.x - TREE.node / 2});top:calc(var(--u) * ${place.y - TREE.node / 2})${moved ? `;--from:${from - TREE.node / 2}` : ''}`;
       // The Exalted troop, standing for its five pieces: how many of them are at their last level, and it opens them.
       if (place.parts) { const done = this.partsAt(place.parts, rows), all = place.parts.length;
-        return `<div class="sp-node${done === all ? '' : ' locked'}" title="${place.name}" style="${at}"><button type="button" class="sp-node-pic tile" data-prep="xstep|${place.opens}|${shape.title}"><img src="${ITEM(place.picture)}" alt="${place.name}" style="--box:${place.box}"><b>${done === all ? 'MAX' : `${done}/${all}`}</b></button></div>`; }
+        return `<div class="sp-node${done === all ? '' : ' locked'}${moved ? ' moved' : ''}" title="${place.name}" style="${at}"><button type="button" class="sp-node-pic tile" data-prep="xstep|${place.opens}|${shape.title}"><img src="${ITEM(place.picture)}" alt="${place.name}" style="--box:${place.box}"><b>${done === all ? 'MAX' : `${done}/${all}`}</b></button></div>`; }
       const { what, index, row } = rowOf(place.name);
       if (what < 0) return '';
       const thing = UPGRADES.research[what], top = thing.levels.length - 1, planned = row.to > row.from;
@@ -498,7 +510,7 @@ class ResearchBuff extends UpgradeKind {
       const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>`
         : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
           (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
-      return `<div class="sp-node${state}" title="${full}" style="${at}">` +
+      return `<div class="sp-node${state}${moved ? ' moved' : ''}" title="${full}" style="${at}">` +
         `<label class="sp-node-pic${place.tile ? ' tile' : ''}"><img src="${ITEM(place.picture)}" alt="${full}" style="--box:${place.box}"><b>${words(row.from)}</b>` +
         `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
         (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : '+'}</span>` +
@@ -507,7 +519,8 @@ class ResearchBuff extends UpgradeKind {
     }).join('');
     // At its head the troop's diamond with its class picture and the tree's name, centred over it (her, 14:54).
     const head = !shape.head ? '' : `<div class="sp-tree-head">${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>`;
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${shape.height}${shape.big ? `;--big:${shape.big}` : ''}">${head}<svg viewBox="0 0 ${shape.width} ${shape.height}" aria-hidden="true">${shape.paths}</svg>${nodes}</div></div>`;
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" aria-hidden="true">${laid.paths.map((path, at) => { const before = was?.paths[at];
+      return before && before !== path ? `<path class="moved" d="${path}" style="--was:path('${before}')"/>` : `<path d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));

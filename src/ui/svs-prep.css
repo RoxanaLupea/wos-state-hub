@@ -1199,7 +1199,7 @@
      wider screen it is bigger and taller. */
   .sp-trees { flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
   .sp-tree-slot { flex: 1; min-width: 0; display: flex; justify-content: center; container-type: inline-size; }
-  .sp-tree { --troop: #24D33C; --u: min(100cqw / var(--w), var(--big, 1.4) * 1px); position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+  .sp-tree { --troop: #24D33C; --u: min(100cqw / var(--w), 1.4px); position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
   .sp-tree.center { --troop: #DCE3F2; --line: var(--frame); }
   .sp-tree.exalted { --line: #F5BD54; }
   .sp-tree.lancer { --troop: #69BDED; }
@@ -1227,6 +1227,14 @@
   .sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * 1); min-width: calc(var(--u) * 15); height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 4); box-sizing: border-box;
     border: 1px solid transparent; border-radius: calc(var(--u) * 7.5); background: #1E263E; cursor: pointer; }
   .sp-node-up span { font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; color: #B9C2D9; white-space: nowrap; }
+  /* Nothing planned: the plus sits on the picture's corner and takes no room under it. */
+  .sp-node:not(.planned) .sp-node-up { position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * -4); margin: 0; padding: 0; width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
+  /* What a planned upgrade pushed down slides there, and the lines grow with it. */
+  .sp-node.moved { animation: sp-node-move 260ms ease-out; }
+  @keyframes sp-node-move { from { top: calc(var(--u) * var(--from)); } }
+  .sp-tree > svg path.moved { animation: sp-line-move 260ms ease-out; }
+  @keyframes sp-line-move { from { d: var(--was); } }
+  @media (prefers-reduced-motion: reduce) { .sp-node.moved, .sp-tree > svg path.moved { animation: none; } }
   @media (hover: hover) { .sp-node-up:hover span { color: #fff; } }
   .sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
   .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
