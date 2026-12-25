@@ -5,14 +5,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
-ON THE PREVIEW ONLY since 25 Dec 22:48 (her "Yes" to preview-or-live, taken as the preview; live waits for her word),
-preview = be9e9f52: (1) Details for R4s: a button under what an applicant has, when he planned something in the day's
+RELEASED to the live site 25 Dec 22:55 (her word, 22:54: "Live"): main and preview are both 3c5f70fd. First on
+the preview 22:48: (1) Details for R4s: a button under what an applicant has, when he planned something in the day's
 calculators; it opens his calculator as he filled it (detailsPop in svs-prep.ts), read only, the size of the page's
 calculator, full screen on a phone. Tested only locally with a made-up plan. (2) Inbox words for kind prep-cancelled
 ("<name> cancelled"). The database part IS applied (migration svs_prep_cancelled_tells_admins, supabase/svs-prep.sql):
 a player deleting his own confirmed spot writes a notice to every admin's main account; tested in a rolled-back
-transaction (2 admins, 2 notices). Until (2) is live, the live inbox shows the raw word "prep-cancelled".
-The R4 guide picture for Discord (text left and right) was made in the chat; it does not show Details.
+transaction (2 admins, 2 notices). Two guide pictures for Discord were made in the chat (text left and right): R4s (with Details) and players (apply, calculator).
 
 RELEASED to the live site 25 Dec 22:25 (her word, 22:09: "Release it"): main and preview are both 9ba9d6b7. Preparation
 and the bug reports are live. The Map, the Hive and Skills were NOT released: they are marked previewOnly in shell.ts
