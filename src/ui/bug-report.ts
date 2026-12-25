@@ -60,7 +60,7 @@ function threadView(data: BugData, report: BugReportRow): string {
   const bubble = (fromAdmin: boolean, name: string, words: string, stamp: string) =>
     `<div class="bug-say${fromAdmin ? ' admin' : ''}"><small>${escapeForPage(name)} · ${whenText(stamp)}</small><p>${escapeForPage(words)}</p></div>`;
   const status = data.admin
-    ? `<span class="bug-status">${(Object.keys(STATUS_WORDS) as BugStatus[]).map(key => `<button type="button" class="bug-pick ${key}${report.status === key ? ' on' : ''}" data-bug="status|${key}">${STATUS_WORDS[key]}</button>`).join('')}</span>`
+    ? `<span class="bug-status">${(Object.keys(STATUS_WORDS) as BugStatus[]).map(key => `<button type="button" class="bug-pick ${key}${(report.status || 'new') === key ? ' on' : ''}" data-bug="status|${key}">${STATUS_WORDS[key]}</button>`).join('')}</span>`
     : pill(report.status);
   return head(`Report #${report.id}`, true) +
     `<div class="bug-about">${status}<span><b>${escapeForPage(report.page)}</b>${data.admin ? `<small>${escapeForPage(report.player_name || 'Someone')}${report.screen ? ' · ' + escapeForPage(report.screen) : ''}${report.address ? ' · ' + escapeForPage(report.address) : ''}</small>` : ''}</span></div>` +
