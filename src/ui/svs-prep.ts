@@ -153,6 +153,10 @@ const heliosPaths = (at: Record<HeliosRole, [number, number]>): string[] => line
 }));
 const HELIOS_PATHS: string[] = heliosPaths(HELIOS_PLACES);
 const HELIOS_ROOM = 8;
+// Where the cost of a planned upgrade is written under it (a computer showing the calculator at its full width), every
+// tree gives the rows with an upgrade planned this much more room, for its three lines.
+const COST = { under: false, lines: 42 };
+const costRoom = (): number => COST.under ? COST.lines : 0;
 // Under a row with an upgrade planned the rows below move down, their lines growing, so that the upgrade's level, points
 // and what is missing, one under the other, never sit on the pictures below (her, 25 Dec 18:21).
 const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> }): TreeShape => {
@@ -166,9 +170,10 @@ const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> })
   shape.lay = level => {
     const planned = new Set(roles.filter(role => { const one = level(tree.roles[role]); return one.to > one.from; }).map(role => HELIOS_PLACES[role][1]));
     if (!planned.size) return shape;
-    const down = (y: number) => HELIOS_ROOM * Array.from(planned).filter(row => row < y).length;
+    const each = HELIOS_ROOM + costRoom();
+    const down = (y: number) => each * Array.from(planned).filter(row => row < y).length;
     const at = Object.fromEntries(roles.map(role => [role, [HELIOS_PLACES[role][0], HELIOS_PLACES[role][1] + down(HELIOS_PLACES[role][1])]])) as Record<HeliosRole, [number, number]>;
-    return { places: shape.places.map((place, index) => ({ ...place, y: at[roles[index]][1] })), paths: heliosPaths(at), height: shape.height + HELIOS_ROOM * planned.size, leads: shape.leads };
+    return { places: shape.places.map((place, index) => ({ ...place, y: at[roles[index]][1] })), paths: heliosPaths(at), height: shape.height + each * planned.size, leads: shape.leads };
   };
   return shape;
 };
@@ -187,7 +192,7 @@ const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePla
   const lay = (level: (name: string) => TreeLevel): TreeLaid => {
     const words = rows.map(row => row.some(one => level(one.name).to > level(one.name).from));
     // A row of more than four is closer together, and every second one's words sit a line lower so that they do not meet.
-    const room = (at: number) => words[at] ? ROWS.words + (rows[at].length > 4 ? 13 : 0) : 0;
+    const room = (at: number) => words[at] ? ROWS.words + costRoom() + (rows[at].length > 4 ? 13 : 0) : 0;
     const downs: number[] = []; rows.forEach((_, at) => downs.push(at ? downs[at - 1] + TREE.node + ROWS.gap + room(at - 1) : top));
     const places: TreePlace[] = rows.flatMap((row, at) => row.map((one, index) => ({ ...one, low: row.length > 4 && index % 2 === 1,
       x: plan.width / 2 + (index - (row.length - 1) / 2) * Math.min(plan.step, (plan.width - 56) / Math.max(1, row.length - 1)), y: downs[at] })));
@@ -279,7 +284,7 @@ const piecesShape = (troop: string, parts: Omit<TreePlace, 'x' | 'y'>[]): TreeSh
     const low = places.some(place => place.y === PIECES.rows[1] && level(place.name).to > level(place.name).from);
     // In their order, the first to the last: when the next one is the big one at the top the order runs round from it.
     const order = parts.map((_, index) => places[index]);
-    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words : 4), leads: order.slice(1).map(place => place.name), paths: linePaths(order.slice(0, -1).map((from, index) => route(from, order[index + 1]))),
+    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words + costRoom() : 4), leads: order.slice(1).map(place => place.name), paths: linePaths(order.slice(0, -1).map((from, index) => route(from, order[index + 1]))),
       marks: order.slice(0, -1).map((from, index) => arrowsBetween(from, order[index + 1])) };
   };
   return { title: troop, tone: troop.toLowerCase(), line: 'exalted', width: TREE.width, head: true, lay, ...lay(() => ({ from: 0, to: 0, top: 1 })) };
@@ -302,7 +307,8 @@ const treesOf = (kind: string): TreeShape[] => {
   return TREE_SHAPES.get(kind)!;
 };
 // An amount in few characters, for a narrow place: 950, 3,200, 12.5K, 1.2M.
-const shortAmount = (value: number): string => value >= 1e6 ? `${+(value / 1e6).toFixed(1)}M` : value >= 1e4 ? `${+(value / 1e3).toFixed(1)}K` : whole(value);
+// 999,950 and up is written in millions, so no amount is ever "1000K".
+const shortAmount = (value: number): string => value >= 999950 ? `${+(value / 1e6).toFixed(1)}M` : value >= 1e4 ? `${+(value / 1e3).toFixed(1)}K` : whole(value);
 const CLOSE_MARK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
@@ -537,7 +543,10 @@ class ConstructionBuff extends UpgradeKind {
     const missing = planMissing('construction', amounts, rows, all);
     const widgets = rows.map((row, index) => { const name = UPGRADES.construction[row.what].name;
       return this.upgradeCard(`construction|${index}`, row, name, 'buildings/' + name.toLowerCase().replace(/[^a-z]+/g, '-'), amounts, outcome.rows[index]?.points ?? 0, missing[index]); }).join('');
-    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bgrid">${widgets}</div>`;
+    // The cards' grid sits in a box that scrolls, so the grid itself is as tall as its cards need and every row of it
+    // is as tall as the tallest card (in a grid that scrolls itself the rows came out different heights; her, 25 Dec
+    // 20:21: "i said same size in both cases and yet i have different sizes in the same case").
+    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bscroll"><div class="sp-bgrid">${widgets}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.fireCrystals * POINTS.crystals) / POINTS.refined));
@@ -577,6 +586,10 @@ class ResearchBuff extends UpgradeKind {
     const picks = `<div class="sp-groups"><div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>` +
       `<div class="sp-tabs" role="tablist" aria-label="${kind}">${groups.filter(one => one.startsWith(kind + ', ')).map(one => tab(one, one.split(', ')[1], one === group, plannedIn(name => name === one))).join('')}</div></div>`;
     if (treesOf(kind).length || kind === 'Exalted') {
+      // While a level's pop-up is open the trees show that research as it was: they change, and move, once it is
+      // confirmed (her, 25 Dec 20:27: "the animation is starting before confirm").
+      const open = prep.pop?.kind === 'rlevel' ? prep.pop : null;
+      const treeRows = !open ? rows : rows.map(row => row.what === open.what ? { ...row, from: open.was?.from ?? 0, to: open.was?.to ?? 0 } : row);
       // The research total less what the other kinds give, so that it reads the same as the calculator's total when only this kind is planned.
       const points = Math.max(0, outcome.points - rows.reduce((sum, row, index) => sum + (UPGRADES.research[row.what].group.startsWith(kind + ', ') ? 0 : outcome.rows[index]?.points ?? 0), 0));
       const kindTabs = `<div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>`;
@@ -584,7 +597,7 @@ class ResearchBuff extends UpgradeKind {
       // tree, so that what comes after can be planned in the same go (her, 25 Dec 16:33: "if they select all of these to max
       // ... they should be able to plan the next ones too"); or the one asked for.
       const shapes = kind !== 'Exalted' ? treesOf(kind) : TROOPS.map(troop => { const both = exaltedOf(troop), asked = prep.exaltedShows[troop];
-        const shows = asked ?? (this.partsAt(both.pieces.places.map(place => place.name), rows, true) < both.pieces.places.length ? 'pieces' : 'tree');
+        const shows = asked ?? (this.partsAt(both.pieces.places.map(place => place.name), treeRows, true) < both.pieces.places.length ? 'pieces' : 'tree');
         // Once the pieces are on show they stay, the last one set to MAX too, until Research is asked for (her, 25 Dec 18:21:
         // "as soon as I am selecting max, it jumps to the other thing, and it shouldn't do that").
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';
@@ -595,7 +608,7 @@ class ResearchBuff extends UpgradeKind {
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
           `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
-        `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, rows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
+        `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -679,7 +692,9 @@ class ResearchBuff extends UpgradeKind {
       // the pointer is on it (her, 25 Dec 18:38: "show the requirements for the upgrade we selected on hover"), and on a
       // phone in the picker the upgrade is chosen in.
       const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>` : points > 0 ? `<b>+${whole(points)}</b>` : '';
-      const cost = planned && !lacks ? `<span class="sp-node-cost${place.x > shape.width / 2 ? ' left' : ''}">${researchCost(amounts, row, lack)}</span>` : '';
+      // On a computer with the calculator at its full width the trees are as tall as their panel and the cost is written
+      // under the upgrade (her, 25 Dec 20:25: "make it taller here and display the info we are hiding in the hover").
+      const cost = planned && !lacks ? `<span class="${COST.under ? 'sp-node-costs' : `sp-node-cost${place.x > shape.width / 2 ? ' left' : ''}`}">${researchCost(amounts, row, lack)}</span>` : '';
       // One the game does not open yet cannot be set or planned: no arrow on its level, no plus.
       const closed = !!place.strict && !!lacks && !planned;
       const picking = prep.pop?.kind === 'rlevel' && prep.pop.what === what ? ' picking' : '';
@@ -687,9 +702,9 @@ class ResearchBuff extends UpgradeKind {
       const inside = `${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${full}" style="--box:${place.box}">`;
       return `<div class="sp-node${state}${moved ? ' moved' : ''}${grew}${place.low ? ' low' : ''}${place.big ? ' big' : ''}${closed ? ' closed' : ''}${picking}" title="${full}" style="${at}">` +
         (closed ? `<span ${frame}>${inside}${LOCK}</span>`
-          : `<button type="button" ${frame} aria-label="${full}, level now" data-prep="pop|rlevel|${what}|from|${place.picture}">${inside}<b>${words(row.from)}</b></button>`) +
+          : `<button type="button" ${frame} aria-label="${full}, level now" data-prep="pop|rlevel|${what}|from|${place.picture}|${place.box}">${inside}<b>${words(row.from)}</b></button>`) +
         (place.big ? this.gauge(row.from, row.to, top) : '') +
-        (row.from < top && !closed ? `<button type="button" class="sp-node-up" aria-label="${full}, upgrade to" data-prep="pop|rlevel|${what}|to|${place.picture}"><span>${planned ? words(row.to) : place.big ? '+ Upgrade' : '+'}</span></button>` : '') +
+        (row.from < top && !closed ? `<button type="button" class="sp-node-up" aria-label="${full}, upgrade to" data-prep="pop|rlevel|${what}|to|${place.picture}|${place.box}"><span>${planned ? words(row.to) : place.big ? '+ Upgrade' : '+'}</span></button>` : '') +
         `<span class="sp-node-gives">${gives}</span>${cost}</div>`;
     }).join('');
     // At its head the troop's class logo in the troop's colour and the tree's name in the same colour, centred over it
@@ -855,7 +870,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -1081,9 +1096,9 @@ function popMarkup(outcomesNow: Outcomes): string {
     const name = thing.name.replace(/^\w+: /, ''), now = pop.field === 'from' ? row.from : row.to > row.from ? row.to : -1;
     const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
     const levels = Array.from({ length: top + 1 }, (_, at) => top - at).filter(level => pop.field === 'from' || level > row.from);
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt="">` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><span class="sp-pop-pic"><img src="${ITEM(pop.picture)}" alt="" style="--k:${(pop.box / TREE.node).toFixed(3)}"></span>` +
       `<span class="sp-pop-what"><b>${name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
-      `<div class="sp-tiers plain">${levels.map(level => `<button type="button" class="sp-tier${level === now ? ' on' : ''}" data-prep="rlvl|${level}"><b>${words(level)}</b></button>`).join('')}` +
+      `<div class="sp-tiers plain${levels.length <= 6 ? ' three' : ''}">${levels.map(level => `<button type="button" class="sp-tier${level === now ? ' on' : ''}" data-prep="rlvl|${level}"><b>${words(level)}</b></button>`).join('')}` +
       `</div>` +
       (pop.field === 'to' && now > row.from ? (() => { const rows = prep.mine.plans.research.rows, index = rows.findIndex(one => one.what === pop.what), points = outcomesNow.research.rows[index]?.points ?? 0;
         return `<div class="sp-pop-cost">${researchCost(prep.mine.amounts, rows[index], planMissing('research', prep.mine.amounts, rows, outcomesNow)[index])}${points > 0 ? `<b>+${whole(points)}</b>` : ''}</div>`; })() : '') +
@@ -1467,6 +1482,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   // On a phone the day shown first is today's, when today is one of the days (her, 25 Dec 18:41: "the current table for today, visible too").
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = (list.find(section => section.dayNumber(prepStart) === today) ?? list[0]).key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
+  COST.under = lists.length < 4 && typeof matchMedia === 'function' && matchMedia('(min-width: 1000px)').matches;
   const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
@@ -1587,10 +1603,26 @@ function holderOf(id: string): Holder | null {
 }
 
 // A click on the page; true when it was the page's, so the caller draws again.
+// One thing is open over the page at a time (her, 25 Dec 20:17: "when I'm clicking on something else, the open pop-ups are
+// gonna go away"): what a press opens closes the others, and a press anywhere outside New appointment closes it.
+function closeOpened(keep: 'settings' | 'add' | 'inbox' | 'pop' | ''): boolean {
+  let closed = false;
+  if (keep !== 'settings' && prep.settingsOpen) { prep.settingsOpen = false; closed = true; }
+  if (keep !== 'add' && prep.adding.open) { prep.adding.open = false; forgetPlayerSearch(ADD_SEARCH); closed = true; }
+  if (keep !== 'inbox' && inboxOpen) { inboxOpen = false; closed = true; }
+  if (keep !== 'pop' && prep.pop) { prep.pop = null; closed = true; }
+  return closed;
+}
 export function prepClick(target: HTMLElement): boolean {
   const button = target.closest<HTMLElement>('[data-prep]');
-  if (!button || button.tagName === 'SELECT') return false;
+  // A press on nothing of the page's own, outside whatever is open, closes New appointment.
+  if (!button) return !target.closest('.sp-add-panel, .sp-settings, .sp-pop-card, .sp-inbox, .ps-list') && prep.adding.open && prep.adding.spot < 0 ? closeOpened('') : false;
+  if (button.tagName === 'SELECT') return false;
   const [what, ...rest] = (button.dataset.prep as string).split('|');
+  const opens = what === 'settings' ? 'settings' : what === 'add' || what === 'addhere' ? 'add' : what === 'inbox' ? 'inbox' : what === 'pop' ? 'pop' : '';
+  if (opens) closeOpened(opens);
+  // Anything else pressed outside New appointment closes it too.
+  else if (prep.adding.open && prep.adding.spot < 0 && !button.closest('.sp-add-panel')) closeOpened('');
   const undo = prep.toast?.undo;
   prep.toast = null;
   if (what === 'inbox') { inboxOpen = rest[0] === 'open';
@@ -1631,7 +1663,7 @@ export function prepClick(target: HTMLElement): boolean {
     else if (rest[0] === 'reject') prep.pop = { kind: 'reject', key: rest.slice(1, 4).join('|'), player: rest[4] };
     else if (rest[0] === 'rlevel') { const what = Number(rest[1]), row = prep.mine.plans.research.rows.find(one => one.what === what);
       const box = button.closest('.sp-node')?.getBoundingClientRect(), wide = window.innerWidth >= 1000;
-      prep.pop = { kind: 'rlevel', what, field: rest[2] === 'to' ? 'to' : 'from', picture: rest[3], was: row ? { from: row.from, to: row.to } : null,
+      prep.pop = { kind: 'rlevel', what, field: rest[2] === 'to' ? 'to' : 'from', picture: rest[3], box: Number(rest[4]) || TREE.node, was: row ? { from: row.from, to: row.to } : null,
         near: box && wide ? [Math.min(box.right + 12, window.innerWidth - 330), Math.max(12, Math.min(box.top - 20, window.innerHeight - 330))] : undefined }; }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'rlevel') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
       if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
@@ -1675,7 +1707,11 @@ export function prepClick(target: HTMLElement): boolean {
     if (!list.includes(spot)) prep.mine.spots[key] = [...list, spot].sort((x, y) => x - y);
     saveMine();
     const day = sections().find(section => section.day === rest[0]);
-    prep.toast = { words: `Applied for ${spotText(spot)}`, comment: day?.buffs[0]?.id };
+    prep.toast = { words: `Applied for ${spotText(spot)}` };
+    // Applying asks for the comment at once, in its pop-up (her, 25 Dec 20:28: "I get no pop-up for the comment").
+    const about = day?.buffs[0]?.id;
+    if (about) { closeOpened(''); prep.pop = { kind: 'comment', key: about, was: prep.mine.comments[about] ?? '' };
+      window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('.sp-pop [data-comment]')?.focus(), 0); }
   } else if (what === 'ask') prep.asking = { what: rest[0] === 'giveup' ? 'giveup' : 'withdraw', key: rest.slice(1).join('|') };
   else if (what === 'askno') prep.asking = null;
   else if (what === 'askyes') {
