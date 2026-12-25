@@ -1833,6 +1833,18 @@ label.sp-speedcard { cursor: text; }
   .sp-calculator:not(.open) .sp-calc-title b { width: 4.25rem; font-size: 0.8125rem; line-height: 0.9375rem; font-weight: 800; color: #fff; text-align: left; white-space: normal; }
 }
 @media (max-width: 379px) { .sp-calculator:not(.open) .sp-calc-cell span { font-size: 0.625rem; } .sp-calculator:not(.open) .sp-calc-title b { width: 3.875rem; font-size: 0.75rem; } }
+/* Apply and Add player in a spot: the site's own button (forms.css .edit-button: its plus and its words), with no
+   box of their own; two of them stand side by side on the spot's row. */
+.sp-page .sp-spot .edit-button.sp-apply { flex: none; min-width: 0; height: auto; padding: 0.25rem 0.125rem; border: none; background: none; white-space: nowrap; font-size: 0.9375rem; }
+.sp-page .sp-spot-acts { display: inline-flex; align-items: center; gap: 0.875rem; }
+.sp-page > .sp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sp-page .sp-spot:has(> .edit-button), .sp-page .sp-spot:has(> .sp-spot-acts) { grid-template-columns: minmax(0, 1fr) auto; padding-right: 0.625rem; }
+@media (min-width: 1000px) { .sp-page .sp-spot:has(> .edit-button), .sp-page .sp-spot:has(> .sp-spot-acts) { padding-right: 0.875rem; } .sp-page.lists-three .sp-spot:has(> .edit-button), .sp-page.lists-three .sp-spot:has(> .sp-spot-acts) { padding-right: 0.375rem; } }
+@media (max-width: 999px) { .sp-page > .sp-card .sp-spot:has(> .edit-button), .sp-page > .sp-card .sp-spot:has(> .sp-spot-acts) { padding-right: 0.5rem; } }
+/* How many more applied for a spot than its row can name: smaller and dimmer than the names, in a small round mark
+   (her, 25 Dec 21:46: "+1 ... has to be written in like a different font or font size or color"). */
+.sp-page .sp-more { padding: 0.0625rem 0.375rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); font-size: 0.6875rem; line-height: 1rem; font-weight: 800; color: #B9C6E4; }
+@media (max-width: 999px) { .sp-page > .sp-card .sp-spot .edit-button.sp-apply { font-size: 0.8125rem; } .sp-page .sp-spot-acts { gap: 0.625rem; } }
 /* A list's spots fill it exactly, from right under its head to its foot: no room over the first spot or under the
    last, and each spot as tall as fitLists found (--spot-h), so that a whole number of them shows. */
 .sp-page .sp-day-card { gap: 0; }

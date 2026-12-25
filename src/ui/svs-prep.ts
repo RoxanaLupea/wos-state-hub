@@ -66,6 +66,11 @@ const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const BUILDING_ORDER = ['Furnace', 'Embassy', 'Command Center', 'Infirmary', 'Infantry Camp', 'Lancer Camp', 'Marksman Camp', 'War Academy'];
 const SPEED_ICON = '<svg class="sp-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M4 19h16"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+// The site's plus (invite-row.ts ADD_ICON: the same shape and colours), for the buttons of a spot. Its colours are
+// defined once on the page (PLUS_COLOURS), not in each button: the site's own definition sits in Add appointment, which
+// a phone does not show, and a plus that points at a hidden definition is not drawn.
+const SPOT_PLUS = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="url(#sp-plus-colour)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const PLUS_COLOURS = '<svg class="sp-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="sp-plus-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs></svg>';
 
 // A number as it is shown in a box: with its thousands, nothing for zero.
 const typed = (value: number) => value ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
@@ -1260,12 +1265,13 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine && prep.rejected.has(`${key}|${myId()}`) ? `<span class="sp-btn sp-rejected">Rejected</span>`
       : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
-      // An R4 who has opened a free spot adds a player there, where Apply was (her, 25 Dec 18:15: "we are gonna replace apply with add player").
-      // On a phone only: a computer has Add appointment at the top, and there the opened spot keeps Apply, so an R4 can
-      // still apply for himself (her, 25 Dec 20:11: "if I selected the time I cannot apply anymore, and that's for myself").
-      : admin && open && !confirmed ? `<button type="button" class="sp-btn sp-apply sp-add-here sp-on-phone" data-prep="addhere|${key}">${PLUS}Add player</button>` +
-        `<button type="button" class="sp-btn sp-apply sp-on-computer" data-prep="apply|${listKey}|${spot}">${PLUS}Apply</button>`
-      : `<button type="button" class="sp-btn sp-apply" data-prep="apply|${listKey}|${spot}">${PLUS}Apply</button>`;
+      // Apply and Add player are written as the site's other buttons are, with the site's plus (her, 25 Dec 21:45: "The
+      // plus and apply have to be written in the style of the other buttons ... do the whole logo for the plus ... the
+      // same for add player"). An R4 who has opened a free spot has both on its row: Add player for someone else, Apply
+      // for himself ("instead of replacing the apply with add player, we're gonna have both of them on the same row").
+      : admin && open && !confirmed ? `<span class="sp-spot-acts"><button type="button" class="edit-button sp-apply sp-add-here" data-prep="addhere|${key}">${SPOT_PLUS}<span><span class="words">Add player</span></span></button>` +
+        `<button type="button" class="edit-button sp-apply" data-prep="apply|${listKey}|${spot}">${SPOT_PLUS}<span><span class="words">Apply</span></span></button></span>`
+      : `<button type="button" class="edit-button sp-apply" data-prep="apply|${listKey}|${spot}">${SPOT_PLUS}<span><span class="words">Apply</span></span></button>`;
     const state = (confirmed ? ' taken' : '') + (confirmed?.id === myId() || isMine ? ' mine' : '');
     rows += `<div class="sp-spot${state}${open ? ' open' : ''}">` +
       `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${applications.length || confirmed || admin || all.some(one => section.spotsOf(one, title).includes(spot)) ? '' : ' disabled'}>` +
@@ -1516,7 +1522,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   const byDay = wide && all.length >= 4;
   const lists = byDay ? all.filter(one => one.section.key === prep.phoneCard) : all;
   COST.under = wide;
-  const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}${byDay ? ' by-day' : ''}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
+  const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}${byDay ? ' by-day' : ''}">${PLUS_COLOURS}${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, section.dayNumber(prepStart) === today)).join('') +
