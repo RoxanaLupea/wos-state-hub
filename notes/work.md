@@ -3,6 +3,25 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (8d75499e, pushed 16:37 on her word; nothing live)
+
+First buff day is Monday 28 Dec. She approves looks from pictures in the chat first; the preview only on her word.
+On the preview, at desktop sizes: the schedule and the lists as before; the player's panel with the stockpile row and the
+calculator. Construction: the six settings and the eight buildings as cards. Research: three kinds as the game's trees,
+one tree class (TreeShape in src/ui/svs-prep.ts): Helios (three troops side by side, the War Academy's shape), Exalted
+(three columns; a troop's column is either its five pieces on a wheel, the next one big with its levels in an arc and the
+rest locked in order, or its tree once the five are at or planned to their last level), Research Center (Growth, Economy,
+Battle from WOS Nerds' rows and requirements). Rows sit close and open, with a slide, where an upgrade is planned.
+- Not done: the Training tab is still the old rows; the phone shows no trees (their styles are desktop only); what each
+  Exalted skill asks of the others is not in (only the unlock locks); the pieces' order is outof.games' listing, not
+  checked in the game; settings are not carried per account into the next preparation; notifications not built (table
+  not approved); costs not checked against the game; src/ui/svs-prep.css needs its override blocks merged into one.
+- Waiting on her: the game's "Exalted Infantry / Lancer / Marksman" pictures for the top of the Exalted trees (the Helm in
+  the ring stands there now); her hammer for "Construction speed" and her calculator logo; a screenshot of the game's
+  Research Center tree (its lines are a plain colour now); her test of the preview.
+- Pictures: public/images/research/ (wiki originals from her zip "WOS research pictures.zip", untouched; the three rings
+  made from the Solar Supremacy medallions on her word), listed on notes/crops.md.
+
 ## Now: castle skins (her, 19 Dec 03:08), on the preview (6097c23)
 - Zoomed in, every castle above furnace level 30 shows the FC castle (her FC10 picture, all FCs; her 03:14); 30 and
   under keep the plain castle. City.furnace from game_players data.player.furnace_level.
