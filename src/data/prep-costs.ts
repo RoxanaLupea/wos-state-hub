@@ -52,6 +52,35 @@ const heliosOf = (troop: string, names: [string, string, string, string]) => [
   { name: `${troop}: Flame Squad`, levels: SQUAD }, { name: `${troop}: ${names[0]}`, levels: EIGHT }, { name: `${troop}: ${names[1]}`, levels: EIGHT },
   { name: `${troop}: ${names[2]}`, levels: TWELVE }, { name: `${troop}: ${names[3]}`, levels: TWELVE }, { name: `${troop}: Flame Legion`, levels: LEGION },
   { name: `Helios ${troop}`, levels: UNLOCK }].map(one => ({ ...one, group: `Helios, ${troop}` }));
+// The three researches under each Helios unlock (her War Academy screenshots, 25 Dec 14:12: Healing, First Aid, Training,
+// ten levels each), from outof.games' database (25 Dec 2026; the Infantry and Lancer pages read, the same figures). Healing
+// and Training cost the same; First Aid half of it. Levels 9 and 10 of Healing and Training are printed rounded there
+// ("1.12K", "1.53K"): taken as twice First Aid's 561 and 765, which fits the page's total of 5.58K; they may be 1 off.
+const HELIOS_TEN: ResearchLevel[] = [[102, 180000], [137, 243000], [188, 333000], [255, 450000], [341, 603000], [459, 810000], [612, 1080000], [836, 1476000], [1122, 1980000], [1530, 2700000]];
+const HELIOS_AID: ResearchLevel[] = [[51, 90000], [68, 121500], [94, 166500], [127, 225000], [170, 301500], [229, 405000], [306, 540000], [418, 738000], [561, 990000], [765, 1350000]];
+const heliosAfter = (troop: string) => [{ name: `Helios ${troop} Healing`, levels: HELIOS_TEN }, { name: `Helios ${troop} First Aid`, levels: HELIOS_AID },
+  { name: `Helios ${troop} Training`, levels: HELIOS_TEN }].map(one => ({ ...one, group: `Helios, ${troop}` }));
+// A Helios tree, as the War Academy draws it (her screenshots, 25 Dec 14:12): the place each research has in it, the same
+// for the three troops. squad: Flame Squad; lethality and health: the two it opens; attack and defense: the two those open;
+// legion: Flame Legion; unlock: the Helios troop; then Healing, First Aid and Training.
+export type HeliosRole = 'squad' | 'lethality' | 'health' | 'legion' | 'attack' | 'defense' | 'unlock' | 'healing' | 'firstAid' | 'training';
+const heliosRoles = (troop: string, [health, lethality, attack, defense]: [string, string, string, string]): { troop: string; roles: Record<HeliosRole, string> } => ({ troop,
+  roles: { squad: `${troop}: Flame Squad`, lethality: `${troop}: ${lethality}`, health: `${troop}: ${health}`, legion: `${troop}: Flame Legion`, attack: `${troop}: ${attack}`, defense: `${troop}: ${defense}`,
+    unlock: `Helios ${troop}`, healing: `Helios ${troop} Healing`, firstAid: `Helios ${troop} First Aid`, training: `Helios ${troop} Training` } });
+export const HELIOS_TREES = [heliosRoles('Infantry', ['Flame Shield', 'Flame Strike', 'Flame Tomahawk', 'Flame Protection']),
+  heliosRoles('Lancer', ['Blazing Armor', 'Blazing Charge', 'Blazing Lance', 'Blazing Guardian']), heliosRoles('Marksman', ['Crystal Armor', 'Crystal Vision', 'Crystal Arrow', 'Crystal Protection'])];
+// What each level of a Helios research asks of the others, by place in the tree: [place, level] for the level at that
+// index + 1. From outof.games' "Requires" column (25 Dec 2026, the Infantry pages; Lancer Training read the same). A level
+// also asks for the level before it and a War Academy level (FC1 to FC5), which the calculator does not follow.
+const EIGHT_ASKS = [3, 3, 3, 4, 5, 5, 5, 5], TWELVE_ASKS = [6, 6, 6, 6, 6, 6, 7, 8, 8, 8, 8, 8];
+const afterUnlock: [HeliosRole, number][][] = Array.from({ length: 10 }, (_, at) => at ? [] : [['unlock', 1]]);
+export const HELIOS_ASKS: Record<HeliosRole, [HeliosRole, number][][]> = {
+  squad: Array.from({ length: 5 }, () => []),
+  lethality: EIGHT_ASKS.map(level => [['squad', level]]), health: EIGHT_ASKS.map(level => [['squad', level]]),
+  attack: TWELVE_ASKS.map(level => [['lethality', level]]), defense: TWELVE_ASKS.map(level => [['health', level]]),
+  legion: TWELVE_ASKS.map(level => [['lethality', level], ['health', level]]),
+  unlock: [[['attack', 12], ['defense', 12], ['legion', 12]]],
+  healing: afterUnlock, firstAid: afterUnlock, training: afterUnlock };
 // The researches as they are picked (her, 24 Dec 22:12): the Research Center's general research by its tree, then Helios,
 // then Exalted, each of those two by troop. A calculator's row keeps a research by its place in this list: from here on add
 // at the end of a group's own list only if nothing is saved yet, otherwise at the very end.
@@ -65,7 +94,9 @@ export const RESEARCHES: { name: string; group: string; levels: ResearchLevel[] 
   ...exaltedOf('Lancer', 'Exalted Warcrown', ['Exalted Pauldron', 'Exalted Platemail', 'Exalted Warpath', 'Exalted Pike'],
     ['Molten Lance', 'Molten Tactics', 'Molten Helmets', 'Molten Vambrace'], 'Meridian Phalanx'),
   ...exaltedOf('Marksman', 'Exalted Veil', ['Exalted Mantle', 'Exalted War Garb', 'Exalted Cadence', 'Exalted Blunderbuss'],
-    ['Molten Shot', 'Molten Sharpshooting', 'Molten Scales', 'Molten Grips'], 'Starfire')];
+    ['Molten Shot', 'Molten Sharpshooting', 'Molten Scales', 'Molten Grips'], 'Starfire'),
+  // Added 25 Dec, at the very end so that saved rows keep their research.
+  ...heliosAfter('Infantry'), ...heliosAfter('Lancer'), ...heliosAfter('Marksman')];
 
 // A troop of each tier: the preparation points it gives and the seconds it takes before any speed. A promotion gives, and
 // takes, the difference between the two tiers.
