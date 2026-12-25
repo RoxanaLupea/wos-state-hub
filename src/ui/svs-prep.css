@@ -1307,7 +1307,7 @@ button.sp-node-up { font: inherit; }
    then the applications lists." On the page: the stockpile, then the calculator as one line with its points and the
    button that opens it. Open, it covers the screen: its head with the way back, its tabs, its settings, and what is
    planned taking the rest of the height; the trees stand one to a screen and are swiped between. */
-.sp-calc-open, .sp-calc-close { display: none; }
+.sp-calc-open, .sp-calc-close, .sp-item-short { display: none; }
 @media (max-width: 999px) {
   /* The page is as tall as the screen under the site's head: everything above the list in a few compact lines, the list
      in what is left, scrolling inside itself (her, 16:53: "we scroll inside that panel ... We don't scroll the entire page
@@ -1342,14 +1342,23 @@ button.sp-node-up { font: inherit; }
   .sp-account-on .sp-account-text { display: none; }
   .sp-account-on .sp-initial { width: 2.25rem; height: 2.25rem; }
   .sp-account-others { display: none; }
-  .sp-account.open .sp-account-others { position: absolute; left: 0; right: 0; top: 2.625rem; z-index: 20; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem; border-radius: 0.625rem; background: #1B2440; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); }
+  .sp-account.open .sp-account-others { position: absolute; left: 0; right: 0; top: 3.25rem; z-index: 20; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.5rem; border-radius: 0.625rem; background: #1B2440; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); }
   .sp-stock { grid-column: 2; grid-row: 1; display: block; padding: 0; margin: 0; min-width: 0; }
   .sp-stock-items, .sp-page.lists-3 .sp-stock-items { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.1875rem; width: 100%; }
-  .sp-stock-items .sp-item { min-width: 0; gap: 0.125rem; }
-  .sp-item > img, .sp-page.lists-3 .sp-item > img { width: 1.5rem; height: 1.5rem; }
-  .sp-item-field { width: 100%; height: 1.5rem; padding: 0 0.125rem; box-sizing: border-box; }
-  .sp-item-field .sp-box-in { width: 100%; min-width: 0; font-size: 0.75rem; text-align: center; padding: 0; }
-  .sp-item-field i, .sp-item-field em, .sp-item-left { display: none; }
+  /* An item is its picture and its amount written short, so that any amount fits; a tap opens its box under the row,
+     across the whole width, to type the amount in full. */
+  .sp-stock-items { position: relative; }
+  .sp-stock-items .sp-item { position: static; min-width: 0; gap: 0.0625rem; cursor: pointer; }
+  .sp-item > img, .sp-page.lists-3 .sp-item > img { width: 1.625rem; height: 1.625rem; }
+  .sp-item-short { display: block; max-width: 100%; font-size: 0.75rem; line-height: 1rem; font-weight: 800; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sp-item-left { display: none; }
+  .sp-stock-items .sp-item-field { position: absolute; left: -2.75rem; right: 0; width: auto; max-width: none; top: calc(100% + 0.25rem); z-index: 30; display: flex; align-items: center; gap: 0.5rem; height: 2.5rem; padding: 0 0.75rem; box-sizing: border-box; border-radius: 0.625rem;
+    border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: #1B2440; box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; }
+  .sp-stock-items .sp-item:focus-within .sp-item-field { opacity: 1; pointer-events: auto; background: #1B2440; border-color: color-mix(in srgb, var(--ours) 70%, transparent); }
+  .sp-item-field::before { content: attr(data-name); flex: 1; min-width: 0; font-size: 0.8125rem; font-weight: 700; color: #DCE3F2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-item-field .sp-box-in { flex: none; width: 6.5rem; min-width: 0; height: 1.875rem; padding: 0 0.5rem; border-radius: 0.375rem; background: rgba(0, 0, 0, 0.35); font-size: 1rem; text-align: right; }
+  .sp-item-field i { display: none; }
+  .sp-item:focus-within .sp-item-short { color: color-mix(in srgb, var(--ours) 60%, #fff); }
   /* The calculator: one line with its points and the button that opens it. */
   .sp-calculator { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 0.375rem; margin: 0; }
   .sp-calculator:not(.open) { flex: none; height: auto; min-height: 0; padding: 0.375rem 0.625rem; }
@@ -1378,9 +1387,13 @@ button.sp-node-up { font: inherit; }
   .sp-buffs .sp-setting .sp-switch { margin: 0; align-self: center; }
   .sp-buffs > .sp-speedcard, .sp-buffs.line > .sp-speedcard { flex: 1 1 100%; grid-column: auto; grid-row: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 0.25rem 0.5rem; }
   .sp-speedcard em { display: none; }
-  .sp-bgrid { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; }
+  .sp-bgrid { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; align-content: start; overflow-y: auto; }
+  .sp-bcard-needs:empty, .sp-bcard-points:empty { display: none; }
+  .sp-bcard, .sp-bcard.planned { gap: 0.25rem; padding: 0.375rem 0.5rem; }
   .sp-groups { flex-wrap: wrap; row-gap: 0.125rem; margin-top: 0; }
-  .sp-trees { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .sp-tree-slot { flex: 0 0 100%; scroll-snap-align: start; }
-  .sp-tree { --u: min(100cqw / var(--w), 1.6px); }
+  /* A tree to a screen: as big as the screen's width and height allow (her: "they should like have the height of the
+     screen"); only one far taller than the screen (the Research Center's) keeps a readable size and scrolls. */
+  .sp-trees { align-items: stretch; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .sp-tree-slot { flex: 0 0 100%; scroll-snap-align: start; container-type: size; overflow-y: auto; }
+  .sp-tree { --u: min(100cqw / var(--w), max(100cqh / var(--h), 0.85px), 1.6px); }
 }

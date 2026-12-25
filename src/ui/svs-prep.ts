@@ -244,6 +244,8 @@ const treesOf = (kind: string): TreeShape[] => {
   if (!TREE_SHAPES.has(kind)) TREE_SHAPES.set(kind, kind === 'Helios' ? HELIOS_TREES.map(heliosShape) : kind === 'Research Center' ? ['Growth', 'Economy', 'Battle'].map(centerShape) : []);
   return TREE_SHAPES.get(kind)!;
 };
+// An amount in few characters, for a narrow place: 950, 3,200, 12.5K, 1.2M.
+const shortAmount = (value: number): string => value >= 1e6 ? `${+(value / 1e6).toFixed(1)}M` : value >= 1e4 ? `${+(value / 1e3).toFixed(1)}K` : whole(value);
 const CLOSE_MARK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
@@ -804,7 +806,9 @@ function accountLine(): string {
 function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, left: number | null, unit = false): string {
   const words = left === null ? '' : unit ? timeText(Math.abs(left) * DAY_SECONDS) : whole(Math.abs(left));
   return `<label class="sp-item" title="${full}${unit ? ', in days' : ''}"><img src="${ITEM(icon)}" alt="">` +
-    `<span class="sp-item-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
+    // On a phone the row shows each amount short (12.5K) and the box to type in opens under the row for the one tapped.
+    `<b class="sp-item-short">${shortAmount(Number(a[key]) || 0)}${unit ? 'd' : ''}</b>` +
+    `<span class="sp-item-field" data-name="${full}${unit ? ', days' : ''}"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
     `<em class="sp-item-left${left !== null && left < 0 ? ' short' : ''}">${left === null ? '' : `${words}<span> ${left < 0 ? 'short' : 'left'}</span>`}</em></label>`;
 }
 // What the plans leave of each thing in the stockpile (null while no plan uses it): the amount less what every calculated
