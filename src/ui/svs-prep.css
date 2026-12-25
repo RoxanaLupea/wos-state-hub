@@ -1355,6 +1355,25 @@ button.sp-node-up { font: inherit; }
 .sp-pop-account b { max-width: 100%; overflow-wrap: anywhere; text-align: center; line-height: 0.9375rem; }
 .sp-pop-account .sp-face, .sp-pop-account .sp-initial { flex: none; width: 3rem; height: 3rem; font-size: 1.25rem; }
 .sp-pop-account.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 24%, transparent); }
+/* A building's level: the Fire Crystal levels as tiles with their badges, FC10 first, two rows on show and the rest by
+   scrolling; under them the steps of the one picked, as the site's pick buttons. */
+.sp-level { text-align: left; }
+.sp-pop-level { width: min(19.5rem, calc(100vw - 2rem)); }
+.sp-pop-level .sp-pop-head img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.sp-pop-what { display: flex; flex-direction: column; min-width: 0; }
+.sp-pop-what b { font-size: 0.9375rem; font-weight: 800; letter-spacing: 0; text-transform: none; color: #fff; }
+.sp-pop-what i { font-style: normal; font-size: 0.75rem; font-weight: 700; color: #DCE3F2; }
+.sp-tiers { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.375rem; max-height: 8.25rem; margin-top: 0.75rem; padding-right: 0.125rem; overflow-y: auto; }
+.sp-tier { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.0625rem; height: 3.9375rem; padding: 0.25rem 0; border-radius: 0.625rem; border: 1px solid transparent; background: rgba(255, 255, 255, 0.07); font: inherit; color: #fff; cursor: pointer; }
+.sp-tier img { width: 1.875rem; height: 1.875rem; object-fit: contain; }
+.sp-tier b { font-size: 0.8125rem; font-weight: 800; }
+.sp-tier.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
+.sp-tier:disabled { opacity: 0.35; cursor: default; }
+.sp-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.25rem; margin-top: 0.625rem; }
+.sp-steps .tr-pick { min-width: 0; padding: 0; font-size: 0.75rem; }
+.sp-steps .tr-pick:disabled { opacity: 0.35; cursor: default; }
+.sp-pop-level .sp-pop-acts { margin-top: 0.75rem; }
+.sp-bcard.maxed .sp-bcard-up span { font-weight: 800; letter-spacing: 0.08em; color: var(--sp-green); }
 .sp-notices { display: grid; gap: 0.375rem; max-height: 60vh; margin-top: 0.75rem; overflow-y: auto; }
 .sp-notice { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; padding: 0.5rem 0.625rem; border-radius: 0.75rem; background: rgba(255, 255, 255, 0.06); border-left: 3px solid transparent; }
 .sp-notice.new { border-left-color: var(--sp-blue); background: rgba(255, 255, 255, 0.1); }

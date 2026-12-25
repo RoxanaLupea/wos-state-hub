@@ -387,9 +387,20 @@ abstract class UpgradeKind extends BuffKind {
     const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
     const need = (icon: string, full: string, amount: number, lacking: number, words: (value: number) => string) => !amount ? ''
       : lacking ? this.lackChip(icon, full, words(lacking)) : chip(icon, full, words(amount));
+    // A building's level is picked in the site's own picker, the Fire Crystal levels from FC10 down and then the steps of
+    // the one picked (her, 25 Dec 18:07); FC10 can be the level it is at, and then the card is the maxed building with what
+    // it cost in all (17:36: "You will let us select FC10 too ... put the maxed thing ... the total cost").
+    const top = thing.levels.length - 1, building = this.id === 'construction', maxed = building && row.from >= top;
+    const level = (which: 'from' | 'to', words: string, shown: string, on = false) => building
+      ? `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|level|${key}|${which}">${shown}</button></span>` : '';
+    if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
+      return `<div class="sp-bcard maxed"><div class="sp-bcard-head"><img src="${ITEM(picture + '-fc10')}" alt="">` +
+        `<div class="sp-bcard-what"><b>${title}</b>${level('from', `${title}, level now`, this.levelWords(thing.levels[top]))}</div></div>` +
+        `<div class="sp-bcard-up"><span>MAX</span></div><div class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</div>` +
+        `<b class="sp-bcard-points"></b></div>`; }
     return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head">${picture ? `<img src="${ITEM(picture)}" alt="">` : ''}` +
-      `<div class="sp-bcard-what"><b>${title}</b>${field(`${key}|from`, `${title}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, this.levelWords(name), at === row.from)).join(''))}</div></div>` +
-      `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${title}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, this.levelWords(name), at === row.to)).join(''), planned)}</label>` +
+      `<div class="sp-bcard-what"><b>${title}</b>${building ? level('from', `${title}, level now`, this.levelWords(thing.levels[row.from])) : field(`${key}|from`, `${title}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, this.levelWords(name), at === row.from)).join(''))}</div></div>` +
+      `<label class="sp-bcard-up"><span>Upgrade to</span>${building ? level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned) : field(`${key}|to`, `${title}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, this.levelWords(name), at === row.to)).join(''), planned)}</label>` +
       `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', needs.crystals, short?.crystals ?? 0, whole) + need('form/FCS', 'Fire Crystal Shards', needs.shards, short?.shards ?? 0, whole) +
         need('form/RFC', 'Refined Fire Crystals', needs.refined, short?.refined ?? 0, whole) + need(this.speedup, 'Speedups', needs.seconds, short?.seconds ?? 0, timeText) : ''}</div>` +
       `<b class="sp-bcard-points">${planned && points > 0 ? `+${whole(points)}` : ''}</b></div>`;
@@ -711,7 +722,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'inbox' },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'inbox' } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
   exaltedShows: {} as Record<string, string | undefined>,   // Exalted, by troop: 'pieces' or 'tree' when asked for; else by whether its pieces are done
@@ -882,6 +893,23 @@ function popMarkup(): string {
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
     `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  if (pop.kind === 'level') {
+    const [, at] = pop.key.split('|'), row = prep.mine.plans.construction.rows[Number(at)];
+    if (!row) return '';
+    const thing = UPGRADES.construction[row.what], names = thing.levels, now = pop.field === 'from' ? row.from : row.to > row.from ? row.to : -1;
+    // The levels by their Fire Crystal level ("FC9", "FC9-1" ... are FC9's five steps), the highest first.
+    const tiers: { name: string; steps: number[] }[] = [];
+    names.forEach((name, index) => { const base = name.split('-')[0]; const last = tiers[tiers.length - 1]; if (last?.name === base) last.steps.push(index); else tiers.push({ name: base, steps: [index] }); });
+    const open = (index: number) => pop.field === 'from' || index > row.from;
+    const picked = tiers.find(tier => tier.steps.includes(now));
+    const tile = (tier: { name: string; steps: number[] }) => { const first = tier.steps.find(open), badge = /^FC(\d+)$/.exec(tier.name);
+      return `<button type="button" class="sp-tier${tier === picked ? ' on' : ''}"${first === undefined ? ' disabled' : ` data-prep="lvl|${first}"`}>${badge ? `<img src="${ITEM('troops/fc' + badge[1])}" alt="">` : ''}<b>${tier.name}</b></button>`; };
+    return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"><div class="sp-pop-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
+      `<span class="sp-pop-what"><b>${thing.name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
+      `<div class="sp-tiers">${pop.field === 'to' ? `<button type="button" class="sp-tier${now < 0 ? ' on' : ''}" data-prep="lvl|${row.from}"><b>—</b></button>` : ''}${tiers.slice().reverse().map(tile).join('')}</div>` +
+      (picked && picked.steps.length > 1 ? `<div class="sp-steps">${picked.steps.map(index => `<button type="button" class="tr-pick${index === now ? ' on' : ''}" aria-pressed="${index === now}"${open(index) ? ` data-prep="lvl|${index}"` : ' disabled'}>${names[index]}</button>`).join('')}</div>` : '') +
+      `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  }
   if (pop.kind === 'inbox') {
     const notices = myNotices(), lists = allLists();
     const card = (one: NoticeRow) => { const list = lists.find(each => each.key === one.details.list), day = one.details.prep_date === source?.prepDate && list ? list.section.dayNumber(prep.prepStart) : null;
@@ -1178,6 +1206,9 @@ function takeSaved(next: PrepSource): void {
     prep.loadedFor = loadKey;
     const mine = next.applications.find(row => String(row.player_id) === meNow()?.id);
     prep.mine = { amounts: readAmounts(mine?.amounts), plans: readPlans(mine?.plans), comments: { ...(mine?.comments ?? {}) }, spots: { ...(mine?.spots ?? {}) } };
+    // Every building at its last level: nothing to ask about Construction, so the calculator opens on Research (her, 25 Dec 17:36).
+    const built = prep.mine.plans.construction.rows;
+    if (built.length >= UPGRADES.construction.length && built.every(row => row.from >= UPGRADES.construction[row.what].levels.length - 1)) prep.calculator = 'research';
   }
 }
 
@@ -1323,11 +1354,15 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
   else if (what === 'ann') prep.annOpen = !prep.annOpen;
   else if (what === 'treeat') prep.treeAt = Number(rest[0]);
+  else if (what === 'lvl') { if (prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, rest[0]); saveMineSoon(); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
+    else if (rest[0] === 'level') { const key = rest[1] + '|' + rest[2], row = prep.mine.plans.construction.rows[Number(rest[2])];
+      if (row) prep.pop = { kind: 'level', key, field: rest[3] === 'to' ? 'to' : 'from', was: rest[3] === 'to' ? row.to : row.from }; }
+    else if (rest[0] === 'cancel' && prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, String(prep.pop.was)); saveMineSoon(); prep.pop = null; }
     else if (rest[0] === 'inbox') { prep.pop = { kind: 'inbox' };
       const unread = myNotices().filter(one => !one.read_at).map(one => one.id);
       if (unread.length) saving(markNoticesRead(unread), 'The notices were not marked as read'); }
