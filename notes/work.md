@@ -5,6 +5,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+RELEASED to the live site 26 Dec 00:16 (her word: "Yes, push it to live"): main and preview are both ac7643e0. Since
+23:27, each on her word: (25 Dec 23:59) SvS shows players Preparation only, every signed-in one, the limited view
+included (shell.ts: preparation forLimited; side-by-side, battle, battle-map adminOnly until she says when each shows);
+(26 Dec 00:06) the buildings keep their scroll place when a level is picked (KEPT_BOXES) and the phone list scrolls
+inside its card with whole spots; (00:16) the research trees keep their place, All MAX per research kind with Undo
+(beside the tabs on a computer, in the tree's top-left corner on a phone), no Cancel/Confirm on the "level now" pickers,
+and a buff with everything at its last level counts exactly 0 (nothingLeft in svs-prep-plan.ts). Pushes to live need
+her yes in the chat each time: the session's safety check blocks them otherwise.
+
 RELEASED to the live site 25 Dec 23:27 (her word, 23:26: "Live"): main and preview are both 3379c6b8. The warning on
 cancelling upgrades: an orange "Warning" icon button in the calculator's head (Construction and Research; the mark alone
 on a phone, in the opened calculator); pressed, an orange pop-up "Cancelling an upgrade takes its points back" with the
