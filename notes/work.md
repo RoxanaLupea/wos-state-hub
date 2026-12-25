@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 19:34 on her word; nothing live; git ls-remote origin preview for the commit)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 19:50 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -37,6 +37,13 @@ spot opened, the building / research / skill pickers and Cancel, confirm with Un
 inbox, New appointment (opened, not saved), the settings (opened, not changed); no errors in the console; her data left
 as it was. NOT tested there: a reject sent, add back, a player added, a comment, the account swap, and the phone layout
 (her Chrome window cannot be made narrow; the phone is checked in the local renders only).
+19:41-19:44: a skill's switch or level is at the top of its card on every card (the text starts at the top, the control
+at the right end of the name's line); Promote and Train are TWO cards built as the buildings' are, with the three troop
+pictures of the tier (the site's rule for a troop's picture: 12 exalted, 11 helios); her single helmet is Training
+speed's picture; the one line of skills fits on Research and Training (tools: /tmp checks are gone with the chat, the
+check is: no child of .sp-buffs ends right of it, at 1491, 1864 and 2560). She does not like Training yet ("It's not how
+it works ... You have screenshots for in-game"): no screenshot of the game's own Train / Promote screen is in the repo
+or this chat; ask her for one before changing Training again.
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
