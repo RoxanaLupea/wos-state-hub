@@ -2105,3 +2105,7 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 /* A spot never gives up height to the others in the phone's scrolling list: an opened one keeps all of its own, and the
    spots after it move down (her, 26 Dec 00:34: the opened spot's applicant was drawn over the next rows). */
 @media (max-width: 999px) { .sp-page > .sp-card.sp-day-card.shown .sp-spots > .sp-spot { flex: none; } }
+/* The picture and the name, together, in the middle of the phone's stockpile panel (her, 26 Dec 00:40: "the photo plus
+   name should be centered vertically"): the name's last line is measured to where its letters stand, not to the empty
+   room a line keeps under them. */
+@media (max-width: 999px) { .sp-account-on .sp-account-text b { text-box: trim-end cap alphabetic; } .sp-account-on .sp-account-text { overflow: visible; } .sp-account > .sp-account-on { margin-right: 0; } }
