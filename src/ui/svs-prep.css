@@ -1513,13 +1513,17 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-add-slot { flex: none; height: 2rem; padding: 0; border: none; border-radius: 0.4375rem; background: none; font: inherit; font-size: 0.9375rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; color: #DCE3F2; cursor: pointer; }
 @media (hover: hover) { .sp-add-slot:hover { background: rgba(255, 255, 255, 0.08); color: #fff; } }
 .sp-add-slot.on { background: color-mix(in srgb, var(--ours) 34%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 80%, #fff); color: #fff; }
-/* Training: one panel; each of its rows a part of it, laid out as a building's card is. */
-.sp-rows:has(> .sp-bcard.troop) { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); grid-auto-rows: auto; align-content: start; flex: none; gap: 0.875rem 0.5rem; padding: 0.75rem 0.5rem;
-  border-radius: 0.75rem; background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
-.sp-bcard.building.troop, .sp-bcard.building.troop.planned { position: relative; gap: 0.375rem; padding: 0; border: none; border-radius: 0; background: none; box-shadow: none; }
-.sp-bcard.troop .sp-bcard-name, .sp-bcard.building.troop:not(.planned) .sp-bcard-name { color: #fff; }
-.sp-bcard.troop .sp-row-remove { position: absolute; top: -0.375rem; right: 0; margin: 0; }
-.sp-bcard.troop .sp-box.troops { height: 1.75rem; width: 7rem; max-width: 100%; }
+/* Training: Promote and Train, two cards as the buildings' are, with the pictures of the troops they make. */
+.sp-rows:has(> .sp-bcard.troop) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; align-content: start; flex: none; gap: 0.625rem; }
+.sp-bcard.building.troop, .sp-bcard.building.troop.planned { position: relative; gap: 0.4375rem; padding: 0.875rem 0.5rem 0.75rem; }
+.sp-bcard.building.troop:not(.planned) { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.sp-bcard.troop .sp-bcard-name, .sp-bcard.building.troop:not(.planned) .sp-bcard-name { font-size: 1rem; color: #fff; }
+.sp-bcard.troop .sp-row-remove { position: absolute; top: 0.125rem; right: 0.25rem; margin: 0; }
+.sp-troop-pics { display: flex; align-items: flex-end; justify-content: center; gap: 0.25rem; }
+.sp-troop-pics img { width: 3.5rem; height: 3.5rem; object-fit: contain; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); }
+.sp-bcard.troop .sp-set-box { height: 1.875rem; }
+.sp-bcard.troop .sp-set-pick { font-size: 0.9375rem; }
+.sp-bcard.troop .sp-box.troops { height: 2rem; width: 9rem; max-width: 100%; }
 .sp-bcard.troop .sp-box.troops .sp-box-in { min-width: 0; flex: 1; text-align: right; }
 .sp-bcard.troop .sp-box.troops.left { justify-content: center; }
 .sp-bcard.troop .sp-bcard-needs .short { display: inline-flex; align-items: center; gap: 0.25rem; color: #FFA8A0; }
@@ -1527,9 +1531,12 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-stock-items .sp-item-field:has(i) .sp-box-in { width: 2.75rem; max-width: none; }
 /* The speed's card on the one line of skills: its picture at the left, as tall as the name and the numbers beside it, so
    the name has room (with the picture before the name, "Research speed" ran out of its card on a laptop). */
-.sp-buffs.line .sp-speedcard, .sp-page.lists-three .sp-buffs.line .sp-speedcard { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: start; align-items: center; column-gap: 0.375rem; row-gap: 0.125rem; flex: 0 0 auto; min-width: max-content; }
+.sp-buffs.line .sp-speedcard, .sp-page.lists-three .sp-buffs.line .sp-speedcard { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: start; align-items: center; column-gap: 0.25rem; row-gap: 0.125rem; flex: 0 0 auto; min-width: max-content; padding-left: 0.25rem; padding-right: 0.3125rem; }
+/* The one line of skills is full on Research and Training: a little less air inside each card keeps the speed's card in the row. */
+.sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.25rem; padding-left: 0.25rem; padding-right: 0.3125rem; }
+.sp-buffs.line .sp-setting-top { gap: 0.25rem; }
 .sp-buffs.line .sp-speedcard-name { display: contents; }
-.sp-buffs.line .sp-speedcard-name img { grid-row: 1 / 3; width: 1.75rem; height: 1.75rem; }
+.sp-buffs.line .sp-speedcard-name img { grid-row: 1 / 3; width: 1.5rem; height: 1.5rem; }
 .sp-buffs.line .sp-speedcard-name b { grid-column: 2; grid-row: 1; white-space: nowrap; }
 .sp-buffs.line .sp-speedcard-line { grid-column: 2; grid-row: 2; }
 /* A skill's levels and "none" in rows of six, so five levels and none make one row. */
@@ -1718,5 +1725,14 @@ label.sp-speedcard { cursor: text; }
 }
 
 @media (max-width: 999px) {
-  .sp-rows:has(> .sp-bcard.troop) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.5rem; padding: 0.875rem 0.5rem; }
+  .sp-rows:has(> .sp-bcard.troop) { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .sp-troop-pics img { width: 4rem; height: 4rem; }
+}
+/* A skill's switch or level sits at the same place on every card, its top right corner, whatever the length of the name
+   beside it (her, 25 Dec 19:41: "The toggle ... should be on the same spot on all of them ... It doesn't move with the
+   text"). */
+@media (min-width: 1000px) {
+  .sp-buffs .sp-setting .sp-setting-text { justify-content: flex-start; flex: 1; }
+  .sp-buffs .sp-setting .sp-setting-top { align-items: flex-start; justify-content: space-between; }
+  .sp-buffs .sp-setting .sp-switch, .sp-buffs .sp-setting .sp-skill-level { flex: none; margin-top: 0.0625rem; }
 }

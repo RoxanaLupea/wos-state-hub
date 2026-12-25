@@ -747,11 +747,13 @@ class TrainingBuff extends BuffKind {
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans.training.rows[index];
     const key = `training|${index}`;
-    // Training is one panel (her, 25 Dec 19:15: "I don't understand why we have 2 panels to promote or train"; 19:20:
-    // "make the training good"): each row is a part of it, named for what it does, Promote or Train, with no choice
-    // between the two to make; built as a building's card is, on its middle line: the tiers in the same chips as a
-    // building's levels, picked in the site's picker, then the troops, what they use, the points. The one Train stays;
-    // a promotion, or a second Train saved before, can be taken out.
+    // Promote and Train are two cards built as the buildings' cards are, each with the pictures of the troops it makes
+    // (the tier's Infantry, Lancer and Marksmen, by the site's own rule for a troop's picture), so the calculator is filled
+    // the way Construction's is (her, 25 Dec 19:41: "it's a panel and it's empty ... why ... are we squeezing everything
+    // on the same line with promote and train?"). There is no choice between the two to make (19:15), and only these
+    // two (19:31). The tiers sit in the same chips as a building's levels and are picked in the site's picker.
+    const troopPicture = (kind: string, tierOf: number) => ITEM(`troops/${kind}-${tierOf >= 12 ? 'exalted' : tierOf === 11 ? 'helios' : 't' + Math.max(1, Math.min(10, tierOf))}`);
+    const pictures = `<span class="sp-troop-pics">${['infantry', 'lancer', 'marksmen'].map(kind => `<img src="${troopPicture(kind, row.to)}" alt="">`).join('')}</span>`;
     const tier = (field: 'from' | 'to', words: string, shown: number, on = false) =>
       `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
     const promote = row.kind === 'promote';
@@ -764,7 +766,7 @@ class TrainingBuff extends BuffKind {
     // Only a row beyond the two (one saved before) can be taken out.
     const stays = plans.training.rows.findIndex(one => one.kind === row.kind) === index;
     return `<div class="sp-bcard building troop${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
-      `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
+      pictures + `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
       `<div class="sp-bcard-levels">${promote ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
       troops + `<div class="sp-bcard-needs">${this.uses(outcome.used)}${lacking}</div>` +
       `<b class="sp-bcard-points">${planned ? `+${whole(outcome.points)}` : ''}</b></div>`;
