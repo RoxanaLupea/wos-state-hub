@@ -931,12 +931,20 @@ function accountLine(): string {
 // The player's stock (her, 25 Dec 04:03: "just have them insert their stockpile ... 4 types of speeds and then 3 types of
 // materials, and that's it"): seven items as the site shows items, the picture in its tile, the amount typed under it, its
 // name under that; the four speedups in days, then the three materials.
+// How much can be typed in a stockpile box, so the whole number always shows in it (her, 25 Dec 19:21: "why do I not have
+// any limit to this? Like I can type millions? ... you're not even gonna show me the full number"): days up to 9,999, items
+// up to 999,999; the boxes take that many characters and a larger number is brought down to the limit.
+const STOCK_DIGITS = { days: 4, items: 7 };
+const STOCK_MOST = { days: 9999, items: 999999 };
+const STOCK_ITEMS: (keyof Amounts)[] = ['fireCrystals', 'shards', 'refined', 'researchRefined'];
+const stockNumber = (key: keyof Amounts, text: string) => { const value = typedNumber(text);
+  return String(key).endsWith('Days') ? Math.min(value, STOCK_MOST.days) : STOCK_ITEMS.includes(key) ? Math.min(value, STOCK_MOST.items) : value; };
 function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, left: number | null, unit = false): string {
   const words = left === null ? '' : unit ? timeText(Math.abs(left) * DAY_SECONDS) : whole(Math.abs(left));
   return `<label class="sp-item" title="${full}${unit ? ', in days' : ''}"><img src="${ITEM(icon)}" alt="">` +
     // On a phone the row shows each amount short (12.5K) and the box to type in opens under the row for the one tapped.
     `<b class="sp-item-short" data-prep="pop|amount|${key}|${icon}|${full}|${unit ? 1 : 0}">${shortAmount(Number(a[key]) || 0)}${unit ? 'd' : ''}</b>` +
-    `<span class="sp-item-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
+    `<span class="sp-item-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
     `<em class="sp-item-left${left !== null && left < 0 ? ' short' : ''}">${left === null ? '' : `${words}<span> ${left < 0 ? 'short' : 'left'}</span>`}</em></label>`;
 }
 // What the plans leave of each thing in the stockpile (null while no plan uses it): the amount less what every calculated
@@ -1001,7 +1009,7 @@ function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
-    `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
+    `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
     `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
   if (pop.kind === 'level') {
@@ -1443,8 +1451,8 @@ function typedNumber(text: string): number { const value = Number(text.replace(/
 // A number typed in one of the player's boxes. The general speedups and the Refined of a later card, emptied, go back to
 // what the cards before left.
 function setAmount(key: keyof Amounts, text: string): void {
-  if (key === 'researchGeneralDays' || key === 'trainingGeneralDays' || key === 'researchRefined') prep.mine.amounts[key] = text.trim() === '' ? null : typedNumber(text);
-  else prep.mine.amounts[key] = typedNumber(text);
+  if (key === 'researchGeneralDays' || key === 'trainingGeneralDays' || key === 'researchRefined') prep.mine.amounts[key] = text.trim() === '' ? null : stockNumber(key, text);
+  else prep.mine.amounts[key] = stockNumber(key, text);
 }
 
 // A pick or a number of a calculator's row, "<buff>|<row>|<what>", taken into the plan; what no longer fits follows.

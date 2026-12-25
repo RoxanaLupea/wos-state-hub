@@ -439,8 +439,9 @@
 .sp-page.lists-3 .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-item-field .sp-box-in { font-size: 0.875rem; }
 .sp-page.lists-3 .sp-item-field i span, .sp-page.lists-4 .sp-item-field i span { display: none; }
 .sp-page.lists-3 .sp-item-field i span + span, .sp-page.lists-4 .sp-item-field i span + span { display: inline; }
-@media (hover: hover) { .sp-item:hover > img { transform: translateY(-2px); } .sp-item:hover .sp-item-field { border-color: rgba(255, 255, 255, 0.4); } }
-.sp-item:focus-within > img { transform: translateY(-2px); }
+/* The picture over a box stays where it is: lifted on hover and while typing, it dropped and rose again at every key,
+   because the page is drawn again as the amounts change (her, 25 Dec 19:21: "when you type the images are jumping"). */
+@media (hover: hover) { .sp-item:hover .sp-item-field { border-color: rgba(255, 255, 255, 0.4); } }
 .sp-item:focus-within .sp-item-field { border-color: var(--ours); background: rgba(6, 10, 22, 0.7); }
 
 /* The calculator: its own part, darker, with its name large; it takes the rest of the panel and its rows scroll in it. */
@@ -1522,6 +1523,8 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-bcard.troop .sp-box.troops .sp-box-in { min-width: 0; flex: 1; text-align: right; }
 .sp-bcard.troop .sp-box.troops.left { justify-content: center; }
 .sp-bcard.troop .sp-bcard-needs .short { display: inline-flex; align-items: center; gap: 0.25rem; color: #FFA8A0; }
+/* A days box is wide enough for its largest number, 9,999. */
+.sp-stock-items .sp-item-field:has(i) .sp-box-in { width: 2.75rem; max-width: none; }
 /* A skill's levels and "none" in rows of six, so five levels and none make one row. */
 .sp-tiers.plain.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .sp-tiers.plain.six .sp-tier { padding-left: 0; padding-right: 0; }
