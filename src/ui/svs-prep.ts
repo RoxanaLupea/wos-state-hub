@@ -769,7 +769,9 @@ class TrainingBuff extends BuffKind {
     const planned = outcome.points > 0;
     // Only a row beyond the two (one saved before) can be taken out.
     const stays = plans.training.rows.findIndex(one => one.kind === row.kind) === index;
-    return `<div class="sp-bcard building troop${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
+    // Train is shown first, Promote second (her, 25 Dec 19:59: "Train is the main, promote 2nd"); the promotion is still
+    // worked out first, since Train takes the speedups it leaves.
+    return `<div class="sp-bcard building troop ${promote ? 'promote' : 'train'}${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
       `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
       `<div class="sp-troop-line">${promote ? group(row.from, tier('from', 'From tier', row.from)) + ARROWS + group(row.to, tier('to', 'To tier', row.to, true)) : group(row.to, tier('to', 'Tier', row.to, true))}</div>` +
       troops + `<div class="sp-bcard-needs">${this.uses(outcome.used)}${lacking}</div>` +
