@@ -135,6 +135,7 @@ import { evenColour } from './ui/even-colour.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
+import { startKeyboardLift } from './ui/keyboard-lift.ts';
 import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
@@ -7744,19 +7745,7 @@ function startListening(): void {
     document.addEventListener('keydown', stepWithKeys);
     document.addEventListener('wheel', stepWithWheel, { passive: false });
     window.addEventListener('popstate', returnToPlace);
-    // The phone's keyboard: how much of the screen's foot it covers, kept in --keyboard, so that whatever is open over the
-    // page with a box to type in sits above it (her, 26 Dec 00:33: "when that keyboard rises ... move the panel upwards so
-    // it's above the keyboard"). Not while the page is zoomed, and not for the address bar coming and going.
-    const screenNow = window.visualViewport;
-    if (screenNow) {
-      const tellKeyboard = () => {
-        const covered = screenNow.scale > 1.01 ? 0 : Math.round(window.innerHeight - screenNow.height - screenNow.offsetTop);
-        document.documentElement.style.setProperty('--keyboard', `${covered < 80 ? 0 : covered}px`);
-      };
-      screenNow.addEventListener('resize', tellKeyboard);
-      screenNow.addEventListener('scroll', tellKeyboard);
-      tellKeyboard();
-    }
+    startKeyboardLift();
     // The site puts every scroll back itself; the browser's own would jump to the top
     // whenever the history steps back.
     history.scrollRestoration = 'manual';
