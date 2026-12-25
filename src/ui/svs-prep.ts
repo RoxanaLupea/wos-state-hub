@@ -387,7 +387,9 @@ abstract class BuffKind {
     // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
     // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
     // not your speed, it's construction speed", at the right of the others).
-    const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${SPEED_ICON}<b>${this.name} speed</b></span>` +
+    // Her own pictures for the speeds (25 Dec 19:16): the hammer and wrench for Construction, the microscope for Research.
+    const logo = building || research ? `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">` : SPEED_ICON;
+    const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${logo}<b>${this.name} speed</b></span>` +
       `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
       `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span><em>with the buffs</em></label>`;
     // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
@@ -455,11 +457,11 @@ abstract class UpgradeKind extends BuffKind {
       ? `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|level|${key}|${which}">${shown}</button></span>` : '';
     // A building's card, everything on its middle line (her, 25 Dec 18:47: "I don't like how things are aligned to the
     // edges ... They're not centered", "I want the points centered too"): its picture, its name, the level it is at and
-    // the one it goes to, what that costs, the points. At its last level: MAX written on its picture, as on a research at its
-    // last level (19:08: "a label that's going to sit like on the building, just max on top of it, and everything will
-    // become shorter"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
+    // the one it goes to, what that costs, the points. At its last level: MAX as a tiny pill at the right of its picture (19:08: "a
+    // label that's going to sit like on the building ... and everything will become shorter"; 19:15: "a tiny thing, sits on
+    // the right side in a pill"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
     if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
-      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><span class="sp-bcard-shot"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b>MAX</b></span><b class="sp-bcard-name">${title}</b>` +
+      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><span class="sp-bcard-shot"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-max">MAX</b></span><b class="sp-bcard-name">${title}</b>` +
         `<span class="sp-bcard-total"><span>Total cost</span><span class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</span></span></button>`; }
     if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
       `<div class="sp-bcard-levels">${level('from', `${title}, level now`, this.levelWords(thing.levels[row.from]))}<span class="sp-arrow">→</span>${level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned)}</div>` +
@@ -837,7 +839,7 @@ const prep = {
   // What the player is asked before it is done: taking back an application, or giving up a confirmed spot.
   asking: null as null | { what: 'withdraw' | 'giveup'; key: string },
   // Add appointment (R4s): open, the title and the list picked, a word when something is missing.
-  adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1, time: -1 },
+  adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1, time: -1, times: false },
   toast: null as null | { words: string; undo?: () => void; comment?: string; until?: number }
 };
 const ADD_SEARCH = 'sp-add-appointment';
@@ -1247,14 +1249,17 @@ function addPanel(): string {
   const pick = (words: string, on: boolean, action: string) =>
     `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-prep="${action}">${words}</button>`;
   const free = prep.adding.list ? Array.from({ length: 48 }, (_, spot) => spot).filter(spot => !prep.confirmed[prep.adding.list + '|' + spot]) : [];
-  return `<div class="add-panel sp-add-panel"><p class="add-label">Player</p>` +
+  // Its title says what it is (her, 25 Dec 19:15: "instead of player ... a title that says new appointment"); the time is
+  // one line, which opens the free times as a list to scroll ("Time is a line, and they can pick it").
+  return `<div class="add-panel sp-add-panel"><b class="sp-add-title">New appointment</b>` +
     playerSearchField({ key: ADD_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
     (titles.length > 1 ? `<p class="add-label">Title</p><span class="tr-group">${titles.map(title => pick(TITLE_NAME[title], prep.adding.title === title, 'addtitle|' + title)).join('')}</span>` : '') +
     (ofTitle.length > 1 ? `<p class="add-label">Day</p><span class="tr-group">${ofTitle.map(list => pick(DAY_NAME[list.section.day], prep.adding.list === list.key, 'addlist|' + list.key)).join('')}</span>` : '') +
-    (prep.adding.list ? `<p class="add-label">Time</p><div class="sp-add-times">${free.map(spot => `<button type="button" class="sp-add-slot${prep.adding.time === spot ? ' on' : ''}" aria-pressed="${prep.adding.time === spot}" data-prep="addtime|${spot}">${spotText(spot)}</button>`).join('')}</div>` : '') +
+    (prep.adding.list ? `<p class="add-label">Time</p><button type="button" class="sp-add-line${prep.adding.times ? ' open' : ''}" aria-expanded="${prep.adding.times}" data-prep="addtimes">` +
+      `<span>${prep.adding.time >= 0 ? spotText(prep.adding.time) : 'Pick a time'}</span>${FOLD}</button>` +
+      (prep.adding.times ? `<div class="sp-add-times">${free.map(spot => `<button type="button" class="sp-add-slot${prep.adding.time === spot ? ' on' : ''}" aria-pressed="${prep.adding.time === spot}" data-prep="addtime|${spot}">${spotText(spot)}</button>`).join('')}</div>` : '') : '') +
     (prep.adding.missing ? `<p class="add-note">${prep.adding.missing}</p>` : '') +
-    `<span class="add-actions"><button type="button" class="quiet-word" data-prep="addclose"><span class="words">Cancel</span></button>` +
-    `<button type="button" class="edit-button" data-prep="addsave"><span><span class="words">Add</span></span></button></span></div>`;
+    `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="addclose">Cancel</button><button type="button" class="sp-pop-yes" data-prep="addsave">Add</button></div></div>`;
 }
 
 // The R4s' settings: the day each buff is used. Construction and Research on the preparation's first two days, Training
@@ -1557,7 +1562,8 @@ export function prepClick(target: HTMLElement): boolean {
     setPlan(`research|${index < 0 ? 'n' + pop.what : index}|${pop.field}`, rest[0]); saveMineSoon(); } }
   else if (what === 'tier') { if (prep.pop?.kind === 'tier') { setPlan(prep.pop.path, rest[0]); saveMineSoon(); } }
   else if (what === 'plan') { setPlan(rest.slice(0, 3).join('|'), rest[3]); saveMineSoon(); }
-  else if (what === 'addtime') prep.adding.time = Number(rest[0]);
+  else if (what === 'addtime') { prep.adding.time = Number(rest[0]); prep.adding.times = false; prep.adding.missing = ''; }
+  else if (what === 'addtimes') prep.adding.times = !prep.adding.times;
   else if (what === 'skl') { if (prep.pop?.kind === 'skill') { setAmount(prep.pop.key, rest[0]); saveMineSoon(); } }
   else if (what === 'lvl') { if (prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, rest[0]); saveMineSoon(); } }
   else if (what === 'pop') {
@@ -1654,14 +1660,14 @@ export function prepClick(target: HTMLElement): boolean {
     prep.rejected.delete(`${key}|${player}`);
     saving(savePrepRejected(source.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, false), 'The rejection was not taken back');
   } else if (what === 'addhere') {
-    prep.adding = { open: true, title: rest[1] as Title, list: rest[0] + '|' + rest[1], missing: '', spot: Number(rest[2]), time: -1 };
+    prep.adding = { open: true, title: rest[1] as Title, list: rest[0] + '|' + rest[1], missing: '', spot: Number(rest[2]), time: -1, times: false };
     forgetPlayerSearch(ADD_SEARCH);
   } else if (what === 'add') {
-    prep.adding = { open: !prep.adding.open, title: '', list: '', missing: '', spot: -1, time: -1 };
+    prep.adding = { open: !prep.adding.open, title: '', list: '', missing: '', spot: -1, time: -1, times: false };
     forgetPlayerSearch(ADD_SEARCH);
   } else if (what === 'addclose') { prep.adding.open = false; forgetPlayerSearch(ADD_SEARCH); }
-  else if (what === 'addtitle') { prep.adding.title = rest[0] as Title; prep.adding.list = ''; prep.adding.missing = ''; }
-  else if (what === 'addlist') { prep.adding.list = rest.join('|'); prep.adding.missing = ''; }
+  else if (what === 'addtitle') { prep.adding.title = rest[0] as Title; prep.adding.list = ''; prep.adding.missing = ''; prep.adding.time = -1; }
+  else if (what === 'addlist') { prep.adding.list = rest.join('|'); prep.adding.missing = ''; prep.adding.time = -1; }
   else if (what === 'addsave') {
     const player = playerSearchChoice(ADD_SEARCH);
     const time = prep.adding.spot >= 0 ? String(prep.adding.spot) : prep.adding.time >= 0 ? String(prep.adding.time) : '';
