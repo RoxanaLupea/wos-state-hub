@@ -19,7 +19,7 @@ import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -314,8 +314,8 @@ abstract class BuffKind {
   abstract readonly name: string;
   // The words of the button that adds a row to its calculator.
   abstract readonly addWords: string;
-  // What the Add button says, by what is planned already.
-  protected addWordsNow(_plans: Plans): string { return this.addWords; }
+  // Whether there is anything left to add.
+  protected canAdd(_plans: Plans): boolean { return true; }
   // The boxes of what the player has for this buff; what the buffs before it left comes with its outcome.
   abstract have(a: Amounts, outcome: BuffOutcome): string;
   // A row of its calculator, and a new one.
@@ -372,7 +372,7 @@ abstract class BuffKind {
       // Its level is a small chip, "Lv. ?" until it is set (her, 25 Dec 19:25: "it makes no sense to have that line in an
       // arrow. Something has to tell us that we can set the level. The level has to be like a question mark").
       return card(picture, name, `<span class="sp-skill-level${at < 0 ? ' unset' : ''}">Lv. ${at < 0 ? '?' : at + 1}</span>`, gives, Number(a[key]) > 0, `pop|skill|${key}|${picture}|${name}|${values.join(',')}`); };
-    const flip = (picture: string, name: string, key: 'doubleTime' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
+    const flip = (picture: string, name: string, key: 'doubleTime' | 'advancedTraining' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
       `<i class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}"><i></i></i>`, gives, on, `switch|${key}`);
     // Grouped as they are alike (her, 25 Dec 05:47: "3 and 3"): first what has a level, the pet and the two experts; under
     // them what is on or off, the chief order, the state's buff and the title.
@@ -382,6 +382,8 @@ abstract class BuffKind {
       levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `${AGNES_HOURS[agnes - 1]}h off every upgrade` : 'Expert: none'));
       switches.push(flip('form/double-time', 'Double Time', 'doubleTime', !!a.doubleTime, a.doubleTime ? `${Math.round(DOUBLE_TIME * 100)}% less build time` : 'Chief order: off'));
     }
+    // Training's chief order, with her picture of it (25 Dec 19:31).
+    if (this.id === 'training') switches.push(flip('form/advanced-training', 'Advanced Training', 'advancedTraining', !!a.advancedTraining, a.advancedTraining ? `+${Math.round(ADVANCED_TRAINING * 100)}% ${speed}` : 'Chief order: off'));
     if (research) levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `+${AGNES_RESEARCH[agnes - 1]}% research speed` : 'Expert: none'));
     levels.push(pick('experts/valeria', 'Valeria', 'valeria', [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], a.valeria ? `+${typed(Math.min(20, a.valeria))}% points` : 'Expert: none'));
     switches.push(flip(SKILL[this.id].picture, SKILL[this.id].name, 'noState', !a.noState, a.noState ? 'State buff: off' : `+${state}% ${speed}`));
@@ -391,8 +393,9 @@ abstract class BuffKind {
     // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
     // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
     // not your speed, it's construction speed", at the right of the others).
-    // Her own pictures for the speeds (25 Dec 19:16): the hammer and wrench for Construction, the microscope for Research.
-    const logo = building || research ? `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">` : SPEED_ICON;
+    // Her own pictures for the speeds (25 Dec 19:16, 19:31): the hammer and wrench for Construction, the microscope for
+    // Research, the three helmets for Training.
+    const logo = `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">`;
     const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${logo}<b>${this.name} speed</b></span>` +
       `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
       `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span><em>with the buffs</em></label>`;
@@ -408,7 +411,8 @@ abstract class BuffKind {
   speedTotal(a: Amounts): number {
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
     return (Number(a[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
-      (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0);
+      (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0) +
+      (this.id === 'training' && a.advancedTraining ? Math.round(ADVANCED_TRAINING * 100) : 0);
   }
   // The buff's part of the calculator: a row per upgrade or troops, then the button that adds one and the total.
   // The buff's calculator: the speed its rows use, added up; the rows; then Add and the buff's total on one line.
@@ -418,7 +422,7 @@ abstract class BuffKind {
       // No rows yet: the place keeps its size and says what it is for (page-style: one faint sentence, never an empty box).
       `<div class="sp-rows">` + (plans[this.id].rows.length ? plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('')
         : this.fromStock(amounts, outcome) + `<div class="sp-rows-empty"><span>${this.emptyWords}</span></div>`) + `</div>` +
-      `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWordsNow(plans)}</button>` +
+      `<div class="sp-calc-foot">${this.canAdd(plans) ? `<button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>` : ''}` +
       `</div>`;
   }
   // Nothing calculated yet: where the estimate comes from, a row for each thing in the stockpile that counts for this buff,
@@ -711,10 +715,11 @@ class ResearchBuff extends UpgradeKind {
 class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
-  // Not "Add troops" (her, 25 Dec 19:25: "It's I don't know, add training or something"): the first press adds the
-  // training, a promotion and the Train; after that it adds one more promotion.
+  // Not "Add troops" (her, 25 Dec 19:25: "It's I don't know, add training or something"): it adds the training, a
+  // promotion and the Train, and is gone once both are there (19:31: "If we have promote and train we don't need a
+  // second one, there's only those 2 options").
   readonly addWords = 'Add training';
-  protected override addWordsNow(plans: Plans): string { return plans.training.rows.length ? 'Add promotion' : 'Add training'; }
+  protected override canAdd(plans: Plans): boolean { return !(['promote', 'train'] as const).every(kind => plans.training.rows.some(row => row.kind === kind)); }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const tier = prep.topTier || 11;
     return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, a.trainingSpeed) * valeriaBonus(a))) : '';
@@ -734,9 +739,10 @@ class TrainingBuff extends BuffKind {
     const rows = plans.training.rows;
     const fresh = newTroopRows(topTier);
     if (!rows.length) { rows.push(...fresh); return; }
+    // Whichever of the two is missing comes back: the promotion before the Train.
     const training = rows.findIndex(row => row.kind === 'train');
-    // The Train is always there: where it was taken out before, it comes back first.
-    if (training < 0) rows.push(fresh[fresh.length - 1]); else rows.splice(training, 0, fresh[0]);
+    if (training < 0) rows.push(fresh[fresh.length - 1]);
+    else if (!rows.some(row => row.kind === 'promote') && fresh[0].kind === 'promote') rows.splice(training, 0, fresh[0]);
   }
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans.training.rows[index];
@@ -755,7 +761,8 @@ class TrainingBuff extends BuffKind {
     const lacking = promote && outcome.missing
       ? `<span class="short">${whole(row.count - outcome.reached)} more need ${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}</span>` : '';
     const planned = outcome.points > 0;
-    const stays = !promote && plans.training.rows.filter(one => one.kind === 'train').length === 1;
+    // Only a row beyond the two (one saved before) can be taken out.
+    const stays = plans.training.rows.findIndex(one => one.kind === row.kind) === index;
     return `<div class="sp-bcard building troop${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
       `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
       `<div class="sp-bcard-levels">${promote ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
@@ -1628,7 +1635,7 @@ export function prepClick(target: HTMLElement): boolean {
     prep.account = rest[0];
     prep.opened = '';
   } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, source?.tier?.(myId()) || prep.topTier); saveMineSoon(); }
-  else if (what === 'switch') { const key = rest[0] as 'doubleTime' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
+  else if (what === 'switch') { const key = rest[0] as 'doubleTime' | 'advancedTraining' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {
     // Apply takes the spot, saved at once. Taking it back is asked first (ask).

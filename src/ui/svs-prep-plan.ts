@@ -33,6 +33,9 @@ export const AGNES_RESEARCH = [1, 2, 3, 4, 5];
 // Double Time, the chief order: "Accelerates building constructions/upgrades started within the next 5 minutes by 20%".
 // Taken as a fifth less time, after the speed (guide: WOS Nerds' construction calculator, raw / (1 + speed) * (1 - 0.2)).
 export const DOUBLE_TIME = 0.2;
+// The chief order Advanced Training: "Increases troop training speed by 20% for 2 hours" (her screenshot of the order,
+// 25 Dec 19:31; data/captures/svs-prep-buffs.md).
+export const ADVANCED_TRAINING = 0.2;
 // The most Valeria's first skill adds to the points of the preparation (the same calculator: 2% a level, ten levels).
 export const VALERIA_MOST = 20;
 export const valeriaBonus = (amounts: { valeria: number }) => 1 + Math.min(VALERIA_MOST, Math.max(0, amounts.valeria || 0)) / 100;
@@ -44,14 +47,14 @@ export const MINISTER_TRAINING = 0.5;
 // null until typed, and until then the card has what the cards before it left.
 export interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; generalDays: number;
   fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number;
-  zinman: number; buildersAide: number; doubleTime: number; agnes: number; valeria: number; noState: number; noTitle: number;
+  zinman: number; buildersAide: number; doubleTime: number; advancedTraining: number; agnes: number; valeria: number; noState: number; noTitle: number;
   researchGeneralDays: number | null; trainingGeneralDays: number | null; researchRefined: number | null }
 // The amounts typed on a later card in place of what was left.
 export type OwnShare = 'researchGeneralDays' | 'trainingGeneralDays' | 'researchRefined';
 export type PlainAmount = Exclude<keyof Amounts, OwnShare>;
 const OWN_SHARES: OwnShare[] = ['researchGeneralDays', 'trainingGeneralDays', 'researchRefined'];
 export const BLANK_AMOUNTS: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, generalDays: 0, fireCrystals: 0, refined: 0, shards: 0,
-  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, zinman: 0, buildersAide: 0, doubleTime: 0, agnes: 0, valeria: 0, noState: 0, noTitle: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
+  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, zinman: 0, buildersAide: 0, doubleTime: 0, advancedTraining: 0, agnes: 0, valeria: 0, noState: 0, noTitle: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
 
 // A row of a calculator. An upgrade: what, the level it starts from, the level it stops at (-1: as far as it goes).
 // Troops: promoted from a tier to another, so many of them; or trained, of a tier, as many as the speedups left allow.
@@ -251,7 +254,7 @@ export function speedOf(id: BuffId, amounts: Amounts, title: number): number {
   const agnes = Math.max(0, Math.min(5, Math.round(amounts.agnes)));
   // The state's buff and the title count unless the account turns them off (her, 25 Dec 05:36: on by default).
   const speed = 1 + own / 100 + (amounts.noState ? 0 : STATE_SPEED[id]) + (amounts.noTitle ? 0 : title) + (id === 'construction' ? (amounts.zinman + amounts.buildersAide) / 100 : 0) +
-    (id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] / 100 : 0);
+    (id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] / 100 : 0) + (id === 'training' && amounts.advancedTraining ? ADVANCED_TRAINING : 0);
   return id === 'construction' && amounts.doubleTime ? speed / (1 - DOUBLE_TIME) : speed;
 }
 // The seconds Agnes takes off every new build (each step of a building is one), after its speed.
