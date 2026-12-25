@@ -253,7 +253,7 @@ class ConstructionBuff extends UpgradeKind {
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const missing = buildingsMissing(amounts, rows, all);
     // The card (her, 25 Dec 06:35): the building and its level; under them the upgrade; on the next line what it needs;
-    // the points under. Every card looks the same, planned or not. A plan may go past the stockpile: what it is missing
+    // the points under. A building with no upgrade is dimmed (her, 13:54: "The other cards can be dimmed if not used"). A plan may go past the stockpile: what it is missing
     // shows in red next to its picture, in place of the amount ("it's enough to put the 182 and 15 in red next to their
     // icons"); the points count what the stockpile covers.
     const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
@@ -265,7 +265,7 @@ class ConstructionBuff extends UpgradeKind {
       const short = missing[index];
       const points = outcome.rows[index]?.points ?? 0;
       const key = `construction|${index}`;
-      return `<div class="sp-bcard"><div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
+      return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
         `<div class="sp-bcard-what"><b>${thing.name}</b>${field(`${key}|from`, `${thing.name}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''))}</div></div>` +
         `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${thing.name}, upgrade to`, option(row.from, 'None', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to)).join(''), planned)}</label>` +
         `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', whole(needs.crystals), short.crystals ? whole(short.crystals) : '') +

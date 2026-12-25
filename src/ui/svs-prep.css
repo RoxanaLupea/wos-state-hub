@@ -1042,6 +1042,10 @@
    1 2 3 4 5 6 7 cards are different, like a different color"; "The skills, the 6 narrow cards"). One look for every card
    in the calculator. */
 @media (min-width: 1000px) {
-  .sp-buffs .sp-setting, .sp-speedcard, .sp-bcard, .sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
+  .sp-buffs .sp-setting, .sp-speedcard, .sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
+  /* A building with no upgrade is dimmed (her, 13:54: "The other cards can be dimmed if not used, I only meant the 6"). */
+  .sp-bcard:not(.planned) { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+  .sp-bcard:not(.planned) .sp-bcard-head img { opacity: 0.7; }
+  .sp-bcard:not(.planned) .sp-bcard-what > b:first-child { color: #C9D2E6; }
 }
