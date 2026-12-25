@@ -18,7 +18,6 @@ import { ADD_ICON } from './invite-row.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
-import { bugStatusPicks } from './bug-report.ts';
 import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
@@ -389,7 +388,7 @@ abstract class BuffKind {
       // Its level is a small chip, "Lv. ?" until it is set (her, 25 Dec 19:25: "it makes no sense to have that line in an
       // arrow. Something has to tell us that we can set the level. The level has to be like a question mark").
       return card(picture, name, `<span class="sp-skill-level${at < 0 ? ' unset' : ''}">Lv. ${at < 0 ? '?' : at + 1}</span>`, gives, Number(a[key]) > 0, `pop|skill|${key}|${picture}|${name}|${values.join(',')}`); };
-    const flip = (picture: string, name: string, key: 'noDoubleTime' | 'advancedTraining' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
+    const flip = (picture: string, name: string, key: 'noDoubleTime' | 'noAdvancedTraining' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
       `<i class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}"><i></i></i>`, gives, on, `switch|${key}`);
     // Grouped as they are alike (her, 25 Dec 05:47: "3 and 3"): first what has a level, the pet and the two experts; under
     // them what is on or off, the chief order, the state's buff and the title.
@@ -400,7 +399,8 @@ abstract class BuffKind {
       switches.push(flip('form/double-time', 'Double Time', 'noDoubleTime', !a.noDoubleTime, a.noDoubleTime ? 'Chief order: off' : `${Math.round(DOUBLE_TIME * 100)}% less build time`));
     }
     // Training's chief order, with her picture of it (25 Dec 19:31).
-    if (this.id === 'training') switches.push(flip('form/advanced-training', 'Advanced Training', 'advancedTraining', !!a.advancedTraining, a.advancedTraining ? `+${Math.round(ADVANCED_TRAINING * 100)}% ${speed}` : 'Chief order: off'));
+    // On unless switched off, as every buff here is (her, 25 Dec 21:21: "Advanced training should be on by default, like all these buffs").
+    if (this.id === 'training') switches.push(flip('form/advanced-training', 'Advanced Training', 'noAdvancedTraining', !a.noAdvancedTraining, !a.noAdvancedTraining ? `+${Math.round(ADVANCED_TRAINING * 100)}% ${speed}` : 'Chief order: off'));
     if (research) levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `+${AGNES_RESEARCH[agnes - 1]}% research speed` : 'Expert: none'));
     levels.push(pick('experts/valeria', 'Valeria', 'valeria', [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], a.valeria ? `+${typed(Math.min(20, a.valeria))}% points` : 'Expert: none'));
     switches.push(flip(SKILL[this.id].picture, SKILL[this.id].name, 'noState', !a.noState, a.noState ? 'State buff: off' : `+${state}% ${speed}`));
@@ -429,7 +429,7 @@ abstract class BuffKind {
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
     return (Number(a[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
       (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0) +
-      (this.id === 'training' && a.advancedTraining ? Math.round(ADVANCED_TRAINING * 100) : 0);
+      (this.id === 'training' && !a.noAdvancedTraining ? Math.round(ADVANCED_TRAINING * 100) : 0);
   }
   // The buff's part of the calculator: a row per upgrade or troops, then the button that adds one and the total.
   // The buff's calculator: the speed its rows use, added up; the rows; then Add and the buff's total on one line.
@@ -1290,7 +1290,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     `<div class="sp-head"><img class="sp-head-pic" src="${ITEM(TITLE_PICTURE[title])}" alt="">` +
     `<div class="sp-head-title"><b>${TITLE_NAME[title]}</b>${lines.map(text => `<span>${text}</span>`).join('')}</div>` +
     `<div class="sp-head-day">${dateText(section.dayNumber(prepStart))}<span class="sp-head-count"><em>${placed.length}</em> of <em>${people.size}</em> confirmed</span></div></div>` +
-    `<div class="sp-spots">${rows}</div></div>`;
+    `<div class="sp-spots" data-list="${listKey}"${SPOT_FIT.has(listKey) ? ` style="--spot-h:${SPOT_FIT.get(listKey)}"` : ''}>${rows}</div></div>`;
 }
 
 // The question before a player takes back his application or gives up his confirmed spot (her, 24 Dec: "make sure that is
@@ -1438,19 +1438,16 @@ const FOLD = '<svg class="sp-fold-mark" viewBox="0 0 16 16" fill="none" stroke="
 // is read from the notice itself, so it shows on any page.
 let inboxOpen = false, inboxRows: NoticeRow[] = [], inboxRead: () => void = () => undefined;
 const DAY_AFTER: Record<string, number> = { mon: 0, tue: 1, thu: 3 };
+export function closeInbox(): void { inboxOpen = false; }
 export function inboxPop(rows: NoticeRow[], reread: () => void): string {
   inboxRows = rows.slice().sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
   inboxRead = reread;
   if (!inboxOpen) return '';
-  // A bug report (the owner's inbox): who sent it, from which page, and what they wrote.
-  const report = (one: NoticeRow) => `<div class="sp-notice bug-report${one.read_at ? '' : ' new'}"><span class="sp-notice-bug">!</span><span><b>Bug report</b>` +
-    `<i>${escapeForPage(String(one.details.name ?? ''))}${one.details.page ? ' · ' + escapeForPage(one.details.page) : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}${bugStatusPicks(one.id, one.details.status)}</span>` +
-    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}<em>${String(one.created_at).slice(11, 16)} UTC</em>${one.details.screen ? `<small>${escapeForPage(one.details.screen)}</small>` : ''}</span></div>`;
-  // The sender's own notice once their report is fixed.
-  const fixed = (one: NoticeRow) => `<div class="sp-notice bug-fixed${one.read_at ? '' : ' new'}"><span class="sp-notice-bug done">${TICK}</span><span><b>Your bug report is fixed</b>` +
-    `<i>${escapeForPage(String(one.details.page ?? ''))}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
-    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}</span></div>`;
-  const card = (one: NoticeRow) => { if (one.kind === 'bug-report') return report(one); if (one.kind === 'bug-fixed') return fixed(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
+  // About a bug report of the person's own: an admin wrote in its thread, or it is fixed. Pressed, it opens the report.
+  const aboutReport = (one: NoticeRow) => `<button type="button" class="sp-notice bug-note${one.read_at ? '' : ' new'}" data-bug="thread|${Number(one.details.report) || 0}"><span class="sp-notice-bug${one.kind === 'bug-fixed' ? ' done' : ''}">${one.kind === 'bug-fixed' ? TICK : '!'}</span>` +
+    `<span><b>${one.kind === 'bug-fixed' ? 'Your bug report is fixed' : 'An answer on your bug report'}</b><i>${escapeForPage(String(one.details.page ?? ''))}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
+    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}</span></button>`;
+  const card = (one: NoticeRow) => { if (one.kind === 'bug-fixed' || one.kind === 'bug-reply') return aboutReport(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
     const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
     return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
       `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +
@@ -1563,15 +1560,21 @@ function setPlan(path: string, value: string): void {
 
 // The player's cards drawn again in place after he types or picks, the box he is in kept as he left it; his estimate in
 // the lists follows. Nothing else on the page is drawn again.
-// A list shows whole spots only: its scrolling box is made as tall as the spots that fit it, so the last one on show
-// is never cut by the card's edge (her, 25 Dec 20:45: "we cannot accept any cuts or looking like it's cut").
+// A list shows whole spots only, with nothing over or under them: its spots are made a little taller so that a whole
+// number of them fills the list exactly, from under its head to its foot (her, 25 Dec 20:45: "we cannot accept any cuts";
+// 21:21: "there's no padding at the top or bottom"). The height found is kept per list and written with the list the
+// next time it is drawn, so that it does not jump.
+const SPOT_FIT = new Map<string, string>();
 function fitLists(): void {
   document.querySelectorAll<HTMLElement>('.sp-day-card .sp-spots').forEach(spots => {
-    spots.style.flex = ''; spots.style.height = '';
-    const room = spots.getBoundingClientRect().height;
+    const key = spots.dataset.list ?? '';
+    spots.style.removeProperty('--spot-h');
+    const room = spots.clientHeight;
     const one = Math.min(...Array.from(spots.querySelectorAll<HTMLElement>(':scope > .sp-spot:not(.open)')).map(spot => spot.getBoundingClientRect().height).filter(height => height > 0));
-    if (!Number.isFinite(one) || room < one) return;
-    spots.style.flex = 'none'; spots.style.height = `${Math.floor(room / one + 0.02) * one}px`;
+    // Only where the list scrolls inside its own box (a computer); on a phone the card scrolls and the spots keep their height.
+    if (!Number.isFinite(one) || room < one || spots.scrollHeight <= room + 1) { SPOT_FIT.delete(key); return; }
+    const fit = `${(room / Math.floor(room / one + 0.02)).toFixed(3)}px`;
+    SPOT_FIT.set(key, fit); spots.style.setProperty('--spot-h', fit);
   });
 }
 function redrawMine(): void {
@@ -1741,7 +1744,7 @@ export function prepClick(target: HTMLElement): boolean {
     prep.account = rest[0];
     prep.opened = '';
   } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, source?.tier?.(myId()) || prep.topTier); saveMineSoon(); }
-  else if (what === 'switch') { const key = rest[0] as 'noDoubleTime' | 'advancedTraining' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
+  else if (what === 'switch') { const key = rest[0] as 'noDoubleTime' | 'noAdvancedTraining' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {
     // Apply takes the spot, saved at once. Taking it back is asked first (ask).

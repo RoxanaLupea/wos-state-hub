@@ -1783,33 +1783,62 @@ label.sp-speedcard { cursor: text; }
   .sp-buffs .sp-setting .sp-setting-top { align-items: flex-start; justify-content: space-between; }
   .sp-buffs .sp-setting .sp-switch, .sp-buffs .sp-setting .sp-skill-level { flex: none; margin-top: 0.0625rem; }
 }
-/* A list stops on a spot when scrolled and has no room after its last one, so its box (made a whole number of spots
-   tall by fitLists) never shows a cut spot. */
-.sp-page .sp-day-card .sp-spots { padding-bottom: 0; scroll-snap-type: y mandatory; }
-.sp-page .sp-day-card .sp-spots > .sp-spot { scroll-snap-align: start; }
+/* A list's spots fill it exactly, from right under its head to its foot: no room over the first spot or under the
+   last, and each spot as tall as fitLists found (--spot-h), so that a whole number of them shows. */
+.sp-page .sp-day-card { gap: 0; }
+.sp-page .sp-day-card > .sp-head { margin-bottom: 0; }
+.sp-page .sp-day-card .sp-spots { margin-top: 0; padding-top: 0; padding-bottom: 0; }
+.sp-page .sp-day-card .sp-spots[style*="--spot-h"] > .sp-spot:not(.open) { min-height: var(--spot-h); }
 /* Your own comment in an opened spot is pressed to change it; with none yet it reads "Add a comment". What an R4 wrote
    when turning an application down stands under it. */
 button.sp-app-comment { appearance: none; -webkit-appearance: none; justify-self: start; margin: 0; padding: 0.125rem 0.375rem; border: 1px dashed rgba(255, 255, 255, 0.28); border-radius: 0.375rem; background: rgba(255, 255, 255, 0.05); font-family: inherit; text-align: left; cursor: pointer; }
 button.sp-app-comment.none { font-style: normal; color: #C9D2E6; }
 @media (hover: hover) { button.sp-app-comment:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; } }
 .sp-app-comment.why { color: #FFB4AC; }
-/* Report a bug (the profile's menu, every page) and a report in the owner's inbox. */
-.sp-pop-bug { width: min(26rem, calc(100vw - 2rem)); }
-.sp-bug-line { margin: 0.5rem 0 0; font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; }
-.sp-bug-line b { color: #fff; }
-.sp-bug-line.sent { padding: 1rem 0 0.5rem; font-size: 0.9375rem; color: var(--sp-green); }
-.sp-bug-line.failed { color: #FFA8A0; }
+/* Bug reports as tickets (the top bar's Report a bug, every page): the new report, the reports as cards, a thread. */
+.sp-pop-bug { width: min(30rem, calc(100vw - 1.5rem)); max-height: min(40rem, calc(100dvh - 2rem)); display: flex; flex-direction: column; }
+.bug-line { margin: 0.5rem 0 0; font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; }
+.bug-line b { color: #fff; }
+.bug-line.sent { padding: 1rem 0 0.5rem; font-size: 0.9375rem; color: var(--sp-green); }
+.bug-line.failed { color: #FFA8A0; }
+.bug-line.none { padding: 1rem 0; text-align: center; color: #C9D2E6; }
 .sp-pop-bug .sp-pop-words { margin-top: 0.5rem; }
 .sp-pop-bug .sp-pop-acts { margin-top: 0.75rem; }
 .sp-pop-bug .sp-pop-yes:disabled { opacity: 0.6; cursor: default; }
-.sp-notice-bug { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgba(255, 168, 160, 0.16); font-weight: 800; color: #FFA8A0; }
-.sp-notice.bug-report q { white-space: pre-wrap; overflow-wrap: anywhere; }
-.sp-bug-status { display: flex; gap: 0.25rem; margin-top: 0.375rem; }
-.sp-bug-pick { height: 1.5rem; padding: 0 0.5rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); font: inherit; font-size: 0.6875rem; font-weight: 800; color: #C9D2E6; cursor: pointer; }
-.sp-bug-pick.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
-.sp-bug-pick.fixed.on { border-color: color-mix(in srgb, var(--sp-green) 70%, transparent); background: color-mix(in srgb, var(--sp-green) 20%, transparent); color: var(--sp-green); }
+.bug-back { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; margin-right: 0.25rem; padding: 0; border: none; border-radius: 0.5rem; background: rgba(255, 255, 255, 0.07); color: #fff; cursor: pointer; }
+.bug-bar { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.bug-bar .sp-tabs { flex: 1; }
+.bug-bar .bug-new { flex: none; height: 2rem; padding: 0 0.75rem; }
+.bug-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.75rem; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.bug-card { display: flex; flex-direction: column; gap: 0.375rem; min-height: 6.5rem; padding: 0.5rem 0.625rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; background: linear-gradient(160deg, rgba(79, 110, 168, 0.5), rgba(71, 82, 120, 0.5)); font: inherit; color: #fff; text-align: left; cursor: pointer; }
+.bug-card.waits { border-color: color-mix(in srgb, var(--sp-blue) 70%, transparent); }
+@media (hover: hover) { .bug-card:hover { border-color: rgba(255, 255, 255, 0.4); } }
+.bug-card-top { display: flex; align-items: center; gap: 0.375rem; min-width: 0; }
+.bug-card-top b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 800; }
+.bug-card-words { flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 0.8125rem; line-height: 1.3; font-weight: 600; color: #E8EDF8; overflow-wrap: anywhere; }
+.bug-card-foot { display: flex; justify-content: space-between; gap: 0.5rem; }
+.bug-card-foot small, .bug-say small, .bug-about small { font-size: 0.6875rem; font-weight: 600; color: #C9D2E6; }
+.bug-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--sp-blue); }
+.bug-pill, .bug-pick { flex: none; display: inline-flex; align-items: center; height: 1.375rem; padding: 0 0.5rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); font: inherit; font-style: normal; font-size: 0.6875rem; font-weight: 800; white-space: nowrap; color: #DCE3F2; }
+.bug-pill.new { border-color: color-mix(in srgb, var(--sp-blue) 70%, transparent); color: var(--sp-blue); }
+.bug-pill.progress { border-color: rgba(245, 189, 84, 0.7); color: #F5BD54; }
+.bug-pill.fixed, .bug-pick.fixed.on { border-color: color-mix(in srgb, var(--sp-green) 70%, transparent); background: color-mix(in srgb, var(--sp-green) 16%, transparent); color: var(--sp-green); }
+.bug-pick { height: 1.625rem; cursor: pointer; }
+.bug-pick.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
+.bug-status { display: inline-flex; gap: 0.25rem; }
+.bug-about { display: flex; align-items: center; gap: 0.625rem; margin-top: 0.5rem; }
+.bug-about > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.bug-about b { font-size: 0.8125rem; font-weight: 800; color: #fff; }
+.bug-about small { overflow-wrap: anywhere; }
+.bug-thread { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; min-height: 4rem; overflow-y: auto; scrollbar-width: thin; }
+.bug-say { align-self: flex-start; max-width: 88%; padding: 0.375rem 0.625rem 0.5rem; border-radius: 0.75rem 0.75rem 0.75rem 0.25rem; background: rgba(255, 255, 255, 0.08); }
+.bug-say.admin { align-self: flex-end; border-radius: 0.75rem 0.75rem 0.25rem 0.75rem; background: color-mix(in srgb, var(--ours) 28%, transparent); }
+.bug-say p { margin: 0.125rem 0 0; font-size: 0.8125rem; line-height: 1.35; font-weight: 600; color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sp-notice-bug { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgba(140, 200, 255, 0.16); font-weight: 800; color: var(--sp-blue); }
 .sp-notice-bug.done { background: color-mix(in srgb, var(--sp-green) 18%, transparent); color: var(--sp-green); }
 .sp-notice-bug.done svg { width: 0.875rem; height: 0.875rem; }
+@media (max-width: 999px) { .bug-cards { grid-template-columns: minmax(0, 1fr); } }
 /* Four lists or more on a computer: the phone's day tabs over the lists, and the day's own lists under them (her,
    25 Dec 20:45). The panel on the left keeps its place and its height. */
 @media (min-width: 1000px) {

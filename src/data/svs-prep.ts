@@ -7,7 +7,7 @@ export interface PrepApplicationRow { prep_date: string; player_id: string; play
   amounts: Record<string, number>; plans: Record<string, unknown>; comments: Record<string, string>; spots: Record<string, number[]> }
 export interface PrepRejectedRow { prep_date: string; list: string; spot: number; player_id: string; reason?: string | null }
 // A notice in a player's inbox: what happened (kind) and what it is about (details).
-export interface NoticeRow { id: number; player_id: string; kind: string; details: { prep_date?: string; list?: string; spot?: number; from?: number; words?: string; page?: string; address?: string; name?: string; screen?: string; player?: string; status?: string; told?: boolean }; created_at: string; read_at: string | null }
+export interface NoticeRow { id: number; player_id: string; kind: string; details: { prep_date?: string; list?: string; spot?: number; from?: number; words?: string; page?: string; report?: number }; created_at: string; read_at: string | null }
 export interface PrepConfirmedRow { prep_date: string; list: string; spot: number; player_id: string; player_name: string; alliance_tag: string }
 
 export async function savePrepSettings(row: PrepSettingsRow): Promise<void> {

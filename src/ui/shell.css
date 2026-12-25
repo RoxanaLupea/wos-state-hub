@@ -583,3 +583,5 @@
 .top-bar .bug-button { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.125rem; padding: 0 0.625rem; border-radius: 0.625rem; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
 .top-bar .bug-button svg { flex: none; }
 @media (max-width: 1199px) { .top-bar .bug-button { width: 2.125rem; padding: 0; justify-content: center; } .top-bar .bug-button .bug-word { display: none; } }
+.top-bar .bug-button { position: relative; }
+.top-bar .bug-button .menu-dot { position: absolute; top: 0.25rem; right: 0.25rem; }

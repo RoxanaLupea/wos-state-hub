@@ -1,26 +1,31 @@
 import { database } from './database.ts';
 
-// A bug report from anyone signed in: a message in the owner's inbox with what is not working, who sent it, and the
-// page it was sent from (her, 25 Dec 2026: "it's gonna send me messages with everything they find, and it's gonna tell
-// me in which page they sent the thing from").
-// player: the sender's game account, the one told when the report is fixed. status: new (none), progress or fixed.
-export interface BugReport { words: string; page: string; address: string; name: string; screen: string; player?: string; status?: string; told?: boolean }
+// Bug reports as tickets (her, 25 Dec 2026: "a ticket system where I can also ask for more details and they can
+// respond, so a thread"): anyone signed in sends one from the top bar, with the page it was sent from; it has a status
+// and a thread. A sender reads only their own; admins read all (supabase/bug-reports.sql).
+export type BugStatus = 'new' | 'progress' | 'fixed';
+export interface BugReportRow { id: number; created_at: string; created_by: string; player_id: string | null; player_name: string; page: string; address: string; screen: string;
+  words: string; status: BugStatus; updated_at: string }
+export interface BugMessageRow { id: number; report_id: number; created_at: string; created_by: string; from_admin: boolean; author_name: string; words: string }
+export const BUG_REPLY_KIND = 'bug-reply';
 export const BUG_FIXED_KIND = 'bug-fixed';
-export const BUG_REPORT_KIND = 'bug-report';
-export const BUG_REPORT_TO = 'owner';
 
-export async function sendBugReport(report: BugReport): Promise<void> {
-  const { error } = await database().from('player_inbox').insert({ player_id: BUG_REPORT_TO, kind: BUG_REPORT_KIND, details: report });
+export async function sendBugReport(report: { words: string; page: string; address: string; screen: string; player_id: string | null; player_name: string }): Promise<void> {
+  const { error } = await database().from('bug_reports').insert(report);
   if (error) throw new Error(error.message);
 }
-
-// The owner sets a report's status; when it becomes fixed the sender is told once, in their own inbox (her, 25 Dec
-// 2026: "The bugs should also have a status thing and the players that submit them should be notified when it's fixed").
-export async function setBugReportStatus(id: number, details: BugReport, status: string): Promise<void> {
-  const tell = status === 'fixed' && !details.told && !!details.player;
-  const { error } = await database().from('player_inbox').update({ details: { ...details, status, told: details.told || tell } }).eq('id', id);
+// The sender is told, in their inbox, when an admin writes in their report's thread and when it is marked fixed.
+const tellSender = async (report: BugReportRow, kind: string, words: string): Promise<void> => {
+  if (!report.player_id) return;
+  await database().from('player_inbox').insert({ player_id: report.player_id, kind, details: { report: report.id, words, page: report.page } });
+};
+export async function sendBugMessage(report: BugReportRow, words: string, fromAdmin: boolean, authorName: string): Promise<void> {
+  const { error } = await database().from('bug_report_messages').insert({ report_id: report.id, words, from_admin: fromAdmin, author_name: authorName });
   if (error) throw new Error(error.message);
-  if (!tell) return;
-  const sent = await database().from('player_inbox').insert({ player_id: details.player, kind: BUG_FIXED_KIND, details: { words: details.words, page: details.page } });
-  if (sent.error) throw new Error(sent.error.message);
+  if (fromAdmin) await tellSender(report, BUG_REPLY_KIND, words);
+}
+export async function setBugStatus(report: BugReportRow, status: BugStatus): Promise<void> {
+  const { error } = await database().from('bug_reports').update({ status, updated_at: new Date().toISOString() }).eq('id', report.id);
+  if (error) throw new Error(error.message);
+  if (status === 'fixed' && report.status !== 'fixed') await tellSender(report, BUG_FIXED_KIND, report.words);
 }
