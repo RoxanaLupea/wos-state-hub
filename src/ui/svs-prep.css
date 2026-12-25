@@ -171,7 +171,8 @@
 .sp-spot-line { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 0.625rem; min-height: 2.375rem;
   padding: 0 0 0 0.625rem; border: none; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .sp-spot-line:disabled { cursor: default; }
-@media (hover: hover) { .sp-spot-line:not(:disabled):hover { background: rgba(255, 255, 255, 0.04); } }
+/* Under the pointer the whole row lights, Apply's end included (her, 25 Dec 17:58: "apply is sitting on a different color"). */
+@media (hover: hover) { .sp-spot:has(> .sp-spot-line:not(:disabled):hover) { background-image: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)); } }
 .sp-time { font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; color: #C9D3EA; }
 .sp-who { display: flex; align-items: center; gap: 0.625rem; min-width: 0; overflow: hidden; }
 .sp-who svg { width: 0.9375rem; height: 0.9375rem; color: var(--sp-green); flex: none; }
