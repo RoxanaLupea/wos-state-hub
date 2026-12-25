@@ -5,6 +5,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 22:15 (1db8fefc, preview), on her "just fix what I said already": three lists use the PHONE'S skill layout
+(tiles in one row, speed line under; the phone's rules written again for .lists-three at the end of svs-prep.css);
+a phone list has one line per spot (names beside the time, as many as fit whole, then +N); Exalted pieces stay on show
+while one is only planned (the tree shows by itself once all five are at their last level).
+ASKED BY HER AND STILL NOT THERE (told her 22:15): troop resource cost on Training (20:03; T12 base costs not known);
+the "set your buffs" notice a week before and showing the page to everyone only once the buffs are set (18:41);
+testing in her real browser (only one pass, 19:40); from earlier today: More buildings, Exalted requirements between
+researches, carrying a player's numbers to the next preparation, the patch-note warning about cancelling.
+
 21:58 she could not keep up with the questions ("I can't follow, I don't even know what you are asking"). PARKED, do not
 raise again until she does: the phone list one-line mock-up; Exalted pieces staying on show while one is planned; troop
 cost on Training; a notice when a rejected player is added back; the phone's skill tiles for three lists (her idea,
