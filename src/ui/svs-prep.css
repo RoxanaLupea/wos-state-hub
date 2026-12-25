@@ -2085,13 +2085,8 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-page > .sp-card.sp-day-card.shown .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 }
 
-/* All MAX (26 Dec 00:09): every research of the kind on show at its last level in one press. On a computer beside the
-   kind's tabs; on a phone in the tree's own top corner, under the troop's tab, where the tree leaves room (her, 00:14:
-   "that is not the place to do it. At least on the phone. You have room under Infantry"). */
-.sp-groups > .sp-btn.sp-allmax { flex: none; min-width: 0; margin-left: auto; padding: 0 0.625rem; }
-.sp-allmax.in-tree, .sp-details .sp-allmax { display: none; }
-@media (max-width: 999px) {
-  .sp-groups > .sp-btn.sp-allmax { display: none; }
-  .sp-calculator:not(.sp-details) .sp-tree-slot.at { position: relative; }
-  .sp-calculator:not(.sp-details) .sp-tree-slot.at > .sp-btn.sp-allmax.in-tree { display: inline-flex; position: absolute; left: 0; top: 0.375rem; z-index: 2; min-width: 0; max-width: 7rem; height: auto; min-height: 1.625rem; padding: 0.1875rem 0.5rem; font-size: 0.75rem; line-height: 0.9375rem; white-space: normal; text-align: center; }
-}
+/* All MAX (26 Dec 00:09, 00:14, 00:23): every research under one tab at its last level in one press. It sits in that
+   tree's own top-left corner, under its tab, where the tree leaves room, and scrolls with the tree. */
+.sp-details .sp-allmax { display: none; }
+.sp-calculator:not(.sp-details) .sp-tree-slot { position: relative; }
+.sp-calculator:not(.sp-details) .sp-tree-slot > .sp-btn.sp-allmax.in-tree { position: absolute; left: 0; top: 0.375rem; z-index: 2; min-width: 0; height: 1.625rem; padding: 0 0.5rem; font-size: 0.75rem; }

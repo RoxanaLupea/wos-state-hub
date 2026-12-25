@@ -630,15 +630,16 @@ class ResearchBuff extends UpgradeKind {
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';
         return shows === 'pieces' ? both.pieces : both.tree; });
       const shown = Math.min(prep.treeAt, shapes.length - 1);
-      // All MAX shows only while something of the kind is below its last level (her, 26 Dec 00:22: "Hide the button after
-      // it's already set").
-      const allSet = UPGRADES.research.every((thing, at) => !thing.group.startsWith(kind + ', ') || (rows.find(row => row.what === at)?.from ?? 0) >= thing.levels.length - 1);
+      // All MAX works by tab, each troop's or tree's own (her, 26 Dec 00:23: "it works per tab, so inf and lancers and each
+      // under tab"), and shows only while something under that tab is below its last level (00:22: "Hide the button
+      // after it's already set").
+      const allSet = (group: string) => UPGRADES.research.every((thing, at) => thing.group !== group || (rows.find(row => row.what === at)?.from ?? 0) >= thing.levels.length - 1);
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
-      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}${allSet ? '' : `<button type="button" class="sp-btn sp-allmax" data-prep="allmax|${kind}" title="Set every ${kind} research to its last level">All MAX</button>`}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
+      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
           `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
-        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}">${allSet ? '' : `<button type="button" class="sp-btn sp-allmax in-tree" data-prep="allmax|${kind}">All ${kind} MAX</button>`}`)).join('')}</div>`;
+        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}">${allSet(`${kind}, ${shape.title}`) ? '' : `<button type="button" class="sp-btn sp-allmax in-tree" data-prep="allmax|${kind}, ${shape.title}" title="Set every ${shape.title} research of ${kind} to its last level">All MAX</button>`}`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -1817,13 +1818,14 @@ export function prepClick(target: HTMLElement): boolean {
     else { if (rest[0] === 'cancel' && prep.pop?.kind === 'amount') { setAmount(prep.pop.key as keyof Amounts, String(prep.pop.was)); saveMineSoon(); } prep.pop = null; }
   }
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
-  // Every research of the kind on show (Research Center, Helios, Exalted) at its last level in one press, for the ones
-  // who have it all (her, 26 Dec 00:09: "Let me just set them all to max with one click"); Undo puts back what was there.
+  // Every research under one tab (Helios Infantry, Research Center Growth ...) at its last level in one press, for the
+  // ones who have it all (her, 26 Dec 00:09: "Let me just set them all to max with one click"; 00:23: per tab); Undo puts
+  // back what was there.
   else if (what === 'allmax') { const was = JSON.stringify(prep.mine.plans.research.rows), rows = prep.mine.plans.research.rows;
-    UPGRADES.research.forEach((thing, at) => { if (!thing.group.startsWith(rest[0] + ', ')) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
+    UPGRADES.research.forEach((thing, at) => { if (thing.group !== rest[0]) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
       if (row) { row.from = top; row.to = top; } else rows.push({ what: at, from: top, to: top }); });
     saveMineSoon();
-    prep.toast = { words: `${escapeForPage(rest[0])}: all set to MAX`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
+    prep.toast = { words: `${escapeForPage(rest[0].replace(', ', ' '))}: all set to MAX`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {
