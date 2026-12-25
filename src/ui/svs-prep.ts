@@ -70,7 +70,7 @@ const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 // defined once on the page (PLUS_COLOURS), not in each button: the site's own definition sits in Add appointment, which
 // a phone does not show, and a plus that points at a hidden definition is not drawn.
 const SPOT_PLUS = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="url(#sp-plus-colour)" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const PLUS_COLOURS = '<svg class="sp-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="sp-plus-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs></svg>';
+const PLUS_COLOURS = '<svg class="sp-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="sp-plus-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient><linearGradient id="sp-warn-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF9A52"/></linearGradient></defs></svg>';
 
 // A number as it is shown in a box: with its thousands, nothing for zero.
 const typed = (value: number) => value ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
@@ -327,8 +327,9 @@ const shortAmount = (value: number): string => value >= 999950 ? `${+(value / 1e
 const CLOSE_MARK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
-// The warning mark: a triangle with an exclamation mark, in the page's amber.
-const WARN_MARK = `<svg class="sp-warn-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.9 14.6 13.5H1.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.2v3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="8" cy="11.6" r="0.9" fill="currentColor"/></svg>`;
+// The warning mark, drawn as the site's own marks are (the plus of Add appointment): round strokes, a colour that
+// runs across it; here the warning's amber.
+const WARN_MARK = `<svg class="edit-icon sp-warn-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 21.4 19.8H2.6ZM12 9.8v4.4M12 17.1v.01" fill="none" stroke="url(#sp-warn-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // The game's rule on taking an upgrade back during Preparation (its update of 21 Dec 2026, patch notes point 27), said
 // in the site's words; guide: https://whiteoutsurvival.wiki/sneak-peek/121935948en (her, 25 Dec 23:12: "a warning that we can tap").
 const CANCEL_RULE = ['Three actions give materials back to you: cancelling a building upgrade, stopping a Tech research, and reforging Hero Gear Mastery.',
@@ -1111,7 +1112,7 @@ function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
-  if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-pop-head">${WARN_MARK}<b>Cancelling upgrades</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
+  if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
     CANCEL_RULE.map(line => `<p class="sp-pop-line">${line}</p>`).join('') + `<p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
@@ -1196,7 +1197,7 @@ function calculatorCard(all: Outcomes): string {
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
   return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head" data-prep="calc|open"><span class="sp-calc-title">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
-    (prep.calculator === 'training' ? '' : `<button type="button" class="sp-btn sp-rule-open" data-prep="pop|rule" title="Cancelling upgrades">${WARN_MARK}<span>Warning</span></button>`) +
+    (prep.calculator === 'training' ? '' : `<button type="button" class="edit-button sp-rule-open" data-prep="pop|rule" title="Cancelling upgrades">${WARN_MARK}<span><span class="words">Warning</span></span></button>`) +
     `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(all[id].points)}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
