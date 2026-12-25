@@ -531,13 +531,13 @@ class ResearchBuff extends UpgradeKind {
     // Where everything stands now, and where it stood when the tree was last drawn: what has moved slides from there.
     const laid: TreeLaid = shape.lay ? shape.lay(name => { const { what, row } = rowOf(name); return { from: row.from, to: row.to, top: what < 0 ? 0 : UPGRADES.research[what].levels.length - 1 }; }) : shape;
     const id = `${prep.researchGroup.split(', ')[0]}|${shape.title}|${shape.places.length}`, was = TREE_WAS.get(id);
-    const corner = (place: TreePlace): [number, number] => [place.x - TREE.node / 2, place.y - TREE.node * (place.scale ?? 1) / 2];
+    const corner = (place: TreePlace): [number, number] => [place.x, place.y];
     TREE_WAS.set(id, { at: new Map(laid.places.map(place => [place.name, corner(place)])), scales: new Map(laid.places.map(place => [place.name, place.scale ?? 1])), paths: laid.paths });
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const nodes = laid.places.map(place => {
       const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
       const scaleWas = was?.scales.get(place.name), resized = scaleWas !== undefined && scaleWas !== (place.scale ?? 1);
-      const at = `left:calc(var(--u) * ${across});top:calc(var(--u) * ${down})${place.scale ? `;--k:${place.scale.toFixed(4)}` : ''}${moved ? `;--from:${from[1]};--from-left:${from[0]}` : ''}${resized ? `;--k-from:${scaleWas.toFixed(4)}` : ''}`;
+      const at = `left:calc(var(--ux, var(--u)) * ${across});top:calc(var(--uy, var(--u)) * ${down})${place.scale ? `;--k:${place.scale.toFixed(4)}` : ''}${moved ? `;--from:${from[1]};--from-left:${from[0]}` : ''}${resized ? `;--k-from:${scaleWas.toFixed(4)}` : ''}`;
       const grew = (resized ? ' resized' : '') + (place.scale ? ' scaled' : '');
       // The Exalted troop, standing for its five pieces: how many of them are at their last level, and it opens them.
       if (place.parts) { const done = this.partsAt(place.parts, rows), all = place.parts.length;
@@ -565,16 +565,16 @@ class ResearchBuff extends UpgradeKind {
         `<label class="sp-node-pic${place.tile ? ' tile' : ''}${place.ring ? ' ring' : ''}">${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${full}" style="--box:${place.box}">${closed ? LOCK : `<b>${words(row.from)}</b>`}` +
         (closed ? '' : `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select>`) + `</label>` +
         (place.big ? this.gauge(row.from, row.to, top) : '') +
-        (row.from < top && !closed ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : place.big ? '+ Upgrade' : '+'}</span>` +
+        (row.from < top && !closed ? `<label class="sp-node-up"><span>${planned ? `<i class="sp-up-arrow">→ </i>${words(row.to)}` : place.big ? '+ Upgrade' : '+'}</span>` +
           `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
-        `<span class="sp-node-gives">${gives}</span></div>`;
+        `<span class="sp-node-gives">${gives}</span>${closed ? '' : `<button type="button" class="sp-node-tap" data-prep="pop|node|${what}|${place.picture}" aria-label="${full}"></button>`}</div>`;
     }).join('');
     // At its head the troop's diamond with its class picture and the tree's name, centred over it (her, 14:54).
     // The pieces, once all of them are at their last level or planned up to it, have the way to the tree at their head.
     const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
     const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>`;
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" aria-hidden="true">${laid.paths.map((path, at) => { const before = was?.paths[at];
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${laid.paths.map((path, at) => { const before = was?.paths[at];
       return before && before !== path ? `<path class="moved" d="${path}" style="--was:path('${before}')"/>` : `<path d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
@@ -701,7 +701,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  accountsOpen: false,             // on a phone: the other accounts show, to swap to one
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'node'; what: number; picture: string; was: { from: number; to: number } | null },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   exaltedShows: {} as Record<string, string | undefined>,   // Exalted, by troop: 'pieces' or 'tree' when asked for; else by whether its pieces are done
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
@@ -751,6 +751,7 @@ const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 // day's colour; the date bigger, white.
 const dateText = (day: number) => { const date = dateOf(day);
   return `<span class="sp-date"><span class="sp-weekday">${FULL_WEEKDAYS[date.getUTCDay()]}</span><span class="sp-daymonth">${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</span></span>`; };
+const shortDate = (day: number) => { const date = dateOf(day); return `<b>${FULL_WEEKDAYS[date.getUTCDay()].slice(0, 3)}</b> ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`; };
 // The buffs a title gives on its day: the Vice President's Construction and Research on Monday and Tuesday, whichever buff
 // the day has (her, 24 Dec 04:36: "Maybe someone will do construction on research day. The buff still works"), his Training
 // on Thursday; the Minister of Education's Training and Capacity.
@@ -764,15 +765,15 @@ const dayStyle = (_section: Section) => '';
 // top, "State buffs" at the left; the days centred in the rest with the same space between them, each day once, written in
 // front of its skills (her, 24 Dec 03:28: "one day with 2 buffs and another day with 1 buff"; 03:55: the date stays in
 // front, the band no taller than it needs). The weekday in the day's colour.
-function announcement(prepStart: number, today: number): string {
+function announcement(prepStart: number, today: number, admin: boolean): string {
   const days = sections().map(section => {
     const day = section.dayNumber(prepStart);
     const skills = section.buffs.map(buff => { const skill = SKILL[buff.id];
       return `<div class="sp-ann-skill"><img src="${ITEM(skill.picture)}" alt=""><span><b>${skill.name}</b><i><em>${skill.value}</em> ${skill.speed}</i></span></div>`; }).join('');
     return `<div class="sp-ann-day${day === today ? ' now' : ''}">${dateText(day)}<div class="sp-ann-skills">${skills}</div></div>`;
   }).join('');
-  return `<section class="sp-announce${prep.annOpen ? ' open' : ''}" aria-label="State buff schedule" data-prep="ann|toggle"><div class="sp-ann-title"><img src="${ITEM('events/president')}" alt=""><span><b>State buff</b><b>Schedule</b></span></div>` +
-    `<div class="sp-ann-days">${days}</div></section>`;
+  return `<section class="sp-announce${prep.annOpen ? ' open' : ''}" aria-label="State buff schedule"><div class="sp-ann-title"><img src="${ITEM('events/president')}" alt=""${admin ? ' class="sp-ann-set" data-prep="settings"' : ''}><span><b>State buff</b><b>Schedule</b></span></div>` +
+    `<div class="sp-ann-days" data-prep="ann|toggle">${days}</div></section>`;
 }
 
 // Who is answered for (her, 25 Dec 03:13: "I need to see for which account I'm answering for"), for a person with several
@@ -787,7 +788,7 @@ function accountLine(): string {
   const others = all.filter(one => one.id !== me.id).map(one => { const face = faceOf(one);
     return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
   const face = faceOf(me);
-  return `<div class="sp-account${prep.accountsOpen ? ' open' : ''}" style="order:0"><span class="sp-account-on" data-prep="who|toggle">${face.picture}<span class="sp-account-text">` +
+  return `<div class="sp-account" style="order:0"><span class="sp-account-on" data-prep="pop|accounts">${face.picture}<span class="sp-account-text">` +
     `<b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
 }
 
@@ -807,8 +808,8 @@ function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, lef
   const words = left === null ? '' : unit ? timeText(Math.abs(left) * DAY_SECONDS) : whole(Math.abs(left));
   return `<label class="sp-item" title="${full}${unit ? ', in days' : ''}"><img src="${ITEM(icon)}" alt="">` +
     // On a phone the row shows each amount short (12.5K) and the box to type in opens under the row for the one tapped.
-    `<b class="sp-item-short">${shortAmount(Number(a[key]) || 0)}${unit ? 'd' : ''}</b>` +
-    `<span class="sp-item-field" data-name="${full}${unit ? ', days' : ''}"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
+    `<b class="sp-item-short" data-prep="pop|amount|${key}|${icon}|${full}|${unit ? 1 : 0}">${shortAmount(Number(a[key]) || 0)}${unit ? 'd' : ''}</b>` +
+    `<span class="sp-item-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${full}${unit ? ', days' : ''}" data-amount="${key}" value="${typed(a[key])}">${unit ? `<i><span>days</span><span>d</span></i>` : ''}</span>` +
     `<em class="sp-item-left${left !== null && left < 0 ? ' short' : ''}">${left === null ? '' : `${words}<span> ${left < 0 ? 'short' : 'left'}</span>`}</em></label>`;
 }
 // What the plans leave of each thing in the stockpile (null while no plan uses it): the amount less what every calculated
@@ -859,11 +860,36 @@ function stockMarkup(a: Amounts, all: Outcomes): string {
     stockItem('speedup-research', 'Research speedups', 'researchDays', a, left.research, true) + stockItem('speedup-training', 'Training speedups', 'trainingDays', a, left.training, true) +
     stockItem('form/FC', 'Fire Crystals', 'fireCrystals', a, left.crystals) + stockItem('form/FCS', 'Fire Crystal Shards', 'shards', a, left.shards) + stockItem('form/RFC', 'Refined Fire Crystals', 'refined', a, left.refined) + `</div></div>`;
 }
+// On a phone, what opens over the page (her, 25 Dec 17:11: "setting elements will be done through a pop-up. We tap on
+// them, we get the pop-up, we enter the quantity, we hit confirm or cancel"): an amount of the stockpile, with its
+// picture and its name; or the accounts to answer for, each with its picture and its name.
+function popMarkup(): string {
+  const pop = prep.pop;
+  if (!pop) return '';
+  if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><img src="${ITEM(pop.icon)}" alt=""><b>${pop.name}</b></div>` +
+    `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
+    `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  if (pop.kind === 'node') {
+    const thing = UPGRADES.research[pop.what], top = thing.levels.length - 1, rows = prep.mine.plans.research.rows;
+    const index = rows.findIndex(row => row.what === pop.what), row = index < 0 ? { from: 0, to: 0 } : rows[index];
+    const key = index < 0 ? `research|n${pop.what}` : `research|${index}`, name = thing.name.replace(/^\w+: /, '');
+    const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
+    const option = (value: number, text: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${text}</option>`;
+    return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt=""><b>${name}</b></div><div class="sp-pop-levels">` +
+      `<label><span>Level now</span><select aria-label="${name}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
+      (row.from < top ? `<label><span>Upgrade to</span><select aria-label="${name}, upgrade to" data-plan="${key}|to">${option(row.from, '—', row.to <= row.from)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
+      `</div><div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  }
+  const all = source?.accounts ?? [], me = meNow();
+  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Answer for</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div><div class="sp-pop-accounts">` +
+    all.map(one => { const face = faceOf(one); return `<button type="button" class="sp-pop-account${me && one.id === me.id ? ' on' : ''}" data-prep="as|${one.id}">${face.picture}<b>${escapeForPage(face.name)}</b></button>`; }).join('') +
+    `</div></div></div>`;
+}
 function formsMarkup(): string {
   ConstructionBuff.everyBuilding(prep.mine.plans);
   ResearchBuff.tidy(prep.mine.plans);
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
-  return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>`;
+  return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>` + popMarkup();
 }
 // The calculator: its name, the pick among the three buffs as words and the picked buff's total on one line (her, 25 Dec
 // 05:15: the total "at the top ... above them"); then the buff's settings, everything its time and points depend on; then
@@ -873,9 +899,10 @@ function calculatorCard(all: Outcomes): string {
   const estimate = kind.estimate(all[prep.calculator]);
   const tabs = BUFF_ORDER.map(id => `<button type="button" role="tab" class="sp-tab${id === prep.calculator ? ' on' : ''}" aria-selected="${id === prep.calculator}" data-prep="calctab|${id}">${BUFF_KINDS[id].name}</button>`).join('');
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
-  // phone, the calculator should open a ... pop-up"); the buttons that open and close it show only there.
+  // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
+  // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
   return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head"><span class="sp-calc-title">${CALCULATOR}<b>Calculator</b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
-    `<button type="button" class="sp-calc-open" data-prep="calc|open">Open</button><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
+    `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(all[id].points)}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
 }
@@ -1135,8 +1162,10 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   const list = sections();
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
-  return `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today)}` +
+  return `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
+    `<div class="sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="sp-dayrow-day${prep.phoneCard === section.key ? ' on' : ''}" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${shortDate(section.dayNumber(prepStart))}</button>`).join('')}` +
+    `${admin ? `<button type="button" class="sp-dayrow-add" data-prep="add">${ADD_ICON}<span>Add</span></button>` : ''}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, lists.length <= 2)).join('') +
     (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span></div>` : '') + `</div>`;
 }
@@ -1183,7 +1212,7 @@ function redrawMine(): void {
   const forms = document.querySelector<HTMLElement>('.sp-page .sp-forms');
   if (!forms) return;
   const active = document.activeElement as HTMLInputElement | null;
-  const place = active && forms.contains(active) ? (active.dataset.amount ? `[data-amount="${active.dataset.amount}"]` : active.dataset.plan ? `[data-plan="${active.dataset.plan}"]` : '') : '';
+  const place = active && forms.contains(active) ? (active.hasAttribute('data-pop-input') ? '[data-pop-input]' : active.dataset.amount ? `[data-amount="${active.dataset.amount}"]` : active.dataset.plan ? `[data-plan="${active.dataset.plan}"]` : '') : '';
   const text = active?.value ?? '', caret = active?.tagName === 'INPUT' ? active.selectionStart : null;
   const before = new Map(Array.from(forms.querySelectorAll<HTMLElement>('[data-bring]')).map(one => [one.dataset.bring, one.textContent] as [string | undefined, string | null]));
   forms.innerHTML = formsMarkup();
@@ -1257,14 +1286,25 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'open') prep.opened = prep.opened === rest.join('|') ? '' : rest.join('|');
   else if (what === 'card') prep.phoneCard = rest[0];
 
-  else if (what === 'calctab') prep.calculator = rest[0] as Buff;
+  else if (what === 'calctab') { prep.calculator = rest[0] as Buff; if (button.classList.contains('sp-calc-cell')) prep.calcOpen = true; }
   else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
   else if (what === 'ann') prep.annOpen = !prep.annOpen;
-  else if (what === 'who') prep.accountsOpen = !prep.accountsOpen;
+  else if (what === 'pop') {
+    if (rest[0] === 'stay') return false;
+    if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
+      window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
+    else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
+    else if (rest[0] === 'node') { const what = Number(rest[1]), row = prep.mine.plans.research.rows.find(one => one.what === what);
+      prep.pop = { kind: 'node', what, picture: rest[2], was: row ? { from: row.from, to: row.to } : null }; }
+    else if (rest[0] === 'cancel' && prep.pop?.kind === 'node') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
+      if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
+    else { if (rest[0] === 'cancel' && prep.pop?.kind === 'amount') { setAmount(prep.pop.key as keyof Amounts, String(prep.pop.was)); saveMineSoon(); } prep.pop = null; }
+  }
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {
+    prep.pop = null;
     // Another account: what was typed for this one is saved first; the page then reads the other's application.
     if (typingTimer) { window.clearTimeout(typingTimer); typingTimer = 0; saveMine(); }
     prep.account = rest[0];
