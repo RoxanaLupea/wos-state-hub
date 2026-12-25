@@ -1232,22 +1232,32 @@
   /* What a planned upgrade pushed down slides there, and the lines grow with it. */
   .sp-node.moved { animation: sp-node-move 260ms ease-out; }
   @keyframes sp-node-move { from { top: calc(var(--u) * var(--from)); left: calc(var(--u) * var(--from-left, 0)); } }
-  /* The piece to upgrade next is the big one; it grows as it takes that place and the one before it shrinks. */
-  .sp-node.big .sp-node-pic { transform: scale(1.8667); transform-origin: 50% 0; margin-bottom: calc(var(--u) * 39); }
-  .sp-node.big:not(.planned) .sp-node-up { left: calc(var(--u) * 54); top: calc(var(--u) * 2); width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
-  .sp-node.big:not(.planned) .sp-node-up span { font-size: calc(var(--u) * 15); }
-  .sp-node.big .sp-node-up span { font-size: calc(var(--u) * 13); }
-  .sp-node.big.planned .sp-node-up { height: calc(var(--u) * 17); }
-  .sp-node.big .sp-node-gives { font-size: calc(var(--u) * 12); }
-  .sp-node.grew .sp-node-pic { animation: sp-node-grow 260ms ease-out; }
-  @keyframes sp-node-grow { from { transform: scale(1); margin-bottom: 0; } }
-  .sp-node.shrank .sp-node-pic { animation: sp-node-shrink 260ms ease-out; }
-  @keyframes sp-node-shrink { from { transform: scale(1.8667); } }
+  /* A node drawn bigger (the pieces): its picture scaled from its top, the room under it kept; it grows or shrinks to
+     its new size as the wheel turns. The words on it stay a readable size. */
+  .sp-node.scaled .sp-node-pic { transform: scale(var(--k)); transform-origin: 50% 0; margin-bottom: calc(var(--u) * 45 * (var(--k) - 1)); }
+  .sp-node.scaled .sp-node-pic b { padding-bottom: calc(var(--u) * 5); font-size: calc(var(--u) * 8.4); text-shadow: -0.6px -0.6px 0 #000, 0.6px -0.6px 0 #000, -0.6px 0.6px 0 #000, 0.6px 0.6px 0 #000, 0 1px 1px rgba(0, 0, 0, 0.7); }
+  .sp-node.scaled .sp-node-pic b::after { font-size: calc(var(--u) * 5); }
+  .sp-node.resized .sp-node-pic { animation: sp-node-size 300ms ease-out; }
+  @keyframes sp-node-size { from { transform: scale(var(--k-from)); margin-bottom: calc(var(--u) * 45 * (var(--k-from) - 1)); } }
+  .sp-node.scaled.moved { animation-duration: 300ms; }
+  /* The piece to upgrade next: its upgrade is a button under it, and its levels stand in an arc over it. */
+  .sp-node.big:not(.planned) .sp-node-up { position: relative; left: auto; top: auto; width: auto; height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); padding: 0 calc(var(--u) * 9); border-radius: calc(var(--u) * 5);
+    border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E); box-shadow: none; }
+  .sp-node.big .sp-node-up { height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); }
+  .sp-node.big .sp-node-up span, .sp-node.big.planned .sp-node-up span { font-size: calc(var(--u) * 13); color: #fff; }
+  .sp-node.big .sp-node-gives { font-size: calc(var(--u) * 12.5); line-height: calc(var(--u) * 15); }
+  .sp-node-gauge { position: absolute; left: calc(var(--u) * -37.5); top: calc(var(--u) * -12); width: calc(var(--u) * 120); height: calc(var(--u) * 120); fill: none; stroke: #2A3350; stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+  .sp-node-gauge .has { stroke: var(--line, var(--troop)); }
+  .sp-node-gauge .plans { stroke: color-mix(in srgb, var(--ours) 80%, #fff); }
+  /* A piece the game has not opened yet: there to see, dimmed, with a lock. */
+  .sp-node.closed .sp-node-pic img { filter: grayscale(0.75) brightness(0.62); }
+  .sp-node.closed .sp-node-pic img.sp-node-ring { filter: grayscale(0.55) brightness(0.72); }
+  .sp-node-lock { position: relative; z-index: 2; width: calc(var(--u) * 9); height: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4.5); color: #E4E9F5; filter: drop-shadow(0 1px 1px #000); }
   .sp-node.closed .sp-node-pic { cursor: default; }
   .sp-node.closed .sp-node-pic b::after { content: none; }
   .sp-tree > svg path.moved { animation: sp-line-move 260ms ease-out; }
   @keyframes sp-line-move { from { d: var(--was); } }
-  @media (prefers-reduced-motion: reduce) { .sp-node.moved, .sp-node.grew .sp-node-pic, .sp-node.shrank .sp-node-pic, .sp-tree > svg path.moved { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .sp-node.moved, .sp-node.resized .sp-node-pic, .sp-tree > svg path.moved { animation: none; } }
   @media (hover: hover) { .sp-node-up:hover span { color: #fff; } }
   .sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
   .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
