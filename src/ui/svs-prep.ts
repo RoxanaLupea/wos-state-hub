@@ -455,12 +455,12 @@ abstract class UpgradeKind extends BuffKind {
       ? `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|level|${key}|${which}">${shown}</button></span>` : '';
     // A building's card, everything on its middle line (her, 25 Dec 18:47: "I don't like how things are aligned to the
     // edges ... They're not centered", "I want the points centered too"): its picture, its name, the level it is at and
-    // the one it goes to, what that costs, the points. At its last level: the picture bigger, MAXED where the levels
-    // were (it still opens the levels), and at the bottom what it cost in all under "Total cost".
+    // the one it goes to, what that costs, the points. At its last level: the picture bigger, a small "Maxed" (18:55: "it doesn't
+    // have to have that huge maxed label"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
     if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
-      return `<div class="sp-bcard building maxed"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-name">${title}</b>` +
-        `<div class="sp-bcard-levels">${level('from', `${title}, level now`, 'MAXED')}</div>` +
-        `<div class="sp-bcard-total"><span>Total cost</span><div class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</div></div></div>`; }
+      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-name">${title}</b>` +
+        `<span class="sp-bcard-maxed">Maxed</span>` +
+        `<span class="sp-bcard-total"><span>Total cost</span><span class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</span></span></button>`; }
     if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
       `<div class="sp-bcard-levels">${level('from', `${title}, level now`, this.levelWords(thing.levels[row.from]))}<span class="sp-arrow">→</span>${level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned)}</div>` +
       `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', needs.crystals, short?.crystals ?? 0, whole) + need('form/FCS', 'Fire Crystal Shards', needs.shards, short?.shards ?? 0, whole) +
@@ -731,14 +731,16 @@ class TrainingBuff extends BuffKind {
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans.training.rows[index];
     const key = `training|${index}`;
-    const tiers = (picked: number, list: number[]) => list.map(tier => `<option value="${tier}"${tier === picked ? ' selected' : ''}>T${tier}</option>`).join('');
-    const kind = `<select class="sp-pick" aria-label="Promote or train" data-plan="${key}|kind"><option value="promote"${row.kind === 'promote' ? ' selected' : ''}>Promote</option>` +
-      `<option value="train"${row.kind === 'train' ? ' selected' : ''}>Train</option></select>`;
+    // Everything picked here is picked the site's way (her, 25 Dec 18:55: "Every single thing that you can select has to
+    // have the site style"): promote or train as the site's two-way pick, a tier in the site's picker.
+    const tier = (field: 'from' | 'to', words: string, shown: number) =>
+      `<span class="sp-set-box"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
+    const way = (value: 'promote' | 'train', words: string) => `<button type="button" class="tr-pick${row.kind === value ? ' on' : ''}" aria-pressed="${row.kind === value}" data-prep="plan|${key}|kind|${value}">${words}</button>`;
+    const kind = `<span class="tr-group" role="group" aria-label="Promote or train">${way('promote', 'Promote')}${way('train', 'Train')}</span>`;
     const picks = row.kind === 'promote'
-      ? `<select class="sp-pick" aria-label="From tier" data-plan="${key}|from">${tiers(row.from, TROOP_TIERS.slice(0, -1))}</select><span class="sp-arrow">→</span>` +
-        `<select class="sp-pick" aria-label="To tier" data-plan="${key}|to">${tiers(row.to, TROOP_TIERS.filter(tier => tier > row.from))}</select>` +
+      ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to)}` +
         `<label class="sp-box troops" title="Troops to promote"><input class="sp-box-in" inputmode="numeric" placeholder="0" aria-label="Troops to promote" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`
-      : `<select class="sp-pick" aria-label="Tier" data-plan="${key}|to">${tiers(row.to, TROOP_TIERS)}</select>` +
+      : `${tier('to', 'Tier', row.to)}` +
         `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
     const lacking = row.kind === 'promote' && outcome.missing
       ? `<span class="sp-soft">${whole(row.count - outcome.reached)} more need</span>${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}` : '';
@@ -811,7 +813,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -835,7 +837,7 @@ const prep = {
   // What the player is asked before it is done: taking back an application, or giving up a confirmed spot.
   asking: null as null | { what: 'withdraw' | 'giveup'; key: string },
   // Add appointment (R4s): open, the title and the list picked, a word when something is missing.
-  adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1 },
+  adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1, time: -1 },
   toast: null as null | { words: string; undo?: () => void; comment?: string; until?: number }
 };
 const ADD_SEARCH = 'sp-add-appointment';
@@ -1004,6 +1006,14 @@ function popMarkup(outcomesNow: Outcomes): string {
       `<span class="sp-pop-what"><b>${thing.name}</b><i>${pop.field === 'from' ? 'Level now' : 'Upgrade to'}</i></span></div>` +
       `<div class="sp-tiers">${pop.field === 'to' ? `<button type="button" class="sp-tier${now < 0 ? ' on' : ''}" data-prep="lvl|${row.from}"><b>—</b></button>` : ''}${tiers.slice().reverse().map(tile).join('')}</div>` +
       (picked && picked.steps.length > 1 ? `<div class="sp-steps">${picked.steps.map(index => `<button type="button" class="tr-pick${index === now ? ' on' : ''}" aria-pressed="${index === now}"${open(index) ? ` data-prep="lvl|${index}"` : ' disabled'}>${names[index]}</button>`).join('')}</div>` : '') +
+      `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
+  }
+  if (pop.kind === 'tier') {
+    // A troop tier, in the site's own picker: tiles, the highest first.
+    const [, at, field] = pop.path.split('|'), row = prep.mine.plans.training.rows[Number(at)], now = row ? (field === 'from' ? row.from : row.to) : -1;
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head">` +
+      `<span class="sp-pop-what"><b>${pop.words}</b></span></div>` +
+      `<div class="sp-tiers plain six">${pop.list.slice().reverse().map(tier => `<button type="button" class="sp-tier${tier === now ? ' on' : ''}" data-prep="tier|${tier}"><b>T${tier}</b></button>`).join('')}</div>` +
       `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
   }
   if (pop.kind === 'skill') {
@@ -1241,8 +1251,7 @@ function addPanel(): string {
     playerSearchField({ key: ADD_SEARCH, shown: null, placeholder: 'Name or in-game ID', label: 'Player', picture: true }) +
     (titles.length > 1 ? `<p class="add-label">Title</p><span class="tr-group">${titles.map(title => pick(TITLE_NAME[title], prep.adding.title === title, 'addtitle|' + title)).join('')}</span>` : '') +
     (ofTitle.length > 1 ? `<p class="add-label">Day</p><span class="tr-group">${ofTitle.map(list => pick(DAY_NAME[list.section.day], prep.adding.list === list.key, 'addlist|' + list.key)).join('')}</span>` : '') +
-    `<p class="add-label">Time</p><select class="text-input sp-add-time" data-add-time${prep.adding.list ? '' : ' disabled'}>` +
-    `<option value="">${prep.adding.list ? 'Pick a time' : 'Pick the title first'}</option>${free.map(spot => `<option value="${spot}"${spot === prep.adding.spot ? ' selected' : ''}>${spotText(spot)}</option>`).join('')}</select>` +
+    (prep.adding.list ? `<p class="add-label">Time</p><div class="sp-add-times">${free.map(spot => pick(clock(spot), prep.adding.time === spot, 'addtime|' + spot)).join('')}</div>` : '') +
     (prep.adding.missing ? `<p class="add-note">${prep.adding.missing}</p>` : '') +
     `<span class="add-actions"><button type="button" class="quiet-word" data-prep="addclose"><span class="words">Cancel</span></button>` +
     `<button type="button" class="edit-button" data-prep="addsave"><span><span class="words">Add</span></span></button></span></div>`;
@@ -1546,6 +1555,9 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'treeat') prep.treeAt = Number(rest[0]);
   else if (what === 'rlvl') { if (prep.pop?.kind === 'rlevel') { const pop = prep.pop, rows = prep.mine.plans.research.rows, index = rows.findIndex(one => one.what === pop.what);
     setPlan(`research|${index < 0 ? 'n' + pop.what : index}|${pop.field}`, rest[0]); saveMineSoon(); } }
+  else if (what === 'tier') { if (prep.pop?.kind === 'tier') { setPlan(prep.pop.path, rest[0]); saveMineSoon(); } }
+  else if (what === 'plan') { setPlan(rest.slice(0, 3).join('|'), rest[3]); saveMineSoon(); }
+  else if (what === 'addtime') prep.adding.time = Number(rest[0]);
   else if (what === 'skl') { if (prep.pop?.kind === 'skill') { setAmount(prep.pop.key, rest[0]); saveMineSoon(); } }
   else if (what === 'lvl') { if (prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, rest[0]); saveMineSoon(); } }
   else if (what === 'pop') {
@@ -1560,6 +1572,11 @@ export function prepClick(target: HTMLElement): boolean {
         near: box && wide ? [Math.min(box.right + 12, window.innerWidth - 330), Math.max(12, Math.min(box.top - 20, window.innerHeight - 330))] : undefined }; }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'rlevel') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
       if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
+    else if (rest[0] === 'tier') { const path = rest.slice(1, 4).join('|'), row = prep.mine.plans.training.rows[Number(rest[2])], card = button.getBoundingClientRect(), wide = window.innerWidth >= 1000;
+      const list = !row ? [] : row.kind !== 'promote' ? TROOP_TIERS : rest[3] === 'from' ? TROOP_TIERS.slice(0, -1) : TROOP_TIERS.filter(one => one > row.from);
+      if (row) prep.pop = { kind: 'tier', path, words: rest[4], list, was: rest[3] === 'from' ? row.from : row.to,
+        near: wide ? [Math.max(12, Math.min(card.left, window.innerWidth - 330)), Math.min(card.bottom + 8, window.innerHeight - 260)] : undefined }; }
+    else if (rest[0] === 'cancel' && prep.pop?.kind === 'tier') { setPlan(prep.pop.path, String(prep.pop.was)); saveMineSoon(); prep.pop = null; }
     else if (rest[0] === 'skill') { const key = rest[1] as PlainAmount, card = button.getBoundingClientRect(), wide = window.innerWidth >= 1000;
       prep.pop = { kind: 'skill', key, picture: rest[2], name: rest[3], values: rest[4].split(',').map(Number), was: Number(prep.mine.amounts[key]) || 0,
         near: wide ? [Math.max(12, Math.min(card.left, window.innerWidth - 330)), Math.min(card.bottom + 8, window.innerHeight - 300)] : undefined }; }
@@ -1637,17 +1654,17 @@ export function prepClick(target: HTMLElement): boolean {
     prep.rejected.delete(`${key}|${player}`);
     saving(savePrepRejected(source.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, false), 'The rejection was not taken back');
   } else if (what === 'addhere') {
-    prep.adding = { open: true, title: rest[1] as Title, list: rest[0] + '|' + rest[1], missing: '', spot: Number(rest[2]) };
+    prep.adding = { open: true, title: rest[1] as Title, list: rest[0] + '|' + rest[1], missing: '', spot: Number(rest[2]), time: -1 };
     forgetPlayerSearch(ADD_SEARCH);
   } else if (what === 'add') {
-    prep.adding = { open: !prep.adding.open, title: '', list: '', missing: '', spot: -1 };
+    prep.adding = { open: !prep.adding.open, title: '', list: '', missing: '', spot: -1, time: -1 };
     forgetPlayerSearch(ADD_SEARCH);
   } else if (what === 'addclose') { prep.adding.open = false; forgetPlayerSearch(ADD_SEARCH); }
   else if (what === 'addtitle') { prep.adding.title = rest[0] as Title; prep.adding.list = ''; prep.adding.missing = ''; }
   else if (what === 'addlist') { prep.adding.list = rest.join('|'); prep.adding.missing = ''; }
   else if (what === 'addsave') {
     const player = playerSearchChoice(ADD_SEARCH);
-    const time = prep.adding.spot >= 0 ? String(prep.adding.spot) : (document.querySelector<HTMLSelectElement>('[data-add-time]')?.value ?? '');
+    const time = prep.adding.spot >= 0 ? String(prep.adding.spot) : prep.adding.time >= 0 ? String(prep.adding.time) : '';
     prep.adding.missing = !player ? 'Pick the player.' : !prep.adding.list ? 'Pick the title and the day.' : time === '' ? 'Pick the time.' : '';
     if (prep.adding.missing || !player) return true;
     const key = prep.adding.list + '|' + time;
