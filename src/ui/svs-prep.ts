@@ -99,12 +99,15 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // tile: its picture has no frame of its own, so it is put in one (her, 25 Dec 15:40: "If they don't have a border for
 // themselves, put it in one"). parts: it stands for these researches and opens them (the Exalted troop and its pieces).
 // opens: what tapping it shows, the pieces or the tree.
+// big: drawn bigger than the rest (the piece to upgrade next); strict: it cannot be set or planned while what it asks is
+// not there (the pieces, which the game opens one after the other).
 // ring: the game's ring around it, for a picture that comes without one (the Exalted pieces); low: its words sit a line
 // lower than its neighbours', where a row is too tight for them side by side.
-interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][]; tile?: boolean; ring?: string; low?: boolean; parts?: string[]; opens?: string }
+interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][]; tile?: boolean; ring?: string; low?: boolean; parts?: string[]; opens?: string; big?: boolean; strict?: boolean }
 // lay: a tree given by its rows places them anew each time, by which rows have an upgrade planned.
 interface TreeLaid { places: TreePlace[]; paths: string[]; height: number }
-interface TreeShape extends TreeLaid { title: string; tone: string; line: string; width: number; head: boolean; lay?: (open: (name: string) => boolean) => TreeLaid }
+interface TreeLevel { from: number; to: number; top: number }
+interface TreeShape extends TreeLaid { title: string; tone: string; line: string; width: number; head: boolean; lay?: (level: (name: string) => TreeLevel) => TreeLaid }
 const TREE = { width: 260, node: 45, top: 43 };
 // A line through its points. A turn is rounded; where it meets another line, splitting or joining, it is square (her,
 // 25 Dec 15:21: "I only want rounded corners like at the edges ... when they split ... I don't want the rounded edges
@@ -160,8 +163,8 @@ interface RowsPlan { width: number; step: number; head?: boolean }
 const ROWS = { gap: 24, words: 30 };
 const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePlace, 'x' | 'y'>[][], plan: RowsPlan, pairs?: [string, string][]): TreeShape => {
   const half = TREE.node / 2 - 2, top = plan.head === false ? TREE.node / 2 + 2 : TREE.top;
-  const lay = (open: (name: string) => boolean): TreeLaid => {
-    const words = rows.map(row => row.some(one => open(one.name)));
+  const lay = (level: (name: string) => TreeLevel): TreeLaid => {
+    const words = rows.map(row => row.some(one => level(one.name).to > level(one.name).from));
     // A row of more than four is closer together, and every second one's words sit a line lower so that they do not meet.
     const room = (at: number) => words[at] ? ROWS.words + (rows[at].length > 4 ? 13 : 0) : 0;
     const downs: number[] = []; rows.forEach((_, at) => downs.push(at ? downs[at - 1] + TREE.node + ROWS.gap + room(at - 1) : top));
@@ -175,7 +178,7 @@ const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePla
       paths: linePaths(links.map(([from, to]) => from.y === to.y ? [[from.x + half, from.y], [to.x - half, to.y]] : from.x === to.x ? [[from.x, from.y + half], [to.x, to.y - half]]
         : [[from.x, from.y + half], [from.x, bar(to)], [to.x, bar(to)], [to.x, to.y - half]])) };
   };
-  return { title, tone, line, width: plan.width, head: plan.head !== false, lay, ...lay(() => false) };
+  return { title, tone, line, width: plan.width, head: plan.head !== false, lay, ...lay(() => ({ from: 0, to: 0, top: 1 })) };
 };
 // A troop's Exalted research, the three troops side by side, top to bottom (her, 25 Dec 15:57: "why can't we make it fit
 // on 3 columns for each type?"). The tree is the game's (her screenshots, 14:59): the Exalted troop at the top, then four,
@@ -200,8 +203,30 @@ const exaltedShapes = (troop: string): { tree: TreeShape; pieces: TreeShape } =>
   const skills = EXALTED_ROWS.map(row => row.map(index => ({ name: own[index].name, box: 54, short: own[index].name.replace(/^\w+: /, ''), picture: picture(own[index].name), asks: own[index].levels.slice(1).map(() => unlock) })));
   const between = skills.slice(0, -1).flatMap((row, at) => row.flatMap(from => skills[at + 1].map(to => [from.name, to.name] as [string, string])));
   return { tree: rowsShape(troop, troop.toLowerCase(), 'exalted', [[whole], ...skills], { width: TREE.width, step: 64 }, [...skills[0].map(to => [whole.name, to.name] as [string, string]), ...between]),
-    pieces: rowsShape(troop, troop.toLowerCase(), 'exalted', [parts.map((_, index) => piece(index))], { width: TREE.width, step: 64 },
-      parts.slice(0, -1).map((one, index) => [one.name, parts[index + 1].name] as [string, string])) };
+    pieces: piecesShape(troop, parts.map((_, index) => ({ ...piece(index), strict: true }))) };
+};
+// A troop's five pieces (her, 25 Dec 16:21): "the first one to upgrade is the head. The head is the biggest. Then you have
+// the rest 2x2 under ... lines that connect them in the way they have to be updated ... We set that to max. The next piece
+// to update to upgrade will become bigger, and we use the entire space." The piece to upgrade next is the big one at the
+// top; the other four keep their order in the two rows under it, left to right and back. A line joins each piece to the
+// next in the order: side by side or one under the other between the four, from the big one's side down to the upper two,
+// and from its foot down the middle and across to the lower two.
+const PIECES = { big: 84, at: 66, rows: [178, 258], side: 80 };
+const piecesShape = (troop: string, parts: Omit<TreePlace, 'x' | 'y'>[]): TreeShape => {
+  const middle = TREE.width / 2, small = TREE.node / 2 - 2, wide = PIECES.big / 2 - 2;
+  const slots: [number, number][] = [[middle - PIECES.side, PIECES.rows[0]], [middle + PIECES.side, PIECES.rows[0]], [middle + PIECES.side, PIECES.rows[1]], [middle - PIECES.side, PIECES.rows[1]]];
+  const lay = (level: (name: string) => TreeLevel): TreeLaid => {
+    const waiting = parts.findIndex(one => { const now = level(one.name); return Math.max(now.from, now.to) < now.top; }), next = waiting < 0 ? parts.length - 1 : waiting;
+    const places: TreePlace[] = parts.map((one, index) => index === next ? { ...one, big: true, x: middle, y: PIECES.at } : { ...one, x: slots[index < next ? index : index - 1][0], y: slots[index < next ? index : index - 1][1] });
+    const route = (from: TreePlace, to: TreePlace): [number, number][] => {
+      const [big, other] = from.big ? [from, to] : [to, from];
+      if (!big.big) return from.y === to.y ? [[from.x + Math.sign(to.x - from.x) * small, from.y], [to.x - Math.sign(to.x - from.x) * small, to.y]] : [[from.x, from.y + small], [to.x, to.y - small]];
+      const side = Math.sign(other.x - big.x);
+      return other.y === PIECES.rows[0] ? [[big.x + side * wide, big.y], [other.x, big.y], [other.x, other.y - small]] : [[big.x, big.y + wide], [big.x, other.y], [other.x - side * small, other.y]];
+    };
+    return { places, height: PIECES.rows[1] + TREE.node / 2 + ROWS.words + 8, paths: linePaths(places.slice(0, -1).map((from, index) => route(from, places[index + 1]))) };
+  };
+  return { title: troop, tone: troop.toLowerCase(), line: 'exalted', width: TREE.width, head: true, lay, ...lay(() => ({ from: 0, to: 0, top: 1 })) };
 };
 // A Research Center tree (Growth, Economy, Battle): its rows and what opens what from WOS Nerds' data, where a research
 // is always opened by ones in the row above it. Its pictures have no frame, so each is put in one and the lines take the
@@ -221,7 +246,7 @@ const treesOf = (kind: string): TreeShape[] => {
   return TREE_SHAPES.get(kind)!;
 };
 const RESEARCH_AT = new Map<string, number>();
-const TREE_WAS = new Map<string, { tops: Map<string, number>; paths: string[] }>();
+const TREE_WAS = new Map<string, { at: Map<string, [number, number]>; big: string; paths: string[] }>();
 
 abstract class BuffKind {
   abstract readonly id: Buff;
@@ -493,13 +518,15 @@ class ResearchBuff extends UpgradeKind {
     const reached = (name: string) => { const { row } = rowOf(name); return Math.max(row.from, row.to); };
     const shortOf = new Map(shape.places.map(place => [place.name, place.short]));
     // Where everything stands now, and where it stood when the tree was last drawn: what has moved slides from there.
-    const laid: TreeLaid = shape.lay ? shape.lay(name => { const { row } = rowOf(name); return row.to > row.from; }) : shape;
+    const laid: TreeLaid = shape.lay ? shape.lay(name => { const { what, row } = rowOf(name); return { from: row.from, to: row.to, top: what < 0 ? 0 : UPGRADES.research[what].levels.length - 1 }; }) : shape;
     const id = `${prep.researchGroup.split(', ')[0]}|${shape.title}|${shape.places.length}`, was = TREE_WAS.get(id);
-    TREE_WAS.set(id, { tops: new Map(laid.places.map(place => [place.name, place.y])), paths: laid.paths });
+    const corner = (place: TreePlace): [number, number] => [place.x - TREE.node / 2, place.y - (place.big ? PIECES.big : TREE.node) / 2];
+    TREE_WAS.set(id, { at: new Map(laid.places.map(place => [place.name, corner(place)])), big: laid.places.find(place => place.big)?.name ?? '', paths: laid.paths });
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const nodes = laid.places.map(place => {
-      const from = was?.tops.get(place.name), moved = from !== undefined && from !== place.y;
-      const at = `left:calc(var(--u) * ${place.x - TREE.node / 2});top:calc(var(--u) * ${place.y - TREE.node / 2})${moved ? `;--from:${from - TREE.node / 2}` : ''}`;
+      const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
+      const at = `left:calc(var(--u) * ${across});top:calc(var(--u) * ${down})${moved ? `;--from:${from[1]};--from-left:${from[0]}` : ''}`;
+      const grew = !was || !moved ? '' : place.big && was.big !== place.name ? ' grew' : !place.big && was.big === place.name ? ' shrank' : '';
       // The Exalted troop, standing for its five pieces: how many of them are at their last level, and it opens them.
       if (place.parts) { const done = this.partsAt(place.parts, rows), all = place.parts.length;
         return `<div class="sp-node${done === all ? '' : ' locked'}${moved ? ' moved' : ''}" title="${place.name}" style="${at}"><button type="button" class="sp-node-pic ring" data-prep="xstep|${place.opens}|${shape.title}">${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${place.name}" style="--box:${place.box}"><b>${done === all ? 'MAX' : `${done}/${all}`}</b></button></div>`; }
@@ -520,10 +547,12 @@ class ResearchBuff extends UpgradeKind {
       const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>`
         : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
           (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
-      return `<div class="sp-node${state}${moved ? ' moved' : ''}${place.low ? ' low' : ''}" title="${full}" style="${at}">` +
+      // One the game does not open yet cannot be set or planned: no arrow on its level, no plus.
+      const closed = !!place.strict && !!lacks && !planned;
+      return `<div class="sp-node${state}${moved ? ' moved' : ''}${grew}${place.low ? ' low' : ''}${place.big ? ' big' : ''}${closed ? ' closed' : ''}" title="${full}" style="${at}">` +
         `<label class="sp-node-pic${place.tile ? ' tile' : ''}${place.ring ? ' ring' : ''}">${place.ring ? `<img class="sp-node-ring" src="${ITEM(place.ring)}" alt="">` : ''}<img src="${ITEM(place.picture)}" alt="${full}" style="--box:${place.box}"><b>${words(row.from)}</b>` +
-        `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
-        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : '+'}</span>` +
+        (closed ? '' : `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select>`) + `</label>` +
+        (row.from < top && !closed ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : '+'}</span>` +
           `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
         `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
