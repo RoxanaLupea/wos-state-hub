@@ -1245,7 +1245,8 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
   const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
   // Three or four lists are narrow: one name, the count without its word.
-  const room = narrow ? 28 : 15;
+  // On a phone the names stand beside the time now, so a row names fewer of them there too.
+  const room = narrow ? 13 : 15;
   const letters = (one: Holder) => faceOf(one).name.length + 4;
   let rows = '';
   for (let spot = 0; spot < 48; spot++) {
@@ -1264,7 +1265,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       used += letters(one);
     }
     const who = (confirmed ? person(confirmed, true) : '') + fit.map(one => person(one, false)).join('') +
-      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}${narrow ? ' more' : ''}</span>` : '');
+      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}</span>` : '');
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine && prep.rejected.has(`${key}|${myId()}`) ? `<span class="sp-btn sp-rejected">Rejected</span>`
       : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
