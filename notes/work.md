@@ -3,7 +3,20 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (b3bfa4c1, pushed 18:21 on her word; nothing live)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (839eea6f, pushed 18:36 on her word; nothing live)
+
+Her reviews at 18:21, 18:26, 18:31 and 18:34, built and pushed: research levels in the site's picker (highest first, beside
+the research on a computer), no arrows on the nodes, what is missing one under the other without a box, Helios opening
+room under an upgrade, the Exalted pieces staying until Research is asked for and joined by small arrows, the helm on
+top again when all are at MAX, lines grey until the research they lead to is open, locked ones fainter in colour; the
+stockpile and the calculator's settings fold away; trees fade out at the calculator's edge. The inbox is in the
+profile's menu (src/ui/player-profile.ts accountMenu, inboxPop in svs-prep.ts), not by the account. An opened spot does
+not repeat its people; Add player is drawn as Apply; an application's buttons sit beside what he has and his words;
+Reject asks first with a comment for the player (kept in the notice; a reason column on svs_prep_rejected was refused
+by the session's guard and is NOT in the database); the rejected stay on show with Add back. No dark sheet behind
+pop-ups. The word at the foot goes after 2.6 s.
+- Open questions for her: where a player adds or edits a comment after the word at the foot has gone (the pencil on the
+  applied row was removed on her word); whether adding back a rejected player should tell him.
 
 Her review at 18:15, built and pushed 18:21: an R4 who opens a free spot gets Add player where Apply was, and its
 pop-up only looks for the player (the list and the time are the spot's); the word at the foot has Undo and goes after

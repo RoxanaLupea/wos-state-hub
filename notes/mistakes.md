@@ -340,3 +340,5 @@ Mistakes: 50
 - 25 Dec 17:44: took "panels in panels" on the calculator's line as "remove the big panel"; she meant the small ones inside. When two readings are possible, say which one I take before building.
 - 25 Dec 17:49: gave the troop row a coloured (green) button of my own instead of the site's tabs ("Are you making things break our style on purpose?"). A choice among a few things is the site's tabs, nothing new.
 - 25 Dec 17:50: drew the Research Center's hexagon with sharp angles when her screenshot shows round corners ("If you see a rounded corner you draw a rounded corner").
+- 25 Dec 18:26: put the inbox's bell on the account picker of the Preparation page ("My profile is at the top, not there"), and a pencil beside Applied that she had not asked for ("why is it there if we didn't request it?"). A new thing goes where the site already keeps that kind of thing (the profile's menu), and nothing she did not ask for is added.
+- 25 Dec 18:31: locked researches drawn almost black and without colour, costs on a dark box, a tree cut short of the calculator's edge with no fade ("That's a beginner move").
