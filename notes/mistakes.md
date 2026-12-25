@@ -366,4 +366,5 @@ Mistakes: 50
 - 25 Dec 21:37: tested the phone top bar only with the name "Me"; with a real name the bug button pushed the name to a second row.
 - 25 Dec 21:42-21:43: asked to make the calculator line look tappable, added boxes inside the panel and arrows, twice (cells as buttons, then a boxed button). She had said: no panel inside a panel. Use her words ("Go to calculator") and the line itself.
 - 25 Dec 21:58: piled open questions on her while she was a day late and exhausted (five "waiting on you" points, then another question). She could not follow. Park what does not block, ask one thing, and say plainly what is ready.
+- 25 Dec 22:13-22:18: her message for the R4s: wrote a feature list, put in a rule she never said ("don't touch the gear"), called her ladybug a ladybird, then only edited words instead of rethinking it. A guide is a workflow with a real example, in her words, nothing invented.
 
