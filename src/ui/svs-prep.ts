@@ -332,9 +332,9 @@ const RESEARCH_AT = new Map<string, number>();
 const WARN_MARK = `<svg class="edit-icon sp-warn-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.52 5.99 20.08 17.21Q21.6 19.8 18.6 19.8H5.4Q2.4 19.8 3.92 17.21L10.48 5.99Q12 3.4 13.52 5.99ZM12 9.9v4.1M12 16.9v.01" fill="none" stroke="url(#sp-warn-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // The game's rule on taking an upgrade back during Preparation (its update of 21 Dec 2026, patch notes point 27), said
 // in the site's words; guide: https://whiteoutsurvival.wiki/sneak-peek/121935948en (her, 25 Dec 23:12: "a warning that we can tap").
-const CANCEL_RULE = ['Three actions give materials back to you: cancelling a building upgrade, stopping a Tech research, and reforging Hero Gear Mastery.',
-  'If the returned materials had already scored in the current Preparation subphase, the game removes that score from you.',
-  'The bonus points that came with that score are removed too.'];
+const CANCEL_RULE = { lead: 'During Preparation, three actions give your materials back:',
+  acts: ['Cancelling a building upgrade', 'Stopping a Tech research', 'Reforging Hero Gear Mastery'],
+  result: 'If those materials already scored in the current subphase, the game <b>removes that score</b> and <b>the bonus points</b> that came with it.' };
 const LOCK = `<svg class="sp-node-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg>`;
 const TREE_WAS = new Map<string, { at: Map<string, [number, number]>; scales: Map<string, number>; paths: string[] }>();
 
@@ -1113,7 +1113,8 @@ function popMarkup(outcomesNow: Outcomes): string {
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
   if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
-    CANCEL_RULE.map(line => `<p class="sp-pop-line">${line}</p>`).join('') + `<p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
+    `<p class="sp-pop-line sp-rule-lead">${CANCEL_RULE.lead}</p><p class="sp-rule-acts">${CANCEL_RULE.acts.map(act => `<span>${act}</span>`).join('')}</p>` +
+    `<p class="sp-pop-line sp-rule-result">${CANCEL_RULE.result}</p><p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
