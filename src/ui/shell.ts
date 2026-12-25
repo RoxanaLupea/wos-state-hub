@@ -69,13 +69,15 @@ export const PAGES: Page[] = [
     id: 'event', label: 'Event', forLimited: true, pages: [
       // The title appointments of the preparation days (her, 23 Dec: "a mock-up of that form turned into a page under SvS"),
       // SvS's first page (25 Dec 18:41: "preparation is gonna be the first tab").
-      { id: 'preparation', label: 'Preparation', onlyFor: 'svs' },
+      // For now Preparation is SvS's only page players see, every signed-in one of them; the others are the admins' until
+      // she says when each shows (her, 25 Dec 23:57: "for right now it's just preparation").
+      { id: 'preparation', label: 'Preparation', onlyFor: 'svs', forLimited: true },
       // The two states' leaderboards side by side (Roxanne, 29 Nov: "I want a page under svs tab called side by side").
-      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
+      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs', adminOnly: true },
       // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
-      { id: 'battle', label: 'Battle', onlyFor: 'svs' },
+      { id: 'battle', label: 'Battle', onlyFor: 'svs', adminOnly: true },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
       { id: 'schedule', label: 'Overview', onlyFor: 'tyrant', forLimited: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
@@ -87,7 +89,7 @@ export const PAGES: Page[] = [
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
       // Only SvS has a Rules page built; for the others it would be empty (her, 12 Dec: no pages without content).
-      { id: 'battle-map', label: 'Rules', onlyFor: 'svs', forLimited: true }
+      { id: 'battle-map', label: 'Rules', onlyFor: 'svs', forLimited: true, adminOnly: true }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
