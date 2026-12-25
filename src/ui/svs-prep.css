@@ -1540,7 +1540,8 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
    the name has room (with the picture before the name, "Research speed" ran out of its card on a laptop). */
 .sp-buffs.line .sp-speedcard, .sp-page.lists-three .sp-buffs.line .sp-speedcard { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: start; align-items: center; column-gap: 0.25rem; row-gap: 0.125rem; flex: 1 1 auto; min-width: max-content; padding-left: 0.25rem; padding-right: 0.3125rem; }
 /* The one line of skills is full on Research and Training: a little less air inside each card keeps the speed's card in the row. */
-.sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.25rem; padding-left: 0.25rem; padding-right: 0.3125rem; }
+/* The room left on the line is shared by all its cards, not given to the speed's card alone. */
+.sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { flex: 1 1 auto; gap: 0.3125rem; padding-left: 0.25rem; padding-right: 0.3125rem; }
 .sp-buffs.line .sp-setting-top { gap: 0.25rem; }
 .sp-buffs.line .sp-speedcard-name { display: contents; }
 .sp-buffs.line .sp-speedcard-name img { grid-row: 1 / 3; width: 1.5rem; height: 1.5rem; }
