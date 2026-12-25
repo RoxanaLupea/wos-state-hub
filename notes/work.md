@@ -53,6 +53,13 @@ shown whole.
 have a fixed size on a computer (2.25rem) and the speed's card fills the rest of the one line again.
 20:02: the free room on the one line of skills is shared by all five cards (flex 1 1 auto each), not given to the
 speed's card. The line is full at her laptop window (618 px for five cards); asked her whether it stays one line.
+20:03, her: for troops "input the number of speeds, or at least tell the player how many troops they can train with
+those speeds and add resource cost for it too". The Train card already says how many troops the speedups left can train
+and which speedups it uses (shown to her with a picture). Resource cost NOT built: a troop's meat, wood, coal and iron
+differ by troop type at every tier (onechilledgamer.com/whiteout-survival-troop-guide, a guide, T1 to T11; matches what
+data/captures/troops.md says of WOS Nerds up to T10), no source has T12's base cost, and an account pays less by its
+research (her screenshot 19:49: 1 Exalted Marksman 3,759 meat, 5,562 wood, 933 coal, 301 iron; 1 Helios to Exalted
+926 / 1,370 / 230 / 74). Asked her which troop type the cost is for.
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
