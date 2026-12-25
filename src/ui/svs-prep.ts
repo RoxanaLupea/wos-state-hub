@@ -96,23 +96,33 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // we can put them from top to bottom for all three"): where each place sits, in the tree's own units, the middle of its
 // picture across from the tree's middle and its top down; and the lines between them, each leaving a picture by a side or
 // its foot so that it does not run through the words under it.
-const TREE = { width: 244, height: 310, node: 34, head: 22 };
-const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 30], lethality: [-56, 67], health: [56, 67], legion: [0, 104], attack: [-92, 141], defense: [92, 141],
-  unlock: [0, 178], healing: [-64, 215], firstAid: [64, 215], training: [0, 252] };
-// over: out of the side, across, then down onto the next one's head; bend: out of the side, down, into the next one's side,
-// turning at the given distance from the middle; down: straight down.
-const TREE_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 28], ['health', 'legion', 28],
-  ['lethality', 'attack', 'over'], ['health', 'defense', 'over'], ['legion', 'unlock', 'down'], ['attack', 'unlock', 44], ['defense', 'unlock', 44],
-  ['unlock', 'healing', 'over'], ['unlock', 'firstAid', 'over'], ['unlock', 'training', 'down']];
-const TREE_PATHS: string = TREE_LINES.map(([from, to, how]) => {
+const TREE = { width: 236, height: 310, node: 38 };
+const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 22], lethality: [-56, 59], health: [56, 59], legion: [0, 96], attack: [-88, 133], defense: [88, 133],
+  unlock: [0, 170], healing: [-64, 207], firstAid: [64, 207], training: [0, 244] };
+// over: out of the side, across, then down onto the next one's head; a number: out of the side, down, into the next one's
+// side, turning at that distance from the middle; down: straight down. The two numbers after it move where the line leaves
+// and arrives, up or down, so that two lines never run over each other (her, 25 Dec 14:54: "careful because you're
+// overlapping some").
+const TREE_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number, number?, number?][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 28], ['health', 'legion', 28],
+  ['lethality', 'attack', 'over'], ['health', 'defense', 'over'], ['legion', 'unlock', 'down'], ['attack', 'unlock', 44, 0, -8], ['defense', 'unlock', 44, 0, -8],
+  ['unlock', 'healing', 'over', 8], ['unlock', 'firstAid', 'over', 8], ['unlock', 'training', 'down']];
+// A line through its points, every turn rounded (her, 14:54: "I want rounded edges for all those lines").
+const roundedLine = (points: [number, number][], radius = 7): string => points.map(([x, y], at) => {
+  if (!at) return `M${x} ${y}`;
+  if (at === points.length - 1) return `L${x} ${y}`;
+  const [px, py] = points[at - 1], [nx, ny] = points[at + 1];
+  const back = Math.min(radius, Math.hypot(x - px, y - py) / 2), on = Math.min(radius, Math.hypot(nx - x, ny - y) / 2);
+  return `L${x - Math.sign(x - px) * back} ${y - Math.sign(y - py) * back}Q${x} ${y} ${x + Math.sign(nx - x) * on} ${y + Math.sign(ny - y) * on}`;
+}).join('');
+const TREE_PATHS: string = TREE_LINES.map(([from, to, how, leave = 0, arrive = 0]) => {
   const half = TREE.node / 2, middle = TREE.width / 2;
   const [x1, y1] = TREE_PLACES[from], [x2, y2] = TREE_PLACES[to];
   const side = Math.sign(x2 - x1 || x1) || 1;
-  if (how === 'down') return `M${middle + x1} ${y1 + TREE.node}V${y2}`;
-  if (how === 'over') return `M${middle + x1 + side * half} ${y1 + half}H${middle + x2}V${y2}`;
+  if (how === 'down') return roundedLine([[middle + x1, y1 + TREE.node], [middle + x2, y2]]);
+  if (how === 'over') return roundedLine([[middle + x1 + side * half, y1 + half + leave], [middle + x2, y1 + half + leave], [middle + x2, y2]]);
   const turn = Math.sign(x1) * how;
-  return `M${middle + x1 - Math.sign(x1) * half} ${y1 + half}H${middle + turn}V${y2 + half}H${middle + x2 + Math.sign(x1) * half}`;
-}).concat(`M${TREE.width / 2} ${TREE.head}V${TREE_PLACES.squad[1]}`).map(path => `<path d="${path}"/>`).join('');
+  return roundedLine([[middle + x1 - Math.sign(x1) * half, y1 + half + leave], [middle + turn, y1 + half + leave], [middle + turn, y2 + half + arrive], [middle + x2 + Math.sign(x1) * half, y2 + half + arrive]]);
+}).map(path => `<path d="${path}"/>`).join('');
 const RESEARCH_AT = new Map<string, number>();
 
 abstract class BuffKind {
@@ -352,7 +362,7 @@ class ResearchBuff extends UpgradeKind {
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
-        `<div class="sp-trees">${HELIOS_TREES.map(tree => this.tree(tree, rows, missing)).join('')}</div>`;
+        `<div class="sp-trees">${HELIOS_TREES.map(tree => this.tree(tree, rows, missing, outcome)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -366,7 +376,7 @@ class ResearchBuff extends UpgradeKind {
   // writes it ("6/12", "MAX"), picked by tapping the picture; under it its name and the upgrade planned, picked by tapping
   // that ("The upgrades can be written under"). No cards and no points on a research: the trees have one total. One that
   // the others do not open yet is dimmed; an upgrade planned past what the others allow says what it needs.
-  private tree(tree: { troop: string; roles: Record<HeliosRole, string> }, rows: UpgradeRow[], missing: Missing[]): string {
+  private tree(tree: { troop: string; roles: Record<HeliosRole, string> }, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     const places = Object.keys(TREE_PLACES) as HeliosRole[];
     const rowOf = (role: HeliosRole) => { const what = RESEARCH_AT.get(tree.roles[role]) ?? -1; const index = rows.findIndex(row => row.what === what); return { what, index, row: index < 0 ? { what, from: 0, to: 0 } : rows[index] }; };
@@ -389,16 +399,22 @@ class ResearchBuff extends UpgradeKind {
       const key = index < 0 ? `research|n${what}` : `research|${index}`;
       const [x, y] = TREE_PLACES[role];
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
-      return `<div class="sp-node${state}" style="left:calc(var(--u) * ${TREE.width / 2 + x - TREE.node / 2});top:calc(var(--u) * ${y})">` +
-        `<label class="sp-node-pic" title="${full}: the level it is at"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt=""><b>${words(row.from)}</b><select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
-        `<span class="sp-node-name"${planned && lacks ? ` title="${full}"` : ''}>${planned && lacks ? `needs ${short(lacks[0])} ${lacks[1]}` : short(role)}</span>` +
-        (row.from < top ? `<label class="sp-node-up" title="${full}: upgrade to"><span>${planned ? `↑ ${row.to === top ? 'MAX' : row.to}` : '↑'}</span>` +
-          `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') + `</div>`;
+      const points = index >= 0 ? outcome.rows[index]?.points ?? 0 : 0;
+      const levels = thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('');
+      // The picture alone, the lines running straight to it; its name comes when the pointer rests on it (her, 14:54: "The
+      // name should only show up if we hover for like more than one second"). Under it the level it is at, which is what
+      // is set, in the troop's colour, and next to it the upgrade; under those what the upgrade gives, once one is set.
+      return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${TREE.width / 2 + x - TREE.node / 2});top:calc(var(--u) * ${y})">` +
+        `<label class="sp-node-pic"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt="${full}"><select aria-label="${full}, level now" data-plan="${key}|from">${levels}</select></label>` +
+        `<span class="sp-node-line"><label class="sp-node-level"><b>${words(row.from)}</b><select aria-label="${full}, level now" data-plan="${key}|from">${levels}</select></label>` +
+        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${row.to === top ? 'MAX' : row.to}` : '+'}</span>` +
+          `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') + `</span>` +
+        `<span class="sp-node-points">${planned && lacks ? `needs ${short(lacks[0])} ${lacks[1]}` : planned && points > 0 ? `+${whole(points)}` : ''}</span></div>`;
     }).join('');
-    // At its head the troop's diamond with its class picture, as the game marks each branch, and the troop's name (her,
-    // 14:36: "I want the marksman, lancer, infantry to be at the top, and I liked the diamond shape").
+    // At its head the troop's diamond with its class picture and the troop's name, the two centred over the tree, no line
+    // from them to it (her, 14:36: "I liked the diamond shape"; 14:54: "have the icon and infantry and then center that").
     return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><div class="sp-tree-head"><i><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></i><span>${tree.troop}</span></div>` +
-      `<svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div></div>`;
+      `<svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true"><g>${TREE_PATHS}</g></svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));

@@ -1217,3 +1217,48 @@
   .sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box { padding: 0 0.1875rem; }
   .sp-page.lists-three .sp-buffs.line .sp-speedcard-line { gap: 0.1875rem; }
 }
+
+/* 25 Dec 14:54, her words on the trees. The research's picture alone, no box or glow around it, the lines running
+   straight to it in the colour of the pictures' frames, rounded and one strength where they meet. Its name only when the
+   pointer rests on it. Under the picture the level it is at, in the troop's colour because it is what is set, with the
+   upgrade next to it; under those what the upgrade gives. The troop's diamond and name centred over the tree. The
+   stockpile closer to the head and to the calculator, which gets the room. */
+@media (min-width: 1000px) {
+  .sp-stock, .sp-page.lists-three .sp-stock { padding-top: 0.625rem; gap: 0.5rem; }
+  .sp-calculator, .sp-page.lists-three .sp-calculator { margin-top: 0.5rem; }
+  .sp-item-left { min-height: 0.875rem; line-height: 0.875rem; }
+
+  .sp-trees { overflow: visible; }
+  .sp-tree { --troop: #24D33C; --u: min(100cqh / 310, 100cqw / 236, 1.35px); width: calc(var(--u) * 236); height: calc(var(--u) * 310); }
+  .sp-tree.lancer { --troop: #69BDED; }
+  .sp-tree.marksman { --troop: #FF8A51; }
+  .sp-tree > svg { stroke: var(--troop); stroke-width: 2.4; stroke-opacity: 1; stroke-linecap: round; stroke-linejoin: round; }
+  .sp-tree > svg g { opacity: 0.8; }
+  .sp-tree-head { left: 0; right: 0; top: 0; height: calc(var(--u) * 20); justify-content: center; align-items: center; gap: calc(var(--u) * 5); }
+  .sp-tree-head i { position: relative; left: auto; top: auto; flex: none; width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+  .sp-tree-head i::before { box-shadow: none; }
+  .sp-tree-head img { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+  .sp-tree-head span { position: static; font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 20); color: var(--troop); }
+
+  .sp-node { width: calc(var(--u) * 38); }
+  .sp-node-pic { display: block; width: calc(var(--u) * 38); height: calc(var(--u) * 38); border: none; border-radius: 0; background: none; box-shadow: none; }
+  .sp-node-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .sp-node-line { display: flex; align-items: center; gap: calc(var(--u) * 2); margin-top: calc(var(--u) * 2); white-space: nowrap; }
+  .sp-node-level, .sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; height: calc(var(--u) * 14); min-width: 0; padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 7); background: #10172b; cursor: pointer; }
+  .sp-node-level { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--troop) 60%, transparent); }
+  .sp-node-level b { font-size: calc(var(--u) * 11.5); line-height: calc(var(--u) * 14); font-weight: 800; color: color-mix(in srgb, var(--troop) 70%, #fff); }
+  .sp-node-level:hover { box-shadow: inset 0 0 0 1px var(--troop); }
+  .sp-node-up { padding: 0 calc(var(--u) * 4); }
+  .sp-node-up span { font-size: calc(var(--u) * 11.5); line-height: calc(var(--u) * 14); font-weight: 800; color: #B9C2D9; }
+  .sp-node-up:hover span { color: #fff; }
+  .sp-node.planned .sp-node-up { background: color-mix(in srgb, var(--sp-blue) 24%, #10172b); }
+  .sp-node.planned .sp-node-up span { color: var(--sp-blue); }
+  .sp-node.short .sp-node-up span { color: #FF8A80; }
+  .sp-node-points { margin-top: calc(var(--u) * 1); min-height: calc(var(--u) * 11); padding: 0 calc(var(--u) * 3); border-radius: calc(var(--u) * 3); font-size: calc(var(--u) * 10); line-height: calc(var(--u) * 11); font-weight: 800; color: var(--sp-blue); white-space: nowrap; }
+  .sp-node-points:not(:empty) { background: #161d33; }
+  .sp-node.blocked .sp-node-points { color: #FFC56B; }
+  .sp-node.locked .sp-node-pic { opacity: 0.5; filter: grayscale(0.7); }
+  .sp-node.locked .sp-node-level { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+  .sp-node.locked .sp-node-level b { color: #8E9AB8; }
+  .sp-node-level:focus-within, .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
+}
