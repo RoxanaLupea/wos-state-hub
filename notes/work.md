@@ -5,6 +5,15 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+RELEASED to the live site 25 Dec 22:25 (her word, 22:09: "Release it"): main and preview are both 9ba9d6b7. Preparation
+and the bug reports are live. The Map, the Hive and Skills were NOT released: they are marked previewOnly in shell.ts
+and show on the preview only; when she releases them, take the mark off. Checked on the live site in her Chrome after
+the build: Preparation loads, no console errors, two lists, nothing overflowing, no Map/Hive/Skills tab, State, My
+alliance, Calendar and Fortress open. Not checked live: a real phone, a report from a non-admin account.
+She asked for a message explaining the page to the R4s; three drafts were poor (a feature list, invented "don't touch
+the gear", "ladybird"); the fourth is a start-to-finish workflow with one example. In an opened spot the estimate does
+not say whether it is rough (stockpile only) or exact (planned in the calculator).
+
 Pushed 22:15 (1db8fefc, preview), on her "just fix what I said already": three lists use the PHONE'S skill layout
 (tiles in one row, speed line under; the phone's rules written again for .lists-three at the end of svs-prep.css);
 a phone list has one line per spot (names beside the time, as many as fit whole, then +N); Exalted pieces stay on show
