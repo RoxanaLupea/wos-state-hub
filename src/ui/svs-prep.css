@@ -996,3 +996,44 @@
   .sp-page.lists-3 .sp-bgrid, .sp-page.lists-4 .sp-bgrid { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 0.5rem; }
   .sp-page.lists-3 .sp-bcard-what > b:first-child, .sp-page.lists-4 .sp-bcard-what > b:first-child { font-size: 0.8125rem; }
 }
+
+/* 25 Dec 06:40, her words on the third take: the building and its level, under them the upgrade, on the next line what it
+   needs, the points under; every card the same; no steps and no ×; what a plan is missing in red next to its picture;
+   the points, the total and what is left in light blue; the note before the settings. With three lists each list is
+   three columns and the player's panel seven, so it is never squeezed. */
+.sp-page { --sp-blue: #8CC8FF; }
+.sp-row-points { color: var(--sp-blue); }
+@media (min-width: 1000px) {
+  .sp-calc-total b, .sp-calc-total span, .sp-bcard-points, .sp-item-left { color: var(--sp-blue); }
+  .sp-item-left.short { color: #FF8A80; }
+  .sp-speed-note { font-size: 0.75rem; color: #C9D2E6; }
+
+  .sp-bgrid { align-content: start; grid-template-rows: none; grid-auto-rows: auto; }
+  .sp-bcard, .sp-bcard.planned { justify-content: flex-start; gap: 0.375rem; padding: 0.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
+  .sp-bcard-head { gap: 0.5rem; }
+  .sp-bcard-head img { width: 2.875rem; height: 2.875rem; }
+  .sp-bcard-what { gap: 0.1875rem; align-items: flex-start; }
+  .sp-bcard .sp-set-box { height: 1.5rem; padding: 0 0.3125rem 0 0.4375rem; background: rgba(6, 10, 22, 0.4); }
+  .sp-bcard .sp-set-pick { padding-right: 0.875rem; font-size: 0.875rem; }
+  .sp-bcard .sp-set-box:focus-within { border-color: var(--ours); }
+  .sp-bcard-up { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #C9D2E6; white-space: nowrap; }
+  .sp-bcard-up .sp-set-box { height: 1.625rem; }
+  .sp-bcard-up .sp-set-box.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
+  .sp-bcard-needs { min-height: 1.125rem; gap: 0.4375rem; }
+  .sp-bcard-needs .short { color: #FF8A80; }
+  .sp-bcard-points { min-height: 1.125rem; }
+
+  .sp-page.lists-three { grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) repeat(3, minmax(0, 1fr)); }
+  .sp-page.lists-three .sp-forms { grid-column: span 1; }
+  .sp-page.lists-three .sp-buffs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+  .sp-page.lists-three .sp-buffs > span:empty { display: none; }
+  .sp-page.lists-three .sp-speedcard { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+  .sp-page.lists-three .sp-speedcard em { display: none; }
+  .sp-page.lists-three .sp-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-y: auto; scrollbar-width: thin; }
+  /* Three columns to a list: the time a little smaller and the gaps closer, so a name keeps its room. */
+  .sp-page.lists-three .sp-time { font-size: 0.8125rem; }
+  .sp-page.lists-three .sp-spot { gap: 0 0.25rem; padding-right: 0.375rem; }
+  .sp-page.lists-three .sp-spot-line { gap: 0 0.4375rem; }
+  .sp-page.lists-three .sp-who { gap: 0.375rem; }
+}

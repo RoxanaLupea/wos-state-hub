@@ -17,7 +17,7 @@ import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, buildingReach, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -163,11 +163,11 @@ abstract class BuffKind {
     const before = `<div class="sp-speedcard"><div class="sp-speedcard-name">${SPEED_ICON}<b>${this.name} speed</b></div>` +
       `<div class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
       `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></div><em>with the buffs</em></div>`;
-    // Where the number comes from, and what to do when it is read on a day a buff is already running (her, 25 Dec 06:18:
+    // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
     // deactivate them in the calculation").
-    const note = `<p class="sp-speed-note">Type your ${speed} as Bonus Overview shows it. A buff that is already active there is already in that number: switch it off here.</p>`;
-    return `<div class="sp-buffs">${blank(levels)}${blank(switches)}${before}</div>${note}`;
+    const note = `<p class="sp-speed-note">${this.name} speed already includes every bonus that is active now. Switch those off here.</p>`;
+    return `${note}<div class="sp-buffs">${blank(levels)}${blank(switches)}${before}</div>`;
 
   }
   // The speed everything set adds up to, in percent.
@@ -236,7 +236,8 @@ class ConstructionBuff extends UpgradeKind {
   // Every building has its row, in the buildings' order; one with nothing planned goes from its level to the same level.
   static everyBuilding(plans: Plans): void {
     const rows = plans.construction.rows;
-    const kept = UPGRADES.construction.map((_, at) => rows.find(row => row.what === at) ?? { what: at, from: 0, to: 0 });
+    const place = (at: number) => { const found = BUILDING_ORDER.indexOf(UPGRADES.construction[at].name); return found < 0 ? BUILDING_ORDER.length : found; };
+    const kept = UPGRADES.construction.map((_, at) => at).sort((x, y) => place(x) - place(y)).map(at => rows.find(row => row.what === at) ?? { what: at, from: 0, to: 0 });
     kept.forEach(row => { if (row.to < 0) row.to = row.from; });
     plans.construction.rows = kept;
   }
@@ -249,45 +250,28 @@ class ConstructionBuff extends UpgradeKind {
     const rows = plans.construction.rows;
     const outcome = all.construction;
     const estimate = this.estimate(outcome);
-    const option = (value: number, words: string, picked: boolean, off = false) => `<option value="${value}"${picked ? ' selected' : ''}${off ? ' disabled' : ''}>${words}</option>`;
-    // Drawn in her order (25 Dec 05:51), whatever order the data keeps them in.
-    const place = (index: number) => { const at = BUILDING_ORDER.indexOf(UPGRADES.construction[rows[index].what].name); return at < 0 ? BUILDING_ORDER.length : at; };
-    const widgets = rows.map((_, index) => index).sort((x, y) => place(x) - place(y)).map(index => {
-      const row = rows[index];
+    const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
+    const missing = buildingsMissing(amounts, rows, all);
+    // The card (her, 25 Dec 06:35): the building and its level; under them the upgrade; on the next line what it needs;
+    // the points under. Every card looks the same, planned or not. A plan may go past the stockpile: what it is missing
+    // shows in red next to its picture, in place of the amount ("it's enough to put the 182 and 15 in red next to their
+    // icons"); the points count what the stockpile covers.
+    const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
+    const need = (icon: string, full: string, amount: string, lacking: string) => lacking ? `<span class="short" title="${full}: ${lacking} missing"><img src="${ITEM(icon)}" alt="">${lacking}</span>` : chip(icon, full, amount);
+    const widgets = rows.map((row, index) => {
       const thing = UPGRADES.construction[row.what];
       const planned = row.to > row.from;
       const needs = upgradeNeeds('construction', amounts, row);
-      const reach = buildingReach(amounts, rows, index);
-      const got = outcome.rows[index];
-      const short = planned && row.to > reach.level;
-      const top = thing.levels.length - 1;
+      const short = missing[index];
+      const points = outcome.rows[index]?.points ?? 0;
       const key = `construction|${index}`;
-      const lacks = reach.missing && row.to >= reach.level ? (reach.missing.crystals ? chip('form/FC', 'Fire Crystals', whole(reach.missing.crystals)) : '') +
-        (reach.missing.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(reach.missing.refined)) : '') + (reach.missing.seconds >= 30 ? chip(this.speedup, 'Speedups', timeText(reach.missing.seconds)) : '') : '';
-      // The card (her, 25 Dec 05:56: the line under it was "one extra row", "I don't like the way we set the current
-      // level", the text "too small"): the building's picture and name with its points under the name; one bar, the step
-      // down, its level now, an arrow, its target and the step up, each level picked by tapping it; and what the plan
-      // needs, with the × that takes the plan off. Where the stockpile stops it the + is off, and tapping it says what
-      // the next level is missing.
-      const nextLevel = Math.min(top, Math.max(row.to, reach.level) + 1);
-      const stopped = !short && !!lacks;
-      const pick = (field: 'from' | 'to', shown: string, options: string, words: string) => `<label class="sp-bar-level ${field}">${shown}` +
-        `<select aria-label="${thing.name}, ${words}" data-plan="${key}|${field}">${options}</select></label>`;
-      const more = row.to < reach.level && row.to < top;
-      return `<div class="sp-bcard${planned ? ' planned' : ''}${short ? ' short' : ''}">` +
-        `<div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt=""><div class="sp-bcard-what"><b>${thing.name}</b>` +
-        (planned ? (short ? `<span class="sp-bcard-short">${reach.level > row.from ? 'Enough for ' + thing.levels[reach.level] : 'Not enough'}</span>` : `<b class="sp-bcard-points">+${whole(got?.points ?? 0)}</b>`) : '') + `</div>` +
-        (planned ? `<button type="button" class="sp-bcard-clear" data-prep="unplan|${index}" aria-label="Remove ${thing.name} from the plan" title="Remove from the plan">×</button>` : '') + `</div>` +
-        `<div class="sp-bcard-plan"><div class="sp-bar${planned ? ' set' : ''}">` +
-        `<button type="button" class="sp-bar-step" data-prep="step|${index}|-1" aria-label="${thing.name}, one level lower"${planned ? '' : ' disabled'}>−</button>` +
-        pick('from', `<b>${thing.levels[row.from]}</b>`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''), 'current level') +
-        `<span class="sp-arrow">→</span>` +
-        pick('to', planned ? `<b>${thing.levels[row.to]}</b>` : '<b class="none">—</b>', option(row.from, '—', !planned) +
-          thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to, at > reach.level && at !== row.to)).join(''), 'target level') +
-        (more || !stopped ? `<button type="button" class="sp-bar-step" data-prep="step|${index}|1" aria-label="${thing.name}, one level higher"${more ? '' : ' disabled'}>+</button>`
-          : `<button type="button" class="sp-bar-step off" data-prep="lacks|${index}" aria-label="${thing.name}: what the next level is missing" aria-expanded="${prep.lacks === index ? 'true' : 'false'}">+</button>`) + `</div>` +
-        `<div class="sp-bcard-needs">${planned ? chip('form/FC', 'Fire Crystals', whole(needs.crystals)) + (needs.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(needs.refined)) : '') + chip(this.speedup, 'Time', timeText(needs.seconds)) : ''}</div>` +
-        (stopped && prep.lacks === index ? `<button type="button" class="sp-bcard-bubble" data-prep="lacks|${index}"><span><b>${thing.levels[nextLevel]}</b> needs</span><span>${lacks}more</span></button>` : '') + `</div></div>`;
+      return `<div class="sp-bcard"><div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
+        `<div class="sp-bcard-what"><b>${thing.name}</b>${field(`${key}|from`, `${thing.name}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''))}</div></div>` +
+        `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${thing.name}, upgrade to`, option(row.from, 'None', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to)).join(''), planned)}</label>` +
+        `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', whole(needs.crystals), short.crystals ? whole(short.crystals) : '') +
+          (needs.refined ? need('form/RFC', 'Refined Fire Crystals', whole(needs.refined), short.refined ? whole(short.refined) : '') : '') +
+          need(this.speedup, 'Speedups', timeText(needs.seconds), short.seconds ? timeText(short.seconds) : '') : ''}</div>` +
+        `<b class="sp-bcard-points">${planned && points > 0 ? `+${whole(points)}` : ''}</b></div>`;
     }).join('');
     return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bgrid">${widgets}</div>`;
   }
@@ -429,8 +413,6 @@ function othersApplications(): Applicant[] {
 
 // What the page keeps while it is open.
 const prep = {
-  // The building whose + was tapped where the stockpile stops it: its card says what the next level is missing.
-  lacks: -1,
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
   settingsOpen: false,
   opened: '' as string,            // "<day>|<title>|<spot>": the spot whose applications are open
@@ -539,12 +521,36 @@ function stockItem(icon: string, full: string, key: PlainAmount, a: Amounts, lef
 }
 // What the plans leave of each thing in the stockpile (null while no plan uses it): the amount less what every calculated
 // row uses; the speedups in days.
-function stockLeft(a: Amounts, all: Outcomes): Record<'general' | 'construction' | 'research' | 'training' | 'crystals' | 'shards' | 'refined', number | null> {
+function usedByPlans(all: Outcomes): { crystals: number; refined: number; shards: number; general: number; construction: number; research: number; training: number } {
   const used = { crystals: 0, refined: 0, shards: 0, general: 0, construction: 0, research: 0, training: 0 };
   BUFF_ORDER.forEach(id => all[id].rows.forEach(row => { used.crystals += row.used.crystals; used.refined += row.used.refined; used.shards += row.used.shards; used.general += row.used.general; used[id] += row.used.own; }));
+  return used;
+}
+// What each building's plan is missing (her, 25 Dec 06:35: "maybe someone wants to plan how to get to FC7, and they will
+// push all of these beyond what they have right now, but they will know how many more materials they need"): the part of
+// its plan the stockpile did not cover, less what is still left once everything covered is taken, the buildings in their
+// order. Added up, it is what the whole plan needs over the stockpile.
+function buildingsMissing(a: Amounts, rows: Plans['construction']['rows'], all: Outcomes): { crystals: number; refined: number; seconds: number }[] {
+  const used = usedByPlans(all);
+  const left = { crystals: Math.max(0, a.fireCrystals - used.crystals), refined: Math.max(0, a.refined - used.refined),
+    seconds: Math.max(0, (a.constructionDays + a.generalDays) * DAY_SECONDS - used.construction - used.general) };
+  return rows.map((row, index) => {
+    const needs = upgradeNeeds('construction', a, row), got = all.construction.rows[index]?.used;
+    const open = { crystals: Math.max(0, needs.crystals - (got?.crystals ?? 0)), refined: Math.max(0, needs.refined - (got?.refined ?? 0)), seconds: Math.max(0, needs.seconds - (got ? got.own + got.general : 0)) };
+    const short = { crystals: Math.max(0, open.crystals - left.crystals), refined: Math.max(0, open.refined - left.refined), seconds: Math.max(0, open.seconds - left.seconds) };
+    left.crystals = Math.max(0, left.crystals - open.crystals); left.refined = Math.max(0, left.refined - open.refined); left.seconds = Math.max(0, left.seconds - open.seconds);
+    if (short.seconds < 60) short.seconds = 0;
+    return short;
+  });
+}
+function stockLeft(a: Amounts, all: Outcomes): Record<'general' | 'construction' | 'research' | 'training' | 'crystals' | 'shards' | 'refined', number | null> {
+  const used = usedByPlans(all);
   const left = (have: number, taken: number) => taken > 0 ? have - taken : null;
-  return { general: left(a.generalDays, used.general / DAY_SECONDS), construction: left(a.constructionDays, used.construction / DAY_SECONDS), research: left(a.researchDays, used.research / DAY_SECONDS),
-    training: left(a.trainingDays, used.training / DAY_SECONDS), crystals: left(a.fireCrystals, used.crystals), shards: left(a.shards, used.shards), refined: left(a.refined, used.refined) };
+  const lacking = buildingsMissing(a, prep.mine.plans.construction.rows, all).reduce((sum, one) => ({ crystals: sum.crystals + one.crystals, refined: sum.refined + one.refined, seconds: sum.seconds + one.seconds }), { crystals: 0, refined: 0, seconds: 0 });
+  const or = (short: number, otherwise: number | null) => short > 0 ? -short : otherwise;
+  return { general: left(a.generalDays, used.general / DAY_SECONDS), construction: or(lacking.seconds / DAY_SECONDS, left(a.constructionDays, used.construction / DAY_SECONDS)),
+    research: left(a.researchDays, used.research / DAY_SECONDS), training: left(a.trainingDays, used.training / DAY_SECONDS), crystals: or(lacking.crystals, left(a.fireCrystals, used.crystals)),
+    shards: left(a.shards, used.shards), refined: or(lacking.refined, left(a.refined, used.refined)) };
 }
 // The player's stockpile (her, 25 Dec 04:03: "4 types of speeds and then 3 types of materials, and that's it"; 05:07: "one
 // row at the top ... how much is left after construction planning"): each item its picture, the box its amount is typed
@@ -862,7 +868,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   const list = sections();
   if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
-  return `<div class="sp-page lists-${lists.length}">${settingsPopup()}${askPopup()}${announcement(prepStart, today)}` +
+  return `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, lists.length <= 2)).join('') +
     (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span></div>` : '') + `</div>`;
@@ -897,9 +903,8 @@ function setPlan(path: string, value: string): void {
   if (field === 'what') { row.what = Number(value); row.from = 0; row.to = -1; }
   else if (field === 'from') { row.from = Number(value); if (row.to >= 0 && row.to <= row.from) row.to = buff === 'construction' ? row.from : -1; }
   else if (field === 'to') {
-    row.to = Number(value);
-    // A building's target never goes past what the stockpile covers.
-    if (buff === 'construction') row.to = Math.max(row.from, Math.min(row.to, buildingReach(prep.mine.amounts, prep.mine.plans.construction.rows, Number(at)).level));
+    // A building's target may go past what the stockpile covers (her, 25 Dec 06:35); its card then says what is missing.
+    row.to = buff === 'construction' ? Math.max(row.from, Number(value)) : Number(value);
   }
 }
 
@@ -976,10 +981,7 @@ export function prepClick(target: HTMLElement): boolean {
   if (!button || button.tagName === 'SELECT') return false;
   const [what, ...rest] = (button.dataset.prep as string).split('|');
   prep.toast = null;
-  const lacksWas = prep.lacks;
-  prep.lacks = -1;
   if (what === 'settings') prep.settingsOpen = true;
-  else if (what === 'lacks') prep.lacks = lacksWas === Number(rest[0]) ? -1 : Number(rest[0]);
   else if (what === 'close') prep.settingsOpen = false;
   else if (what === 'day') { prep.days[rest[0] as Buff] = rest[1] as Day; prep.opened = ''; saveSettings(); }
   else if (what === 'vptraining') { prep.vpTraining = !prep.vpTraining; prep.opened = ''; saveSettings(); }
@@ -995,12 +997,6 @@ export function prepClick(target: HTMLElement): boolean {
     prep.opened = '';
   } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, prep.topTier); saveMineSoon(); }
   else if (what === 'switch') { const key = rest[0] as 'doubleTime' | 'noState' | 'noTitle'; prep.mine.amounts[key] = prep.mine.amounts[key] ? 0 : 1; saveMineSoon(); }
-  else if (what === 'step') {
-    // One level up or down on a building's target, never past what the stockpile covers.
-    const rows = prep.mine.plans.construction.rows, row = rows[Number(rest[0])];
-    if (row) { row.to = Math.max(row.from, Math.min(row.to + Number(rest[1]), Math.max(row.to, buildingReach(prep.mine.amounts, rows, Number(rest[0])).level))); saveMineSoon(); }
-  }
-  else if (what === 'unplan') { const row = prep.mine.plans.construction.rows[Number(rest[0])]; if (row) { row.to = row.from; saveMineSoon(); } }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {
     // Apply takes the spot, saved at once. Taking it back is asked first (ask).
