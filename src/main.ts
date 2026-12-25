@@ -1,4 +1,6 @@
 import { inboxPop, prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import { bugReportClick, bugReportPop } from './ui/bug-report.ts';
+import { BUG_REPORT_KIND, BUG_REPORT_TO } from './data/bug-reports.ts';
 import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
 import './ui/tokens.css';
 import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
@@ -2031,6 +2033,12 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 }
 
 // The open page of the open section: the one picked, else the first the section shows now.
+// The page open now, in words, as a bug report names it: "State of Power › Preparation".
+function openPageWords(): string {
+  const page = pageById(view.openPage), sub = openSubPageId();
+  const subLabel = page?.pages.find(one => one.id === sub)?.label ?? sub;
+  return [page ? (page.id === 'event' ? currentEventLabel() || page.label : page.label) : view.openPage, subLabel].filter(Boolean).join(' › ');
+}
 function openSubPageId(): string {
   if (view.openSubPage && !isHiddenSubPage(view.openSubPage)) return view.openSubPage;
   const page = pageById(view.openPage);
@@ -3672,9 +3680,12 @@ function drawPage(app: HTMLElement): void {
   setHiddenSubPages(svsHiddenTabs());
   // The person's inbox: the notices of their own accounts; opened from the profile's menu, on any page.
   const mine = new Set(person ? allMyAccounts().filter(one => one.in_game_id).map(one => String(one.in_game_id)) : []);
-  const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id))) : [];
+  // The owner's inbox also has the bug reports people send from the profile's menu.
+  const reportsToo = isOwner(person);
+  const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id)) ||
+    (reportsToo && row.kind === BUG_REPORT_KIND && String(row.player_id) === BUG_REPORT_TO)) : [];
   const inboxNew = notices.filter(row => !row.read_at).length;
-  const bar = inboxPop(notices, () => { void rereadTables('player_inbox').then(() => draw()); }) + topBar({
+  const bar = bugReportPop() + inboxPop(notices, () => { void rereadTables('player_inbox').then(() => draw()); }) + topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
     eventLabel: currentEventLabel(),
@@ -4041,6 +4052,7 @@ function handleClicks(event: MouseEvent): void {
   if (answerWhichAccount(target)) return;
   if (!target.closest('.availability-question [data-player-search]') && handleAvailabilityClick(target)) return;
   if (answerForClick(target)) return;
+  if (bugReportClick(target, openPageWords, () => { const on = person ? myAccountRow() : null; return (on ? barAccountOf(on).name : '') || 'Me'; }, () => draw())) { draw(); return; }
   if (prepClick(target)) { draw(); return; }
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;

@@ -1441,7 +1441,11 @@ export function inboxPop(rows: NoticeRow[], reread: () => void): string {
   inboxRows = rows.slice().sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
   inboxRead = reread;
   if (!inboxOpen) return '';
-  const card = (one: NoticeRow) => { const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
+  // A bug report (the owner's inbox): who sent it, from which page, and what they wrote.
+  const report = (one: NoticeRow) => `<div class="sp-notice bug-report${one.read_at ? '' : ' new'}"><span class="sp-notice-bug">!</span><span><b>Bug report</b>` +
+    `<i>${escapeForPage(String(one.details.name ?? ''))}${one.details.page ? ' · ' + escapeForPage(one.details.page) : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
+    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}<em>${String(one.created_at).slice(11, 16)} UTC</em>${one.details.screen ? `<small>${escapeForPage(one.details.screen)}</small>` : ''}</span></div>`;
+  const card = (one: NoticeRow) => { if (one.kind === 'bug-report') return report(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
     const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
     return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
       `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +

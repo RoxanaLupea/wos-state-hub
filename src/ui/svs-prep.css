@@ -1793,6 +1793,17 @@ button.sp-app-comment { appearance: none; -webkit-appearance: none; justify-self
 button.sp-app-comment.none { font-style: normal; color: #C9D2E6; }
 @media (hover: hover) { button.sp-app-comment:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; } }
 .sp-app-comment.why { color: #FFB4AC; }
+/* Report a bug (the profile's menu, every page) and a report in the owner's inbox. */
+.sp-pop-bug { width: min(26rem, calc(100vw - 2rem)); }
+.sp-bug-line { margin: 0.5rem 0 0; font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; }
+.sp-bug-line b { color: #fff; }
+.sp-bug-line.sent { padding: 1rem 0 0.5rem; font-size: 0.9375rem; color: var(--sp-green); }
+.sp-bug-line.failed { color: #FFA8A0; }
+.sp-pop-bug .sp-pop-words { margin-top: 0.5rem; }
+.sp-pop-bug .sp-pop-acts { margin-top: 0.75rem; }
+.sp-pop-bug .sp-pop-yes:disabled { opacity: 0.6; cursor: default; }
+.sp-notice-bug { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: rgba(255, 168, 160, 0.16); font-weight: 800; color: #FFA8A0; }
+.sp-notice.bug-report q { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* Four lists or more on a computer: the phone's day tabs over the lists, and the day's own lists under them (her,
    25 Dec 20:45). The panel on the left keeps its place and its height. */
 @media (min-width: 1000px) {
@@ -1886,8 +1897,8 @@ button.sp-app-comment.none { font-style: normal; color: #C9D2E6; }
 .sp-pop-level .sp-pop-head .sp-pop-pic img { position: absolute; left: 50%; top: 50%; width: calc(100% * var(--k, 1)); height: calc(100% * var(--k, 1)); max-width: none; transform: translate(-50%, -50%); object-fit: contain; }
 .sp-tiers.plain.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Cancel and Confirm, in every pop-up: a pair of small buttons at its foot ("cancel and confirm can be smaller buttons"). */
-.sp-page .sp-pop-acts { display: flex; justify-content: flex-end; gap: 0.5rem; }
-.sp-page .sp-pop-acts button { flex: none; height: 2rem; min-width: 5.5rem; padding: 0 0.875rem; border-radius: 0.5rem; font-size: 0.8125rem; }
+.sp-pop .sp-pop-acts { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.sp-pop .sp-pop-acts button { flex: none; height: 2rem; min-width: 5.5rem; padding: 0 0.875rem; border-radius: 0.5rem; font-size: 0.8125rem; }
 /* One colour for the calculator's cards at every width, the one they have in a single column, whatever panel they
    stand on (her, 25 Dec 20:33: "the color of the cards that you used for the one column, use it for all of them instead
    of the dark one. They should have the same color over all widths"). */

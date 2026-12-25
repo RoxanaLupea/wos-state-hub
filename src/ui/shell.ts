@@ -296,6 +296,9 @@ export function topBar(options: TopBarOptions): string {
       <span class="clock-zone">UTC</span>
       <span class="clock-time" id="clockTime" aria-live="off">${gameClockText(nowMinute())}</span>
     </div>
+    ${options.playerName ? `<button type="button" class="ghost-button bug-button" data-bug="open" aria-label="Report a bug" title="Report a bug">` +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="7" width="8" height="12" rx="4"/><path d="M9 4l1.5 2.5M15 4l-1.5 2.5M4 9l4 2M20 9l-4 2M4 19l4-2M20 19l-4-2M3 14h5M21 14h-5"/></svg>' +
+      '<span class="bug-word">Report a bug</span></button>' : ''}
     <span class="top-divider" aria-hidden="true"></span>
     ${options.playerName
       ? `<div class="account-menu-wrap"><button type="button" class="ghost-button me-button" data-account-menu` +
