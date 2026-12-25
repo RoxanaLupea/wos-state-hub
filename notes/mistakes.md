@@ -344,4 +344,4 @@ Mistakes: 50
 - 25 Dec 18:31: locked researches drawn almost black and without colour, costs on a dark box, a tree cut short of the calculator's edge with no fade ("That's a beginner move").
 - 25 Dec 18:43: the arrows between the Exalted pieces ran between the pictures' centres in the tree's units, so on a phone (where the tree is spread wider than its pictures) they neither left one piece nor arrived at the next; she had to draw it. Marks are now placed from the pictures' edges.
 - 25 Dec 18:47: the building cards were laid out to the card's edges (name left, level right) while the rest of the calculator is centred; a new card's rule did not check that the phone makes the card a grid, so the first centred try was off the middle (caught on my own picture).
-
+- 25 Dec 18:55: browser lists were still on the page (skill levels, Training's tiers, the Add appointment time) after she had said the site's style for everything picked; she had to repeat it. And the MAXED label was drawn as a big chip when she had asked for "just a label".

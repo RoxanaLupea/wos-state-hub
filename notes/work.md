@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (98156266, pushed 19:05 on her word; nothing live)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 19:00 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -13,6 +13,8 @@ under the research; Preparation is SvS's first tab, and for players the other ta
 once the opponent is set; admins keep all); today's list has a border and is the one a phone opens on; building cards
 are on their middle line (levels as "now -> to"), the maxed one bigger with MAXED and "Total cost"; a skill's whole
 card is pressed and its level is picked in the site's picker (pop kind 'skill'); the speed card is a label.
+18:55: no browser list is left on the page (Training's promote/train and tiers, the Add appointment time: pop kind
+'tier', prep.adding.time); the maxed building has a small "Maxed" and its whole card opens its levels.
 Waiting on her: a logo for Research speed; whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
