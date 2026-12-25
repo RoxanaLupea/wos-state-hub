@@ -278,12 +278,13 @@
   .sp-day-card, .sp-day-card.shown { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
   .sp-day-card .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 0 -0.875rem; padding: 0 0 0.5rem; }
   .sp-forms { min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--sp-gap); padding-top: 0.1875rem; }
-  /* The calculator under the three cards, whatever its day's place on a phone. */
-  .sp-forms .sp-calculator { order: 99 !important; }
   .sp-forms > .sp-card { flex: none; height: auto; overflow: visible; }
-  .sp-ask.sp-settings { width: 22rem; }
-  .sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 27rem; border-radius: 1rem; }
 }
+/* The calculator under the three cards, whatever its day's place on a phone. */
+.sp-forms .sp-calculator { order: 99 !important; }
+.sp-ask.sp-settings { width: 22rem; }
+.sp-settings { left: 50%; right: auto; bottom: auto; top: 22%; transform: translateX(-50%); width: 27rem; border-radius: 1rem; }
+
 
 /* Phone: the cards of the buff day picked; Add appointment and the gear at the end of the tabs' row. */
 @media (max-width: 999px) {
@@ -354,28 +355,7 @@
   .sp-page.lists-3 .sp-account-others, .sp-page.lists-4 .sp-account-others { gap: 0.25rem; }
   .sp-page.lists-3 .sp-account-other, .sp-page.lists-3 .sp-account-other .sp-face, .sp-page.lists-3 .sp-account-other .sp-initial,
   .sp-page.lists-4 .sp-account-other, .sp-page.lists-4 .sp-account-other .sp-face, .sp-page.lists-4 .sp-account-other .sp-initial { width: 1.875rem; height: 1.875rem; font-size: 0.75rem; }
-
-  /* The stockpile: seven items in one row. */
-  .sp-stock { flex: none; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.125rem var(--sp-pad) 0; }
-  .sp-stock-items { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; }
-  .sp-page.lists-3 .sp-stock-items, .sp-page.lists-4 .sp-stock-items { gap: 0.375rem; }
-  .sp-item { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; min-width: 0; cursor: text; }
-  .sp-item > img { width: 2.75rem; height: 2.75rem; object-fit: contain; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); transition: transform 140ms; }
-  .sp-page.lists-3 .sp-item > img, .sp-page.lists-4 .sp-item > img { width: 2.25rem; height: 2.25rem; }
-  .sp-item-field { display: flex; align-items: baseline; justify-content: center; gap: 0.25rem; width: 100%; max-width: 6rem; height: 2rem; padding: 0 0.25rem; box-sizing: border-box;
-    border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(6, 10, 22, 0.45); transition: border-color 140ms, background 140ms; }
-  .sp-item-field .sp-box-in { flex: 1; min-width: 0; height: 100%; text-align: center; font-size: 1rem; font-weight: 800; }
-  .sp-item-field:has(i) .sp-box-in { flex: none; width: 2.25rem; text-align: right; }
   @supports (field-sizing: content) { .sp-item-field:has(i) .sp-box-in { field-sizing: content; width: auto; min-width: 1ch; max-width: 3.25rem; } }
-  .sp-item-field i { font-style: normal; font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; }
-  .sp-item-field i span + span { display: none; }
-  .sp-page.lists-3 .sp-item-field, .sp-page.lists-4 .sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
-  .sp-page.lists-3 .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-item-field .sp-box-in { font-size: 0.875rem; }
-  .sp-page.lists-3 .sp-item-field i span, .sp-page.lists-4 .sp-item-field i span { display: none; }
-  .sp-page.lists-3 .sp-item-field i span + span, .sp-page.lists-4 .sp-item-field i span + span { display: inline; }
-  @media (hover: hover) { .sp-item:hover > img { transform: translateY(-2px); } .sp-item:hover .sp-item-field { border-color: rgba(255, 255, 255, 0.4); } }
-  .sp-item:focus-within > img { transform: translateY(-2px); }
-  .sp-item:focus-within .sp-item-field { border-color: var(--ours); background: rgba(6, 10, 22, 0.7); }
 
   /* The appointments: each list's day, what the stock brings to it, his spots that day. */
   .sp-bring { flex: none; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.375rem var(--sp-pad) 0; }
@@ -397,28 +377,19 @@
   .sp-page.lists-3 .sp-bring-day small, .sp-page.lists-4 .sp-bring-day small { font-size: 0.6875rem; letter-spacing: 0.08em; }
   .sp-page.lists-3 .sp-bring-day > b, .sp-page.lists-4 .sp-bring-day > b { font-size: 1.0625rem; }
   .sp-page.lists-3 .sp-myspot, .sp-page.lists-4 .sp-myspot { height: 1.375rem; padding: 0 0.375rem; font-size: 0.6875rem; }
-
-  /* The calculator: its own part, darker, with its name large; it takes the rest of the panel and its rows scroll in it. */
-  .sp-calculator { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.875rem; margin: 1.375rem 0.625rem 0.625rem; padding: 1rem calc(var(--sp-pad) - 0.625rem) 0.875rem;
-    border: none; border-radius: 0.875rem; background: rgba(6, 10, 22, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-  .sp-calc-head { flex: none; align-items: baseline; }
-  .sp-calc-name { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; color: #fff; }
   .sp-tabs { display: flex; gap: 1.25rem; justify-content: flex-end; }
   .sp-page.lists-3 .sp-tabs, .sp-page.lists-4 .sp-tabs { gap: 0.75rem; }
   .sp-tab { padding: 0 0 0.25rem; font-size: 0.9375rem; font-weight: 600; color: #B9C2D9; transition: color 120ms; }
   .sp-page.lists-3 .sp-tab, .sp-page.lists-4 .sp-tab { font-size: 0.8125rem; }
   .sp-tab.on { color: #fff; font-weight: 800; }
-  .sp-calc-tools { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2rem; }
   .sp-btn.sp-add-row { min-width: 0; height: 2rem; padding: 0; border: none; background: none; font-size: 0.875rem; color: #fff; }
   .sp-btn.sp-add-row svg { width: 1rem; height: 1rem; color: var(--ours); filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--ours) 70%, transparent)); }
   .sp-box.speed { display: inline-flex; width: auto; height: 2rem; gap: 0.5rem; padding: 0; border: none; background: none; }
   .sp-box.speed em { font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; }
-  .sp-box.speed .sp-box-in { flex: none; width: 3rem; height: 2rem; padding: 0 0.375rem; box-sizing: border-box; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; }
   .sp-box.speed i { font-size: 0.8125rem; }
   .sp-speed { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 0.25rem 0.5rem; min-width: 0; }
   .sp-speed-sum { font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; white-space: nowrap; }
   .sp-speed-sum b { font-size: 0.9375rem; font-weight: 800; color: var(--sp-green); }
-  .sp-page.lists-3 .sp-calc-tools, .sp-page.lists-4 .sp-calc-tools { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
   .sp-page.lists-3 .sp-speed, .sp-page.lists-4 .sp-speed { justify-content: flex-start; }
   .sp-page.lists-3 .sp-speed-sum, .sp-page.lists-4 .sp-speed-sum { font-size: 0.75rem; }
   .sp-rows { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: 0.375rem; margin-right: -0.25rem; padding-right: 0.25rem; }
@@ -435,10 +406,6 @@
   .sp-page.lists-3 .sp-row-points, .sp-page.lists-4 .sp-row-points { grid-column: 2; grid-row: 2; }
   .sp-page.lists-3 .sp-row-remove + .sp-row-uses, .sp-page.lists-4 .sp-row-remove + .sp-row-uses { display: none; }
   .sp-page.lists-3 .sp-pick, .sp-page.lists-4 .sp-pick { height: 1.875rem; padding: 0 1.125rem 0 0.375rem; font-size: 0.8125rem; background-position: right 0.1875rem center; }
-  .sp-calc-foot { flex: none; justify-content: flex-end; padding: 0.125rem 0.625rem 0; }
-  .sp-calc-foot .sp-estimate { align-items: baseline; gap: 0.4375rem; }
-  .sp-calc-foot .sp-estimate b { font-size: 1.25rem; }
-  .sp-calc-foot .sp-estimate span { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; }
 
   /* The lists: Apply is an action, an icon and a word with no box, lit when the row is under the pointer. */
   .sp-spot { border-bottom: none; padding-right: 0.875rem; }
@@ -451,6 +418,40 @@
   .sp-time { color: #B9C2D9; }
   .sp-spot.taken .sp-time, .sp-spot.mine .sp-time { color: #fff; }
 }
+/* The stockpile: seven items in one row. */
+.sp-stock { flex: none; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.125rem var(--sp-pad) 0; }
+.sp-stock-items { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; }
+.sp-page.lists-3 .sp-stock-items, .sp-page.lists-4 .sp-stock-items { gap: 0.375rem; }
+.sp-item { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; min-width: 0; cursor: text; }
+.sp-item > img { width: 2.75rem; height: 2.75rem; object-fit: contain; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); transition: transform 140ms; }
+.sp-page.lists-3 .sp-item > img, .sp-page.lists-4 .sp-item > img { width: 2.25rem; height: 2.25rem; }
+.sp-item-field { display: flex; align-items: baseline; justify-content: center; gap: 0.25rem; width: 100%; max-width: 6rem; height: 2rem; padding: 0 0.25rem; box-sizing: border-box;
+  border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(6, 10, 22, 0.45); transition: border-color 140ms, background 140ms; }
+.sp-item-field .sp-box-in { flex: 1; min-width: 0; height: 100%; text-align: center; font-size: 1rem; font-weight: 800; }
+.sp-item-field:has(i) .sp-box-in { flex: none; width: 2.25rem; text-align: right; }
+.sp-item-field i { font-style: normal; font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; }
+.sp-item-field i span + span { display: none; }
+.sp-page.lists-3 .sp-item-field, .sp-page.lists-4 .sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
+.sp-page.lists-3 .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-item-field .sp-box-in { font-size: 0.875rem; }
+.sp-page.lists-3 .sp-item-field i span, .sp-page.lists-4 .sp-item-field i span { display: none; }
+.sp-page.lists-3 .sp-item-field i span + span, .sp-page.lists-4 .sp-item-field i span + span { display: inline; }
+@media (hover: hover) { .sp-item:hover > img { transform: translateY(-2px); } .sp-item:hover .sp-item-field { border-color: rgba(255, 255, 255, 0.4); } }
+.sp-item:focus-within > img { transform: translateY(-2px); }
+.sp-item:focus-within .sp-item-field { border-color: var(--ours); background: rgba(6, 10, 22, 0.7); }
+
+/* The calculator: its own part, darker, with its name large; it takes the rest of the panel and its rows scroll in it. */
+.sp-calculator { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.875rem; margin: 1.375rem 0.625rem 0.625rem; padding: 1rem calc(var(--sp-pad) - 0.625rem) 0.875rem;
+  border: none; border-radius: 0.875rem; background: rgba(6, 10, 22, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.sp-calc-head { flex: none; align-items: baseline; }
+.sp-calc-name { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; color: #fff; }
+.sp-calc-tools { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2rem; }
+.sp-box.speed .sp-box-in { flex: none; width: 3rem; height: 2rem; padding: 0 0.375rem; box-sizing: border-box; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.06); text-align: center; }
+.sp-page.lists-3 .sp-calc-tools, .sp-page.lists-4 .sp-calc-tools { flex-direction: column; align-items: flex-start; gap: 0.375rem; }
+.sp-calc-foot { flex: none; justify-content: flex-end; padding: 0.125rem 0.625rem 0; }
+.sp-calc-foot .sp-estimate { align-items: baseline; gap: 0.4375rem; }
+.sp-calc-foot .sp-estimate b { font-size: 1.25rem; }
+.sp-calc-foot .sp-estimate span { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; }
+
 @keyframes sp-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); color: var(--sp-green); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .sp-bring-day > b.changed { animation: none; } .sp-item-pic, .sp-account-other { transition: none; } }
 
@@ -459,21 +460,10 @@
    as one, so the rows are never a three-line window. The stockpile's items are compact in both. */
 @media (min-width: 1000px) {
   .sp-mine-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: var(--gutter); overflow-y: auto; scrollbar-width: thin; }
-  .sp-stock { grid-column: 1; grid-row: 1; padding-right: 0; }
   .sp-bring { grid-column: 2; grid-row: 1; padding-top: 1.125rem; padding-left: 0; }
-  .sp-calculator { grid-column: 1 / -1; grid-row: 2; min-height: 13rem; margin-top: 1rem; }
   .sp-page.lists-3 .sp-mine-body, .sp-page.lists-4 .sp-mine-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(13rem, 1fr); }
-  .sp-page.lists-3 .sp-stock, .sp-page.lists-4 .sp-stock { padding-right: var(--sp-pad); }
   .sp-page.lists-3 .sp-bring, .sp-page.lists-4 .sp-bring { grid-column: 1; grid-row: 2; padding-top: 1.25rem; padding-left: var(--sp-pad); }
-  .sp-page.lists-3 .sp-calculator, .sp-page.lists-4 .sp-calculator { grid-column: 1; grid-row: 3; }
   .sp-page.lists-3 .sp-rows, .sp-page.lists-4 .sp-rows { flex: none; overflow: visible; }
-
-  .sp-stock-items, .sp-page.lists-3 .sp-stock-items { gap: 0.375rem; }
-  .sp-item > img, .sp-page.lists-3 .sp-item > img { width: 2.5rem; height: 2.5rem; }
-  .sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
-  .sp-item-field .sp-box-in { font-size: 0.9375rem; }
-  .sp-item-field i span { display: none; }
-  .sp-item-field i span + span { display: inline; }
 
   .sp-bring-days, .sp-page.lists-3 .sp-bring-days { gap: 0.375rem; }
   .sp-bring-day, .sp-page.lists-3 .sp-bring-day { padding: 0.625rem 0.625rem 0.6875rem; }
@@ -492,10 +482,21 @@
   .sp-page.lists-4 .sp-account-other, .sp-page.lists-4 .sp-account-other .sp-face, .sp-page.lists-4 .sp-account-other .sp-initial { width: 2rem; height: 2rem; font-size: 0.8125rem; }
   @media (hover: hover) { .sp-page.lists-3 .sp-account-other:hover, .sp-page.lists-4 .sp-account-other:hover { transform: translateY(-2px); z-index: 1; } }
 }
+.sp-stock { grid-column: 1; grid-row: 1; padding-right: 0; }
+.sp-calculator { grid-column: 1 / -1; grid-row: 2; min-height: 13rem; margin-top: 1rem; }
+.sp-page.lists-3 .sp-stock, .sp-page.lists-4 .sp-stock { padding-right: var(--sp-pad); }
+.sp-page.lists-3 .sp-calculator, .sp-page.lists-4 .sp-calculator { grid-column: 1; grid-row: 3; }
+
+.sp-stock-items, .sp-page.lists-3 .sp-stock-items { gap: 0.375rem; }
+.sp-item > img, .sp-page.lists-3 .sp-item > img { width: 2.5rem; height: 2.5rem; }
+.sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
+.sp-item-field .sp-box-in { font-size: 0.9375rem; }
+.sp-item-field i span { display: none; }
+.sp-item-field i span + span { display: inline; }
+
 
 /* The calculator's lines: the speed's sum; the rows, what the next step needs small on a second line; Add and the total. */
 @media (min-width: 1000px) {
-  .sp-calc-tools, .sp-page.lists-3 .sp-calc-tools { flex-direction: row; justify-content: flex-start; align-items: center; }
   .sp-speed, .sp-page.lists-3 .sp-speed { justify-content: flex-start; }
   .sp-rows { gap: 0.25rem; }
   .sp-row { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0.125rem 0.875rem; padding: 0.3125rem 0.625rem 0.375rem; }
@@ -506,16 +507,17 @@
   .sp-row-remove + .sp-row-uses { grid-column: 1 / -1; grid-row: 2; font-size: 0.75rem; font-weight: 600; color: #B9C2D9; overflow: visible; }
   .sp-row-remove + .sp-row-uses img { width: 0.9375rem; height: 0.9375rem; }
   .sp-row-remove + .sp-row-uses:empty { display: none; }
-  .sp-calc-foot { justify-content: space-between; padding: 0 0.625rem 0 0; }
-  .sp-stock-items, .sp-page.lists-3 .sp-stock-items { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, minmax(0, 1.3fr)); }
-  .sp-item-field .sp-box-in { font-size: 0.875rem; }
-  .sp-item-field { max-width: none; }
 }
+.sp-calc-tools, .sp-page.lists-3 .sp-calc-tools { flex-direction: row; justify-content: flex-start; align-items: center; }
+.sp-calc-foot { justify-content: space-between; padding: 0 0.625rem 0 0; }
+.sp-stock-items, .sp-page.lists-3 .sp-stock-items { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, minmax(0, 1.3fr)); }
+.sp-item-field .sp-box-in { font-size: 0.875rem; }
+.sp-item-field { max-width: none; }
+
 
 /* A calculator row: what it uses and what the next step needs share the middle; when both do not fit on the line, the next
    step goes under, so a short row is one line and no words are cut. */
 @media (min-width: 1000px) {
-  .sp-calculator { gap: 0.625rem; padding-top: 0.875rem; margin-top: 0.875rem; }
   .sp-row { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 0.875rem; padding: 0.375rem 0.625rem; align-items: center; }
   .sp-row-picks, .sp-page.lists-3 .sp-row-picks { grid-column: 1; grid-row: 1; }
   .sp-row-info { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 1rem; min-width: 0; }
@@ -531,6 +533,8 @@
   .sp-page.lists-3 .sp-row-info, .sp-page.lists-4 .sp-row-info { grid-column: 1; grid-row: 2; }
   .sp-page.lists-3 .sp-row-points, .sp-page.lists-4 .sp-row-points { grid-column: 2; grid-row: 2; align-self: start; }
 }
+.sp-calculator { gap: 0.625rem; padding-top: 0.875rem; margin-top: 0.875rem; }
+
 
 .sp-rows-empty { display: none; }
 @media (min-width: 1000px) {
@@ -543,8 +547,6 @@
 @media (min-width: 1000px) {
   .sp-row.stock { display: grid; background: rgba(255, 255, 255, 0.035); }
   .sp-row.stock .sp-row-picks { gap: 0.5rem; align-items: center; min-height: 1.75rem; }
-  .sp-stock-chip { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.9375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-  .sp-stock-chip img { width: 1.375rem; height: 1.375rem; object-fit: contain; }
   .sp-row.stock .sp-soft { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; white-space: nowrap; }
   .sp-row.stock .sp-row-points { color: #fff; }
   .sp-rows-empty { flex: none; min-height: 0; align-items: flex-start; padding: 0.5rem 0.625rem 0; text-align: left; }
@@ -553,24 +555,28 @@
   .sp-page.lists-3 .sp-row.stock .sp-row-points, .sp-page.lists-4 .sp-row.stock .sp-row-points { grid-column: 2; grid-row: 1; align-self: center; }
   .sp-page.lists-3 .sp-row.stock .sp-row-info, .sp-page.lists-4 .sp-row.stock .sp-row-info { display: none; }
 }
+.sp-stock-chip { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.9375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-stock-chip img { width: 1.375rem; height: 1.375rem; object-fit: contain; }
+
 
 /* 25 Dec 04:55, from my own review: the calculator's rows are a table. The picks have fixed widths, so what each row uses
    starts at the same place on every row; what the next step needs sits small under it; the points end at the same edge.
    Every row is the same height. */
 @media (min-width: 1000px) {
-  .sp-calculator:not([data-buff="training"]) .sp-row-picks > select { field-sizing: fixed; width: 4.75rem; }
-  .sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type { width: 10.25rem; }
   .sp-row { min-height: 2.625rem; box-sizing: border-box; padding: 0.25rem 0.625rem; gap: 0 1rem; }
   .sp-row-info { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 0.0625rem; }
   .sp-row-info .sp-row-uses { line-height: 1.2; gap: 0.125rem 0.75rem; }
   .sp-row-info .sp-row-uses.next { font-size: 0.6875rem; gap: 0.125rem 0.3125rem; }
   .sp-row-info .sp-row-uses.next img { width: 0.8125rem; height: 0.8125rem; }
   .sp-row-points { min-width: 6.5rem; text-align: right; }
-  .sp-page.lists-3 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select, .sp-page.lists-4 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select { width: 4.25rem; }
-  .sp-page.lists-3 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type, .sp-page.lists-4 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type { width: 9rem; }
   .sp-page.lists-3 .sp-row, .sp-page.lists-4 .sp-row { padding: 0.4375rem 0.5rem 0.5rem; gap: 0.3125rem 0.5rem; }
   .sp-page.lists-3 .sp-row-points, .sp-page.lists-4 .sp-row-points { min-width: 0; }
 }
+.sp-calculator:not([data-buff="training"]) .sp-row-picks > select { field-sizing: fixed; width: 4.75rem; }
+.sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type { width: 10.25rem; }
+.sp-page.lists-3 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select, .sp-page.lists-4 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select { width: 4.25rem; }
+.sp-page.lists-3 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type, .sp-page.lists-4 .sp-calculator:not([data-buff="training"]) .sp-row-picks > select:first-of-type { width: 9rem; }
+
 
 /* 25 Dec 05:00: Construction is its buildings as widgets, all eight always there, under what the plan needs against the
    stockpile. A meter is green with what is left, red with what is missing. A widget planned is lit, with what it needs
@@ -606,7 +612,6 @@
   .sp-build-points { margin-top: auto; font-size: 0.9375rem; font-weight: 800; color: var(--sp-green); font-variant-numeric: tabular-nums; }
   .sp-build-short { margin-top: auto; font-size: 0.8125rem; font-weight: 800; color: #FF8A80; }
   .sp-foot-note { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; padding-left: 0.125rem; }
-  .sp-calculator[data-buff="construction"] .sp-calc-foot { align-items: baseline; gap: 1rem; }
 
   .sp-page.lists-3 .sp-meters, .sp-page.lists-4 .sp-meters { gap: 0.375rem; }
   .sp-page.lists-3 .sp-meter, .sp-page.lists-4 .sp-meter { grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.3125rem; padding: 0.4375rem 0.5rem 0.5rem; }
@@ -617,8 +622,10 @@
   .sp-page.lists-3 .sp-meter em, .sp-page.lists-4 .sp-meter em { grid-column: 1 / -1; grid-row: 3; font-size: 0.75rem; }
   .sp-page.lists-3 .sp-meter-bar, .sp-page.lists-4 .sp-meter-bar { grid-row: 2; }
   .sp-page.lists-3 .sp-builds, .sp-page.lists-4 .sp-builds { flex: none; overflow: visible; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .sp-page.lists-3 .sp-calculator[data-buff="construction"] .sp-calc-foot, .sp-page.lists-4 .sp-calculator[data-buff="construction"] .sp-calc-foot { flex-direction: column; align-items: flex-end; gap: 0.25rem; }
 }
+.sp-calculator[data-buff="construction"] .sp-calc-foot { align-items: baseline; gap: 1rem; }
+.sp-page.lists-3 .sp-calculator[data-buff="construction"] .sp-calc-foot, .sp-page.lists-4 .sp-calculator[data-buff="construction"] .sp-calc-foot { flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+
 
 /* 25 Dec 05:10: the stockpile is one row across the panel's top, each item its picture, the box its amount is typed in and,
    under it, what the plans leave of it (green) or what is missing (red). A building is its name, its level now, its
@@ -626,24 +633,6 @@
 .sp-item-left { display: none; }
 @media (min-width: 1000px) {
   .sp-mine-body, .sp-page.lists-3 .sp-mine-body, .sp-page.lists-4 .sp-mine-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .sp-stock, .sp-page.lists-3 .sp-stock, .sp-page.lists-4 .sp-stock { grid-column: 1; grid-row: 1; padding: 1.125rem var(--sp-pad) 0; }
-  .sp-calculator, .sp-page.lists-3 .sp-calculator, .sp-page.lists-4 .sp-calculator { grid-column: 1; grid-row: 2; }
-  .sp-stock-items { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; }
-  .sp-item > img { width: 2.75rem; height: 2.75rem; }
-  .sp-item-field { gap: 0.25rem; padding: 0 0.375rem; max-width: 6.5rem; }
-  .sp-item-field .sp-box-in { font-size: 1rem; }
-  .sp-item-field i span { display: inline; }
-  .sp-item-field i span + span { display: none; }
-  .sp-item-left { display: block; min-height: 1rem; font-style: normal; font-size: 0.75rem; line-height: 1rem; font-weight: 800; color: var(--sp-green); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .sp-item-left.short { color: #FF8A80; }
-  .sp-page.lists-3 .sp-stock-items, .sp-page.lists-4 .sp-stock-items { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, minmax(0, 1.3fr)); gap: 0.375rem; }
-  .sp-page.lists-3 .sp-item > img, .sp-page.lists-4 .sp-item > img { width: 2.25rem; height: 2.25rem; }
-  .sp-page.lists-3 .sp-item-field, .sp-page.lists-4 .sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
-  .sp-page.lists-3 .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-item-field .sp-box-in { font-size: 0.875rem; }
-  .sp-page.lists-3 .sp-item-field i span, .sp-page.lists-4 .sp-item-field i span { display: none; }
-  .sp-page.lists-3 .sp-item-field i span + span, .sp-page.lists-4 .sp-item-field i span + span { display: inline; }
-  .sp-page.lists-3 .sp-item-left, .sp-page.lists-4 .sp-item-left { font-size: 0.6875rem; }
-  .sp-page.lists-3 .sp-item-left span, .sp-page.lists-4 .sp-item-left span { display: none; }
 
   .sp-builds { grid-auto-rows: minmax(9.25rem, auto); }
   .sp-build { gap: 0.4375rem; }
@@ -664,6 +653,25 @@
   .sp-build-lacks img { width: 0.8125rem; height: 0.8125rem; object-fit: contain; }
   .sp-page.lists-3 .sp-builds, .sp-page.lists-4 .sp-builds { grid-auto-rows: minmax(9rem, auto); }
 }
+.sp-stock, .sp-page.lists-3 .sp-stock, .sp-page.lists-4 .sp-stock { grid-column: 1; grid-row: 1; padding: 1.125rem var(--sp-pad) 0; }
+.sp-calculator, .sp-page.lists-3 .sp-calculator, .sp-page.lists-4 .sp-calculator { grid-column: 1; grid-row: 2; }
+.sp-stock-items { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; }
+.sp-item > img { width: 2.75rem; height: 2.75rem; }
+.sp-item-field { gap: 0.25rem; padding: 0 0.375rem; max-width: 6.5rem; }
+.sp-item-field .sp-box-in { font-size: 1rem; }
+.sp-item-field i span { display: inline; }
+.sp-item-field i span + span { display: none; }
+.sp-item-left { display: block; min-height: 1rem; font-style: normal; font-size: 0.75rem; line-height: 1rem; font-weight: 800; color: var(--sp-green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sp-item-left.short { color: #FF8A80; }
+.sp-page.lists-3 .sp-stock-items, .sp-page.lists-4 .sp-stock-items { grid-template-columns: repeat(4, minmax(0, 1fr)) repeat(3, minmax(0, 1.3fr)); gap: 0.375rem; }
+.sp-page.lists-3 .sp-item > img, .sp-page.lists-4 .sp-item > img { width: 2.25rem; height: 2.25rem; }
+.sp-page.lists-3 .sp-item-field, .sp-page.lists-4 .sp-item-field { gap: 0.0625rem; padding: 0 0.125rem; }
+.sp-page.lists-3 .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-item-field .sp-box-in { font-size: 0.875rem; }
+.sp-page.lists-3 .sp-item-field i span, .sp-page.lists-4 .sp-item-field i span { display: none; }
+.sp-page.lists-3 .sp-item-field i span + span, .sp-page.lists-4 .sp-item-field i span + span { display: inline; }
+.sp-page.lists-3 .sp-item-left, .sp-page.lists-4 .sp-item-left { font-size: 0.6875rem; }
+.sp-page.lists-3 .sp-item-left span, .sp-page.lists-4 .sp-item-left span { display: none; }
+
 
 /* The widget's two lines share their columns: the word, the step down, the level, the step up; so the level now sits
    exactly over the target. Two rows of widgets share the calculator's height. */
@@ -694,23 +702,9 @@
    name with its level now as the game's badge, then its target between a step down and a step up. */
 .sp-sets, .sp-level select { display: none; }
 @media (min-width: 1000px) {
-  .sp-calc-head { display: flex; align-items: baseline; gap: 1.5rem; }
-  .sp-calc-head .sp-tabs { justify-content: flex-start; margin-right: auto; }
-  .sp-calc-total { align-items: baseline; gap: 0.375rem; }
-  .sp-calc-total b { font-size: 1.375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
-  .sp-calc-total span { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; }
-  .sp-calc-tools, .sp-page.lists-3 .sp-calc-tools { flex-direction: column; align-items: stretch; gap: 0.375rem; min-height: 0; }
   .sp-sets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.125rem; }
   .sp-set { display: inline-flex; align-items: center; gap: 0.4375rem; padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
   .sp-set em { font-style: normal; font-size: 0.8125rem; font-weight: 600; color: #DCE3F2; white-space: nowrap; }
-  .sp-set-box { display: inline-flex; align-items: center; gap: 0.125rem; height: 1.875rem; padding: 0 0.4375rem; box-sizing: border-box; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.07); transition: border-color 140ms; }
-  .sp-set-box .sp-box-in { width: 2.25rem; height: 100%; text-align: right; font-size: 0.9375rem; font-weight: 800; }
-  .sp-set-box i { font-style: normal; font-size: 0.75rem; font-weight: 600; color: #B9C2D9; }
-  .sp-set-pick { appearance: none; -webkit-appearance: none; height: 100%; padding: 0 0.875rem 0 0; border: none; background: none; font: inherit; font-size: 0.875rem; font-weight: 800; color: #fff; cursor: pointer;
-    background-image: linear-gradient(45deg, transparent 50%, #DCE3F2 50%), linear-gradient(135deg, #DCE3F2 50%, transparent 50%); background-position: right 0.25rem center, right 0 center; background-size: 0.25rem 0.25rem; background-repeat: no-repeat; }
-  .sp-set-pick option { background: #18223a; color: #fff; }
-  .sp-set:focus-within .sp-set-box { border-color: var(--ours); }
-  @media (hover: hover) { .sp-set:hover .sp-set-box { border-color: rgba(255, 255, 255, 0.4); } }
   .sp-speed-sum { display: flex; flex-wrap: wrap; gap: 0 0.875rem; font-size: 0.75rem; font-weight: 600; color: #B9C2D9; white-space: normal; }
   .sp-speed-sum b { font-size: 0.8125rem; font-weight: 800; color: var(--sp-green); }
   .sp-speed-sum span { white-space: nowrap; }
@@ -737,11 +731,26 @@
   .sp-step:not(:disabled):active { transform: scale(0.94); }
   .sp-step:disabled { opacity: 0.3; cursor: default; }
   .sp-build-target .sp-build-clear { margin-left: auto; }
-  .sp-page.lists-3 .sp-calc-head, .sp-page.lists-4 .sp-calc-head { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
-  .sp-page.lists-3 .sp-calc-total, .sp-page.lists-4 .sp-calc-total { order: 3; width: 100%; }
-  .sp-page.lists-3 .sp-calc-head .sp-tabs, .sp-page.lists-4 .sp-calc-head .sp-tabs { margin-left: auto; margin-right: 0; }
   .sp-page.lists-3 .sp-sets, .sp-page.lists-4 .sp-sets { gap: 0.4375rem 0.75rem; }
 }
+.sp-calc-head { display: flex; align-items: baseline; gap: 1.5rem; }
+.sp-calc-head .sp-tabs { justify-content: flex-start; margin-right: auto; }
+.sp-calc-total { align-items: baseline; gap: 0.375rem; }
+.sp-calc-total b { font-size: 1.375rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-calc-total span { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; }
+.sp-calc-tools, .sp-page.lists-3 .sp-calc-tools { flex-direction: column; align-items: stretch; gap: 0.375rem; min-height: 0; }
+.sp-set-box { display: inline-flex; align-items: center; gap: 0.125rem; height: 1.875rem; padding: 0 0.4375rem; box-sizing: border-box; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.07); transition: border-color 140ms; }
+.sp-set-box .sp-box-in { width: 2.25rem; height: 100%; text-align: right; font-size: 0.9375rem; font-weight: 800; }
+.sp-set-box i { font-style: normal; font-size: 0.75rem; font-weight: 600; color: #B9C2D9; }
+.sp-set-pick { appearance: none; -webkit-appearance: none; height: 100%; padding: 0 0.875rem 0 0; border: none; background: none; font: inherit; font-size: 0.875rem; font-weight: 800; color: #fff; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #DCE3F2 50%), linear-gradient(135deg, #DCE3F2 50%, transparent 50%); background-position: right 0.25rem center, right 0 center; background-size: 0.25rem 0.25rem; background-repeat: no-repeat; }
+.sp-set-pick option { background: #18223a; color: #fff; }
+.sp-set:focus-within .sp-set-box { border-color: var(--ours); }
+@media (hover: hover) { .sp-set:hover .sp-set-box { border-color: rgba(255, 255, 255, 0.4); } }
+.sp-page.lists-3 .sp-calc-head, .sp-page.lists-4 .sp-calc-head { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+.sp-page.lists-3 .sp-calc-total, .sp-page.lists-4 .sp-calc-total { order: 3; width: 100%; }
+.sp-page.lists-3 .sp-calc-head .sp-tabs, .sp-page.lists-4 .sp-calc-head .sp-tabs { margin-left: auto; margin-right: 0; }
+
 
 @media (min-width: 1000px) {
   .sp-set { flex: none; }
@@ -749,17 +758,12 @@
   .sp-level { padding-right: 0.875rem; background-position: right 0.4375rem center, right 0.1875rem center; }
 }
 
-@media (min-width: 1000px) { .sp-set.sp-switch { gap: 0.4375rem; } .sp-set.sp-switch i { flex: none; } }
+ .sp-set.sp-switch { gap: 0.4375rem; } .sp-set.sp-switch i { flex: none; }
+
 
 /* 25 Dec 05:35: the calculator's head: its picture and the picked buff's points at the left, the pick among the three
    buffs at the right. The speed is written as its sum, the things picked inside it; the rest each say what they do. */
 @media (min-width: 1000px) {
-  .sp-calc-head { align-items: center; gap: 1rem; }
-  .sp-calc-head .sp-tabs { margin: 0 0 0 auto; justify-content: flex-end; }
-  .sp-calc-total { order: 0; width: auto; gap: 0.4375rem; align-items: center; }
-  .sp-calc-total svg { width: 1.25rem; height: 1.25rem; color: color-mix(in srgb, var(--ours) 70%, #fff); }
-  .sp-calc-total b { font-size: 1.125rem; }
-  .sp-calc-total span { align-self: baseline; }
   .sp-sets { gap: 0.4375rem 0.5rem; }
   .sp-sets.sum { gap: 0.375rem 0.4375rem; }
   .sp-sets:not(.sum) { gap: 0.4375rem 1.5rem; }
@@ -770,105 +774,91 @@
   .sp-set.fixed em { color: #B9C2D9; }
   .sp-plus { font-size: 0.875rem; font-weight: 800; color: #8E9AB8; }
   .sp-speed-total { font-size: 1.0625rem; font-weight: 800; color: var(--sp-green); }
-  .sp-set-box { height: 1.75rem; padding: 0 0.375rem; }
-  .sp-set-box .sp-box-in { width: 2rem; font-size: 0.875rem; }
-  .sp-set-pick { font-size: 0.8125rem; }
   .sp-level { padding: 0 0.875rem 0 0.375rem; background-color: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); height: 1.625rem; }
   .sp-level b { padding: 0; font-size: 0.8125rem; }
-  .sp-page.lists-3 .sp-calc-total, .sp-page.lists-4 .sp-calc-total { order: 0; width: auto; }
-  .sp-page.lists-3 .sp-calc-total b, .sp-page.lists-4 .sp-calc-total b { font-size: 1rem; }
+}
+.sp-calc-head { align-items: center; gap: 1rem; }
+.sp-calc-head .sp-tabs { margin: 0 0 0 auto; justify-content: flex-end; }
+.sp-calc-total { order: 0; width: auto; gap: 0.4375rem; align-items: center; }
+.sp-calc-total svg { width: 1.25rem; height: 1.25rem; color: color-mix(in srgb, var(--ours) 70%, #fff); }
+.sp-calc-total b { font-size: 1.125rem; }
+.sp-calc-total span { align-self: baseline; }
+.sp-set-box { height: 1.75rem; padding: 0 0.375rem; }
+.sp-set-box .sp-box-in { width: 2rem; font-size: 0.875rem; }
+.sp-set-pick { font-size: 0.8125rem; }
+.sp-page.lists-3 .sp-calc-total, .sp-page.lists-4 .sp-calc-total { order: 0; width: auto; }
+.sp-page.lists-3 .sp-calc-total b, .sp-page.lists-4 .sp-calc-total b { font-size: 1rem; }
+
+
+@media (min-width: 1000px) { .sp-set-face { width: 1.75rem; height: 1.75rem; border-radius: 25%; object-fit: cover; object-position: center top; background: rgba(255, 255, 255, 0.08); }
 }
 
-@media (min-width: 1000px) { .sp-set-face { width: 1.75rem; height: 1.75rem; border-radius: 25%; object-fit: cover; object-position: center top; background: rgba(255, 255, 255, 0.08); } }
-
-@media (min-width: 1000px) { .sp-set-face[src*="/form/"] { object-fit: contain; background: none; border-radius: 0; } }
+@media (min-width: 1000px) { .sp-set-face[src*="/form/"] { object-fit: contain; background: none; border-radius: 0; }
+}
 
 /* 25 Dec 05:40: the settings are one row drawn as the stockpile's: each its picture, its box and, under it, what it gives;
    seven places, as the stockpile has, so the two rows line up. */
 @media (min-width: 1000px) {
   .sp-sets.row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
-  .sp-setting { padding: 0; border: none; background: none; font: inherit; color: inherit; gap: 0.3125rem; cursor: pointer; }
-  .sp-setting > img { width: 2.25rem; height: 2.25rem; border-radius: 25%; object-fit: cover; object-position: center top; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); transition: transform 140ms; }
-  .sp-setting > img[src*="/form/"], .sp-setting > img[src*="/items/"], .sp-setting > img[src*="president-skills"] { object-fit: contain; border-radius: 0; }
-  .sp-setting .sp-item-field { height: 1.875rem; max-width: 6.5rem; }
-  .sp-setting .sp-item-field .sp-box-in { flex: none; width: 2.25rem; text-align: right; font-size: 0.9375rem; }
-  .sp-setting .sp-set-pick { width: 100%; height: 100%; padding: 0 0.875rem 0 0.25rem; text-align: center; text-align-last: center; font-size: 0.875rem; }
-  .sp-setting .sp-item-left { font-size: 0.6875rem; color: #B9C2D9; font-weight: 600; }
-  .sp-setting:has(select option:not([value="0"]):checked) .sp-item-left, .sp-setting.on .sp-item-left { color: var(--sp-green); font-weight: 800; }
-  .sp-item-switch { display: flex; align-items: center; justify-content: center; height: 1.875rem; }
-  .sp-setting.sp-switch { display: flex; flex-direction: column; align-items: center; }
-  .sp-setting.total { cursor: default; }
-  .sp-setting.total > b { display: flex; align-items: center; height: 1.875rem; font-size: 1.125rem; font-weight: 800; color: var(--sp-green); }
-  @media (hover: hover) { .sp-setting:not(.total):hover > img { transform: translateY(-2px); } }
   .sp-page.lists-3 .sp-sets.row, .sp-page.lists-4 .sp-sets.row { gap: 0.25rem; }
-  .sp-page.lists-3 .sp-setting > img, .sp-page.lists-4 .sp-setting > img { width: 1.875rem; height: 1.875rem; }
-  .sp-page.lists-3 .sp-setting .sp-item-field, .sp-page.lists-4 .sp-setting .sp-item-field { padding: 0 0.0625rem; }
-  .sp-page.lists-3 .sp-setting .sp-set-pick, .sp-page.lists-4 .sp-setting .sp-set-pick { padding: 0 0.625rem 0 0.0625rem; font-size: 0.75rem; background-size: 0.1875rem 0.1875rem; background-position: right 0.1875rem center, right 0 center; }
-  .sp-page.lists-3 .sp-setting .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-setting .sp-item-field .sp-box-in { width: 1.625rem; font-size: 0.8125rem; }
-  .sp-page.lists-3 .sp-setting .sp-item-left, .sp-page.lists-4 .sp-setting .sp-item-left { font-size: 0.5625rem; white-space: normal; text-align: center; line-height: 1.1; }
-  .sp-page.lists-3 .sp-setting.total > b, .sp-page.lists-4 .sp-setting.total > b { font-size: 0.875rem; }
 }
+.sp-setting { padding: 0; border: none; background: none; font: inherit; color: inherit; gap: 0.3125rem; cursor: pointer; }
+.sp-setting > img { width: 2.25rem; height: 2.25rem; border-radius: 25%; object-fit: cover; object-position: center top; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); transition: transform 140ms; }
+.sp-setting > img[src*="/form/"], .sp-setting > img[src*="/items/"], .sp-setting > img[src*="president-skills"] { object-fit: contain; border-radius: 0; }
+.sp-setting .sp-item-field { height: 1.875rem; max-width: 6.5rem; }
+.sp-setting .sp-item-field .sp-box-in { flex: none; width: 2.25rem; text-align: right; font-size: 0.9375rem; }
+.sp-setting .sp-set-pick { width: 100%; height: 100%; padding: 0 0.875rem 0 0.25rem; text-align: center; text-align-last: center; font-size: 0.875rem; }
+.sp-setting .sp-item-left { font-size: 0.6875rem; color: #B9C2D9; font-weight: 600; }
+.sp-setting:has(select option:not([value="0"]):checked) .sp-item-left, .sp-setting.on .sp-item-left { color: var(--sp-green); font-weight: 800; }
+.sp-item-switch { display: flex; align-items: center; justify-content: center; height: 1.875rem; }
+.sp-setting.sp-switch { display: flex; flex-direction: column; align-items: center; }
+.sp-setting.total { cursor: default; }
+.sp-setting.total > b { display: flex; align-items: center; height: 1.875rem; font-size: 1.125rem; font-weight: 800; color: var(--sp-green); }
+@media (hover: hover) { .sp-setting:not(.total):hover > img { transform: translateY(-2px); } }
+.sp-page.lists-3 .sp-setting > img, .sp-page.lists-4 .sp-setting > img { width: 1.875rem; height: 1.875rem; }
+.sp-page.lists-3 .sp-setting .sp-item-field, .sp-page.lists-4 .sp-setting .sp-item-field { padding: 0 0.0625rem; }
+.sp-page.lists-3 .sp-setting .sp-set-pick, .sp-page.lists-4 .sp-setting .sp-set-pick { padding: 0 0.625rem 0 0.0625rem; font-size: 0.75rem; background-size: 0.1875rem 0.1875rem; background-position: right 0.1875rem center, right 0 center; }
+.sp-page.lists-3 .sp-setting .sp-item-field .sp-box-in, .sp-page.lists-4 .sp-setting .sp-item-field .sp-box-in { width: 1.625rem; font-size: 0.8125rem; }
+.sp-page.lists-3 .sp-setting .sp-item-left, .sp-page.lists-4 .sp-setting .sp-item-left { font-size: 0.5625rem; white-space: normal; text-align: center; line-height: 1.1; }
+.sp-page.lists-3 .sp-setting.total > b, .sp-page.lists-4 .sp-setting.total > b { font-size: 0.875rem; }
+
 
 /* 25 Dec 05:45: the settings are small cards of two lines, four to a line as the buildings are: the picture, the name and
    what is set; under them what it gives, in words. */
 .sp-buffs { display: none; }
-@media (min-width: 1000px) {
-  .sp-buffs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.375rem 0.625rem; }
-  .sp-buffs .sp-setting { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 0.125rem 0.4375rem; padding: 0.3125rem 0.5rem 0.375rem;
-    border-radius: 0.625rem; background: rgba(255, 255, 255, 0.045); cursor: default; }
-  .sp-buffs .sp-setting > img { grid-row: 1 / 3; width: 2.125rem; height: 2.125rem; border-radius: 25%; object-fit: cover; object-position: center top; filter: none; transform: none; }
-  .sp-buffs .sp-setting > img[src*="/form/"], .sp-buffs .sp-setting > img[src*="/items/"], .sp-buffs .sp-setting > img[src*="president-skills"], .sp-buffs .sp-setting > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
-  .sp-buffs .sp-setting > b { font-size: 0.8125rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sp-buffs .sp-set-box { height: 1.5rem; padding: 0 0.3125rem; }
-  .sp-buffs .sp-set-box .sp-box-in { width: 2rem; font-size: 0.8125rem; text-align: right; }
-  .sp-buffs .sp-set-pick { height: 100%; padding: 0 0.8125rem 0 0; font-size: 0.8125rem; text-align: left; text-align-last: left; }
-  .sp-buffs .sp-switch { padding: 0; gap: 0; }
-  .sp-buffs .sp-switch i { width: 2rem; height: 1.125rem; }
-  .sp-buffs .sp-switch i::after { width: 0.875rem; height: 0.875rem; }
-  .sp-buffs .sp-switch.on i::after { transform: translateX(0.875rem); }
-  .sp-setting-gives { grid-column: 2 / 4; font-size: 0.6875rem; line-height: 1.2; font-weight: 600; color: #B9C2D9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sp-buffs .sp-setting.on .sp-setting-gives { color: var(--sp-green); }
-  .sp-calc-speed { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; white-space: nowrap; }
-  .sp-calc-speed b { font-size: 0.9375rem; font-weight: 800; color: var(--sp-green); }
-  .sp-page.lists-3 .sp-buffs, .sp-page.lists-4 .sp-buffs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3125rem 0.375rem; }
-  .sp-page.lists-3 .sp-buffs .sp-setting, .sp-page.lists-4 .sp-buffs .sp-setting { padding: 0.25rem 0.375rem 0.3125rem; gap: 0.0625rem 0.3125rem; }
-  .sp-page.lists-3 .sp-buffs .sp-setting > img, .sp-page.lists-4 .sp-buffs .sp-setting > img { width: 1.75rem; height: 1.75rem; }
-  .sp-page.lists-3 .sp-setting-gives, .sp-page.lists-4 .sp-setting-gives { font-size: 0.625rem; white-space: normal; }
-  .sp-page.lists-3 .sp-calc-speed, .sp-page.lists-4 .sp-calc-speed { display: none; }
-}
+.sp-buffs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.375rem 0.625rem; }
+.sp-buffs .sp-setting { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center; gap: 0.125rem 0.4375rem; padding: 0.3125rem 0.5rem 0.375rem;
+  border-radius: 0.625rem; background: rgba(255, 255, 255, 0.045); cursor: default; }
+.sp-buffs .sp-setting > img { grid-row: 1 / 3; width: 2.125rem; height: 2.125rem; border-radius: 25%; object-fit: cover; object-position: center top; filter: none; transform: none; }
+.sp-buffs .sp-setting > img[src*="/form/"], .sp-buffs .sp-setting > img[src*="/items/"], .sp-buffs .sp-setting > img[src*="president-skills"], .sp-buffs .sp-setting > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
+.sp-buffs .sp-setting > b { font-size: 0.8125rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-buffs .sp-set-box { height: 1.5rem; padding: 0 0.3125rem; }
+.sp-buffs .sp-set-box .sp-box-in { width: 2rem; font-size: 0.8125rem; text-align: right; }
+.sp-buffs .sp-set-pick { height: 100%; padding: 0 0.8125rem 0 0; font-size: 0.8125rem; text-align: left; text-align-last: left; }
+.sp-buffs .sp-switch { padding: 0; gap: 0; }
+.sp-buffs .sp-switch i { width: 2rem; height: 1.125rem; }
+.sp-buffs .sp-switch i::after { width: 0.875rem; height: 0.875rem; }
+.sp-buffs .sp-switch.on i::after { transform: translateX(0.875rem); }
+.sp-setting-gives { grid-column: 2 / 4; font-size: 0.6875rem; line-height: 1.2; font-weight: 600; color: #B9C2D9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-buffs .sp-setting.on .sp-setting-gives { color: var(--sp-green); }
+.sp-calc-speed { font-size: 0.8125rem; font-weight: 600; color: #B9C2D9; white-space: nowrap; }
+.sp-calc-speed b { font-size: 0.9375rem; font-weight: 800; color: var(--sp-green); }
+.sp-page.lists-3 .sp-buffs, .sp-page.lists-4 .sp-buffs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3125rem 0.375rem; }
+.sp-page.lists-3 .sp-buffs .sp-setting, .sp-page.lists-4 .sp-buffs .sp-setting { padding: 0.25rem 0.375rem 0.3125rem; gap: 0.0625rem 0.3125rem; }
+.sp-page.lists-3 .sp-buffs .sp-setting > img, .sp-page.lists-4 .sp-buffs .sp-setting > img { width: 1.75rem; height: 1.75rem; }
+.sp-page.lists-3 .sp-setting-gives, .sp-page.lists-4 .sp-setting-gives { font-size: 0.625rem; white-space: normal; }
+.sp-page.lists-3 .sp-calc-speed, .sp-page.lists-4 .sp-calc-speed { display: none; }
 
-@media (min-width: 1000px) {
-  .sp-setting-icon { grid-row: 1 / 3; width: 2.125rem; height: 2.125rem; padding: 0.375rem; box-sizing: border-box; border-radius: 25%; background: color-mix(in srgb, var(--ours-deep) 55%, transparent); color: #fff; }
-  .sp-page.lists-3 .sp-setting-icon, .sp-page.lists-4 .sp-setting-icon { width: 1.75rem; height: 1.75rem; padding: 0.3125rem; }
-}
+
+.sp-setting-icon { grid-row: 1 / 3; width: 2.125rem; height: 2.125rem; padding: 0.375rem; box-sizing: border-box; border-radius: 25%; background: color-mix(in srgb, var(--ours-deep) 55%, transparent); color: #fff; }
+.sp-page.lists-3 .sp-setting-icon, .sp-page.lists-4 .sp-setting-icon { width: 1.75rem; height: 1.75rem; padding: 0.3125rem; }
+
 
 /* 25 Dec 05:55: the calculator's head: its picture and name, then the points in the points' own colour. The settings are
    three with a level over three switches, with the buff's speed, before and after, at their right. A building's card:
    its name and its points; its level now, the arrow and its target with the steps beside them; what the plan needs. */
 .sp-speedcard, .sp-calc-title { display: none; }
 @media (min-width: 1000px) {
-  .sp-calc-head { gap: 0.875rem; }
-  .sp-calc-title { display: inline-flex; align-items: center; gap: 0.4375rem; }
-  .sp-calc-title svg, .sp-calc-title img { width: 1.5rem; height: 1.5rem; color: color-mix(in srgb, var(--ours) 70%, #fff); object-fit: contain; }
-  .sp-calc-title b { font-size: 1.125rem; font-weight: 800; color: #fff; }
-  .sp-calc-total { gap: 0.3125rem; align-items: baseline; }
-  .sp-calc-total svg { display: none; }
-  .sp-calc-total b { font-size: 1.125rem; color: var(--sp-green); }
-  .sp-calc-total span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-green); }
-
-  .sp-buffs { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0.375rem 0.625rem; }
-  .sp-speedcard { grid-column: 4; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; gap: 0.3125rem; padding: 0.5rem 0.625rem; border-radius: 0.625rem;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--ours-deep) 46%, transparent), color-mix(in srgb, var(--ours-deep) 16%, transparent)); }
-  .sp-speedcard-name { display: flex; align-items: center; gap: 0.4375rem; min-width: 0; }
-  .sp-speedcard-name .sp-setting-icon, .sp-speedcard-name img { width: 1.75rem; height: 1.75rem; padding: 0.25rem; flex: none; object-fit: contain; }
-  .sp-speedcard-name img { padding: 0; }
-  .sp-speedcard-name b { font-size: 0.8125rem; font-weight: 800; color: #fff; white-space: nowrap; }
-  .sp-speedcard-line { display: flex; align-items: center; gap: 0.5rem; }
-  .sp-speedcard .sp-set-box { height: 1.875rem; padding: 0 0.4375rem; background: rgba(6, 10, 22, 0.45); }
-  .sp-speedcard .sp-set-box .sp-box-in { width: 2.25rem; font-size: 0.9375rem; text-align: right; }
-  .sp-speedcard .sp-arrow { color: #B9C2D9; }
-  .sp-speedcard-total { font-size: 1.25rem; font-weight: 800; color: var(--sp-green); font-variant-numeric: tabular-nums; }
-  .sp-speedcard em { font-style: normal; font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; text-align: right; }
 
   .sp-build { gap: 0.5rem; padding: 0.625rem 0.6875rem; }
   .sp-build-top { min-height: 1.25rem; align-items: baseline; }
@@ -888,16 +878,39 @@
   .sp-build-lacks { margin-top: auto; font-size: 0.6875rem; }
   .sp-build-lacks b { font-weight: 800; color: #DCE3F2; }
   .sp-build-short { margin-top: auto; }
-
-  .sp-page.lists-3 .sp-buffs, .sp-page.lists-4 .sp-buffs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
-  .sp-page.lists-3 .sp-buffs > span:empty, .sp-page.lists-4 .sp-buffs > span:empty { display: none; }
-  .sp-page.lists-3 .sp-speedcard, .sp-page.lists-4 .sp-speedcard { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .sp-page.lists-3 .sp-speedcard em, .sp-page.lists-4 .sp-speedcard em { display: none; }
-  .sp-page.lists-3 .sp-calc-title b, .sp-page.lists-4 .sp-calc-title b { font-size: 1rem; }
-  .sp-page.lists-3 .sp-calc-head, .sp-page.lists-4 .sp-calc-head { gap: 0.25rem 0.5rem; }
   .sp-page.lists-3 .sp-steps .sp-step, .sp-page.lists-4 .sp-steps .sp-step { width: 1.5rem; }
   .sp-page.lists-3 .sp-level, .sp-page.lists-4 .sp-level { padding: 0 0.8125rem 0 0.3125rem; }
 }
+.sp-calc-head { gap: 0.875rem; }
+.sp-calc-title { display: inline-flex; align-items: center; gap: 0.4375rem; }
+.sp-calc-title svg, .sp-calc-title img { width: 1.5rem; height: 1.5rem; color: color-mix(in srgb, var(--ours) 70%, #fff); object-fit: contain; }
+.sp-calc-title b { font-size: 1.125rem; font-weight: 800; color: #fff; }
+.sp-calc-total { gap: 0.3125rem; align-items: baseline; }
+.sp-calc-total svg { display: none; }
+.sp-calc-total b { font-size: 1.125rem; color: var(--sp-green); }
+.sp-calc-total span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-green); }
+
+.sp-buffs { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0.375rem 0.625rem; }
+.sp-speedcard { grid-column: 4; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; gap: 0.3125rem; padding: 0.5rem 0.625rem; border-radius: 0.625rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ours-deep) 46%, transparent), color-mix(in srgb, var(--ours-deep) 16%, transparent)); }
+.sp-speedcard-name { display: flex; align-items: center; gap: 0.4375rem; min-width: 0; }
+.sp-speedcard-name .sp-setting-icon, .sp-speedcard-name img { width: 1.75rem; height: 1.75rem; padding: 0.25rem; flex: none; object-fit: contain; }
+.sp-speedcard-name img { padding: 0; }
+.sp-speedcard-name b { font-size: 0.8125rem; font-weight: 800; color: #fff; white-space: nowrap; }
+.sp-speedcard-line { display: flex; align-items: center; gap: 0.5rem; }
+.sp-speedcard .sp-set-box { height: 1.875rem; padding: 0 0.4375rem; background: rgba(6, 10, 22, 0.45); }
+.sp-speedcard .sp-set-box .sp-box-in { width: 2.25rem; font-size: 0.9375rem; text-align: right; }
+.sp-speedcard .sp-arrow { color: #B9C2D9; }
+.sp-speedcard-total { font-size: 1.25rem; font-weight: 800; color: var(--sp-green); font-variant-numeric: tabular-nums; }
+.sp-speedcard em { font-style: normal; font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; text-align: right; }
+
+.sp-page.lists-3 .sp-buffs, .sp-page.lists-4 .sp-buffs { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+.sp-page.lists-3 .sp-buffs > span:empty, .sp-page.lists-4 .sp-buffs > span:empty { display: none; }
+.sp-page.lists-3 .sp-speedcard, .sp-page.lists-4 .sp-speedcard { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.sp-page.lists-3 .sp-speedcard em, .sp-page.lists-4 .sp-speedcard em { display: none; }
+.sp-page.lists-3 .sp-calc-title b, .sp-page.lists-4 .sp-calc-title b { font-size: 1rem; }
+.sp-page.lists-3 .sp-calc-head, .sp-page.lists-4 .sp-calc-head { gap: 0.25rem 0.5rem; }
+
 
 /* The building's card, second take: its name with its level now; one control for the target, the step down, the target
    (an arrow and the level, picked by tapping it) and the step up; what the plan needs; its points and the × that takes
@@ -924,10 +937,11 @@
   .sp-build-result .sp-build-points { font-size: 1rem; margin: 0; }
   .sp-build-result .sp-build-short { margin: 0; }
   .sp-build-result .sp-build-clear { margin: 0 -0.125rem 0 0; }
-  .sp-buffs .sp-setting > img, .sp-buffs .sp-setting-icon { width: 1.875rem; height: 1.875rem; }
-  .sp-buffs .sp-set-box { padding: 0 0.25rem; }
-  .sp-buffs .sp-set-pick { padding-right: 0.75rem; font-size: 0.75rem; }
 }
+.sp-buffs .sp-setting > img, .sp-buffs .sp-setting-icon { width: 1.875rem; height: 1.875rem; }
+.sp-buffs .sp-set-box { padding: 0 0.25rem; }
+.sp-buffs .sp-set-pick { padding-right: 0.75rem; font-size: 0.75rem; }
+
 
 @media (min-width: 1000px) {
   .sp-build-top > b:first-child { font-size: 0.8125rem; }
@@ -945,23 +959,6 @@
    number comes from. */
 .sp-bgrid, .sp-speed-note { display: none; }
 @media (min-width: 1000px) {
-  .sp-speed-note { display: block; margin: 0; font-size: 0.6875rem; line-height: 1.3; font-weight: 600; color: #B9C2D9; }
-  .sp-buffs .sp-setting.on .sp-setting-gives { color: color-mix(in srgb, var(--ours) 45%, #fff); }
-  .sp-speedcard-total { color: #fff; }
-
-  .sp-bgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
-  .sp-bcard { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.4375rem; min-width: 0; padding: 0.5625rem 0.5rem 0.5rem; border-radius: 0.75rem;
-    background: rgba(255, 255, 255, 0.045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
-  .sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 44%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 42%, transparent); }
-  .sp-bcard.short { box-shadow: inset 0 0 0 1px color-mix(in srgb, #E05A5A 70%, transparent); }
-  .sp-bcard-head { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
-  .sp-bcard-plan { position: relative; display: flex; flex-direction: column; gap: 0.4375rem; }
-  .sp-bcard-head img { width: 3rem; height: 3rem; flex: none; object-fit: contain; }
-  .sp-bcard-what { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
-  .sp-bcard-what > b:first-child { font-size: 0.875rem; line-height: 1.15; font-weight: 800; color: #fff; }
-  .sp-bcard-points { font-size: 0.9375rem; line-height: 1.2; font-weight: 800; color: var(--sp-green); font-variant-numeric: tabular-nums; }
-  .sp-bcard-short { font-size: 0.75rem; line-height: 1.2; font-weight: 800; color: #FF8A80; }
 
   .sp-bar { display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) auto minmax(0, 1fr) 1.625rem; align-items: stretch; flex: none; height: 2rem; border-radius: 0.5625rem; overflow: hidden;
     background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
@@ -982,20 +979,38 @@
   .sp-bar-level select option { background: #18223a; color: #fff; }
   .sp-bar-level:focus-within { outline: 2px solid var(--ours); outline-offset: -2px; }
   .sp-bar .sp-arrow { align-self: center; margin: 0; color: #B9C2D9; }
-
-  .sp-bcard-needs { display: flex; align-items: center; gap: 0.4375rem; min-height: 1.125rem; font-size: 0.75rem; font-weight: 700; color: #DCE3F2; white-space: nowrap; }
-  .sp-bcard-needs span, .sp-bcard-bubble span[title] { display: inline-flex; align-items: center; gap: 0.1875rem; }
-  .sp-bcard-needs img, .sp-bcard-bubble img { width: 0.9375rem; height: 0.9375rem; object-fit: contain; }
-  .sp-bcard-clear { position: absolute; right: -0.1875rem; bottom: 0.1875rem; width: 1.375rem; height: 1.375rem; padding: 0; border: none; border-radius: 50%; background: none; color: #B9C2D9; font: inherit; font-size: 1.0625rem; line-height: 1; cursor: pointer; }
-  .sp-bcard-clear:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
-  .sp-bcard-bubble { position: absolute; inset: -0.125rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0 0.625rem; border: none; border-radius: 0.5625rem;
-    background: #2B1A22; box-shadow: inset 0 0 0 1px color-mix(in srgb, #E05A5A 60%, transparent); font: inherit; font-size: 0.8125rem; font-weight: 700; color: #FFB4AB; text-align: left; cursor: pointer; }
-  .sp-bcard-bubble > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.375rem; }
-  .sp-bcard-bubble b { color: #fff; }
-
-  .sp-page.lists-3 .sp-bgrid, .sp-page.lists-4 .sp-bgrid { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 0.5rem; }
-  .sp-page.lists-3 .sp-bcard-what > b:first-child, .sp-page.lists-4 .sp-bcard-what > b:first-child { font-size: 0.8125rem; }
 }
+.sp-speed-note { display: block; margin: 0; font-size: 0.6875rem; line-height: 1.3; font-weight: 600; color: #B9C2D9; }
+.sp-buffs .sp-setting.on .sp-setting-gives { color: color-mix(in srgb, var(--ours) 45%, #fff); }
+.sp-speedcard-total { color: #fff; }
+
+.sp-bgrid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+.sp-bcard { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.4375rem; min-width: 0; padding: 0.5625rem 0.5rem 0.5rem; border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 44%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 42%, transparent); }
+.sp-bcard.short { box-shadow: inset 0 0 0 1px color-mix(in srgb, #E05A5A 70%, transparent); }
+.sp-bcard-head { position: relative; display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+.sp-bcard-plan { position: relative; display: flex; flex-direction: column; gap: 0.4375rem; }
+.sp-bcard-head img { width: 3rem; height: 3rem; flex: none; object-fit: contain; }
+.sp-bcard-what { display: flex; flex-direction: column; gap: 0.0625rem; min-width: 0; }
+.sp-bcard-what > b:first-child { font-size: 0.875rem; line-height: 1.15; font-weight: 800; color: #fff; }
+.sp-bcard-points { font-size: 0.9375rem; line-height: 1.2; font-weight: 800; color: var(--sp-green); font-variant-numeric: tabular-nums; }
+.sp-bcard-short { font-size: 0.75rem; line-height: 1.2; font-weight: 800; color: #FF8A80; }
+
+.sp-bcard-needs { display: flex; align-items: center; gap: 0.4375rem; min-height: 1.125rem; font-size: 0.75rem; font-weight: 700; color: #DCE3F2; white-space: nowrap; }
+.sp-bcard-needs span, .sp-bcard-bubble span[title] { display: inline-flex; align-items: center; gap: 0.1875rem; }
+.sp-bcard-needs img, .sp-bcard-bubble img { width: 0.9375rem; height: 0.9375rem; object-fit: contain; }
+.sp-bcard-clear { position: absolute; right: -0.1875rem; bottom: 0.1875rem; width: 1.375rem; height: 1.375rem; padding: 0; border: none; border-radius: 50%; background: none; color: #B9C2D9; font: inherit; font-size: 1.0625rem; line-height: 1; cursor: pointer; }
+.sp-bcard-clear:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.sp-bcard-bubble { position: absolute; inset: -0.125rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.25rem; padding: 0 0.625rem; border: none; border-radius: 0.5625rem;
+  background: #2B1A22; box-shadow: inset 0 0 0 1px color-mix(in srgb, #E05A5A 60%, transparent); font: inherit; font-size: 0.8125rem; font-weight: 700; color: #FFB4AB; text-align: left; cursor: pointer; }
+.sp-bcard-bubble > span { display: flex; flex-wrap: wrap; align-items: center; gap: 0.125rem 0.375rem; }
+.sp-bcard-bubble b { color: #fff; }
+
+.sp-page.lists-3 .sp-bgrid, .sp-page.lists-4 .sp-bgrid { flex: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 0.5rem; }
+.sp-page.lists-3 .sp-bcard-what > b:first-child, .sp-page.lists-4 .sp-bcard-what > b:first-child { font-size: 0.8125rem; }
+
 
 /* 25 Dec 06:40, her words on the third take: the building and its level, under them the upgrade, on the next line what it
    needs, the points under; every card the same; no steps and no ×; what a plan is missing in red next to its picture;
@@ -1004,293 +1019,322 @@
 .sp-page { --sp-blue: #8CC8FF; }
 .sp-row-points { color: var(--sp-blue); }
 @media (min-width: 1000px) {
-  .sp-calc-total b, .sp-calc-total span, .sp-bcard-points, .sp-item-left { color: var(--sp-blue); }
-  .sp-item-left.short { color: #FF8A80; }
-  .sp-speed-note { font-size: 0.75rem; color: #C9D2E6; }
-
-  .sp-bgrid { align-content: start; grid-template-rows: none; grid-auto-rows: auto; }
-  .sp-bcard, .sp-bcard.planned { justify-content: flex-start; gap: 0.375rem; padding: 0.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
-  .sp-bcard-head { gap: 0.5rem; }
-  .sp-bcard-head img { width: 2.875rem; height: 2.875rem; }
-  .sp-bcard-what { gap: 0.1875rem; align-items: flex-start; }
-  .sp-bcard .sp-set-box { height: 1.5rem; padding: 0 0.3125rem 0 0.4375rem; background: rgba(6, 10, 22, 0.4); }
-  .sp-bcard .sp-set-pick { padding-right: 0.875rem; font-size: 0.875rem; }
-  .sp-bcard .sp-set-box:focus-within { border-color: var(--ours); }
-  .sp-bcard-up { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #C9D2E6; white-space: nowrap; }
-  .sp-bcard-up .sp-set-box { height: 1.625rem; }
-  .sp-bcard-up .sp-set-box.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
-  .sp-bcard-needs { min-height: 1.125rem; gap: 0.4375rem; }
-  .sp-bcard-needs .short { color: #FF8A80; }
-  .sp-bcard-points { min-height: 1.125rem; }
 
   .sp-page.lists-three { grid-template-columns: calc(var(--column) * 7 + var(--gutter) * 6) repeat(3, minmax(0, 1fr)); }
   .sp-page.lists-three .sp-forms { grid-column: span 1; }
-  .sp-page.lists-three .sp-buffs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
-  .sp-page.lists-three .sp-buffs > span:empty { display: none; }
-  .sp-page.lists-three .sp-speedcard { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; justify-content: space-between; }
-  .sp-page.lists-three .sp-speedcard em { display: none; }
-  .sp-page.lists-three .sp-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-y: auto; scrollbar-width: thin; }
   /* Three columns to a list: the time a little smaller and the gaps closer, so a name keeps its room. */
   .sp-page.lists-three .sp-time { font-size: 0.8125rem; }
   .sp-page.lists-three .sp-spot { gap: 0 0.25rem; padding-right: 0.375rem; }
   .sp-page.lists-three .sp-spot-line { gap: 0 0.4375rem; }
   .sp-page.lists-three .sp-who { gap: 0.375rem; }
 }
+.sp-calc-total b, .sp-calc-total span, .sp-bcard-points, .sp-item-left { color: var(--sp-blue); }
+.sp-item-left.short { color: #FF8A80; }
+.sp-speed-note { font-size: 0.75rem; color: #C9D2E6; }
+
+.sp-bgrid { align-content: start; grid-template-rows: none; grid-auto-rows: auto; }
+.sp-bcard, .sp-bcard.planned { justify-content: flex-start; gap: 0.375rem; padding: 0.5rem; background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
+.sp-bcard-head { gap: 0.5rem; }
+.sp-bcard-head img { width: 2.875rem; height: 2.875rem; }
+.sp-bcard-what { gap: 0.1875rem; align-items: flex-start; }
+.sp-bcard .sp-set-box { height: 1.5rem; padding: 0 0.3125rem 0 0.4375rem; background: rgba(6, 10, 22, 0.4); }
+.sp-bcard .sp-set-pick { padding-right: 0.875rem; font-size: 0.875rem; }
+.sp-bcard .sp-set-box:focus-within { border-color: var(--ours); }
+.sp-bcard-up { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; color: #C9D2E6; white-space: nowrap; }
+.sp-bcard-up .sp-set-box { height: 1.625rem; }
+.sp-bcard-up .sp-set-box.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
+.sp-bcard-needs { min-height: 1.125rem; gap: 0.4375rem; }
+.sp-bcard-needs .short { color: #FF8A80; }
+.sp-bcard-points { min-height: 1.125rem; }
+.sp-page.lists-three .sp-buffs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; }
+.sp-page.lists-three .sp-buffs > span:empty { display: none; }
+.sp-page.lists-three .sp-speedcard { grid-column: 1 / -1; grid-row: 1; flex-direction: row; align-items: center; justify-content: space-between; }
+.sp-page.lists-three .sp-speedcard em { display: none; }
+.sp-page.lists-three .sp-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow-y: auto; scrollbar-width: thin; }
+
 
 /* 25 Dec 13:51: the six settings were dark while the speed's card and the buildings were blue (her: "I don't like that those
    1 2 3 4 5 6 7 cards are different, like a different color"; "The skills, the 6 narrow cards"). One look for every card
    in the calculator. */
-@media (min-width: 1000px) {
-  .sp-buffs .sp-setting, .sp-speedcard, .sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
-  /* A building with no upgrade is dimmed (her, 13:54: "The other cards can be dimmed if not used, I only meant the 6"). */
-  .sp-bcard:not(.planned) { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
-  .sp-bcard:not(.planned) .sp-bcard-head img { opacity: 0.7; }
-  .sp-bcard:not(.planned) .sp-bcard-what > b:first-child { color: #C9D2E6; }
-}
+.sp-buffs .sp-setting, .sp-speedcard, .sp-bcard.planned { background: linear-gradient(160deg, color-mix(in srgb, var(--ours-deep) 40%, transparent), color-mix(in srgb, var(--ours-deep) 14%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ours) 30%, transparent); }
+/* A building with no upgrade is dimmed (her, 13:54: "The other cards can be dimmed if not used, I only meant the 6"). */
+.sp-bcard:not(.planned) { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
+.sp-bcard:not(.planned) .sp-bcard-head img { opacity: 0.7; }
+.sp-bcard:not(.planned) .sp-bcard-what > b:first-child { color: #C9D2E6; }
+
 
 /* 25 Dec 14:05: Research, on the buildings' card. Its groups picked in words, the kind at the left and its tree or troop at
    the right, each with how many upgrades are planned in it; the cards scroll in their place. */
 .sp-groups { display: none; }
-@media (min-width: 1000px) {
-  .sp-groups { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.125rem; }
-  .sp-groups .sp-tabs { justify-content: flex-start; margin: 0; }
-  .sp-groups .sp-tab { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; }
-  .sp-groups .sp-tab i { min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem; box-sizing: border-box; border-radius: 0.5625rem; background: color-mix(in srgb, var(--ours) 55%, transparent); color: #fff;
-    font-style: normal; font-size: 0.6875rem; line-height: 1.125rem; font-weight: 800; text-align: center; }
-  .sp-bgrid { overflow-y: auto; scrollbar-width: thin; }
-  .sp-bcard-head:not(:has(img)) .sp-bcard-what { gap: 0.25rem; }
-  /* 25 Dec 14:07, her words: the skills' cards smaller and alike everywhere: a level's box the same size on every card and
-     right after the name ("There's no reason to have space between them and the text"); a card as wide as what is in it.
-     Research and Training: everything on one line, the speed too ("All 5 will be on one line"), a long name on two lines
-     and what a skill gives wrapped under it. Construction's six do not fit on one line: three and three, each column as
-     wide as its wider card, the speed's card taking the rest. */
-  .sp-buffs .sp-setting { grid-template-columns: auto auto auto; justify-content: start; gap: 0.125rem 0.3125rem; padding: 0.3125rem 0.4375rem 0.375rem; }
-  .sp-buffs .sp-setting > img { width: 1.875rem; height: 1.875rem; }
-  .sp-buffs .sp-set-box:has(.sp-set-pick) { width: 3.375rem; box-sizing: border-box; }
-  .sp-buffs .sp-set-pick { width: 100%; }
-  .sp-buffs:not(.line) { grid-template-columns: repeat(3, auto) minmax(0, 1fr); }
-  .sp-buffs.line, .sp-page.lists-three .sp-buffs.line { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.3125rem; }
-  .sp-buffs.line .sp-speedcard-line { gap: 0.3125rem; }
-  .sp-buffs.line .sp-setting { flex: 0 0 auto; align-content: center; }
-  .sp-buffs.line .sp-setting > b { white-space: nowrap; overflow: visible; text-overflow: clip; line-height: 1.15; }
-  .sp-buffs.line .sp-setting-gives { width: 0; min-width: 100%; white-space: normal; overflow: visible; }
-  .sp-buffs.line .sp-speedcard { order: 0; flex: 1 1 auto; box-sizing: border-box; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1875rem; padding: 0.3125rem 0.5rem 0.375rem; }
-  .sp-buffs.line .sp-speedcard em { display: none; }
-  .sp-buffs.line .sp-speedcard-name .sp-setting-icon { display: none; }
-  .sp-buffs.line .sp-speedcard .sp-set-box { height: 1.5rem; }
-  .sp-buffs.line .sp-speedcard-total { font-size: 1.0625rem; }
-  .sp-page.lists-three .sp-buffs.line { flex-wrap: wrap; }
-  /* Research has many cards: one with no upgrade keeps only its two lines, so more of them show at once. */
-  .sp-calculator[data-buff="research"] .sp-bcard-needs:empty, .sp-calculator[data-buff="research"] .sp-bcard-points:empty { display: none; }
-}
+.sp-groups { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.125rem; }
+.sp-groups .sp-tabs { justify-content: flex-start; margin: 0; }
+.sp-groups .sp-tab { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; }
+.sp-groups .sp-tab i { min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem; box-sizing: border-box; border-radius: 0.5625rem; background: color-mix(in srgb, var(--ours) 55%, transparent); color: #fff;
+  font-style: normal; font-size: 0.6875rem; line-height: 1.125rem; font-weight: 800; text-align: center; }
+.sp-bgrid { overflow-y: auto; scrollbar-width: thin; }
+.sp-bcard-head:not(:has(img)) .sp-bcard-what { gap: 0.25rem; }
+/* 25 Dec 14:07, her words: the skills' cards smaller and alike everywhere: a level's box the same size on every card and
+   right after the name ("There's no reason to have space between them and the text"); a card as wide as what is in it.
+   Research and Training: everything on one line, the speed too ("All 5 will be on one line"), a long name on two lines
+   and what a skill gives wrapped under it. Construction's six do not fit on one line: three and three, each column as
+   wide as its wider card, the speed's card taking the rest. */
+.sp-buffs .sp-setting { grid-template-columns: auto auto auto; justify-content: start; gap: 0.125rem 0.3125rem; padding: 0.3125rem 0.4375rem 0.375rem; }
+.sp-buffs .sp-setting > img { width: 1.875rem; height: 1.875rem; }
+.sp-buffs .sp-set-box:has(.sp-set-pick) { width: 3.375rem; box-sizing: border-box; }
+.sp-buffs .sp-set-pick { width: 100%; }
+.sp-buffs:not(.line) { grid-template-columns: repeat(3, auto) minmax(0, 1fr); }
+.sp-buffs.line, .sp-page.lists-three .sp-buffs.line { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.3125rem; }
+.sp-buffs.line .sp-speedcard-line { gap: 0.3125rem; }
+.sp-buffs.line .sp-setting { flex: 0 0 auto; align-content: center; }
+.sp-buffs.line .sp-setting > b { white-space: nowrap; overflow: visible; text-overflow: clip; line-height: 1.15; }
+.sp-buffs.line .sp-setting-gives { width: 0; min-width: 100%; white-space: normal; overflow: visible; }
+.sp-buffs.line .sp-speedcard { order: 0; flex: 1 1 auto; box-sizing: border-box; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1875rem; padding: 0.3125rem 0.5rem 0.375rem; }
+.sp-buffs.line .sp-speedcard em { display: none; }
+.sp-buffs.line .sp-speedcard-name .sp-setting-icon { display: none; }
+.sp-buffs.line .sp-speedcard .sp-set-box { height: 1.5rem; }
+.sp-buffs.line .sp-speedcard-total { font-size: 1.0625rem; }
+.sp-page.lists-three .sp-buffs.line { flex-wrap: wrap; }
+/* Research has many cards: one with no upgrade keeps only its two lines, so more of them show at once. */
+.sp-calculator[data-buff="research"] .sp-bcard-needs:empty, .sp-calculator[data-buff="research"] .sp-bcard-points:empty { display: none; }
+
 
 /* 25 Dec 14:26, her: "The cards of the skills are too tall because they're poorly designed." A skill's card is two short
    lines everywhere: its picture, small, its name and its level or switch right after; under them, across the whole card,
    what it gives, on one line. The speed's card the same height. A long name breaks in two only where the panel is
    narrow (three lists). */
-@media (min-width: 1000px) {
-  .sp-buffs .sp-setting { grid-template-columns: auto auto auto; grid-template-rows: auto auto; align-items: center; justify-content: start; gap: 0.1875rem 0.3125rem; padding: 0.3125rem 0.4375rem; }
-  .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs .sp-setting > img { grid-row: 1; width: 1.375rem; height: 1.375rem; }
-  .sp-buffs .sp-setting > b { font-size: 0.8125rem; line-height: 1.15; }
-  .sp-buffs .sp-setting-gives, .sp-buffs.line .sp-setting-gives { grid-column: 1 / -1; width: auto; min-width: 0; white-space: nowrap; overflow: visible; font-size: 0.6875rem; line-height: 1.15; }
-  .sp-buffs .sp-set-box:has(.sp-set-pick) { width: 3.125rem; height: 1.375rem; }
-  .sp-buffs .sp-switch i { width: 1.875rem; height: 1.0625rem; }
-  .sp-buffs .sp-switch i::after { width: 0.8125rem; height: 0.8125rem; }
-  .sp-buffs .sp-switch.on i::after { transform: translateX(0.8125rem); }
-  .sp-br { display: none; }
-  .sp-buffs.line { gap: 0.1875rem; }
-  .sp-buffs.line .sp-setting { padding: 0.3125rem 0.3125rem; gap: 0.1875rem 0.25rem; }
-  .sp-buffs.line .sp-set-box:has(.sp-set-pick) { width: 3rem; }
-  .sp-buffs.line .sp-speedcard { gap: 0.1875rem; padding: 0.3125rem 0.3125rem; min-width: 0; }
-  .sp-buffs.line .sp-speedcard-line { gap: 0.25rem; }
-  .sp-buffs.line .sp-speedcard-name b { font-size: 0.8125rem; line-height: 1.15; }
-  .sp-buffs.line .sp-speedcard .sp-set-box { height: 1.375rem; padding: 0 0.3125rem; }
-  .sp-buffs.line .sp-speedcard .sp-set-box .sp-box-in { width: 1.875rem; font-size: 0.8125rem; }
-  .sp-buffs.line .sp-speedcard-total { font-size: 0.9375rem; }
-  /* Three lists: the panel is seven columns; everything still on one line, a long name on two. */
-  .sp-page.lists-three .sp-buffs.line { flex-wrap: nowrap; gap: 0.25rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting { flex: 0 0 auto; padding: 0.25rem 0.3125rem; gap: 0.125rem 0.1875rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting > img { width: 1.125rem; height: 1.125rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting > b, .sp-page.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.75rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.625rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-set-box:has(.sp-set-pick) { width: 2.875rem; }
-  .sp-page.lists-three .sp-br { display: inline; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard { padding: 0.25rem 0.375rem; }
-}
+.sp-buffs .sp-setting { grid-template-columns: auto auto auto; grid-template-rows: auto auto; align-items: center; justify-content: start; gap: 0.1875rem 0.3125rem; padding: 0.3125rem 0.4375rem; }
+.sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs .sp-setting > img { grid-row: 1; width: 1.375rem; height: 1.375rem; }
+.sp-buffs .sp-setting > b { font-size: 0.8125rem; line-height: 1.15; }
+.sp-buffs .sp-setting-gives, .sp-buffs.line .sp-setting-gives { grid-column: 1 / -1; width: auto; min-width: 0; white-space: nowrap; overflow: visible; font-size: 0.6875rem; line-height: 1.15; }
+.sp-buffs .sp-set-box:has(.sp-set-pick) { width: 3.125rem; height: 1.375rem; }
+.sp-buffs .sp-switch i { width: 1.875rem; height: 1.0625rem; }
+.sp-buffs .sp-switch i::after { width: 0.8125rem; height: 0.8125rem; }
+.sp-buffs .sp-switch.on i::after { transform: translateX(0.8125rem); }
+.sp-br { display: none; }
+.sp-buffs.line { gap: 0.1875rem; }
+.sp-buffs.line .sp-setting { padding: 0.3125rem 0.3125rem; gap: 0.1875rem 0.25rem; }
+.sp-buffs.line .sp-set-box:has(.sp-set-pick) { width: 3rem; }
+.sp-buffs.line .sp-speedcard { gap: 0.1875rem; padding: 0.3125rem 0.3125rem; min-width: 0; }
+.sp-buffs.line .sp-speedcard-line { gap: 0.25rem; }
+.sp-buffs.line .sp-speedcard-name b { font-size: 0.8125rem; line-height: 1.15; }
+.sp-buffs.line .sp-speedcard .sp-set-box { height: 1.375rem; padding: 0 0.3125rem; }
+.sp-buffs.line .sp-speedcard .sp-set-box .sp-box-in { width: 1.875rem; font-size: 0.8125rem; }
+.sp-buffs.line .sp-speedcard-total { font-size: 0.9375rem; }
+/* Three lists: the panel is seven columns; everything still on one line, a long name on two. */
+.sp-page.lists-three .sp-buffs.line { flex-wrap: nowrap; gap: 0.25rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting { flex: 0 0 auto; padding: 0.25rem 0.3125rem; gap: 0.125rem 0.1875rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting > img { width: 1.125rem; height: 1.125rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting > b, .sp-page.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.75rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.625rem; }
+.sp-page.lists-three .sp-buffs.line .sp-set-box:has(.sp-set-pick) { width: 2.875rem; }
+.sp-page.lists-three .sp-br { display: inline; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard { padding: 0.25rem 0.375rem; }
+
 
 /* 25 Dec 14:30: the Helios trees (her War Academy screenshots and words, 14:12-14:25). The three troops side by side, each
    top to bottom in its troop's colour (the site's troop colours, battle-plan.css) with its class picture at its head. A
    research: its picture, the level it is at written on it as the game writes it; under it its name and the upgrade
    planned, light blue. The trees' one total at the top right. With three lists the trees are drawn a little smaller. */
 .sp-trees, .sp-kind-total { display: none; }
-@media (min-width: 1000px) {
-  .sp-kind-total { display: inline-flex; align-items: baseline; gap: 0.375rem; color: var(--sp-blue); white-space: nowrap; }
-  .sp-kind-total b { font-size: 1.0625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .sp-kind-total span { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-}
+.sp-kind-total { display: inline-flex; align-items: baseline; gap: 0.375rem; color: var(--sp-blue); white-space: nowrap; }
+.sp-kind-total b { font-size: 1.0625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sp-kind-total span { font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+
 
 /* 25 Dec 14:36, her words. A skill's card: "the image of the expert on the left and then the name and the bonus on the
    right, and the level has to be discrete"; the picture as tall as the words; a long name on two lines with what it gives
    under it. The trees: the troop's diamond and name at the top; the research pictures; a tree as big as its place allows,
    every size in it counted in the tree's own unit. */
-@media (min-width: 1000px) {
-  .sp-buffs .sp-setting, .sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { display: flex; align-items: stretch; gap: 0.4375rem; padding: 0.3125rem 0.4375rem 0.3125rem 0.3125rem; }
-  .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs.line .sp-setting > img { align-self: stretch; width: auto; height: auto; min-height: 2rem; max-height: 2.5rem; aspect-ratio: 1; border-radius: 22%; object-fit: cover; object-position: center top; }
-  .sp-buffs .sp-setting > img[src*="/form/"], .sp-buffs .sp-setting > img[src*="president-skills"], .sp-buffs .sp-setting > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
-  .sp-setting-text { display: flex; flex-direction: column; justify-content: center; gap: 0.125rem; min-width: 0; }
-  .sp-setting-top { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.375rem; }
-  .sp-setting-top b, .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-setting-top b { font-size: 0.8125rem; line-height: 1.15; font-weight: 800; color: #fff; white-space: nowrap; }
-  .sp-br { display: inline; }
-  .sp-buffs .sp-setting-gives, .sp-buffs.line .sp-setting-gives, .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.6875rem; line-height: 1.15; white-space: nowrap; }
-  /* The level: small words with their arrow, no box. */
-  .sp-buffs .sp-setting .sp-set-box, .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick), .sp-page.lists-three .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick) { width: auto; height: auto; padding: 0; border: none; background: none; }
-  .sp-buffs .sp-setting .sp-set-box { position: relative; display: inline-flex; align-items: baseline; gap: 0.125rem; }
-  .sp-buffs .sp-setting .sp-set-box::after { content: '▾'; font-size: 0.625rem; line-height: 1; color: #B9C2D9; pointer-events: none; }
-  .sp-buffs .sp-setting .sp-set-pick { width: auto; height: auto; padding: 0; font-size: 0.6875rem; line-height: 0.9375rem; font-weight: 700; color: #B9C2D9; background: none; field-sizing: content; }
-  .sp-buffs .sp-setting .sp-set-pick:hover, .sp-buffs .sp-setting.on .sp-set-pick { color: #fff; }
-  .sp-buffs .sp-setting .sp-switch { align-self: flex-start; margin-left: auto; }
-  .sp-buffs .sp-switch i { width: 1.625rem; height: 0.9375rem; }
-  .sp-buffs .sp-switch i::after { width: 0.6875rem; height: 0.6875rem; }
-  .sp-buffs .sp-switch.on i::after { transform: translateX(0.6875rem); }
+.sp-buffs .sp-setting, .sp-buffs.line .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { display: flex; align-items: stretch; gap: 0.4375rem; padding: 0.3125rem 0.4375rem 0.3125rem 0.3125rem; }
+.sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs .sp-setting > img, .sp-page.lists-three .sp-buffs.line .sp-setting > img { align-self: stretch; width: auto; height: auto; min-height: 2rem; max-height: 2.5rem; aspect-ratio: 1; border-radius: 22%; object-fit: cover; object-position: center top; }
+.sp-buffs .sp-setting > img[src*="/form/"], .sp-buffs .sp-setting > img[src*="president-skills"], .sp-buffs .sp-setting > img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
+.sp-setting-text { display: flex; flex-direction: column; justify-content: center; gap: 0.125rem; min-width: 0; }
+.sp-setting-top { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.375rem; }
+.sp-setting-top b, .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-setting-top b { font-size: 0.8125rem; line-height: 1.15; font-weight: 800; color: #fff; white-space: nowrap; }
+.sp-br { display: inline; }
+.sp-buffs .sp-setting-gives, .sp-buffs.line .sp-setting-gives, .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.6875rem; line-height: 1.15; white-space: nowrap; }
+/* The level: small words with their arrow, no box. */
+.sp-buffs .sp-setting .sp-set-box, .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick), .sp-page.lists-three .sp-buffs.line .sp-setting .sp-set-box:has(.sp-set-pick) { width: auto; height: auto; padding: 0; border: none; background: none; }
+.sp-buffs .sp-setting .sp-set-box { position: relative; display: inline-flex; align-items: baseline; gap: 0.125rem; }
+.sp-buffs .sp-setting .sp-set-box::after { content: '▾'; font-size: 0.625rem; line-height: 1; color: #B9C2D9; pointer-events: none; }
+.sp-buffs .sp-setting .sp-set-pick { width: auto; height: auto; padding: 0; font-size: 0.6875rem; line-height: 0.9375rem; font-weight: 700; color: #B9C2D9; background: none; field-sizing: content; }
+.sp-buffs .sp-setting .sp-set-pick:hover, .sp-buffs .sp-setting.on .sp-set-pick { color: #fff; }
+.sp-buffs .sp-setting .sp-switch { align-self: flex-start; margin-left: auto; }
+.sp-buffs .sp-switch i { width: 1.625rem; height: 0.9375rem; }
+.sp-buffs .sp-switch i::after { width: 0.6875rem; height: 0.6875rem; }
+.sp-buffs .sp-switch.on i::after { transform: translateX(0.6875rem); }
 
-  /* The picture exactly as tall as the words beside it ("the icon will be the height of the text"). */
-  .sp-setting-pic { position: relative; flex: none; align-self: stretch; aspect-ratio: 1; }
-  .sp-setting-pic img, .sp-buffs .sp-setting .sp-setting-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; border-radius: 22%; object-fit: cover; object-position: center top; }
-  .sp-setting-pic img[src*="/form/"], .sp-setting-pic img[src*="president-skills"], .sp-setting-pic img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
-  .sp-buffs.line .sp-setting-gives { font-size: 0.65625rem; }
-  /* Three lists: the panel is narrower, so the pictures stop at a size and the words are a little smaller. */
-  .sp-page.lists-three .sp-buffs.line { gap: 0.1875rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.3125rem; padding: 0.25rem 0.3125rem 0.25rem 0.25rem; }
-  .sp-page.lists-three .sp-setting-pic { align-self: center; height: 2rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.75rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.625rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard { padding: 0.25rem 0.3125rem; flex: 0 1 auto; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 0.1875rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard-total { font-size: 0.875rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box .sp-box-in { width: 1.5rem; font-size: 0.75rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box { padding: 0 0.1875rem; }
-  .sp-page.lists-three .sp-buffs.line .sp-speedcard-line { gap: 0.1875rem; }
-}
+/* The picture exactly as tall as the words beside it ("the icon will be the height of the text"). */
+.sp-setting-pic { position: relative; flex: none; align-self: stretch; aspect-ratio: 1; }
+.sp-setting-pic img, .sp-buffs .sp-setting .sp-setting-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; max-height: none; border-radius: 22%; object-fit: cover; object-position: center top; }
+.sp-setting-pic img[src*="/form/"], .sp-setting-pic img[src*="president-skills"], .sp-setting-pic img[src*="/titles/"] { object-fit: contain; border-radius: 0; }
+.sp-buffs.line .sp-setting-gives { font-size: 0.65625rem; }
+/* Three lists: the panel is narrower, so the pictures stop at a size and the words are a little smaller. */
+.sp-page.lists-three .sp-buffs.line { gap: 0.1875rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.3125rem; padding: 0.25rem 0.3125rem 0.25rem 0.25rem; }
+.sp-page.lists-three .sp-setting-pic { align-self: center; height: 2rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting-top b, .sp-page.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.75rem; }
+.sp-page.lists-three .sp-buffs.line .sp-setting-gives { font-size: 0.625rem; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard { padding: 0.25rem 0.3125rem; flex: 0 1 auto; }
+.sp-page.lists-three .sp-buffs.line .sp-setting { gap: 0.25rem; padding: 0.25rem 0.25rem 0.25rem 0.1875rem; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard-total { font-size: 0.875rem; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box .sp-box-in { width: 1.5rem; font-size: 0.75rem; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard .sp-set-box { padding: 0 0.1875rem; }
+.sp-page.lists-three .sp-buffs.line .sp-speedcard-line { gap: 0.1875rem; }
+
 
 /* 25 Dec 14:54, her words on the trees. The research's picture alone, no box or glow around it, the lines running
    straight to it in the colour of the pictures' frames, rounded and one strength where they meet. Its name only when the
    pointer rests on it. Under the picture the level it is at, in the troop's colour because it is what is set, with the
    upgrade next to it; under those what the upgrade gives. The troop's diamond and name centred over the tree. The
    stockpile closer to the head and to the calculator, which gets the room. */
-@media (min-width: 1000px) {
-  .sp-stock, .sp-page.lists-three .sp-stock { padding-top: 0.625rem; gap: 0.5rem; }
-  .sp-calculator, .sp-page.lists-three .sp-calculator { margin-top: 0.5rem; }
-  .sp-item-left { min-height: 0.875rem; line-height: 0.875rem; }
+.sp-stock, .sp-page.lists-three .sp-stock { padding-top: 0.625rem; gap: 0.5rem; }
+.sp-calculator, .sp-page.lists-three .sp-calculator { margin-top: 0.5rem; }
+.sp-item-left { min-height: 0.875rem; line-height: 0.875rem; }
 
-
-}
 
 /* 25 Dec 15:21-15:24, her words. The three Helios trees top to bottom, side by side. A research is the wiki's picture,
    whole and untouched, nothing laid over its frame, with the level it is at written on it as the game writes it and set
    there; under it the upgrade and what it gives. One colour: the troop's, sampled from the frames on the game's pictures;
    the lines are that colour. Every size in a tree is counted in its own unit, so it grows with its place. The note about
    the speed sits closer to the head and to the settings. */
-@media (min-width: 1000px) {
-  .sp-speed-note { margin: -0.375rem 0 -0.25rem; }
-  /* The trees keep their size and their place scrolls when they are taller than it (her, 15:30: "No need to squish them
-     like that. And if they don't fit, that entire area can be scrolled"); a tree's unit comes from its width alone, so on a
-     wider screen it is bigger and taller. */
-  .sp-trees { flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
-  .sp-tree-slot { flex: 1; min-width: 0; display: flex; justify-content: center; container-type: inline-size; }
-  .sp-tree { --troop: #24D33C; --u: min(100cqw / var(--w), 1.4px); position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
-  .sp-tree.center { --troop: #DCE3F2; --line: var(--frame); }
-  .sp-tree.exalted { --line: #F5BD54; }
-  .sp-tree.lancer { --troop: #69BDED; }
-  .sp-tree.marksman { --troop: #FF8A51; }
-  .sp-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line, var(--troop)); stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; pointer-events: none; }
-  .sp-tree-head { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5);
-    font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--troop); }
-  .sp-diamond { position: relative; flex: none; width: calc(var(--u) * 18); height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; }
-  .sp-diamond::before { content: ''; position: absolute; inset: 14.6%; transform: rotate(45deg); border-radius: 14%; background: var(--troop); }
-  .sp-diamond img { position: relative; width: 60%; height: 60%; object-fit: contain; filter: brightness(0) invert(1); }
-  .sp-node { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
-  .sp-node > * { pointer-events: auto; }
-  .sp-node select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; font: inherit; }
-  .sp-node select option { background: #18223a; color: #fff; }
-  /* The picture as the wiki has it (its file keeps an empty edge, so its box is a little bigger than what shows); the
-     level on it at its foot, white with a dark outline as in the game, and the small arrow every level on this page has. */
-  .sp-node { width: calc(var(--u) * 45); }
-  .sp-node-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; width: calc(var(--u) * 45); height: calc(var(--u) * 45); cursor: pointer; }
-  .sp-node-pic img { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * var(--box)); height: calc(var(--u) * var(--box)); max-width: none; transform: translate(-50%, -50%); object-fit: contain; pointer-events: none; }
-  .sp-node-pic b { position: relative; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 1); padding-bottom: calc(var(--u) * 3.5); font-size: calc(var(--u) * 12.5); line-height: 1; font-weight: 800; color: #fff; white-space: nowrap; pointer-events: none;
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000, 0 2px 2px rgba(0, 0, 0, 0.7); }
-  .sp-node-pic b::after { content: '▾'; font-size: calc(var(--u) * 8); }
-  @media (hover: hover) { .sp-node-pic:hover img { filter: brightness(1.15); } }
-  /* The upgrade: a small plus until one is picked, then marked as a building's planned level is. */
-  .sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * 1); min-width: calc(var(--u) * 15); height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 4); box-sizing: border-box;
-    border: 1px solid transparent; border-radius: calc(var(--u) * 7.5); background: #1E263E; cursor: pointer; }
-  .sp-node-up span { font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; color: #B9C2D9; white-space: nowrap; }
-  /* Nothing planned: the plus sits on the picture's corner and takes no room under it. */
-  .sp-node:not(.planned) .sp-node-up { position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * -4); margin: 0; padding: 0; width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
-  /* What a planned upgrade pushed down slides there, and the lines grow with it. */
-  .sp-node.moved { animation: sp-node-move 260ms ease-out; }
-  @keyframes sp-node-move { from { top: calc(var(--u) * var(--from)); left: calc(var(--u) * var(--from-left, 0)); } }
-  /* A node drawn bigger (the pieces): its picture scaled from its top, the room under it kept; it grows or shrinks to
-     its new size as the wheel turns. The words on it stay a readable size. */
-  .sp-node.scaled .sp-node-pic { transform: scale(var(--k)); transform-origin: 50% 0; margin-bottom: calc(var(--u) * 45 * (var(--k) - 1)); }
-  .sp-node.scaled .sp-node-pic b { padding-bottom: calc(var(--u) * 5); font-size: calc(var(--u) * 8.4); text-shadow: -0.6px -0.6px 0 #000, 0.6px -0.6px 0 #000, -0.6px 0.6px 0 #000, 0.6px 0.6px 0 #000, 0 1px 1px rgba(0, 0, 0, 0.7); }
-  .sp-node.scaled .sp-node-pic b::after { font-size: calc(var(--u) * 5); }
-  .sp-node.resized .sp-node-pic { animation: sp-node-size 300ms ease-out; }
-  @keyframes sp-node-size { from { transform: scale(var(--k-from)); margin-bottom: calc(var(--u) * 45 * (var(--k-from) - 1)); } }
-  .sp-node.scaled.moved { animation-duration: 300ms; }
-  /* The piece to upgrade next: its upgrade is a button under it, and its levels stand in an arc over it. */
-  .sp-node.big:not(.planned) .sp-node-up { position: relative; left: auto; top: auto; width: auto; height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); padding: 0 calc(var(--u) * 9); border-radius: calc(var(--u) * 5);
-    border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E); box-shadow: none; }
-  .sp-node.big .sp-node-up { height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); }
-  .sp-node.big .sp-node-up span, .sp-node.big.planned .sp-node-up span { font-size: calc(var(--u) * 13); color: #fff; }
-  .sp-node.big .sp-node-gives { font-size: calc(var(--u) * 12.5); line-height: calc(var(--u) * 15); }
-  .sp-node-gauge { position: absolute; left: calc(var(--u) * -37.5); top: calc(var(--u) * -12); width: calc(var(--u) * 120); height: calc(var(--u) * 120); fill: none; stroke: #2A3350; stroke-width: 5; stroke-linecap: round; pointer-events: none; }
-  .sp-node-gauge .has { stroke: var(--line, var(--troop)); }
-  .sp-node-gauge .plans { stroke: color-mix(in srgb, var(--ours) 80%, #fff); }
-  .sp-tree-go { position: absolute; right: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 5); border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E);
-    font: inherit; font-size: calc(var(--u) * 11.5); font-weight: 800; letter-spacing: 0; text-transform: none; color: #fff; cursor: pointer; }
-  /* A piece the game has not opened yet: there to see, dimmed, with a lock. */
-  .sp-node.closed .sp-node-pic img { filter: grayscale(0.75) brightness(0.62); }
-  .sp-node.closed .sp-node-pic img.sp-node-ring { filter: grayscale(0.55) brightness(0.72); }
-  .sp-node-lock { position: relative; z-index: 2; width: calc(var(--u) * 9); height: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4.5); color: #E4E9F5; filter: drop-shadow(0 1px 1px #000); }
-  .sp-node.closed .sp-node-pic { cursor: default; }
-  .sp-node.closed .sp-node-pic b::after { content: none; }
-  .sp-tree > svg path.moved { animation: sp-line-move 260ms ease-out; }
-  @keyframes sp-line-move { from { d: var(--was); } }
-  @media (prefers-reduced-motion: reduce) { .sp-node.moved, .sp-node.resized .sp-node-pic, .sp-tree > svg path.moved { animation: none; } }
-  @media (hover: hover) { .sp-node-up:hover span { color: #fff; } }
-  .sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
-  .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
-  .sp-node-gives { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 3); background: #1E263E;
-    font-size: calc(var(--u) * 10.5); line-height: calc(var(--u) * 12); font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
-  .sp-node-gives:empty { display: none; }
-  .sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
-  .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
-  .sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
-  .sp-node-gives { width: max-content; max-width: calc(var(--u) * 96); }
-  .sp-node-gives .needs { white-space: nowrap; color: #FFC56B; font-weight: 700; }
-  /* Not open yet: the picture dark, without colour. */
-  .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
-  /* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
-  .sp-tree { --frame: #5C6B8F; }
-  .sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 50%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
-  .sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
-  button.sp-node-up { font: inherit; }
-  .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
-  .sp-node-pic.tile { overflow: hidden; }
-  /* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
-  .sp-node-pic.ring { border: none; padding: 0; font: inherit; background: none; }
-  .sp-node-pic.ring::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #1B1216; }
-  .sp-node-pic img.sp-node-ring { width: calc(var(--u) * 54); height: calc(var(--u) * 54); z-index: 1; }
-  .sp-node-pic.ring b { z-index: 2; }
-  .sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.6) brightness(0.6); }
-  .sp-node.low.planned .sp-node-gives { margin-top: calc(var(--u) * 13); }
-  .sp-node-gives { flex-wrap: wrap; row-gap: 0; }
-  .sp-node.locked .sp-node-pic b { color: #C3CADB; }
-  .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
-  /* The settings apart from what is planned under them (her, 15:30: "we are not separating at all the cards for the
-     buildings, for the cards for the skills"). */
-  .sp-calc-tools + .sp-bgrid, .sp-calc-tools + .sp-groups { margin-top: 0.75rem; }
+.sp-speed-note { margin: -0.375rem 0 -0.25rem; }
+/* The trees keep their size and their place scrolls when they are taller than it (her, 15:30: "No need to squish them
+   like that. And if they don't fit, that entire area can be scrolled"); a tree's unit comes from its width alone, so on a
+   wider screen it is bigger and taller. */
+.sp-trees { flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
+.sp-tree-slot { flex: 1; min-width: 0; display: flex; justify-content: center; container-type: inline-size; }
+.sp-tree { --troop: #24D33C; --u: min(100cqw / var(--w), 1.4px); position: relative; flex: none; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); }
+.sp-tree.center { --troop: #DCE3F2; --line: var(--frame); }
+.sp-tree.exalted { --line: #F5BD54; }
+.sp-tree.lancer { --troop: #69BDED; }
+.sp-tree.marksman { --troop: #FF8A51; }
+.sp-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line, var(--troop)); stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; pointer-events: none; }
+.sp-tree-head { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5);
+  font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--troop); }
+.sp-diamond { position: relative; flex: none; width: calc(var(--u) * 18); height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; }
+.sp-diamond::before { content: ''; position: absolute; inset: 14.6%; transform: rotate(45deg); border-radius: 14%; background: var(--troop); }
+.sp-diamond img { position: relative; width: 60%; height: 60%; object-fit: contain; filter: brightness(0) invert(1); }
+.sp-node { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.sp-node > * { pointer-events: auto; }
+.sp-node select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; font: inherit; }
+.sp-node select option { background: #18223a; color: #fff; }
+/* The picture as the wiki has it (its file keeps an empty edge, so its box is a little bigger than what shows); the
+   level on it at its foot, white with a dark outline as in the game, and the small arrow every level on this page has. */
+.sp-node { width: calc(var(--u) * 45); }
+.sp-node-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; width: calc(var(--u) * 45); height: calc(var(--u) * 45); cursor: pointer; }
+.sp-node-pic img { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * var(--box)); height: calc(var(--u) * var(--box)); max-width: none; transform: translate(-50%, -50%); object-fit: contain; pointer-events: none; }
+.sp-node-pic b { position: relative; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 1); padding-bottom: calc(var(--u) * 3.5); font-size: calc(var(--u) * 12.5); line-height: 1; font-weight: 800; color: #fff; white-space: nowrap; pointer-events: none;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000, 0 2px 2px rgba(0, 0, 0, 0.7); }
+.sp-node-pic b::after { content: '▾'; font-size: calc(var(--u) * 8); }
+@media (hover: hover) { .sp-node-pic:hover img { filter: brightness(1.15); } }
+/* The upgrade: a small plus until one is picked, then marked as a building's planned level is. */
+.sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * 1); min-width: calc(var(--u) * 15); height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 4); box-sizing: border-box;
+  border: 1px solid transparent; border-radius: calc(var(--u) * 7.5); background: #1E263E; cursor: pointer; }
+.sp-node-up span { font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; color: #B9C2D9; white-space: nowrap; }
+/* Nothing planned: the plus sits on the picture's corner and takes no room under it. */
+.sp-node:not(.planned) .sp-node-up { position: absolute; left: calc(var(--u) * 33); top: calc(var(--u) * -4); margin: 0; padding: 0; width: calc(var(--u) * 16); height: calc(var(--u) * 16); border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); }
+/* What a planned upgrade pushed down slides there, and the lines grow with it. */
+.sp-node.moved { animation: sp-node-move 260ms ease-out; }
+@keyframes sp-node-move { from { top: calc(var(--u) * var(--from)); left: calc(var(--u) * var(--from-left, 0)); } }
+/* A node drawn bigger (the pieces): its picture scaled from its top, the room under it kept; it grows or shrinks to
+   its new size as the wheel turns. The words on it stay a readable size. */
+.sp-node.scaled .sp-node-pic { transform: scale(var(--k)); transform-origin: 50% 0; margin-bottom: calc(var(--u) * 45 * (var(--k) - 1)); }
+.sp-node.scaled .sp-node-pic b { padding-bottom: calc(var(--u) * 5); font-size: calc(var(--u) * 8.4); text-shadow: -0.6px -0.6px 0 #000, 0.6px -0.6px 0 #000, -0.6px 0.6px 0 #000, 0.6px 0.6px 0 #000, 0 1px 1px rgba(0, 0, 0, 0.7); }
+.sp-node.scaled .sp-node-pic b::after { font-size: calc(var(--u) * 5); }
+.sp-node.resized .sp-node-pic { animation: sp-node-size 300ms ease-out; }
+@keyframes sp-node-size { from { transform: scale(var(--k-from)); margin-bottom: calc(var(--u) * 45 * (var(--k-from) - 1)); } }
+.sp-node.scaled.moved { animation-duration: 300ms; }
+/* The piece to upgrade next: its upgrade is a button under it, and its levels stand in an arc over it. */
+.sp-node.big:not(.planned) .sp-node-up { position: relative; left: auto; top: auto; width: auto; height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); padding: 0 calc(var(--u) * 9); border-radius: calc(var(--u) * 5);
+  border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E); box-shadow: none; }
+.sp-node.big .sp-node-up { height: calc(var(--u) * 19); margin-top: calc(var(--u) * 4); }
+.sp-node.big .sp-node-up span, .sp-node.big.planned .sp-node-up span { font-size: calc(var(--u) * 13); color: #fff; }
+.sp-node.big .sp-node-gives { font-size: calc(var(--u) * 12.5); line-height: calc(var(--u) * 15); }
+.sp-node-gauge { position: absolute; left: calc(var(--u) * -37.5); top: calc(var(--u) * -12); width: calc(var(--u) * 120); height: calc(var(--u) * 120); fill: none; stroke: #2A3350; stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+.sp-node-gauge .has { stroke: var(--line, var(--troop)); }
+.sp-node-gauge .plans { stroke: color-mix(in srgb, var(--ours) 80%, #fff); }
+.sp-tree-go { position: absolute; right: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 5); border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E);
+  font: inherit; font-size: calc(var(--u) * 11.5); font-weight: 800; letter-spacing: 0; text-transform: none; color: #fff; cursor: pointer; }
+/* A piece the game has not opened yet: there to see, dimmed, with a lock. */
+.sp-node.closed .sp-node-pic img { filter: grayscale(0.75) brightness(0.62); }
+.sp-node.closed .sp-node-pic img.sp-node-ring { filter: grayscale(0.55) brightness(0.72); }
+.sp-node-lock { position: relative; z-index: 2; width: calc(var(--u) * 9); height: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4.5); color: #E4E9F5; filter: drop-shadow(0 1px 1px #000); }
+.sp-node.closed .sp-node-pic { cursor: default; }
+.sp-node.closed .sp-node-pic b::after { content: none; }
+.sp-tree > svg path.moved { animation: sp-line-move 260ms ease-out; }
+@keyframes sp-line-move { from { d: var(--was); } }
+@media (prefers-reduced-motion: reduce) { .sp-node.moved, .sp-node.resized .sp-node-pic, .sp-tree > svg path.moved { animation: none; } }
+@media (hover: hover) { .sp-node-up:hover span { color: #fff; } }
+.sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
+.sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
+.sp-node-gives { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 3); background: #1E263E;
+  font-size: calc(var(--u) * 10.5); line-height: calc(var(--u) * 12); font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
+.sp-node-gives:empty { display: none; }
+.sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
+.sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
+.sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
+.sp-node-gives { width: max-content; max-width: calc(var(--u) * 96); }
+.sp-node-gives .needs { white-space: nowrap; color: #FFC56B; font-weight: 700; }
+/* Not open yet: the picture dark, without colour. */
+.sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
+/* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
+.sp-tree { --frame: #5C6B8F; }
+.sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 50%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
+.sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
+button.sp-node-up { font: inherit; }
+.sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
+.sp-node-pic.tile { overflow: hidden; }
+/* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
+.sp-node-pic.ring { border: none; padding: 0; font: inherit; background: none; }
+.sp-node-pic.ring::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #1B1216; }
+.sp-node-pic img.sp-node-ring { width: calc(var(--u) * 54); height: calc(var(--u) * 54); z-index: 1; }
+.sp-node-pic.ring b { z-index: 2; }
+.sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.6) brightness(0.6); }
+.sp-node.low.planned .sp-node-gives { margin-top: calc(var(--u) * 13); }
+.sp-node-gives { flex-wrap: wrap; row-gap: 0; }
+.sp-node.locked .sp-node-pic b { color: #C3CADB; }
+.sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
+/* The settings apart from what is planned under them (her, 15:30: "we are not separating at all the cards for the
+   buildings, for the cards for the skills"). */
+.sp-calc-tools + .sp-bgrid, .sp-calc-tools + .sp-groups { margin-top: 0.75rem; }
+
+/* 25 Dec 16:47, her words, the phone: "the calculator should open a ... pop-up. And we should be able to swipe between
+   those three layouts ... infantry, lancer and marksman ... and they should like have the height of the screen. And then
+   we go back to the planning and we will see the items that we have, the estimated points based on what we planned, and
+   then the applications lists." On the page: the stockpile, then the calculator as one line with its points and the
+   button that opens it. Open, it covers the screen: its head with the way back, its tabs, its settings, and what is
+   planned taking the rest of the height; the trees stand one to a screen and are swiped between. */
+.sp-calc-open, .sp-calc-close { display: none; }
+@media (max-width: 999px) {
+  .sp-stock { display: block; padding: 0.625rem 0 0.25rem; }
+  .sp-stock-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.625rem 0.5rem; width: 100%; }
+  .sp-stock-items .sp-item { min-width: 0; }
+  .sp-calculator { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .sp-calculator:not(.open) { flex: none; height: auto; min-height: 0; }
+  .sp-calculator:not(.open) > :not(.sp-calc-head) { display: none; }
+  .sp-calculator:not(.open) .sp-tabs { display: none; }
+  .sp-calc-head { display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; }
+  .sp-calc-open { display: inline-flex; align-items: center; margin-left: auto; height: 2rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent);
+    background: color-mix(in srgb, var(--ours) 18%, transparent); font: inherit; font-size: 0.875rem; font-weight: 800; color: #fff; }
+  .sp-calculator.open .sp-calc-open { display: none; }
+  .sp-calculator.open { position: fixed; inset: 0; z-index: 90; margin: 0; padding: 0.75rem 0.75rem 0.5rem; border: none; border-radius: 0; background: #131A2E; overflow: hidden; }
+  .sp-calculator.open .sp-calc-close { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 2.25rem; height: 2.25rem; padding: 0; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; }
+  .sp-calc-close svg { width: 1rem; height: 1rem; }
+  .sp-calculator.open .sp-calc-head .sp-tabs { order: 5; flex: 0 0 100%; display: flex; justify-content: space-between; gap: 0.5rem; margin: 0; }
+  /* The settings: two to a line, the speed across the whole line under them. */
+  .sp-buffs, .sp-buffs.line, .sp-buffs:not(.line) { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.375rem; }
+  .sp-buffs > .sp-setting, .sp-buffs.line > .sp-setting { flex: 1 1 calc(50% - 0.1875rem); min-width: 0; box-sizing: border-box; }
+  .sp-buffs > .sp-speedcard, .sp-buffs.line > .sp-speedcard { flex: 1 1 100%; grid-column: auto; grid-row: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 0.375rem 0.625rem; }
+  .sp-speedcard em { display: none; }
+  .sp-calculator:not(.open) .sp-calc-head { flex-wrap: nowrap; }
+  .sp-calculator:not(.open) .sp-calc-total b { font-size: 1.125rem; }
+  .sp-bgrid { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow-y: auto; }
+  .sp-groups { flex-wrap: wrap; row-gap: 0.25rem; }
+  .sp-trees { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .sp-tree-slot { flex: 0 0 100%; scroll-snap-align: start; }
+  .sp-tree { --u: min(100cqw / var(--w), 1.6px); }
 }
+

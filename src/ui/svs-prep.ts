@@ -244,6 +244,7 @@ const treesOf = (kind: string): TreeShape[] => {
   if (!TREE_SHAPES.has(kind)) TREE_SHAPES.set(kind, kind === 'Helios' ? HELIOS_TREES.map(heliosShape) : kind === 'Research Center' ? ['Growth', 'Economy', 'Battle'].map(centerShape) : []);
   return TREE_SHAPES.get(kind)!;
 };
+const CLOSE_MARK = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
 const LOCK = `<svg class="sp-node-lock" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg>`;
@@ -696,6 +697,7 @@ function othersApplications(): Applicant[] {
 
 // What the page keeps while it is open.
 const prep = {
+  calcOpen: false,                 // on a phone: the calculator is open over the page
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   exaltedShows: {} as Record<string, string | undefined>,   // Exalted, by troop: 'pieces' or 'tree' when asked for; else by whether its pieces are done
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
@@ -864,8 +866,10 @@ function calculatorCard(all: Outcomes): string {
   const kind = BUFF_KINDS[prep.calculator];
   const estimate = kind.estimate(all[prep.calculator]);
   const tabs = BUFF_ORDER.map(id => `<button type="button" role="tab" class="sp-tab${id === prep.calculator ? ' on' : ''}" aria-selected="${id === prep.calculator}" data-prep="calctab|${id}">${BUFF_KINDS[id].name}</button>`).join('');
-  return `<div class="sp-calculator" data-buff="${prep.calculator}"><div class="sp-calc-head"><span class="sp-calc-title">${CALCULATOR}<b>Calculator</b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
-
+  // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
+  // phone, the calculator should open a ... pop-up"); the buttons that open and close it show only there.
+  return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head"><span class="sp-calc-title">${CALCULATOR}<b>Calculator</b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
+    `<button type="button" class="sp-calc-open" data-prep="calc|open">Open</button><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
 }
@@ -1248,6 +1252,7 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'card') prep.phoneCard = rest[0];
 
   else if (what === 'calctab') prep.calculator = rest[0] as Buff;
+  else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
