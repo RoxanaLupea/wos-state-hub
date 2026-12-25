@@ -1244,7 +1244,8 @@
   .sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
   .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
   .sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
-  .sp-node-gives .needs { max-width: calc(var(--u) * 84); white-space: normal; text-align: center; color: #FFC56B; font-weight: 700; }
+  .sp-node-gives { width: max-content; max-width: calc(var(--u) * 96); }
+  .sp-node-gives .needs { white-space: nowrap; color: #FFC56B; font-weight: 700; }
   /* Not open yet: the picture dark, without colour. */
   .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
   /* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
@@ -1254,6 +1255,13 @@
   button.sp-node-up { font: inherit; }
   .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
   .sp-node-pic.tile { overflow: hidden; }
+  /* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
+  .sp-node-pic.ring { border: none; padding: 0; font: inherit; background: none; }
+  .sp-node-pic.ring::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #1B1216; }
+  .sp-node-pic img.sp-node-ring { width: calc(var(--u) * 54); height: calc(var(--u) * 54); z-index: 1; }
+  .sp-node-pic.ring b { z-index: 2; }
+  .sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.6) brightness(0.6); }
+  .sp-node.low.planned .sp-node-gives { margin-top: calc(var(--u) * 13); }
   .sp-node-gives { flex-wrap: wrap; row-gap: 0; }
   .sp-node.locked .sp-node-pic b { color: #C3CADB; }
   .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
