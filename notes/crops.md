@@ -453,3 +453,15 @@ In public/images/map/ on the preview branch; her originals in tools/images/castl
 # FC1 to FC9 castles (23 Dec 2026, her 12:30), already see-through: cropped only
 
 map/castle-fc1.png ... castle-fc9.png on the preview branch, 512 wide; originals in tools/images/castle/sources/fc/. Shown on a player's castle by their FC level when they have no skin (her 12:31); FC10 stays map/castle-fc.png. Same visual weight as the FC10 castle. Not checked yet.
+
+# Research pictures (25 Dec 2026): the wiki's originals, untouched
+
+public/images/research/ on the preview branch. From her zip "WOS research pictures.zip" (downloaded through her Chrome from
+whiteoutsurvival.wiki, 25 Dec 14:45), copied as they are, no trimming and nothing laid over them (her, 15:22: "Just use the
+original wiki pictures"): helios-{infantry,lancer,marksman}-{squad,health,lethality,attack,defense,legion,unlock,healing,
+first-aid,training}.png (106 wide), exalted-{troop}-{research}.png (the pieces 161 wide, the medallions 132), center-{research}.png
+(140). The rest of the zip (the tiers' duplicates) is not in the repo.
+exalted-{infantry,lancer,marksman}-ring.png: the ring of each troop's Solar Supremacy medallion with its middle taken out, for
+the five pieces, which come without one (her, 16:13: "You have the ring already from the other elements. Use that").
+public/images/buildings/ (her eight pictures, 25 Dec 05:56, cropped to their content) and form/cave-hyena, double-time,
+builders-aide (her screenshots, 05:27-05:32).
