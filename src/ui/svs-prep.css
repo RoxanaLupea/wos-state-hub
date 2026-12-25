@@ -1049,3 +1049,26 @@
   .sp-bcard:not(.planned) .sp-bcard-head img { opacity: 0.7; }
   .sp-bcard:not(.planned) .sp-bcard-what > b:first-child { color: #C9D2E6; }
 }
+
+/* 25 Dec 14:05: Research, on the buildings' card. Its groups picked in words, the kind at the left and its tree or troop at
+   the right, each with how many upgrades are planned in it; the cards scroll in their place. */
+.sp-groups { display: none; }
+@media (min-width: 1000px) {
+  .sp-groups { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.125rem; }
+  .sp-groups .sp-tabs { justify-content: flex-start; margin: 0; }
+  .sp-groups .sp-tab { display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.875rem; }
+  .sp-groups .sp-tab i { min-width: 1.125rem; height: 1.125rem; padding: 0 0.25rem; box-sizing: border-box; border-radius: 0.5625rem; background: color-mix(in srgb, var(--ours) 55%, transparent); color: #fff;
+    font-style: normal; font-size: 0.6875rem; line-height: 1.125rem; font-weight: 800; text-align: center; }
+  .sp-bgrid { overflow-y: auto; scrollbar-width: thin; }
+  .sp-bcard-head:not(:has(img)) .sp-bcard-what { gap: 0.25rem; }
+  /* Four skills or fewer (Research, Training): all on one line, each as wide as it needs and sharing what is left; the
+     speed a line of its own over them. */
+  .sp-buffs.line, .sp-page.lists-three .sp-buffs.line { display: flex; flex-wrap: wrap; }
+  .sp-buffs.line .sp-setting { flex: 1 1 auto; }
+  .sp-buffs.line .sp-setting > b { overflow: visible; text-overflow: clip; }
+  .sp-buffs.line .sp-speedcard { order: -1; flex: 0 0 100%; box-sizing: border-box; flex-direction: row; align-items: center; justify-content: space-between; }
+  .sp-buffs.line .sp-speedcard em { display: none; }
+  .sp-page.lists-three .sp-buffs.line .sp-setting { flex: 1 1 40%; }
+  /* Research has many cards: one with no upgrade keeps only its two lines, so more of them show at once. */
+  .sp-calculator[data-buff="research"] .sp-bcard-needs:empty, .sp-calculator[data-buff="research"] .sp-bcard-points:empty { display: none; }
+}

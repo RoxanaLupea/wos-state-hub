@@ -17,7 +17,7 @@ import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { savePrepApplication, savePrepConfirmed, savePrepSettings, type PrepApplicationRow, type PrepConfirmedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -157,6 +157,9 @@ abstract class BuffKind {
     const holder = this.id === 'training' ? 'moe' : 'vp';
     switches.push(flip(TITLE_PICTURE[holder], TITLE_NAME[holder], 'noTitle', !a.noTitle, a.noTitle ? 'Title: off' : `+${title}% ${speed}`));
     const blank = (list: string[]) => list.concat(Array.from({ length: 3 - list.length }, () => '<span></span>')).join('');
+    // Four skills or fewer (Research, Training) sit on one line (her, 25 Dec 14:01: "Put all skills on the same line, they
+    // can fit"), the speed on its own line over them.
+    const oneLine = levels.length + switches.length <= 4;
     // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
     // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
     // not your speed, it's construction speed", at the right of the others).
@@ -167,7 +170,7 @@ abstract class BuffKind {
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
     // deactivate them in the calculation").
     const note = `<p class="sp-speed-note">${this.name} speed already includes every bonus that is active now. Switch those off here.</p>`;
-    return `${note}<div class="sp-buffs">${blank(levels)}${blank(switches)}${before}</div>`;
+    return `${note}<div class="sp-buffs${oneLine ? ' line' : ''}">${oneLine ? levels.concat(switches).join('') : blank(levels) + blank(switches)}${before}</div>`;
 
   }
   // The speed everything set adds up to, in percent.
@@ -202,6 +205,28 @@ abstract class BuffKind {
 abstract class UpgradeKind extends BuffKind {
   abstract override readonly id: 'construction' | 'research';
   abstract readonly whatWords: string;
+  // How a level is written in its field: a building's is its name (FC5), a research's a number.
+  protected levelWords(name: string): string { return name; }
+  // An upgrade's card, the same for a building and a research (her, 25 Dec 06:35): what it is and its level; under them
+  // the upgrade; on the next line what it needs; the points under. One with no upgrade is dimmed (13:54: "The other cards
+  // can be dimmed if not used"). A plan may go past the stockpile: what it is missing shows in red next to its picture,
+  // in place of the amount ("it's enough to put the 182 and 15 in red next to their icons"); the points count what the
+  // stockpile covers. key: where its two picks are saved, "<buff>|<row>", or "<buff>|n<what>" before it has a row.
+  protected upgradeCard(key: string, row: UpgradeRow, title: string, picture: string, amounts: Amounts, points: number, short: Missing | undefined): string {
+    const thing = UPGRADES[this.id][row.what];
+    const planned = row.to > row.from;
+    const needs = upgradeNeeds(this.id, amounts, row);
+    const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
+    const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
+    const need = (icon: string, full: string, amount: number, lacking: number, words: (value: number) => string) => !amount ? ''
+      : lacking ? `<span class="short" title="${full}: ${words(lacking)} missing"><img src="${ITEM(icon)}" alt="">${words(lacking)}</span>` : chip(icon, full, words(amount));
+    return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head">${picture ? `<img src="${ITEM(picture)}" alt="">` : ''}` +
+      `<div class="sp-bcard-what"><b>${title}</b>${field(`${key}|from`, `${title}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, this.levelWords(name), at === row.from)).join(''))}</div></div>` +
+      `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${title}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, this.levelWords(name), at === row.to)).join(''), planned)}</label>` +
+      `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', needs.crystals, short?.crystals ?? 0, whole) + need('form/FCS', 'Fire Crystal Shards', needs.shards, short?.shards ?? 0, whole) +
+        need('form/RFC', 'Refined Fire Crystals', needs.refined, short?.refined ?? 0, whole) + need(this.speedup, 'Speedups', needs.seconds, short?.seconds ?? 0, timeText) : ''}</div>` +
+      `<b class="sp-bcard-points">${planned && points > 0 ? `+${whole(points)}` : ''}</b></div>`;
+  }
   addRow(plans: Plans): void { plans[this.id].rows.push(newUpgradeRow()); }
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans[this.id].rows[index];
@@ -250,29 +275,9 @@ class ConstructionBuff extends UpgradeKind {
     const rows = plans.construction.rows;
     const outcome = all.construction;
     const estimate = this.estimate(outcome);
-    const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
-    const missing = buildingsMissing(amounts, rows, all);
-    // The card (her, 25 Dec 06:35): the building and its level; under them the upgrade; on the next line what it needs;
-    // the points under. A building with no upgrade is dimmed (her, 13:54: "The other cards can be dimmed if not used"). A plan may go past the stockpile: what it is missing
-    // shows in red next to its picture, in place of the amount ("it's enough to put the 182 and 15 in red next to their
-    // icons"); the points count what the stockpile covers.
-    const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
-    const need = (icon: string, full: string, amount: string, lacking: string) => lacking ? `<span class="short" title="${full}: ${lacking} missing"><img src="${ITEM(icon)}" alt="">${lacking}</span>` : chip(icon, full, amount);
-    const widgets = rows.map((row, index) => {
-      const thing = UPGRADES.construction[row.what];
-      const planned = row.to > row.from;
-      const needs = upgradeNeeds('construction', amounts, row);
-      const short = missing[index];
-      const points = outcome.rows[index]?.points ?? 0;
-      const key = `construction|${index}`;
-      return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
-        `<div class="sp-bcard-what"><b>${thing.name}</b>${field(`${key}|from`, `${thing.name}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''))}</div></div>` +
-        `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${thing.name}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to)).join(''), planned)}</label>` +
-        `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', whole(needs.crystals), short.crystals ? whole(short.crystals) : '') +
-          (needs.refined ? need('form/RFC', 'Refined Fire Crystals', whole(needs.refined), short.refined ? whole(short.refined) : '') : '') +
-          need(this.speedup, 'Speedups', timeText(needs.seconds), short.seconds ? timeText(short.seconds) : '') : ''}</div>` +
-        `<b class="sp-bcard-points">${planned && points > 0 ? `+${whole(points)}` : ''}</b></div>`;
-    }).join('');
+    const missing = planMissing('construction', amounts, rows, all);
+    const widgets = rows.map((row, index) => { const name = UPGRADES.construction[row.what].name;
+      return this.upgradeCard(`construction|${index}`, row, name, 'buildings/' + name.toLowerCase().replace(/[^a-z]+/g, '-'), amounts, outcome.rows[index]?.points ?? 0, missing[index]); }).join('');
     return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bgrid">${widgets}</div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
@@ -291,6 +296,35 @@ class ResearchBuff extends UpgradeKind {
   readonly id = 'research' as const;
   readonly name = 'Research';
   readonly addWords = 'Add research';
+  protected override levelWords(name: string): string { return `Lv. ${name}`; }
+  // One row a research, none left "as far as it goes": a card says where its upgrade stops.
+  static tidy(plans: Plans): void {
+    const seen = new Set<number>();
+    plans.research.rows = plans.research.rows.filter(row => { if (seen.has(row.what) || !UPGRADES.research[row.what]) return false; seen.add(row.what); if (row.to < 0) row.to = row.from; return true; });
+  }
+  // Research, split as the game and the wiki split it (her, 25 Dec 06:18: "in normal research T11, T12 ... is exactly what
+  // we need"): the Research Center by its tree, Helios and Exalted by troop. A pick of the kind and of its tree or troop,
+  // in words; then a card for each research of that group, the same card as a building's.
+  override calculator(plans: Plans, all: Outcomes, amounts: Amounts): string {
+    const rows = plans.research.rows, outcome = all.research;
+    const missing = planMissing('research', amounts, rows, all);
+    const groups = Array.from(new Set(UPGRADES.research.map(one => one.group)));
+    const firstPlanned = rows.find(row => row.to > row.from);
+    const group = groups.includes(prep.researchGroup) ? prep.researchGroup : firstPlanned ? UPGRADES.research[firstPlanned.what].group : groups.find(one => one.startsWith('Helios')) ?? groups[0];
+    const [kind] = group.split(', ');
+    const kinds = Array.from(new Set(groups.map(one => one.split(', ')[0])));
+    const plannedIn = (test: (name: string) => boolean) => rows.filter(row => row.to > row.from && test(UPGRADES.research[row.what].group)).length;
+    const tab = (to: string, words: string, on: boolean, count: number) => `<button type="button" role="tab" class="sp-tab${on ? ' on' : ''}" aria-selected="${on}" data-prep="rgroup|${to}">${words}${count ? `<i>${count}</i>` : ''}</button>`;
+    const picks = `<div class="sp-groups"><div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>` +
+      `<div class="sp-tabs" role="tablist" aria-label="${kind}">${groups.filter(one => one.startsWith(kind + ', ')).map(one => tab(one, one.split(', ')[1], one === group, plannedIn(name => name === one))).join('')}</div></div>`;
+    const cards = UPGRADES.research.map((thing, what) => {
+      if (thing.group !== group) return '';
+      const index = rows.findIndex(row => row.what === what);
+      const row = index < 0 ? { what, from: 0, to: 0 } : rows[index];
+      return this.upgradeCard(index < 0 ? `research|n${what}` : `research|${index}`, row, thing.name.replace(/^(Infantry|Lancer|Marksman): /, ''), '', amounts, index < 0 ? 0 : outcome.rows[index]?.points ?? 0, index < 0 ? undefined : missing[index]);
+    }).join('');
+    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div>${picks}<div class="sp-bgrid">${cards}</div>`;
+  }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
     return (a.shards ? this.stockRow('form/FCS', whole(a.shards), `× ${whole(POINTS.shards)}`, a.shards * POINTS.shards) : '') +
@@ -413,6 +447,7 @@ function othersApplications(): Applicant[] {
 
 // What the page keeps while it is open.
 const prep = {
+  researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
   settingsOpen: false,
   opened: '' as string,            // "<day>|<title>|<spot>": the spot whose applications are open
@@ -526,19 +561,22 @@ function usedByPlans(all: Outcomes): { crystals: number; refined: number; shards
   BUFF_ORDER.forEach(id => all[id].rows.forEach(row => { used.crystals += row.used.crystals; used.refined += row.used.refined; used.shards += row.used.shards; used.general += row.used.general; used[id] += row.used.own; }));
   return used;
 }
-// What each building's plan is missing (her, 25 Dec 06:35: "maybe someone wants to plan how to get to FC7, and they will
+// What each upgrade's plan is missing (her, 25 Dec 06:35: "maybe someone wants to plan how to get to FC7, and they will
 // push all of these beyond what they have right now, but they will know how many more materials they need"): the part of
-// its plan the stockpile did not cover, less what is still left once everything covered is taken, the buildings in their
+// its plan the stockpile did not cover, less what is still left once everything covered is taken, the upgrades in their
 // order. Added up, it is what the whole plan needs over the stockpile.
-function buildingsMissing(a: Amounts, rows: Plans['construction']['rows'], all: Outcomes): { crystals: number; refined: number; seconds: number }[] {
+type Missing = { crystals: number; shards: number; refined: number; seconds: number };
+function planMissing(id: 'construction' | 'research', a: Amounts, rows: UpgradeRow[], all: Outcomes): Missing[] {
   const used = usedByPlans(all);
-  const left = { crystals: Math.max(0, a.fireCrystals - used.crystals), refined: Math.max(0, a.refined - used.refined),
-    seconds: Math.max(0, (a.constructionDays + a.generalDays) * DAY_SECONDS - used.construction - used.general) };
+  const ownDays = id === 'construction' ? a.constructionDays : a.researchDays;
+  const left = { crystals: Math.max(0, a.fireCrystals - used.crystals), shards: Math.max(0, a.shards - used.shards), refined: Math.max(0, a.refined - used.refined),
+    seconds: Math.max(0, (ownDays + a.generalDays) * DAY_SECONDS - used[id] - used.general) };
+  const kinds: (keyof Missing)[] = ['crystals', 'shards', 'refined', 'seconds'];
   return rows.map((row, index) => {
-    const needs = upgradeNeeds('construction', a, row), got = all.construction.rows[index]?.used;
-    const open = { crystals: Math.max(0, needs.crystals - (got?.crystals ?? 0)), refined: Math.max(0, needs.refined - (got?.refined ?? 0)), seconds: Math.max(0, needs.seconds - (got ? got.own + got.general : 0)) };
-    const short = { crystals: Math.max(0, open.crystals - left.crystals), refined: Math.max(0, open.refined - left.refined), seconds: Math.max(0, open.seconds - left.seconds) };
-    left.crystals = Math.max(0, left.crystals - open.crystals); left.refined = Math.max(0, left.refined - open.refined); left.seconds = Math.max(0, left.seconds - open.seconds);
+    const needs = upgradeNeeds(id, a, row), got = all[id].rows[index]?.used;
+    const taken: Missing = { crystals: got?.crystals ?? 0, shards: got?.shards ?? 0, refined: got?.refined ?? 0, seconds: got ? got.own + got.general : 0 };
+    const short: Missing = { crystals: 0, shards: 0, refined: 0, seconds: 0 };
+    kinds.forEach(kind => { const open = Math.max(0, needs[kind] - taken[kind]); short[kind] = Math.max(0, open - left[kind]); left[kind] = Math.max(0, left[kind] - open); });
     if (short.seconds < 60) short.seconds = 0;
     return short;
   });
@@ -546,11 +584,13 @@ function buildingsMissing(a: Amounts, rows: Plans['construction']['rows'], all: 
 function stockLeft(a: Amounts, all: Outcomes): Record<'general' | 'construction' | 'research' | 'training' | 'crystals' | 'shards' | 'refined', number | null> {
   const used = usedByPlans(all);
   const left = (have: number, taken: number) => taken > 0 ? have - taken : null;
-  const lacking = buildingsMissing(a, prep.mine.plans.construction.rows, all).reduce((sum, one) => ({ crystals: sum.crystals + one.crystals, refined: sum.refined + one.refined, seconds: sum.seconds + one.seconds }), { crystals: 0, refined: 0, seconds: 0 });
+  const sum = (id: 'construction' | 'research') => planMissing(id, a, prep.mine.plans[id].rows, all).reduce((total, one) => ({ crystals: total.crystals + one.crystals, shards: total.shards + one.shards,
+    refined: total.refined + one.refined, seconds: total.seconds + one.seconds }), { crystals: 0, shards: 0, refined: 0, seconds: 0 });
+  const building = sum('construction'), studying = sum('research');
   const or = (short: number, otherwise: number | null) => short > 0 ? -short : otherwise;
-  return { general: left(a.generalDays, used.general / DAY_SECONDS), construction: or(lacking.seconds / DAY_SECONDS, left(a.constructionDays, used.construction / DAY_SECONDS)),
-    research: left(a.researchDays, used.research / DAY_SECONDS), training: left(a.trainingDays, used.training / DAY_SECONDS), crystals: or(lacking.crystals, left(a.fireCrystals, used.crystals)),
-    shards: left(a.shards, used.shards), refined: or(lacking.refined, left(a.refined, used.refined)) };
+  return { general: left(a.generalDays, used.general / DAY_SECONDS), construction: or(building.seconds / DAY_SECONDS, left(a.constructionDays, used.construction / DAY_SECONDS)),
+    research: or(studying.seconds / DAY_SECONDS, left(a.researchDays, used.research / DAY_SECONDS)), training: left(a.trainingDays, used.training / DAY_SECONDS), crystals: or(building.crystals, left(a.fireCrystals, used.crystals)),
+    shards: or(studying.shards, left(a.shards, used.shards)), refined: or(building.refined + studying.refined, left(a.refined, used.refined)) };
 }
 // The player's stockpile (her, 25 Dec 04:03: "4 types of speeds and then 3 types of materials, and that's it"; 05:07: "one
 // row at the top ... how much is left after construction planning"): each item its picture, the box its amount is typed
@@ -596,6 +636,7 @@ function bringMarkup(all: Outcomes, list: Section[], prepStart: number): string 
 }
 function formsMarkup(): string {
   ConstructionBuff.everyBuilding(prep.mine.plans);
+  ResearchBuff.tidy(prep.mine.plans);
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
   const list = sections();
   return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>`;
@@ -898,14 +939,16 @@ function setPlan(path: string, value: string): void {
     else if (field === 'to') { row.to = Number(value); if (row.kind === 'promote' && row.from >= row.to) row.from = row.to - 1; }
     return;
   }
-  const row = prep.mine.plans[buff as 'construction' | 'research'].rows[Number(at)];
+  const rows = prep.mine.plans[buff as 'construction' | 'research'].rows;
+  // A research's card has no row until something is picked on it: "n<what>" makes its row.
+  if (at.startsWith('n')) rows.push({ what: Number(at.slice(1)), from: 0, to: 0 });
+  const row = at.startsWith('n') ? rows[rows.length - 1] : rows[Number(at)];
   if (!row) return;
   if (field === 'what') { row.what = Number(value); row.from = 0; row.to = -1; }
-  else if (field === 'from') { row.from = Number(value); if (row.to >= 0 && row.to <= row.from) row.to = buff === 'construction' ? row.from : -1; }
-  else if (field === 'to') {
-    // A building's target may go past what the stockpile covers (her, 25 Dec 06:35); its card then says what is missing.
-    row.to = buff === 'construction' ? Math.max(row.from, Number(value)) : Number(value);
-  }
+  // A level now at or over the target leaves no upgrade.
+  else if (field === 'from') { row.from = Number(value); if (row.to <= row.from) row.to = row.from; }
+  // A target may go past what the stockpile covers (her, 25 Dec 06:35); its card then says what is missing.
+  else if (field === 'to') row.to = Math.max(row.from, Number(value));
 }
 
 // The player's cards drawn again in place after he types or picks, the box he is in kept as he left it; his estimate in
@@ -989,6 +1032,7 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'card') prep.phoneCard = rest[0];
 
   else if (what === 'calctab') prep.calculator = rest[0] as Buff;
+  else if (what === 'rgroup') prep.researchGroup = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {
     // Another account: what was typed for this one is saved first; the page then reads the other's application.
