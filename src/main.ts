@@ -2816,7 +2816,7 @@ const startAtTop = { calendar: false, panel: false, wholePage: false };
 // lists, Records, a profile, the New group list, the filters, a pop-up's list, and a
 // working page on a computer. Each is put back where it was after a drawing.
 const KEPT_BOXES = '.inv .lists, .inv .rscroll, .inv .prof-card, .inv .sheet, .inv .ng-list, .inv .ng-who, ' +
-  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page, .sp-spots, .sp-forms';
+  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page, .sp-spots, .sp-forms, .sp-bscroll';
 
 // The kept boxes, each named by its classes (the ones that change with what is shown,
 // like the faded edges, left out) and its place among the boxes named the same.
