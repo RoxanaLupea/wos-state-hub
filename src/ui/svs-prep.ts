@@ -613,7 +613,10 @@ class ResearchBuff extends UpgradeKind {
       // tree, so that what comes after can be planned in the same go (her, 25 Dec 16:33: "if they select all of these to max
       // ... they should be able to plan the next ones too"); or the one asked for.
       const shapes = kind !== 'Exalted' ? treesOf(kind) : TROOPS.map(troop => { const both = exaltedOf(troop), asked = prep.exaltedShows[troop];
-        const shows = asked ?? (this.partsAt(both.pieces.places.map(place => place.name), treeRows, true) < both.pieces.places.length ? 'pieces' : 'tree');
+        // A piece that is only planned keeps the pieces on show, so that what is planned is in sight (her, 25 Dec 21:28: "Why
+        // do I have one at exalted if I don't have anything planned"): the tree shows by itself only once all five pieces are
+        // at their last level.
+        const shows = asked ?? (this.partsAt(both.pieces.places.map(place => place.name), treeRows) < both.pieces.places.length ? 'pieces' : 'tree');
         // Once the pieces are on show they stay, the last one set to MAX too, until Research is asked for (her, 25 Dec 18:21:
         // "as soon as I am selecting max, it jumps to the other thing, and it shouldn't do that").
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';

@@ -1791,21 +1791,15 @@ label.sp-speedcard { cursor: text; }
 @media (max-width: 999px) { .sp-page .sp-speedcard .sp-set-box .sp-box-in { width: 3.25rem !important; } }
 /* Three lists, Research and Training: what a skill gives goes onto a second line when it is longer than the skill's
    name, so that the row with the speed card stays inside the panel. */
-@media (min-width: 1000px) { .sp-page.lists-three .sp-buffs.line .sp-setting-gives { width: 0; min-width: 100%; white-space: normal; } }
 /* A skill's name and what it gives are a pair, in the middle of the card beside its picture (her, 25 Dec 21:33: "Why is
    Agnes so high and not paired with the bonus and centered with the image?"); its level or its switch keeps the same
    spot on every card, the top right corner (19:41). */
 @media (min-width: 1000px) {
-  .sp-page .sp-buffs .sp-setting { position: relative; align-items: center; }
-  .sp-page .sp-buffs .sp-setting-text { justify-content: center; align-self: center; }
-  .sp-page .sp-buffs .sp-setting-top { padding-right: 2.5rem; }
-  .sp-page .sp-buffs .sp-setting-top:has(.sp-switch) { padding-right: 2rem; }
-  /* Three lists: Research and Training's skills stand on the same four columns as Construction's, the speed card in
-     the fourth, so that every card has the room its name and its switch need. */
-  .sp-page.lists-three .sp-buffs.line { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0.3125rem 0.625rem; }
-  .sp-page.lists-three .sp-buffs.line > .sp-setting { min-width: 0; }
-  .sp-page.lists-three .sp-buffs.line > .sp-speedcard { grid-column: 4; grid-row: 1 / span 2; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; }
-  .sp-page .sp-buffs .sp-setting-top > :not(b) { position: absolute; top: 0.3125rem; right: 0.375rem; margin: 0; }
+  .sp-page:not(.lists-three) .sp-buffs .sp-setting { position: relative; align-items: center; }
+  .sp-page:not(.lists-three) .sp-buffs .sp-setting-text { justify-content: center; align-self: center; }
+  .sp-page:not(.lists-three) .sp-buffs .sp-setting-top { padding-right: 2.5rem; }
+  .sp-page:not(.lists-three) .sp-buffs .sp-setting-top:has(.sp-switch) { padding-right: 2rem; }
+  .sp-page:not(.lists-three) .sp-buffs .sp-setting-top > :not(b) { position: absolute; top: 0.3125rem; right: 0.375rem; margin: 0; }
 }
 /* The stockpile folded: one line with each thing's small picture at the left of its amount, written short (her,
    25 Dec 21:40: "when we collapse it, I need just the numbers, but with the logo tiny in the left"). A press on an
@@ -1922,15 +1916,12 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
    cards for buildings, why ... are you not using the same width?"; 20:56: "We already settled it for the other view").
    The speed card is one column wide, beside the two rows of skills. */
 @media (min-width: 1000px) {
-  .sp-page .sp-buffs:not(.line), .sp-page.lists-three .sp-buffs:not(.line) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 0.625rem; }
-  .sp-page .sp-buffs:not(.line) > .sp-setting { min-width: 0; }
-  .sp-page .sp-buffs:not(.line) > .sp-speedcard, .sp-page.lists-three .sp-buffs:not(.line) > .sp-speedcard { grid-column: 4; grid-row: 1 / span 2; min-width: 0; flex-direction: column; align-items: center; justify-content: center; }
+  .sp-page:not(.lists-three) .sp-buffs:not(.line) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 0.625rem; }
+  .sp-page:not(.lists-three) .sp-buffs:not(.line) > .sp-setting { min-width: 0; }
+  .sp-page:not(.lists-three) .sp-buffs:not(.line) > .sp-speedcard { grid-column: 4; grid-row: 1 / span 2; min-width: 0; flex-direction: column; align-items: center; justify-content: center; }
   .sp-page.lists-three .sp-bgrid, .sp-page.lists-three .sp-bscroll > .sp-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* Three lists leave these columns a little narrower: the same cards, their small print a size down so that every line
      still fits its card. */
-  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting-top b { font-size: 0.75rem; }
-  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting-gives { font-size: 0.625rem; white-space: nowrap; letter-spacing: -0.01em; }
-  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting { gap: 0.3125rem; padding-right: 0.3125rem; }
   .sp-page.lists-three .sp-bcard.building .sp-bcard-needs { flex-wrap: nowrap; gap: 0.25rem; font-size: 0.6875rem; white-space: nowrap; }
   .sp-page.lists-three .sp-bcard.building .sp-bcard-needs img { width: 0.75rem; height: 0.75rem; }
 }
@@ -2007,3 +1998,38 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-page { --card-on: linear-gradient(160deg, rgba(79, 110, 168, 0.82), rgba(71, 82, 120, 0.82)); --card-off: linear-gradient(160deg, rgba(77, 89, 120, 0.82), rgba(74, 79, 102, 0.82)); }
 .sp-page .sp-buffs .sp-setting, .sp-page .sp-speedcard, .sp-page .sp-bcard, .sp-page .sp-bcard.planned, .sp-page .sp-bcard.building.troop.planned { background: var(--card-on); }
 .sp-page .sp-bcard:not(.planned), .sp-page .sp-bcard.building.troop:not(.planned) { background: var(--card-off); }
+/* A phone's list: every spot is one line, the names beside the time and not under it, so the row's middle is used
+   and every spot is the same height (her, 25 Dec 21:41: "it is very wide and empty ... we're not using the space
+   properly"; "I don't want 2 columns. I want to fix that one column"). */
+@media (max-width: 999px) {
+  .sp-page > .sp-card .sp-spot-line { display: flex; align-items: center; gap: 0.625rem; min-height: 2.125rem; padding: 0 0 0 0.625rem; }
+  .sp-page > .sp-card .sp-spot { min-height: 2.125rem; }
+  .sp-page > .sp-card .sp-time { flex: none; width: 5.25rem; font-size: 0.8125rem; }
+  .sp-page > .sp-card .sp-who { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .sp-page > .sp-card .sp-who:empty { display: block; }
+}
+/* Three lists: Apply a size down, so that the names beside it keep their room. */
+@media (min-width: 1000px) { .sp-page.lists-three .sp-spot .edit-button.sp-apply { gap: 0.3125rem; font-size: 0.8125rem; } }
+/* Three lists on a computer: the skills as on the phone (her, 25 Dec 21:55: "Why not do the layout from the phone?"):
+   a tile each in one row, its picture over its level or On/Off, and the speed as one line under them. These are the
+   phone's own rules for the skills row, written again for three lists; when one of them changes on the phone, change
+   it here too. */
+@media (min-width: 1000px) {
+  .sp-page.lists-three.lists-three .sp-buffs, .sp-page.lists-three.lists-three .sp-buffs.line, .sp-page.lists-three.lists-three .sp-buffs:not(.line) { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .sp-page.lists-three.lists-three .sp-buffs > .sp-setting, .sp-page.lists-three.lists-three .sp-buffs.line > .sp-setting, .sp-page.lists-three.lists-three .sp-buffs.line .sp-setting { position: relative; flex: 1 1 0; width: auto; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.125rem; padding: 0.3125rem 0.125rem 0.25rem; }
+  .sp-page.lists-three.lists-three .sp-buffs > .sp-setting:not(.on) .sp-setting-pic { opacity: 0.45; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting .sp-setting-pic { align-self: center; width: 2rem; height: 2rem; aspect-ratio: auto; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting-text { align-items: center; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting-top { justify-content: center; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting-top b, .sp-page.lists-three.lists-three .sp-buffs.line .sp-setting-top b, .sp-page.lists-three.lists-three .sp-buffs .sp-setting-gives, .sp-page.lists-three.lists-three .sp-buffs.line .sp-setting-gives { display: none; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting .sp-switch { position: absolute; inset: 0; width: auto; height: auto; margin: 0; opacity: 0; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting:has(.sp-switch) .sp-setting-top::after { content: 'Off'; font-size: 0.6875rem; line-height: 0.9375rem; font-weight: 700; color: #9FADC9; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting:has(.sp-switch.on) .sp-setting-top::after { content: 'On'; color: #fff; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting .sp-set-box::after { content: none; }
+  .sp-page.lists-three.lists-three .sp-buffs .sp-setting .sp-set-pick { font-size: 0.6875rem; line-height: 0.9375rem; text-align: center; text-align-last: center; }
+  .sp-page.lists-three.lists-three .sp-buffs > .sp-speedcard, .sp-page.lists-three.lists-three .sp-buffs.line > .sp-speedcard { flex: 0 0 100%; width: auto; box-sizing: border-box; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.25rem 0.625rem; }
+  .sp-page.lists-three.lists-three .sp-speedcard-name b, .sp-page.lists-three.lists-three .sp-buffs.line .sp-speedcard-name b { font-size: 0.8125rem; }
+  .sp-page.lists-three.lists-three .sp-speedcard .sp-speedcard-total { font-size: 0.9375rem; }
+  .sp-page.lists-three.lists-three .sp-speedcard em { display: none; }
+  .sp-page.lists-three.lists-three .sp-speedcard .sp-set-box .sp-box-in { width: 3.25rem !important; }
+}
