@@ -139,7 +139,7 @@ abstract class BuffKind {
     const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<img src="${ITEM(picture)}" alt="">` : SPEED_ICON}` +
       `<b>${name}</b>${control}<span class="sp-setting-gives">${gives}</span></div>`;
     const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => card(picture, name,
-      `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>None</option>` +
+      `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>—</option>` +
       values.map((value, at) => `<option value="${value}"${Math.round(Number(a[key])) === value ? ' selected' : ''}>Lv. ${at + 1}</option>`).join('') + `</select></span>`, gives, Number(a[key]) > 0);
     const flip = (picture: string, name: string, key: 'doubleTime' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
       `<button type="button" class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" aria-label="${name}" data-prep="switch|${key}"><i></i></button>`, gives, on);
@@ -267,7 +267,7 @@ class ConstructionBuff extends UpgradeKind {
       const key = `construction|${index}`;
       return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head"><img src="${ITEM('buildings/' + thing.name.toLowerCase().replace(/[^a-z]+/g, '-'))}" alt="">` +
         `<div class="sp-bcard-what"><b>${thing.name}</b>${field(`${key}|from`, `${thing.name}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, name, at === row.from)).join(''))}</div></div>` +
-        `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${thing.name}, upgrade to`, option(row.from, 'None', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to)).join(''), planned)}</label>` +
+        `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${thing.name}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, name, at === row.to)).join(''), planned)}</label>` +
         `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', whole(needs.crystals), short.crystals ? whole(short.crystals) : '') +
           (needs.refined ? need('form/RFC', 'Refined Fire Crystals', whole(needs.refined), short.refined ? whole(short.refined) : '') : '') +
           need(this.speedup, 'Speedups', timeText(needs.seconds), short.seconds ? timeText(short.seconds) : '') : ''}</div>` +
