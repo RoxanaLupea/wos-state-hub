@@ -231,6 +231,8 @@
 .sp-settings { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; padding: 1rem 1.25rem 1.25rem; border-radius: 1.125rem 1.125rem 0 0;
   background: var(--popup-glass); box-shadow: var(--popup-edge); backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 0.75rem; }
 .sp-settings-head { display: flex; align-items: center; justify-content: space-between; }
+.sp-settings-name { display: inline-flex; align-items: center; gap: 0.5rem; }
+.sp-settings-name img { width: 1.75rem; height: 1.875rem; object-fit: contain; }
 .sp-settings-head b { font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
 .sp-close { border: none; background: none; color: var(--text-muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
 .sp-set-row { display: grid; grid-template-columns: 2.25rem 11rem minmax(0, 1fr); align-items: center; gap: 0.75rem; min-height: 2.5rem; }
@@ -1287,7 +1289,15 @@
 .sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
 button.sp-node-up { font: inherit; }
 .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
+/* The Research Center's frame, as the game draws it (her screenshots, 25 Dec 17:37: "It's not a square, it's not a
+   circle, so use it"): a hexagon standing on its point, blue with a darker edge; the lines in the game's light blue. */
 .sp-node-pic.tile { overflow: hidden; }
+.sp-tree.center { --line: #6EBBF8; }
+.sp-tree.center .sp-node-pic.tile { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
+.sp-tree.center .sp-node-pic.tile::before { content: ''; position: absolute; left: 4%; right: 4%; top: -4%; bottom: -4%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23489FF7'/%3E%3Cstop offset='1' stop-color='%235CBFF9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,5 94,29 94,83 50,107 6,83 6,29' fill='url(%23g)' stroke='%23367BBF' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.sp-tree.center .sp-node-pic.tile img { clip-path: polygon(50% 0%, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%); }
+.sp-tree.center .sp-node-pic.tile b { z-index: 1; }
+.sp-tree.center .sp-node.locked .sp-node-pic.tile::before { filter: grayscale(0.8) brightness(0.6); }
 /* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
 .sp-node-pic.ring { border: none; padding: 0; font: inherit; background: none; }
 .sp-node-pic.ring::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #1B1216; }
@@ -1314,7 +1324,7 @@ button.sp-node-up { font: inherit; }
 .sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
 .sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(1) brightness(0.3); }
 .sp-node.closed .sp-node-pic .sp-node-lock { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 14); height: calc(var(--u) * 14); margin: calc(var(--u) * -7) 0 0 calc(var(--u) * -7); color: #F1F4FB; }
-.sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-pop, .sp-dayrow, .sp-node-tap { display: none; }
+.sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-pop, .sp-dayrow, .sp-tree-tabs { display: none; }
 @media (max-width: 999px) {
   /* The page is as tall as the screen under the site's head, in lines that are each a panel like the lists': the
      schedule, the stockpile, the calculator, the days, and the day's list in what is left, scrolling inside itself. */
@@ -1323,10 +1333,10 @@ button.sp-node-up { font: inherit; }
   .sp-controls .sp-adds { position: static; }
   .sp-controls .sp-add-panel { position: fixed; z-index: 120; left: 1rem; right: 1rem; top: 5rem; width: auto; max-height: calc(100dvh - 7rem); overflow-y: auto; }
   .sp-page { display: flex; flex-direction: column; gap: 0.375rem; height: calc(100dvh - 8.25rem); min-height: 24rem; overflow: hidden; }
-  .sp-announce, .sp-stock, .sp-account, .sp-calculator:not(.open) { background: var(--glass); border: 1px solid var(--glass-border); }
+  .sp-stock, .sp-account { background: var(--glass); border: 1px solid var(--glass-border); }
   /* The schedule: the President's lion, which opens the settings, then each day across the line: its date on two lines
      and its buffs' pictures with what each gives under them. A tap on the days opens the names. */
-  .sp-announce { flex: none; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.5rem; min-height: 0; margin: 0; padding: 0.375rem 0.625rem; border-radius: 0.75rem; }
+  .sp-announce { flex: none; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 0.5rem; min-height: 0; margin: 0; padding: 0 0.375rem; border: none; background: none; box-shadow: none; }
   .sp-ann-title { flex: none; }
   .sp-ann-title img { width: 2.375rem; height: 2.625rem; }
   .sp-announce .sp-ann-title span { display: none; }
@@ -1354,81 +1364,79 @@ button.sp-node-up { font: inherit; }
      under its name, each thing its picture and its amount written short, a tap opening its box. */
   .sp-forms { flex: none; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0; row-gap: 0.375rem; align-items: stretch; }
   .sp-mine-body { display: contents; }
-  .sp-account { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.125rem; width: 4rem; box-sizing: border-box; margin: 0; padding: 0.375rem 0.25rem; border-right: none; border-radius: 0.75rem 0 0 0.75rem; }
-  .sp-account-on { display: flex; flex-direction: column; align-items: center; gap: 0.125rem; min-width: 0; max-width: 100%; cursor: pointer; }
-  .sp-account-on .sp-initial { flex: none; width: 2rem; height: 2rem; }
-  .sp-account-on .sp-account-text { display: block; max-width: 3.5rem; overflow: hidden; }
-  .sp-account-on .sp-account-text b { display: block; font-size: 0.625rem; line-height: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sp-account { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.5rem; box-sizing: border-box; height: auto; margin: 0; padding: 0.25rem; border-right: none; border-radius: 0.75rem 0 0 0.75rem; }
+  .sp-account-on { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; max-width: 100%; cursor: pointer; }
+  .sp-account-on .sp-face, .sp-account-on .sp-initial { flex: none; width: 2.25rem; height: 2.25rem; font-size: 1.0625rem; }
+  .sp-account-on .sp-account-text { display: block; max-width: 4rem; overflow: hidden; }
+  .sp-account-on .sp-account-text b { display: block; font-size: 0.6875rem; line-height: 0.8125rem; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .sp-account-others { display: none; }
-  .sp-stock { grid-column: 2; grid-row: 1; display: block; min-width: 0; margin: 0; padding: 0.3125rem 0.5rem 0.375rem; border-left: none; border-radius: 0 0.75rem 0.75rem 0; }
-  .sp-stock .sp-part-title { display: block; margin: 0 0 0.1875rem; font-size: 0.5625rem; line-height: 0.75rem; letter-spacing: 0.12em; }
+  .sp-stock { grid-column: 2; grid-row: 1; display: block; min-width: 0; margin: 0; padding: 0.3125rem 0.5rem 0.375rem 0.25rem; border-left: none; border-radius: 0 0.75rem 0.75rem 0; }
+  .sp-stock .sp-part-title { display: block; margin: 0 0 0.25rem; font-size: 0.6875rem; line-height: 0.875rem; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
   .sp-stock-items, .sp-page.lists-3 .sp-stock-items { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.125rem; width: 100%; }
   .sp-stock-items .sp-item { position: relative; min-width: 0; gap: 0.0625rem; cursor: pointer; }
-  .sp-item > img, .sp-page.lists-3 .sp-item > img { width: 1.75rem; height: 1.75rem; }
+  .sp-item > img, .sp-page.lists-3 .sp-item > img { width: 1.875rem; height: 1.875rem; }
   .sp-item-short { display: block; max-width: 100%; font-size: 0.75rem; line-height: 1rem; font-weight: 800; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .sp-item-short::before { content: ''; position: absolute; inset: 0; }
   .sp-item-field, .sp-item-left { display: none; }
   /* The calculator: its name, then the three buffs, each with the points planned for it; a tap on one opens it there. */
   .sp-calculator { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 0.375rem; margin: 0; }
-  .sp-calculator:not(.open) { flex: none; height: auto; min-height: 0; padding: 0.375rem 0.625rem; border-radius: 0.75rem; }
+  .sp-calculator:not(.open) { flex: none; height: auto; min-height: 0; padding: 0.3125rem 0.5rem 0.3125rem 0; border-radius: 0.75rem; border: 1px solid var(--glass-border); background: var(--glass); }
   .sp-calculator:not(.open) > :not(.sp-calc-head) { display: none; }
   .sp-calculator:not(.open) .sp-tabs, .sp-calculator:not(.open) .sp-calc-total { display: none; }
   .sp-calc-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-  .sp-calculator:not(.open) .sp-calc-head { flex-wrap: nowrap; }
-  .sp-calculator:not(.open) .sp-calc-title b { font-size: 0.875rem; }
-  .sp-calculator:not(.open) .sp-calc-cells { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; }
-  .sp-calc-cell { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; padding: 0.125rem 0.25rem; border: none; border-radius: 0.5rem; background: rgba(255, 255, 255, 0.05); font: inherit; color: inherit; }
-  .sp-calc-cell span { font-size: 0.625rem; line-height: 0.875rem; font-weight: 700; color: #C9D2E6; }
-  .sp-calc-cell b { font-size: 0.875rem; line-height: 1.0625rem; font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
+  .sp-calculator:not(.open) .sp-calc-head { flex-wrap: nowrap; align-items: stretch; gap: 0.375rem; }
+  .sp-calculator:not(.open) .sp-calc-title { flex-direction: column; justify-content: center; gap: 0.0625rem; width: 4.5rem; flex: none; }
+  .sp-calculator:not(.open) .sp-calc-title img { width: 1.75rem; height: 1.75rem; }
+  .sp-calculator:not(.open) .sp-calc-title b { font-size: 0.6875rem; line-height: 0.875rem; }
+  .sp-calculator:not(.open) .sp-calc-cells { flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; }
+  .sp-calc-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-width: 0; padding: 0.125rem 0.25rem; border: none; background: none; font: inherit; color: inherit; }
+  .sp-calc-cell span { font-size: 0.6875rem; line-height: 0.9375rem; font-weight: 700; color: #DCE3F2; }
+  .sp-calc-cell b { font-size: 0.9375rem; line-height: 1.125rem; font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
   /* The days, right above their lists; R4s add an appointment from there. */
-  .sp-dayrow { flex: none; display: flex; align-items: stretch; gap: 0.375rem; }
-  .sp-dayrow-day { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 0; height: 2rem; padding: 0 0.5rem; border-radius: 0.625rem; border: 1px solid var(--glass-border); background: var(--glass); font: inherit; color: #C9D2E6; }
-  .sp-dayrow-day { gap: 0.3125rem; font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
-  .sp-dayrow-day b { font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; }
-  .sp-dayrow-day.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 26%, transparent); color: #fff; }
-  .sp-dayrow-add { flex: none; display: inline-flex; align-items: center; gap: 0.25rem; height: 2rem; padding: 0 0.625rem; border-radius: 0.625rem; border: 1px solid var(--glass-border); background: var(--glass); font: inherit; font-size: 0.8125rem; font-weight: 700; color: #fff; }
-  .sp-dayrow-add svg { width: 0.875rem; height: 0.875rem; }
+  .sp-page > .sp-dayrow { flex: none; display: flex; width: auto; margin: 0 !important; padding: 0; }
+  .sp-page > .sp-dayrow .info-tab { height: 1.75rem; min-height: 0; padding-top: 0; padding-bottom: 0; }
   /* The day's list, compact: Apply quiet as on the computer, every row the same size. */
-  .sp-page > .sp-card { flex: 1; min-height: 0; overflow-y: auto; margin: 0; }
-  .sp-page > .sp-card > .sp-head { position: sticky; top: 0; z-index: 2; padding: 0.375rem 0.625rem; gap: 0.5rem; }
-  .sp-page > .sp-card .sp-head-pic { width: 2rem; height: 2rem; }
-  .sp-page > .sp-card .sp-head-title b { font-size: 0.875rem; }
-  .sp-page > .sp-card .sp-head-title span, .sp-page > .sp-card .sp-head-count { font-size: 0.6875rem; }
-  .sp-page > .sp-card .sp-head-day .sp-date { display: none; }
-  .sp-page > .sp-card .sp-spot { min-height: 1.75rem; padding-top: 0.1875rem; padding-bottom: 0.1875rem; }
-  .sp-page > .sp-card .sp-spot-line { min-height: 0; gap: 0.125rem; padding-top: 0; padding-bottom: 0; }
+  .sp-page > .sp-card { --sp-head-first: 1.125rem; --sp-head-line: 0.9375rem; flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; }
+  .sp-page > .sp-card > .sp-head { position: sticky; top: 0; z-index: 2; margin: 0; padding: 0.25rem 0.625rem; gap: 0 0.5rem; }
+  .sp-page > .sp-card .sp-head-title b { font-size: 0.875rem; line-height: 1.125rem; }
+  .sp-page > .sp-card .sp-head-title span, .sp-page > .sp-card .sp-head-count { font-size: 0.75rem; line-height: 0.9375rem; }
+  .sp-page > .sp-card .sp-head-day .sp-weekday { font-size: 0.6875rem; }
+  .sp-page > .sp-card .sp-head-day .sp-daymonth { font-size: 0.875rem; }
+  .sp-page > .sp-card .sp-spots { padding: 0; margin: 0; }
+  .sp-page > .sp-card .sp-spot { min-height: 1.625rem; padding: 0 0.25rem 0 0; }
+  .sp-page > .sp-card .sp-spot-line { min-height: 1.625rem; gap: 0 0.5rem; padding: 0.125rem 0 0.125rem 0.5rem; }
   .sp-page > .sp-card .sp-time { font-size: 0.75rem; }
   .sp-page > .sp-card .sp-who { gap: 0.375rem; }
   .sp-page > .sp-card .sp-spot b, .sp-page > .sp-card .sp-spot .sp-person b { font-size: 0.8125rem; }
   .sp-page > .sp-card .sp-spot .sp-initial { width: 1.125rem; height: 1.125rem; font-size: 0.5625rem; }
-  .sp-page > .sp-card .sp-apply { height: 1.75rem; padding: 0 0.375rem; border: none; background: none; font-size: 0.8125rem; color: #C9D2E6; }
+  .sp-page > .sp-card .sp-apply { min-width: 0; height: 1.5rem; padding: 0 0.375rem; border: none; background: none; font-size: 0.8125rem; color: #C9D2E6; }
+  /* What opens over the page: an amount to set, or the accounts to answer for. */
   .sp-page > .sp-settings { left: 1rem; right: 1rem; width: auto; max-width: none; box-sizing: border-box; transform: none; margin: 0; }
   .sp-page > .sp-settings .sp-set-row { grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: 0.5rem; }
   .sp-page > .sp-settings .sp-set-row > :nth-child(2) { flex: 1; min-width: 0; white-space: normal; font-size: 0.875rem; line-height: 1.125rem; }
   .sp-page > .sp-settings .tr-group { flex: none; gap: 0.25rem; }
   .sp-page > .sp-settings .tr-pick { padding: 0 0.5rem; font-size: 0.8125rem; }
-  /* What opens over the page: an amount to set, or the accounts to answer for. */
-  .sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(4, 8, 18, 0.62); }
-  .sp-pop-card { width: min(20rem, calc(100vw - 2rem)); box-sizing: border-box; padding: 0.875rem; border-radius: 0.875rem; background: #1B2440; border: 1px solid var(--glass-border); box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.5); }
-  .sp-pop-head { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; }
-  .sp-pop-head img { width: 2rem; height: 2rem; object-fit: contain; }
-  .sp-pop-field { display: flex; align-items: center; gap: 0.5rem; height: 2.75rem; margin: 0.75rem 0; padding: 0 0.75rem; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.22); }
-  .sp-pop-field .sp-box-in { flex: 1; min-width: 0; height: 100%; font-size: 1.125rem; font-weight: 800; text-align: right; }
-  .sp-pop-field i { font-style: normal; font-size: 0.8125rem; color: #B9C2D9; }
-  .sp-pop-acts { display: flex; justify-content: flex-end; gap: 0.5rem; }
-  .sp-pop-acts button { height: 2.25rem; padding: 0 1rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); font: inherit; font-size: 0.875rem; font-weight: 800; color: #fff; }
-  .sp-pop-acts .sp-pop-yes { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 55%, transparent); }
-  .sp-pop-head b { flex: 1; min-width: 0; }
-  .sp-pop-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; }
-  .sp-pop-x svg { width: 0.75rem; height: 0.75rem; }
+  .sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(4, 8, 16, 0.55); }
+  .sp-pop-card { --section: var(--ours); width: min(19rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1rem; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 1rem 2.5rem rgba(0, 0, 0, 0.45); backdrop-filter: blur(18px); }
+  .sp-pop-amount { width: 14.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.125rem 1.125rem 1rem; }
+  .sp-pop-pic { width: 4.5rem; height: 4.5rem; object-fit: contain; filter: drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.4)); }
+  .sp-pop-field { display: flex; align-items: baseline; justify-content: center; gap: 0.375rem; width: 100%; box-sizing: border-box; height: 3rem; padding: 0 0.75rem; border-radius: 0.75rem; background: rgba(4, 8, 16, 0.45); border: 1px solid color-mix(in srgb, var(--ours) 70%, #fff); }
+  .sp-pop-field .sp-box-in { flex: 1; min-width: 0; width: 100%; max-width: none; height: 3rem; padding: 0; border: none; background: none; font-size: 1.5rem; font-weight: 800; text-align: center; color: #fff; }
+  .sp-pop-field:has(i) .sp-box-in { flex: 0 1 4.5rem; text-align: right; }
+  .sp-pop-field i { font-style: normal; font-size: 0.875rem; font-weight: 700; color: #C9D2E6; }
+  .sp-pop-name { font-size: 0.8125rem; font-weight: 700; color: #DCE3F2; text-align: center; }
+  .sp-pop-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; width: 100%; margin-top: 0.375rem; }
+  .sp-pop-acts button { height: 2.375rem; padding: 0; border-radius: 0.625rem; border: 1px solid rgba(255, 255, 255, 0.24); background: rgba(255, 255, 255, 0.07); font: inherit; font-size: 0.875rem; font-weight: 800; color: #fff; }
+  .sp-pop-acts .sp-pop-yes { border-color: transparent; background: color-mix(in srgb, var(--ours) 85%, #fff); color: #0B1224; }
+  .sp-pop-head { display: flex; align-items: center; gap: 0.5rem; }
+  .sp-pop-head b { flex: 1; min-width: 0; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .sp-pop-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: none; background: none; color: #fff; }
+  .sp-pop-x svg { width: 0.875rem; height: 0.875rem; }
   .sp-pop-accounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; max-height: 60vh; margin: 0.75rem 0 0; overflow-y: auto; }
-  .sp-pop-account { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; padding: 0.5rem 0.25rem; border-radius: 0.625rem; border: 1px solid transparent; background: rgba(255, 255, 255, 0.05); font: inherit; font-size: 0.75rem; color: #fff; }
-  .sp-pop-account b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sp-pop-account .sp-initial { flex: none; width: 2.75rem; height: 2.75rem; font-size: 1.125rem; }
-  .sp-pop-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0.75rem 0; }
-  .sp-pop-levels label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.75rem; font-weight: 700; color: #B9C2D9; }
-  .sp-pop-levels select { height: 2.5rem; padding: 0 0.625rem; border-radius: 0.5rem; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.22); font: inherit; font-size: 1rem; font-weight: 800; color: #fff; }
-  .sp-pop-account.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); }
+  .sp-pop-account { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; min-width: 0; padding: 0.5rem 0.25rem; border-radius: 0.75rem; border: 1px solid transparent; background: rgba(255, 255, 255, 0.06); font: inherit; font-size: 0.75rem; color: #fff; }
+  .sp-pop-account b { max-width: 100%; overflow-wrap: anywhere; text-align: center; line-height: 0.9375rem; }
+  .sp-pop-account .sp-face, .sp-pop-account .sp-initial { flex: none; width: 3rem; height: 3rem; font-size: 1.25rem; }
+  .sp-pop-account.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 24%, transparent); }
   /* The calculator open: a page of its own over this one, the way back at its head, the three buffs as even tabs. */
   .sp-calculator.open { position: fixed; inset: 0; z-index: 90; margin: 0; padding: 0.625rem 0.625rem 0.5rem; border: none; border-radius: 0; background: #131A2E; overflow: hidden; }
   .sp-calculator.open .sp-calc-total b { font-size: 1rem; }
@@ -1440,8 +1448,8 @@ button.sp-node-up { font: inherit; }
   /* The settings across the whole line, even: each its picture with what it is set to written under it; a tap on one
      that is only on or off switches it (her: "it's enough to tap it to have it on and off, and we just write underneath
      on or off"). */
-  .sp-buffs, .sp-buffs.line, .sp-buffs:not(.line) { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.375rem; border-radius: 0.75rem; background: var(--glass); border: 1px solid var(--glass-border); }
-  .sp-buffs > .sp-setting, .sp-buffs.line > .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { position: relative; flex: 1 1 0; width: auto; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.125rem; padding: 0.25rem 0.125rem; border: none; background: none; }
+  .sp-buffs, .sp-buffs.line, .sp-buffs:not(.line) { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+  .sp-buffs > .sp-setting, .sp-buffs.line > .sp-setting, .sp-page.lists-three .sp-buffs.line .sp-setting { position: relative; flex: 1 1 0; width: auto; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.125rem; padding: 0.3125rem 0.125rem 0.25rem; }
   .sp-buffs > .sp-setting:not(.on) .sp-setting-pic { opacity: 0.45; }
   .sp-buffs .sp-setting .sp-setting-pic { align-self: center; width: 2rem; height: 2rem; aspect-ratio: auto; }
   .sp-buffs .sp-setting-text { align-items: center; }
@@ -1457,28 +1465,39 @@ button.sp-node-up { font: inherit; }
   .sp-speedcard-name b, .sp-buffs.line .sp-speedcard-name b { font-size: 0.8125rem; }
   .sp-speedcard .sp-speedcard-total { font-size: 0.9375rem; }
   .sp-speedcard em { display: none; }
-  .sp-bgrid { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(min-content, 1fr); align-content: stretch; overflow-y: auto; }
+  .sp-bgrid { flex: 1; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; align-content: start; gap: 0.5rem; padding-bottom: 0.75rem; overflow-y: auto; }
   .sp-bcard-needs:empty, .sp-bcard-points:empty { display: none; }
   .sp-bcard, .sp-bcard.planned { gap: 0.25rem; padding: 0.5rem; justify-content: flex-start; }
-  /* The kinds of research: three even parts of one bar. The total is at the calculator's head. */
+  /* The kinds of research: the calculator's own tabs, even across the line. The total is at the calculator's head. */
   .sp-groups { display: block; margin: 0; }
-  .sp-groups .sp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; padding: 0.125rem; border-radius: 0.5rem; background: rgba(255, 255, 255, 0.06); }
-  .sp-groups .sp-tab { justify-content: center; height: 1.75rem; padding: 0 0.25rem; border: none; border-radius: 0.375rem; font-size: 0.8125rem; }
-  .sp-groups .sp-tab.on { background: color-mix(in srgb, var(--ours) 40%, transparent); }
+  .sp-groups .sp-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+  .sp-groups .sp-tab { justify-self: center; font-size: 0.875rem; }
   .sp-kind-total { display: none; }
-  /* A tree to a screen, swiped between: it is spread over the screen's width and height, its pictures a size that
-     suits a phone; only one far taller than the screen (the Research Center's) keeps its rows and scrolls. */
-  .sp-trees { align-items: stretch; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .sp-tree-slot { flex: 0 0 100%; scroll-snap-align: start; container-type: size; overflow-y: auto; }
-  .sp-tree { --ux: calc(100cqw / var(--w)); --uy: max(100cqh / var(--h), 0.85px); --u: min(var(--ux), var(--uy), 1px); }
-  .sp-node-tap { display: block; position: absolute; inset: -0.25rem; padding: 0; border: none; background: none; pointer-events: auto; }
-  .sp-node select { display: none; }
-  .sp-node:not(.planned) .sp-node-up, .sp-up-arrow { display: none; }
+  /* The trees side by side, one on the screen: their names in a row, the one shown lit; a tap or a swipe changes it. */
+  .sp-tree-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+  .sp-tree-tabs .sp-tab { justify-self: center; display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.8125rem; }
+  .sp-tree-tab .sp-diamond { flex: none; width: 1.125rem; height: 1.125rem; opacity: 0.6; }
+  .sp-tree-tab.on .sp-diamond { opacity: 1; }
+  .sp-tree-tab { --troop: #24D33C; }
+  .sp-tree-tab.lancer { --troop: #69BDED; }
+  .sp-tree-tab.marksman { --troop: #FF8A51; }
+  /* The tree on the screen is spread over what is left of it, its pictures a size that suits a phone; one far taller
+     than the screen (the Research Center's) keeps its rows and scrolls. */
+  .sp-trees { align-items: stretch; overflow: hidden; }
+  .sp-tree-slot { display: none; }
+  .sp-tree-slot.at { display: flex; flex: 0 0 100%; justify-content: center; container-type: size; overflow-x: hidden; overflow-y: auto; }
+  .sp-tree { --u: 1.2px; --trim: 16; --ux: calc(100cqw / var(--w)); --uy: max(100cqh / (var(--h) - var(--trim)), 1px); margin-top: calc(var(--uy) * var(--trim) * -1); }
+  .sp-tree.pieces { --u: 1.25px; --trim: 8; --ux: calc(100cqw / 178); }
+  .sp-tree.center { --trim: 6; }
+  .sp-tree-head > :not(.sp-tree-go) { display: none; }
+  .sp-tree-head { top: calc(var(--uy) * var(--trim)); height: 1.75rem; justify-content: flex-end; }
+  .sp-tree-go { position: static; height: 1.75rem; padding: 0 0.625rem; font-size: 0.8125rem; }
+  .sp-up-arrow { display: none; }
   .sp-node.big.planned .sp-node-up { position: relative; z-index: 2; box-shadow: 0 -0.25rem 0 0.25rem #131A2E; }
   .sp-node.big .sp-node-gives { position: relative; z-index: 1; background: #131A2E; box-shadow: 0 0 0 0.375rem #131A2E; }
   .sp-node.big .sp-node-up span, .sp-node.big.planned .sp-node-up span { font-size: 0.75rem; }
   .sp-node.big .sp-node-gives { font-size: 0.75rem; line-height: 1rem; }
-  .sp-node-pic b { font-size: calc(var(--u) * 11); }
+  .sp-node-pic b { font-size: calc(var(--u) * 10); }
   .sp-node-pic b::after { content: none; }
   .sp-node.scaled .sp-node-pic b::after { content: none; }
 }

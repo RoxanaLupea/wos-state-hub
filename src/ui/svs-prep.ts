@@ -61,7 +61,7 @@ function timeText(seconds: number): string {
   return minutes >= 60 ? `${Math.floor(minutes / 60)}h${minutes % 60 ? ' ' + minutes % 60 + 'm' : ''}` : `${minutes}m`;
 }
 const daysText = (days: number) => `${Math.round(days * 10) / 10} days`;
-const CALCULATOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>';
+const CALCULATOR = `<img src="${imageUrl('form/calculator')}" alt="">`;
 const PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>';
 const BUILDING_ORDER = ['Furnace', 'Embassy', 'Command Center', 'Infirmary', 'Infantry Camp', 'Lancer Camp', 'Marksman Camp', 'War Academy'];
 const SPEED_ICON = '<svg class="sp-setting-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><path d="M4 19h16"/></svg>';
@@ -492,10 +492,13 @@ class ResearchBuff extends UpgradeKind {
       // ... they should be able to plan the next ones too"); or the one asked for.
       const shapes = kind !== 'Exalted' ? treesOf(kind) : TROOPS.map(troop => { const both = exaltedOf(troop), asked = prep.exaltedShows[troop];
         return (asked ?? (this.partsAt(both.pieces.places.map(place => place.name), rows, true) < both.pieces.places.length ? 'pieces' : 'tree')) === 'pieces' ? both.pieces : both.tree; });
+      const shown = Math.min(prep.treeAt, shapes.length - 1);
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
-        `<div class="sp-trees">${shapes.map(shape => this.tree(shape, rows, missing, outcome)).join('')}</div>`;
+        `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
+          `${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></button>`).join('')}</div>` +
+        `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, rows, missing, outcome).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -532,7 +535,13 @@ class ResearchBuff extends UpgradeKind {
     const laid: TreeLaid = shape.lay ? shape.lay(name => { const { what, row } = rowOf(name); return { from: row.from, to: row.to, top: what < 0 ? 0 : UPGRADES.research[what].levels.length - 1 }; }) : shape;
     const id = `${prep.researchGroup.split(', ')[0]}|${shape.title}|${shape.places.length}`, was = TREE_WAS.get(id);
     const corner = (place: TreePlace): [number, number] => [place.x, place.y];
-    TREE_WAS.set(id, { at: new Map(laid.places.map(place => [place.name, corner(place)])), scales: new Map(laid.places.map(place => [place.name, place.scale ?? 1])), paths: laid.paths });
+    // A line ends at a picture's edge; it is carried on to the picture's middle, under the picture, so that it stays
+    // joined when a phone spreads the tree over its screen (her, 25 Dec 17:35: "why are the lines not connecting").
+    const middleAt = (x: number, y: number) => laid.places.find(place => { const half = TREE.node / 2 * (place.scale ?? 1) + 7; return Math.abs(place.x - x) <= half && Math.abs(place.y - y) <= half; });
+    const paths = laid.paths.map(path => { const numbers = path.match(/-?\d+(?:\.\d+)?/g)?.map(Number) ?? []; if (numbers.length < 4) return path;
+      const first = middleAt(numbers[0], numbers[1]), last = middleAt(numbers[numbers.length - 2], numbers[numbers.length - 1]);
+      return (first ? `M${first.x} ${first.y}L` + path.slice(1).replace(/^(-?[\d.]+) (-?[\d.]+)/, '$1 $2') : path) + (last ? `L${last.x} ${last.y}` : ''); });
+    TREE_WAS.set(id, { at: new Map(laid.places.map(place => [place.name, corner(place)])), scales: new Map(laid.places.map(place => [place.name, place.scale ?? 1])), paths });
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const nodes = laid.places.map(place => {
       const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
@@ -567,14 +576,14 @@ class ResearchBuff extends UpgradeKind {
         (place.big ? this.gauge(row.from, row.to, top) : '') +
         (row.from < top && !closed ? `<label class="sp-node-up"><span>${planned ? `<i class="sp-up-arrow">→ </i>${words(row.to)}` : place.big ? '+ Upgrade' : '+'}</span>` +
           `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
-        `<span class="sp-node-gives">${gives}</span>${closed ? '' : `<button type="button" class="sp-node-tap" data-prep="pop|node|${what}|${place.picture}" aria-label="${full}"></button>`}</div>`;
+        `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
     // At its head the troop's diamond with its class picture and the tree's name, centred over it (her, 14:54).
     // The pieces, once all of them are at their last level or planned up to it, have the way to the tree at their head.
     const toTree = laid.places.every(place => place.strict) && this.partsAt(laid.places.map(place => place.name), rows, true) === laid.places.length
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
     const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>`;
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${laid.paths.map((path, at) => { const before = was?.paths[at];
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${paths.map((path, at) => { const before = was?.paths[at];
       return before && before !== path ? `<path class="moved" d="${path}" style="--was:path('${before}')"/>` : `<path d="${path}"/>`; }).join('')}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
@@ -701,8 +710,9 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'node'; what: number; picture: string; was: { from: number; to: number } | null },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
+  treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
   exaltedShows: {} as Record<string, string | undefined>,   // Exalted, by troop: 'pieces' or 'tree' when asked for; else by whether its pieces are done
   days: { construction: 'mon', research: 'mon', training: 'thu' } as Record<Buff, Day>,
   settingsOpen: false,
@@ -751,7 +761,6 @@ const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 // day's colour; the date bigger, white.
 const dateText = (day: number) => { const date = dateOf(day);
   return `<span class="sp-date"><span class="sp-weekday">${FULL_WEEKDAYS[date.getUTCDay()]}</span><span class="sp-daymonth">${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}</span></span>`; };
-const shortDate = (day: number) => { const date = dateOf(day); return `<b>${FULL_WEEKDAYS[date.getUTCDay()].slice(0, 3)}</b> ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`; };
 // The buffs a title gives on its day: the Vice President's Construction and Research on Monday and Tuesday, whichever buff
 // the day has (her, 24 Dec 04:36: "Maybe someone will do construction on research day. The buff still works"), his Training
 // on Thursday; the Minister of Education's Training and Capacity.
@@ -862,24 +871,14 @@ function stockMarkup(a: Amounts, all: Outcomes): string {
 }
 // On a phone, what opens over the page (her, 25 Dec 17:11: "setting elements will be done through a pop-up. We tap on
 // them, we get the pop-up, we enter the quantity, we hit confirm or cancel"): an amount of the stockpile, with its
-// picture and its name; or the accounts to answer for, each with its picture and its name.
+// picture, the amount and its name under it; or the accounts to answer for, each a tile with its picture and its name.
 function popMarkup(): string {
   const pop = prep.pop;
   if (!pop) return '';
-  if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><img src="${ITEM(pop.icon)}" alt=""><b>${pop.name}</b></div>` +
+  if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
+    `<span class="sp-pop-name">${pop.name}</span>` +
     `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
-  if (pop.kind === 'node') {
-    const thing = UPGRADES.research[pop.what], top = thing.levels.length - 1, rows = prep.mine.plans.research.rows;
-    const index = rows.findIndex(row => row.what === pop.what), row = index < 0 ? { from: 0, to: 0 } : rows[index];
-    const key = index < 0 ? `research|n${pop.what}` : `research|${index}`, name = thing.name.replace(/^\w+: /, '');
-    const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
-    const option = (value: number, text: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${text}</option>`;
-    return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt=""><b>${name}</b></div><div class="sp-pop-levels">` +
-      `<label><span>Level now</span><select aria-label="${name}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
-      (row.from < top ? `<label><span>Upgrade to</span><select aria-label="${name}, upgrade to" data-plan="${key}|to">${option(row.from, '—', row.to <= row.from)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
-      `</div><div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
-  }
   const all = source?.accounts ?? [], me = meNow();
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Answer for</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div><div class="sp-pop-accounts">` +
     all.map(one => { const face = faceOf(one); return `<button type="button" class="sp-pop-account${me && one.id === me.id ? ' on' : ''}" data-prep="as|${one.id}">${face.picture}<b>${escapeForPage(face.name)}</b></button>`; }).join('') +
@@ -1077,7 +1076,7 @@ function settingsPopup(): string {
     ? `<span class="tr-group">${list.map(day => `<button type="button" class="tr-pick${prep.days[buff] === day ? ' on' : ''}" aria-pressed="${prep.days[buff] === day}" data-prep="day|${buff}|${day}">${DAY_NAME[day]}</button>`).join('')}</span>`
     : `<span class="sp-set-fixed">${DAY_NAME[list[0]]}</span>`;
   return `<div class="sp-backdrop" data-prep="close"></div><div class="sp-settings" role="dialog" aria-label="Settings">` +
-    `<div class="sp-settings-head"><b>Settings</b><button type="button" class="sp-close" data-prep="close" aria-label="Close">×</button></div>` +
+    `<div class="sp-settings-head"><span class="sp-settings-name"><img src="${ITEM('events/president')}" alt=""><b>Settings</b></span><button type="button" class="sp-close" data-prep="close" aria-label="Close">×</button></div>` +
     (['construction', 'research'] as Buff[]).map(buff => row(SKILL[buff].picture, `<b>${SKILL[buff].name}</b>`, days(buff, ['mon', 'tue']))).join('') +
     row(SKILL.training.picture, `<b>${SKILL.training.name}</b>`, days('training', ['thu'])) +
     row(TITLE_PICTURE.vp, `<b class="sp-set-two">Training day<small>Vice President</small></b>`,
@@ -1164,8 +1163,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
   return `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
-    `<div class="sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="sp-dayrow-day${prep.phoneCard === section.key ? ' on' : ''}" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${shortDate(section.dayNumber(prepStart))}</button>`).join('')}` +
-    `${admin ? `<button type="button" class="sp-dayrow-add" data-prep="add">${ADD_ICON}<span>Add</span></button>` : ''}</div>` +
+    `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, lists.length <= 2)).join('') +
     (prep.toast ? `<div class="sp-toast" role="status">${TICK}<span>${prep.toast.words}</span></div>` : '') + `</div>`;
 }
@@ -1242,6 +1240,13 @@ function listsSoon(): void {
 
 // Typing and picking in the player's cards: taken at once, saved a moment after he stops.
 if (typeof document !== 'undefined') {
+  let swipeFrom: [number, number] | null = null;
+  document.addEventListener('touchstart', event => { const touch = event.touches[0]; swipeFrom = (event.target as HTMLElement).closest?.('.sp-trees') && touch ? [touch.clientX, touch.clientY] : null; }, { passive: true });
+  document.addEventListener('touchend', event => { const touch = event.changedTouches[0]; if (!swipeFrom || !touch) return;
+    const across = touch.clientX - swipeFrom[0], down = touch.clientY - swipeFrom[1]; swipeFrom = null;
+    if (Math.abs(across) < 48 || Math.abs(across) < Math.abs(down) * 1.5) return;
+    const count = document.querySelectorAll('.sp-tree-slot').length, next = Math.max(0, Math.min(count - 1, prep.treeAt + (across < 0 ? 1 : -1)));
+    if (next !== prep.treeAt) { prep.treeAt = next; redrawMine(); } }, { passive: true });
   document.addEventListener('pointerdown', () => { pressing = true; }, true);
   document.addEventListener('pointerup', () => { pressing = false; }, true);
   document.addEventListener('pointercancel', () => { pressing = false; }, true);
@@ -1289,15 +1294,12 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'calctab') { prep.calculator = rest[0] as Buff; if (button.classList.contains('sp-calc-cell')) prep.calcOpen = true; }
   else if (what === 'calc') prep.calcOpen = rest[0] === 'open';
   else if (what === 'ann') prep.annOpen = !prep.annOpen;
+  else if (what === 'treeat') prep.treeAt = Number(rest[0]);
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
-    else if (rest[0] === 'node') { const what = Number(rest[1]), row = prep.mine.plans.research.rows.find(one => one.what === what);
-      prep.pop = { kind: 'node', what, picture: rest[2], was: row ? { from: row.from, to: row.to } : null }; }
-    else if (rest[0] === 'cancel' && prep.pop?.kind === 'node') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
-      if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
     else { if (rest[0] === 'cancel' && prep.pop?.kind === 'amount') { setAmount(prep.pop.key as keyof Amounts, String(prep.pop.was)); saveMineSoon(); } prep.pop = null; }
   }
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
