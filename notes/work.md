@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:01 on her word; nothing live; git ls-remote origin preview for the commit)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:03 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -51,6 +51,8 @@ troops; her "game accurate" helmet is Training speed's picture (form/training-sp
 shown whole.
 19:59: Train is shown first, Promote second (CSS order; the promotion is still worked out first). The skills' pictures
 have a fixed size on a computer (2.25rem) and the speed's card fills the rest of the one line again.
+20:02: the free room on the one line of skills is shared by all five cards (flex 1 1 auto each), not given to the
+speed's card. The line is full at her laptop window (618 px for five cards); asked her whether it stays one line.
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
