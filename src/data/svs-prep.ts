@@ -5,7 +5,7 @@ import { database } from './database.ts';
 export interface PrepSettingsRow { prep_date: string; construction_day: 'mon' | 'tue'; research_day: 'mon' | 'tue'; vp_training: boolean }
 export interface PrepApplicationRow { prep_date: string; player_id: string; player_name: string; alliance_tag: string;
   amounts: Record<string, number>; plans: Record<string, unknown>; comments: Record<string, string>; spots: Record<string, number[]> }
-export interface PrepRejectedRow { prep_date: string; list: string; spot: number; player_id: string }
+export interface PrepRejectedRow { prep_date: string; list: string; spot: number; player_id: string; reason?: string | null }
 // A notice in a player's inbox: what happened (kind) and what it is about (details).
 export interface NoticeRow { id: number; player_id: string; kind: string; details: { prep_date?: string; list?: string; spot?: number; from?: number; words?: string }; created_at: string; read_at: string | null }
 export interface PrepConfirmedRow { prep_date: string; list: string; spot: number; player_id: string; player_name: string; alliance_tag: string }
@@ -30,10 +30,11 @@ export async function savePrepConfirmed(prepDate: string, list: string, spot: nu
   if (error) throw new Error(error.message);
 }
 
-// An application turned down for a spot, or taken back in (on false).
-export async function savePrepRejected(prepDate: string, list: string, spot: number, playerId: string, on: boolean): Promise<void> {
+// An application turned down for a spot, with what the R4 wrote for the player (kept: her, 25 Dec 20:45 "Keep the
+// rejection comment because that is needed"), or taken back in (on false).
+export async function savePrepRejected(prepDate: string, list: string, spot: number, playerId: string, on: boolean, reason = ''): Promise<void> {
   const { error } = on
-    ? await database().from('svs_prep_rejected').upsert({ prep_date: prepDate, list, spot, player_id: playerId }, { onConflict: 'prep_date,list,spot,player_id' })
+    ? await database().from('svs_prep_rejected').upsert({ prep_date: prepDate, list, spot, player_id: playerId, reason: reason || null }, { onConflict: 'prep_date,list,spot,player_id' })
     : await database().from('svs_prep_rejected').delete().eq('prep_date', prepDate).eq('list', list).eq('spot', spot).eq('player_id', playerId);
   if (error) throw new Error(error.message);
 }

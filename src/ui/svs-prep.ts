@@ -892,6 +892,7 @@ const prep = {
   phoneCard: '' as string,         // on a phone: which buff day shows
   confirmed: {} as Record<string, Holder>,  // "<day>|<title>|<spot>": who holds it
   rejected: new Set<string>(),     // "<day>|<title>|<spot>|<player>": applications an R4 turned down for that spot
+  rejectedWhy: new Map<string, string>(),   // the same key: what the R4 wrote when turning it down
   saving: 0,                       // saves on their way; until they are back the page keeps its own copy
   loadedFor: '',                   // the preparation and account the player's application was read for
   account: '' as string,           // the account picked on the page to answer for ('' = the one he is on in the site)
@@ -1192,7 +1193,7 @@ function person(one: Holder, held: boolean): string {
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
 // R4s; under them what he has and his comments for the day's buffs.
-function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean; rejected?: boolean }): string {
+function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean; rejected?: boolean; why?: string }): string {
   // R4s: Confirm; on the one who has the spot it is Remove (her, 24 Dec 22:49: "The second button should turn into remove");
   // beside Confirm, Reject (25 Dec 17:58), which takes the application out of that spot and tells the player.
   const confirm = extra.rejected ? `<span class="sp-app-acts"><em class="sp-app-state">Rejected</em>${extra.confirmKey === undefined ? '' : `<button type="button" class="sp-btn" data-prep="unreject|${extra.confirmKey}|${one.id}">Add back</button>`}</span>`
@@ -1204,7 +1205,12 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
     `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
-    ('comments' in one ? section.buffs.map(buff => (one.comments[buff.id] ?? '').trim()).filter(Boolean).map(words => `<span class="sp-app-comment">${escapeForPage(words)}</span>`).join('') : '') + `</div>`;
+    // The player's own comment is pressed to change it, or to add one (her, 25 Dec 21:06: "tapping or clicking on the
+    // comment will let us edit it"); the day's comment is kept under the day's first buff.
+    ('comments' in one ? section.buffs.map((buff, at) => { const words = (one.comments[buff.id] ?? '').trim(), mine = one.id === myId() && at === 0 && !extra.rejected;
+      return mine ? `<button type="button" class="sp-app-comment mine${words ? '' : ' none'}" data-prep="pop|comment|${buff.id}" title="Change your comment">${words ? escapeForPage(words) : 'Add a comment'}</button>`
+        : words ? `<span class="sp-app-comment">${escapeForPage(words)}</span>` : ''; }).join('') : '') +
+    (extra.rejected && extra.why ? `<span class="sp-app-comment why">Rejected: ${escapeForPage(extra.why)}</span>` : '') + `</div>`;
 }
 
 // A list, as the game's appointments (her screenshots): the header, then the 48 half-hour spots. A row: the time; who has
@@ -1266,7 +1272,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       const turnedDown = all.filter(one => section.spotsOf(one, title).includes(spot) && prep.rejected.has(`${key}|${one.id}`));
       const lines = [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
         { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') +
-        turnedDown.map(one => applicationLine(section, one, words(one.id), { listKey, confirmKey: admin ? key : undefined, rejected: true })).join('');
+        turnedDown.map(one => applicationLine(section, one, words(one.id), { listKey, confirmKey: admin ? key : undefined, rejected: true, why: prep.rejectedWhy.get(`${key}|${one.id}`) })).join('');
       // A spot nobody applied for stays the size it was when it is opened (her, 25 Dec 19:19: "it shouldn't change size if
       // it has no more info").
       if (lines) rows += `<div class="sp-applications">${lines}</div>`;
@@ -1465,6 +1471,7 @@ function takeSaved(next: PrepSource): void {
   prep.confirmed = Object.fromEntries(next.confirmed.map(row => [`${row.list}|${row.spot}`,
     { id: String(row.player_id), name: row.player_name || String(row.player_id), tag: row.alliance_tag || '' }]));
   prep.rejected = new Set(next.rejected.map(row => `${row.list}|${row.spot}|${row.player_id}`));
+  prep.rejectedWhy = new Map(next.rejected.filter(row => row.reason).map(row => [`${row.list}|${row.spot}|${row.player_id}`, String(row.reason)]));
   if (prep.account && !next.accounts.some(one => one.id === prep.account)) prep.account = '';
   const loadKey = next.prepDate + '|' + (meNow()?.id ?? '');
   // Read once the applications and the person's accounts have arrived, and again when another account is picked.
@@ -1772,7 +1779,8 @@ export function prepClick(target: HTMLElement): boolean {
     const from = source, said = (document.querySelector<HTMLTextAreaElement>('[data-reject-words]')?.value ?? '').trim();
     prep.pop = null;
     prep.rejected.add(`${key}|${player}`);
-    saving(savePrepRejected(from.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, true), 'The rejection was not saved');
+    if (said) prep.rejectedWhy.set(`${key}|${player}`, said); else prep.rejectedWhy.delete(`${key}|${player}`);
+    saving(savePrepRejected(from.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, true, said), 'The rejection was not saved');
     nextBatch(); tell(player, 'prep-rejected', key, said);
     prep.toast = { words: `${escapeForPage(holderOf(player)?.name ?? player)} rejected for ${spotText(Number(rest[2]))}`,
       undo: () => { prep.rejected.delete(`${key}|${player}`); saving(savePrepRejected(from.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, false), 'The rejection was not taken back'); } };

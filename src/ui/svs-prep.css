@@ -1787,6 +1787,12 @@ label.sp-speedcard { cursor: text; }
    tall by fitLists) never shows a cut spot. */
 .sp-page .sp-day-card .sp-spots { padding-bottom: 0; scroll-snap-type: y mandatory; }
 .sp-page .sp-day-card .sp-spots > .sp-spot { scroll-snap-align: start; }
+/* Your own comment in an opened spot is pressed to change it; with none yet it reads "Add a comment". What an R4 wrote
+   when turning an application down stands under it. */
+button.sp-app-comment { appearance: none; -webkit-appearance: none; justify-self: start; margin: 0; padding: 0.125rem 0.375rem; border: 1px dashed rgba(255, 255, 255, 0.28); border-radius: 0.375rem; background: rgba(255, 255, 255, 0.05); font-family: inherit; text-align: left; cursor: pointer; }
+button.sp-app-comment.none { font-style: normal; color: #C9D2E6; }
+@media (hover: hover) { button.sp-app-comment:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; } }
+.sp-app-comment.why { color: #FFB4AC; }
 /* Four lists or more on a computer: the phone's day tabs over the lists, and the day's own lists under them (her,
    25 Dec 20:45). The panel on the left keeps its place and its height. */
 @media (min-width: 1000px) {
