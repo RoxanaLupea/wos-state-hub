@@ -1187,53 +1187,49 @@
 
 }
 
-/* 25 Dec 15:10, her words. The Helios tree left to right, one troop at a time, the troops to swap between next to the
-   kinds. A research is its picture with the level it is at written on it, as in the game, and set there; under it the
-   upgrade and what it gives. One colour: the troop's, sampled from the frames on the game's pictures; the lines are that
-   colour and as thick as the frames. Every size in the tree is counted in its own unit, so it grows with its place. */
+/* 25 Dec 15:21-15:24, her words. The three Helios trees top to bottom, side by side. A research is the wiki's picture,
+   whole and untouched, nothing laid over its frame, with the level it is at written on it as the game writes it and set
+   there; under it the upgrade and what it gives. One colour: the troop's, sampled from the frames on the game's pictures;
+   the lines are that colour. Every size in a tree is counted in its own unit, so it grows with its place. The note about
+   the speed sits closer to the head and to the settings. */
 @media (min-width: 1000px) {
-  .sp-troops { gap: 0.875rem; }
-  .sp-troop { --troop: #24D33C; }
-  .sp-troop.lancer { --troop: #69BDED; }
-  .sp-troop.marksman { --troop: #FF8A51; }
-  .sp-diamond { position: relative; flex: none; width: 1.25rem; height: 1.25rem; display: flex; align-items: center; justify-content: center; }
-  .sp-diamond::before { content: ''; position: absolute; inset: 14.6%; transform: rotate(45deg); border-radius: 14%; background: var(--troop); }
-  .sp-diamond img { position: relative; width: 0.75rem; height: 0.75rem; object-fit: contain; filter: brightness(0) invert(1); }
-  .sp-troop:not(.on) .sp-diamond { opacity: 0.75; }
-  /* Three lists: the row is narrower, so only the troop that shows keeps its name; the others are their diamonds. */
-  .sp-page.lists-three .sp-troops { gap: 0.625rem; }
-  .sp-page.lists-three .sp-troop:not(.on) .sp-troop-name { display: none; }
-
+  .sp-speed-note { margin: -0.375rem 0 -0.25rem; }
   .sp-trees { flex: 1; min-height: 0; display: flex; }
   .sp-tree-slot { flex: 1; min-width: 0; min-height: 0; display: flex; justify-content: center; container-type: size; }
-  .sp-tree { --troop: #24D33C; --u: min(100cqh / 330, 100cqw / 770, 1.3px); position: relative; flex: none; width: calc(var(--u) * 770); height: calc(var(--u) * 330); }
+  .sp-tree { --troop: #24D33C; --u: min(100cqh / 336, 100cqw / 260, 1.4px); position: relative; flex: none; width: calc(var(--u) * 260); height: calc(var(--u) * 336); }
   .sp-tree.lancer { --troop: #69BDED; }
   .sp-tree.marksman { --troop: #FF8A51; }
-  .sp-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--troop); stroke-width: 3; stroke-linecap: butt; stroke-linejoin: round; pointer-events: none; }
-  .sp-node { position: absolute; display: flex; flex-direction: column; align-items: center; }
+  .sp-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--troop); stroke-width: 2.5; stroke-linecap: butt; stroke-linejoin: miter; pointer-events: none; }
+  .sp-tree-head { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5);
+    font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--troop); }
+  .sp-diamond { position: relative; flex: none; width: calc(var(--u) * 18); height: calc(var(--u) * 18); display: flex; align-items: center; justify-content: center; }
+  .sp-diamond::before { content: ''; position: absolute; inset: 14.6%; transform: rotate(45deg); border-radius: 14%; background: var(--troop); }
+  .sp-diamond img { position: relative; width: 60%; height: 60%; object-fit: contain; filter: brightness(0) invert(1); }
+  .sp-node { position: absolute; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .sp-node > * { pointer-events: auto; }
   .sp-node select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; font: inherit; }
   .sp-node select option { background: #18223a; color: #fff; }
-  /* The picture, the level on it at its foot with the small arrow every level on this page has. */
-  .sp-node-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; width: calc(var(--u) * 70); height: calc(var(--u) * 70); cursor: pointer; }
+  /* The picture as the wiki has it (its file keeps an empty edge, so its box is a little bigger than what shows); the
+     level on it at its foot, white with a dark outline as in the game, and the small arrow every level on this page has. */
+  .sp-node-pic { position: relative; display: flex; align-items: flex-end; justify-content: center; width: calc(var(--u) * 53); height: calc(var(--u) * 53); cursor: pointer; }
   .sp-node-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-  .sp-node-pic::after { content: ''; position: absolute; left: 6%; right: 6%; bottom: 6%; height: 40%; border-radius: 0 0 14% 14%; background: linear-gradient(to top, rgba(20, 4, 4, 0.82), rgba(20, 4, 4, 0)); pointer-events: none; }
-  .sp-node-pic b { position: relative; z-index: 1; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 2); padding-bottom: calc(var(--u) * 6); font-size: calc(var(--u) * 16); line-height: 1; font-weight: 800; color: #fff;
-    text-shadow: 0 1px 2px #000, 0 0 3px #000; white-space: nowrap; pointer-events: none; }
-  .sp-node-pic b::after { content: '▾'; font-size: calc(var(--u) * 10); opacity: 0.85; }
+  .sp-node-pic b { position: relative; display: inline-flex; align-items: baseline; gap: calc(var(--u) * 1); padding-bottom: calc(var(--u) * 7.5); font-size: calc(var(--u) * 12.5); line-height: 1; font-weight: 800; color: #fff; white-space: nowrap; pointer-events: none;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 -1px 0 #000, 0 1px 0 #000, -1px 0 0 #000, 1px 0 0 #000, 0 2px 2px rgba(0, 0, 0, 0.7); }
+  .sp-node-pic b::after { content: '▾'; font-size: calc(var(--u) * 8); }
   @media (hover: hover) { .sp-node-pic:hover img { filter: brightness(1.15); } }
-  /* The upgrade: quiet until one is picked, then marked as a building's planned level is. */
-  .sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 2); height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 8); box-sizing: border-box;
-    border: 1px solid transparent; border-radius: calc(var(--u) * 5); cursor: pointer; }
-  .sp-node-up span { font-size: calc(var(--u) * 13); line-height: 1; font-weight: 700; color: #9FADC9; white-space: nowrap; }
-  .sp-node-up span::before { content: '+'; margin-right: calc(var(--u) * 3); font-weight: 800; }
+  /* The upgrade: a small plus until one is picked, then marked as a building's planned level is. */
+  .sp-node-up { position: relative; display: flex; align-items: center; justify-content: center; margin-top: calc(var(--u) * -3); min-width: calc(var(--u) * 15); height: calc(var(--u) * 15); padding: 0 calc(var(--u) * 4); box-sizing: border-box;
+    border: 1px solid transparent; border-radius: calc(var(--u) * 7.5); background: #1E263E; cursor: pointer; }
+  .sp-node-up span { font-size: calc(var(--u) * 12); line-height: 1; font-weight: 800; color: #B9C2D9; white-space: nowrap; }
   @media (hover: hover) { .sp-node-up:hover span { color: #fff; } }
-  .sp-node.planned .sp-node-up { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); }
-  .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 14.5); font-weight: 800; color: #fff; }
-  .sp-node.planned .sp-node-up span::before { content: none; }
-  .sp-node-gives { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 1); min-height: calc(var(--u) * 15); font-size: calc(var(--u) * 13.5); line-height: calc(var(--u) * 15); font-weight: 800; white-space: nowrap; }
+  .sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
+  .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
+  .sp-node-gives { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 3); background: #1E263E;
+    font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 12); font-weight: 800; white-space: nowrap; }
+  .sp-node-gives:empty { display: none; }
   .sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
-  .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 2); color: #FF8A80; }
-  .sp-node-gives .short img { width: calc(var(--u) * 13); height: calc(var(--u) * 13); object-fit: contain; }
+  .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
+  .sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
   .sp-node-gives .needs { color: #FFC56B; font-weight: 700; }
   /* Not open yet: the picture dark, without colour. */
   .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }

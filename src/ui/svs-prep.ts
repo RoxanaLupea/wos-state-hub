@@ -91,30 +91,40 @@ function generalShareBox(key: OwnShare, a: Amounts, seconds: number): string {
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
 // Each buff is a kind of thing with its own card: what the player has for it and a comment as on her old form; and its
 // own part of the calculator under the cards. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
-// A troop's Helios tree, left to right, one troop at a time (her, 25 Dec 15:03-15:10: "we see a whole tree from left to
-// right"; "we expect it to have bigger picture, a clearer image about what we have, what we are gonna select to upgrade,
-// and what it's gonna give you"). Seven steps across and three rows: attack above, defence under, what joins them in the
-// middle. Counted in the tree's own units; a place is its step and its row.
-const TREE = { width: 770, height: 330, node: 70, step: 111, row: 104, left: 52, top: 37 };
-const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 1], lethality: [1, 0], health: [1, 2], legion: [2, 1], attack: [3, 0], defense: [3, 2],
-  unlock: [4, 1], healing: [5, 0], firstAid: [5, 2], training: [6, 1] };
-const treeAt = (role: HeliosRole): [number, number] => [TREE.left + TREE_PLACES[role][0] * TREE.step, TREE.top + TREE_PLACES[role][1] * TREE.row];
-const TREE_LINES: [HeliosRole, HeliosRole][] = [['squad', 'lethality'], ['squad', 'health'], ['lethality', 'legion'], ['health', 'legion'], ['lethality', 'attack'], ['health', 'defense'],
-  ['legion', 'unlock'], ['attack', 'unlock'], ['defense', 'unlock'], ['unlock', 'healing'], ['unlock', 'firstAid'], ['unlock', 'training']];
-// A line through its points, every turn rounded (her, 14:54: "I want rounded edges for all those lines").
-const roundedLine = (points: [number, number][], radius = 12): string => points.map(([x, y], at) => {
+// A troop's Helios tree, top to bottom as the War Academy draws it, the three troops side by side (her, 25 Dec 14:12: "I
+// think we can put them from top to bottom for all three"; 15:21: "we can actually do it on the vertical with all three").
+// Counted in the tree's own units: where the middle of each picture sits, across from the tree's middle and down.
+const TREE = { width: 260, height: 336, node: 45, box: 53 };
+const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 43], lethality: [-60, 83], health: [60, 83], legion: [0, 123], attack: [-102, 163], defense: [102, 163],
+  unlock: [0, 203], healing: [-66, 243], firstAid: [66, 243], training: [0, 283] };
+// over: out of the side, across, then down onto the next one's head; a number: out of the side, down, into the next one's
+// side, turning at that distance from the middle; down: straight down. The two numbers after it move where the line leaves
+// and arrives, up or down, so that two lines never run over each other.
+const TREE_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number, number?, number?][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 31], ['health', 'legion', 31],
+  ['lethality', 'attack', 'over'], ['health', 'defense', 'over'], ['legion', 'unlock', 'down'], ['attack', 'unlock', 44, 0, -8], ['defense', 'unlock', 44, 0, -8],
+  ['unlock', 'healing', 'over', 8], ['unlock', 'firstAid', 'over', 8], ['unlock', 'training', 'down']];
+const TREE_ROUTES: [number, number][][] = TREE_LINES.map(([from, to, how, leave = 0, arrive = 0]) => {
+  const half = TREE.node / 2 - 2, middle = TREE.width / 2;
+  const [x1, y1] = TREE_PLACES[from], [x2, y2] = TREE_PLACES[to];
+  const side = Math.sign(x2 - x1 || x1) || 1;
+  if (how === 'down') return [[middle + x1, y1 + half], [middle + x2, y2 - half]];
+  if (how === 'over') return [[middle + x1 + side * half, y1 + leave], [middle + x2, y1 + leave], [middle + x2, y2 - half]];
+  const turn = Math.sign(x1) * how;
+  return [[middle + x1 - Math.sign(x1) * half, y1 + leave], [middle + turn, y1 + leave], [middle + turn, y2 + arrive], [middle + x2 + Math.sign(x1) * half, y2 + arrive]];
+});
+// A line through its points. A turn is rounded; where it meets another line, splitting or joining, it is square (her,
+// 15:21: "I only want rounded corners like at the edges ... when they split ... I don't want the rounded edges there").
+const onLine = ([x, y]: [number, number], [[ax, ay], [bx, by]]: [number, number][]): boolean =>
+  (ax === bx && x === ax && y >= Math.min(ay, by) && y <= Math.max(ay, by)) || (ay === by && y === ay && x >= Math.min(ax, bx) && x <= Math.max(ax, bx));
+const TREE_PATHS: string = TREE_ROUTES.map((points, which) => points.map(([x, y], at) => {
   if (!at) return `M${x} ${y}`;
   if (at === points.length - 1) return `L${x} ${y}`;
+  const meets = TREE_ROUTES.some((other, index) => index !== which && other.some((_, start) => start < other.length - 1 && onLine([x, y], [other[start], other[start + 1]])));
+  if (meets) return `L${x} ${y}`;
   const [px, py] = points[at - 1], [nx, ny] = points[at + 1];
-  const back = Math.min(radius, Math.hypot(x - px, y - py) / 2), on = Math.min(radius, Math.hypot(nx - x, ny - y) / 2);
+  const back = Math.min(7, Math.hypot(x - px, y - py) / 2), on = Math.min(7, Math.hypot(nx - x, ny - y) / 2);
   return `L${x - Math.sign(x - px) * back} ${y - Math.sign(y - py) * back}Q${x} ${y} ${x + Math.sign(nx - x) * on} ${y + Math.sign(ny - y) * on}`;
-}).join('');
-// From a picture's side to the next one's side, straight when they are in one row, else turning half a step before it.
-// Lines that share a stretch lie exactly on each other and are one full colour, so nothing shows where they meet.
-const TREE_PATHS: string = TREE_LINES.map(([from, to]) => {
-  const [x1, y1] = treeAt(from), [x2, y2] = treeAt(to), tuck = TREE.node / 2 - 5, turn = x2 - TREE.step / 2;
-  return roundedLine(y1 === y2 ? [[x1 + tuck, y1], [x2 - tuck, y2]] : [[x1 + tuck, y1], [turn, y1], [turn, y2], [x2 - tuck, y2]]);
-}).map(path => `<path d="${path}"/>`).join('');
+}).join('')).map(path => `<path d="${path}"/>`).join('');
 const RESEARCH_AT = new Map<string, number>();
 
 abstract class BuffKind {
@@ -354,15 +364,10 @@ class ResearchBuff extends UpgradeKind {
       // The research total less what the other kinds give, so that it reads the same as the calculator's total when only Helios is planned.
       const points = Math.max(0, outcome.points - rows.reduce((sum, row, index) => sum + (UPGRADES.research[row.what].group.startsWith('Helios, ') ? 0 : outcome.rows[index]?.points ?? 0), 0));
       const kindTabs = `<div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>`;
-      // The troops to swap between, each with its diamond as the game draws it (her, 15:03: "we swap between infantry,
-      // lancer and marksman, and we see a whole tree from left to right"), and how many upgrades are planned in each.
-      const shown = HELIOS_TREES.find(tree => 'Helios, ' + tree.troop === group) ?? HELIOS_TREES[0];
-      const troopTabs = `<div class="sp-tabs sp-troops" role="tablist" aria-label="Helios">${HELIOS_TREES.map(tree => { const to = 'Helios, ' + tree.troop, on = tree === shown, count = plannedIn(name => name === to), troop = tree.troop.toLowerCase();
-        return `<button type="button" role="tab" class="sp-tab sp-troop ${troop}${on ? ' on' : ''}" aria-selected="${on}" data-prep="rgroup|${to}" title="${tree.troop}"><span class="sp-diamond"><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></span><span class="sp-troop-name">${tree.troop}</span>${count ? `<i>${count}</i>` : ''}</button>`; }).join('')}</div>`;
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
-      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}${troopTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
-        `<div class="sp-trees">${this.tree(shown, rows, missing, outcome)}</div>`;
+      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
+        `<div class="sp-trees">${HELIOS_TREES.map(tree => this.tree(tree, rows, missing, outcome)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -374,7 +379,7 @@ class ResearchBuff extends UpgradeKind {
   }
   // A troop's Helios tree. A research is its picture, as big as the place allows, with the level it is at written on it
   // as the game writes it ("6/12", "MAX") and set by tapping it (her, 15:03: "I would prefer we would have the current
-  // level inside the picture ... and we can set it in there"). Under it only the upgrade: a quiet "Upgrade" until one is
+  // level inside the picture ... and we can set it in there"). Under it only the upgrade: a small plus until one is
   // picked, then the level it goes to, marked as a building's is, and under that what it gives. Its name comes when the
   // pointer rests on it. One that the others do not open yet is dark; an upgrade planned past what the others allow says
   // what it needs. The only colour is the troop's, the one on the pictures' frames (her, 15:09).
@@ -386,7 +391,7 @@ class ResearchBuff extends UpgradeKind {
     const short = (role: HeliosRole) => role === 'squad' || role === 'legion' ? tree.roles[role].replace(/^\w+: /, '') : role === 'unlock' ? tree.roles[role]
       : role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : tree.roles[role].split(' ').pop() ?? '';
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
-    const troop = tree.troop.toLowerCase(), width = TREE.left * 2;
+    const troop = tree.troop.toLowerCase(), width = 56;
     const nodes = places.map(role => {
       const { what, index, row } = rowOf(role);
       if (what < 0) return '';
@@ -399,20 +404,21 @@ class ResearchBuff extends UpgradeKind {
       const lack = planned && index >= 0 ? missing[index] : undefined;
       const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '');
       const key = index < 0 ? `research|n${what}` : `research|${index}`;
-      const [x, y] = treeAt(role);
+      const [x, y] = [TREE.width / 2 + TREE_PLACES[role][0], TREE_PLACES[role][1]];
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
       const points = index >= 0 ? outcome.rows[index]?.points ?? 0 : 0;
       const gives = !planned ? '' : lacks ? `<span class="needs">needs ${short(lacks[0])}${lacks[0] === 'unlock' ? '' : ' ' + lacks[1]}</span>`
         : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
           (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
-      return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${x - width / 2});top:calc(var(--u) * ${y - TREE.node / 2});width:calc(var(--u) * ${width})">` +
+      return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${x - width / 2});top:calc(var(--u) * ${y - TREE.box / 2});width:calc(var(--u) * ${width})">` +
         `<label class="sp-node-pic"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt="${full}"><b>${words(row.from)}</b>` +
         `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
-        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : 'Upgrade'}</span>` +
+        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : '+'}</span>` +
           `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
         `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
-    return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div></div>`;
+    // At its head the troop's diamond with its class picture and the troop's name, centred over the tree (her, 14:54).
+    return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><div class="sp-tree-head"><span class="sp-diamond"><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></span><span>${tree.troop}</span></div><svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
