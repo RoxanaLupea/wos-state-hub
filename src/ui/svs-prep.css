@@ -1476,8 +1476,9 @@ button.sp-node-up { font: inherit; }
   /* The trees side by side, one on the screen: their names in a row, the one shown lit; a tap or a swipe changes it. */
   .sp-tree-tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
   .sp-tree-tabs .sp-tab { justify-self: center; display: inline-flex; align-items: center; gap: 0.3125rem; font-size: 0.8125rem; }
-  .sp-tree-tab .sp-diamond { flex: none; width: 1.125rem; height: 1.125rem; opacity: 0.6; }
-  .sp-tree-tab.on .sp-diamond { opacity: 1; }
+  .sp-troop-mark { flex: none; width: 1.125rem; height: 1.125rem; background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
+  .sp-tree-tab.infantry, .sp-tree-tab.lancer, .sp-tree-tab.marksman { color: var(--troop); opacity: 0.6; }
+  .sp-tree-tab.infantry.on, .sp-tree-tab.lancer.on, .sp-tree-tab.marksman.on { color: var(--troop); opacity: 1; }
   .sp-tree-tab { --troop: #24D33C; }
   .sp-tree-tab.lancer { --troop: #69BDED; }
   .sp-tree-tab.marksman { --troop: #FF8A51; }

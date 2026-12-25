@@ -497,7 +497,7 @@ class ResearchBuff extends UpgradeKind {
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
-          `${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></button>`).join('')}</div>` +
+          `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
         `<div class="sp-trees">${shapes.map((shape, at) => this.tree(shape, rows, missing, outcome).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot${at === shown ? ' at' : ''}">`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
