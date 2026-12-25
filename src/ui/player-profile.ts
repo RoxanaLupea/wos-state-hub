@@ -1028,8 +1028,9 @@ const INSTALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none
 const CLOCK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
+const INBOX_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
 export function accountMenu(isAdmin: boolean, submissionsDot = false, installOffered = false,
-  availability: { word: string; answer: string; dot: boolean } | null = null): string {
+  availability: { word: string; answer: string; dot: boolean } | null = null, inboxNew = 0): string {
   const item = (attributes: string, icon: string, label: string, extra = '') =>
     `<button type="button" class="account-menu-item${extra}" role="menuitem" ${attributes}>` +
     `<span class="account-menu-plus">${icon}</span>${label}</button>`;
@@ -1037,6 +1038,8 @@ export function accountMenu(isAdmin: boolean, submissionsDot = false, installOff
     (isAdmin ? item('data-page="admin"', GEAR, 'Admin') : '') +
     (availability ? item('data-svs-availability', CLOCK_ICON, '<span class="menu-two-lines">' + escapeForPage(availability.word) + ' availability' +
       `<small>${escapeForPage(availability.answer)}</small></span>` + (availability.dot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) : '') +
+    // The inbox: notices for the person's accounts (Roxanne, 25 Dec: "each user will have like an inbox"; "My profile is at the top").
+    item('data-prep="inbox|open"', INBOX_ICON, 'Inbox' + (inboxNew ? '<i class="menu-dot" aria-label="New"></i>' : '')) +
     item('data-page="submissions"', SUBMISSIONS_ICON, 'Submissions' + (submissionsDot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) +
     item('data-page="player"', PROFILE_ICON, 'Profile') +
     (installOffered ? item('data-install-app', INSTALL_ICON, 'Install app') : '') +

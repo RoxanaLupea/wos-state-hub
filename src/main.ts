@@ -1,4 +1,4 @@
-import { prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import { inboxPop, prepClick, prepControls, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
 import './ui/tokens.css';
 import { hiveCarries, hiveMapPage, type MapCity } from './ui/hive-map.ts';
@@ -3669,15 +3669,19 @@ function drawPage(app: HTMLElement): void {
   // The alliance My alliance shows: the player's own, or the one an admin picked there.
   const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
   const mainOfMine = myAlliance?.mainAllianceId ? alliances.find(one => one.id === myAlliance.mainAllianceId) ?? null : null;
-  const bar = topBar({
+  // The person's inbox: the notices of their own accounts; opened from the profile's menu, on any page.
+  const mine = new Set(person ? allMyAccounts().filter(one => one.in_game_id).map(one => String(one.in_game_id)) : []);
+  const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id))) : [];
+  const inboxNew = notices.filter(row => !row.read_at).length;
+  const bar = inboxPop(notices, () => { void rereadTables('player_inbox').then(() => draw()); }) + topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
     eventLabel: currentEventLabel(),
     // Signed in: the name and picture of the game account they are on, otherwise "Me".
     playerName: person ? (onAccount ? barAccountOf(onAccount).name : '') || 'Me' : null,
     playerPicture: onAccount ? barAccountOf(onAccount).avatar : null,
-    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem()) : null,
-    menuDot: submissionsDot() || availabilityDot(),
+    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem(), inboxNew) : null,
+    menuDot: submissionsDot() || availabilityDot() || inboxNew > 0,
     eventTypeId: currentEventTypeId(),
     // Those who switch events get every planned event in the top bar, the ones not running now a little dim (Roxanne,
     // 10 Dec: "just add the 3 events on the top bar for them, but with a little dim when they're not displayed").
@@ -3897,7 +3901,6 @@ function prepSource(): PrepSource {
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
     rejected: ofWeek('svs_prep_rejected') as unknown as PrepRejectedRow[],
-    inbox: (rowsOf('player_inbox') ?? []) as unknown as NoticeRow[],
     saved: () => {
       void rereadTables('svs_prep_settings', 'svs_prep_applications', 'svs_prep_confirmed', 'svs_prep_rejected', 'player_inbox').then(() => {
         if (!(document.activeElement instanceof HTMLElement && document.activeElement.closest('.sp-forms'))) draw();

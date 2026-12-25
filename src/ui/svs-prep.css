@@ -1336,7 +1336,8 @@ button.sp-node-up { font: inherit; }
 /* What opens over the page, in the site's pop-up look: an amount to set and the accounts to answer for (phone), the
    inbox (everywhere). */
 .sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(4, 8, 16, 0.55); }
-.sp-pop-card { --section: var(--ours); width: min(19rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1rem; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 1rem 2.5rem rgba(0, 0, 0, 0.45); backdrop-filter: blur(18px); }
+.sp-pop { --sp-blue: #8CC8FF; --sp-green: #7DD69B; }
+.sp-pop-card { width: min(19rem, calc(100vw - 2.5rem)); box-sizing: border-box; padding: 1rem; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 1rem 2.5rem rgba(0, 0, 0, 0.45); backdrop-filter: blur(18px); }
 .sp-pop-amount { width: 14.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1.125rem 1.125rem 1rem; }
 .sp-pop-pic { width: 4.5rem; height: 4.5rem; object-fit: contain; filter: drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.4)); }
 .sp-pop-field { display: flex; align-items: baseline; justify-content: center; gap: 0.375rem; width: 100%; box-sizing: border-box; height: 3rem; padding: 0 0.75rem; border-radius: 0.75rem; background: rgba(4, 8, 16, 0.45); border: 1px solid color-mix(in srgb, var(--ours) 70%, #fff); }
@@ -1358,7 +1359,7 @@ button.sp-node-up { font: inherit; }
 .sp-pop-account.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 24%, transparent); }
 /* A building's level: the Fire Crystal levels as tiles with their badges, FC10 first, two rows on show and the rest by
    scrolling; under them the steps of the one picked, as the site's pick buttons. */
-.sp-level { text-align: left; }
+.sp-level { text-align: left; box-shadow: none; border-radius: 0; padding: 0 0.875rem 0 0; }
 .sp-pop-level { width: min(19.5rem, calc(100vw - 2rem)); }
 .sp-pop-level .sp-pop-head img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
 .sp-pop-what { display: flex; flex-direction: column; min-width: 0; }
@@ -1386,8 +1387,11 @@ button.sp-node-up { font: inherit; }
 .sp-pop-add .player-search { display: flex; flex-wrap: wrap; width: 100%; margin: 0.75rem 0 0; }
 .sp-pop-add .player-search .ps-list { position: static !important; flex: 0 0 100%; width: 100% !important; left: auto; top: auto; box-sizing: border-box; margin-top: 0.375rem; max-height: 12rem; overflow-y: auto; }
 .sp-pop-add .sp-pop-acts, .sp-pop-words + .sp-pop-acts { margin-top: 0.75rem; }
-.sp-pop-words { margin-top: 0.75rem; }
-.sp-pop-words .sp-box-in { font-size: 0.9375rem; font-weight: 600; text-align: left; }
+.sp-pop-words { height: auto; margin-top: 0.625rem; padding: 0.5rem 0.625rem; align-items: stretch; }
+.sp-pop-words .sp-box-in { display: block; width: 100%; height: auto; min-height: 0; padding: 0; border: none; background: none; resize: none; font: inherit; font-size: 0.875rem; line-height: 1.35; font-weight: 600; text-align: left; color: #fff; outline: none; }
+.sp-pop-line { margin: 0.5rem 0 0; font-size: 0.875rem; font-weight: 700; color: #fff; }
+.sp-pop-line em { font-style: normal; margin-left: 0.375rem; color: #DCE3F2; font-variant-numeric: tabular-nums; }
+.sp-notice q { quotes: none; font-size: 0.75rem; font-style: italic; color: #DCE3F2; overflow-wrap: anywhere; }
 .sp-toast-act { flex: none; height: 1.75rem; padding: 0 0.625rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); font: inherit; font-size: 0.8125rem; font-weight: 800; color: #fff; cursor: pointer; }
 .sp-spot > .sp-note { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: none; background: none; color: #DCE3F2; cursor: pointer; }
 .sp-spot > .sp-note svg { width: 0.9375rem; height: 0.9375rem; }
@@ -1433,11 +1437,13 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
 .sp-bell i { position: absolute; right: -0.3125rem; top: -0.3125rem; min-width: 1rem; height: 1rem; padding: 0 0.1875rem; box-sizing: border-box; border-radius: 0.5rem; background: var(--sp-blue); color: #0B1224; font-style: normal; font-size: 0.6875rem; font-weight: 800; line-height: 1rem; text-align: center; }
 /* Rejected: the R4's button beside Confirm, and the player's own word on his row. */
 .sp-rejected { cursor: default; color: #B9C2D9; }
-/* An application's line, the same on every screen: the name and the estimate; what he has; his words; then the R4's
-   Confirm and Reject at the right, so the name is never cut. */
+/* An application's line, the same on every screen: the name and the estimate; under them what he has and his words,
+   with the R4's buttons at their right (her, 25 Dec 18:26: "the buttons can be on the right of the comments"). */
 .sp-application { grid-template-columns: minmax(0, 1fr) auto; }
-.sp-application > .sp-app-acts { order: 9; grid-column: 1 / -1; justify-self: end; margin-top: 0.125rem; }
-.sp-application > .sp-has, .sp-application > .sp-app-comment { grid-column: 1 / -1; }
+.sp-application > .sp-has, .sp-application > .sp-app-comment { grid-column: 1; }
+.sp-application > .sp-app-acts { grid-column: 2; grid-row: 2 / span 4; align-self: end; justify-self: end; }
+.sp-application.rejected > :not(.sp-app-acts) { opacity: 0.5; }
+.sp-app-state { font-style: normal; font-size: 0.8125rem; font-weight: 800; color: #FFA8A0; }
 .sp-app-acts { display: inline-flex; align-items: center; gap: 0.375rem; }
 .sp-app-acts .sp-btn { min-width: 4.25rem; }
 .sp-account-on { pointer-events: none; }
@@ -1490,13 +1496,11 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
   .sp-account-on .sp-account-text b { display: block; font-size: 0.6875rem; line-height: 0.8125rem; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .sp-account { position: relative; }
   .sp-account-on { pointer-events: auto; }
-  .sp-account .sp-bell { position: absolute; right: 0.125rem; top: 0.125rem; width: 1.5rem; height: 1.5rem; border: none; background: none; }
-  .sp-account .sp-bell svg { width: 1rem; height: 1rem; }
-  .sp-account .sp-bell i { right: -0.5rem; top: -0.4375rem; min-width: 0.875rem; height: 0.875rem; line-height: 0.875rem; font-size: 0.625rem; }
   .sp-app-acts .sp-btn { min-width: 0; padding: 0 0.5rem; }
-  .sp-account { padding-right: 1rem !important; }
-  .sp-account .sp-bell { width: 1.125rem; height: 1.125rem; right: 0.1875rem; top: 0.25rem; }
-  .sp-account .sp-bell svg { width: 0.9375rem; height: 0.9375rem; }
+  .sp-toast { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; transform: none; justify-content: flex-start; padding: 0.75rem 0.875rem; font-size: 0.9375rem; }
+  .sp-toast > span { flex: 1; }
+  .sp-toast.fresh { animation: sp-toast-phone .3s ease-out; }
+  @keyframes sp-toast-phone { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
   .sp-account-others { display: none; }
   .sp-stock { grid-column: 2; grid-row: 1; display: block; min-width: 0; margin: 0; padding: 0.3125rem 0.5rem 0.375rem 0.25rem; border-left: none; border-radius: 0 0.75rem 0.75rem 0; }
   .sp-stock .sp-fold-mark { display: none; }

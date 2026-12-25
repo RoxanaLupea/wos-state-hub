@@ -725,7 +725,7 @@ const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days -
 // by his in-game ID (null while they are not read or he is not known), and all the person's accounts that can answer here
 // (main, alts, farms), for the swap on the page.
 export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; accounts: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
-  confirmed: PrepConfirmedRow[]; rejected: PrepRejectedRow[]; inbox: NoticeRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null;
+  confirmed: PrepConfirmedRow[]; rejected: PrepRejectedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null;
   tier?(id: string): number }
 let source: PrepSource | null = null;
 // The account answered for: the one picked on this page, else the one the player is on in the site. The pick is the page's
@@ -742,7 +742,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'inbox' } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -767,7 +767,7 @@ const prep = {
   asking: null as null | { what: 'withdraw' | 'giveup'; key: string },
   // Add appointment (R4s): open, the title and the list picked, a word when something is missing.
   adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1 },
-  toast: null as null | { words: string; undo?: () => void; comment?: string }
+  toast: null as null | { words: string; undo?: () => void; comment?: string; until?: number }
 };
 const ADD_SEARCH = 'sp-add-appointment';
 
@@ -830,10 +830,9 @@ function accountLine(): string {
   const kind = (id: string) => KIND_NAMES[all.find(one => one.id === id)?.kind ?? ''] ?? '';
   const others = all.filter(one => one.id !== me.id).map(one => { const face = faceOf(one);
     return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
-  const face = faceOf(me), unread = myNotices().filter(one => !one.read_at).length;
-  const bell = `<button type="button" class="sp-bell${unread ? ' new' : ''}" data-prep="pop|inbox" aria-label="Inbox${unread ? ', ' + unread + ' new' : ''}">${BELL}${unread ? `<i>${unread}</i>` : ''}</button>`;
+  const face = faceOf(me);
   return `<div class="sp-account" style="order:0"><span class="sp-account-on" data-prep="pop|accounts">${face.picture}<span class="sp-account-text">` +
-    `<b>${escapeForPage(face.name)}</b></span></span>${bell}<span class="sp-account-others">${others}</span></div>`;
+    `<b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
 }
 
 // The calculator, one under the cards, always there (her, 25 Dec 03:15: "the calculator will be under those cards, and we
@@ -944,17 +943,14 @@ function popMarkup(): string {
       `${pop.field === 'to' ? `<button type="button" class="sp-tier${now < 0 ? ' on' : ''}" data-prep="rlvl|${row.from}"><b>—</b></button>` : ''}</div>` +
       `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
   }
+  if (pop.kind === 'reject') { const [, , spot] = pop.key.split('|'), who = holderOf(pop.player);
+    return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Reject</b></div>` +
+      `<p class="sp-pop-line">${escapeForPage(who?.name ?? pop.player)} <em>${spotText(Number(spot))}</em></p>` +
+      `<label class="sp-pop-field sp-pop-words"><textarea class="sp-box-in" rows="2" maxlength="200" placeholder="Add a comment" aria-label="Comment" data-reject-words></textarea></label>` +
+      `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|ok">Cancel</button><button type="button" class="sp-pop-yes" data-prep="reject|${pop.key}|${pop.player}">Reject</button></div></div></div>`; }
   if (pop.kind === 'comment') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Comment</b></div>` +
-    `<label class="sp-pop-field sp-pop-words"><input class="sp-box-in" type="text" maxlength="200" placeholder="Add a comment" aria-label="Comment" data-comment="${pop.key}" value="${escapeForPage(prep.mine.comments[pop.key] ?? '')}"></label>` +
+    `<label class="sp-pop-field sp-pop-words"><textarea class="sp-box-in" rows="3" maxlength="200" placeholder="Add a comment" aria-label="Comment" data-comment="${pop.key}">${escapeForPage(prep.mine.comments[pop.key] ?? '')}</textarea></label>` +
     `<div class="sp-pop-acts"><button type="button" class="sp-pop-no" data-prep="pop|cancel">Cancel</button><button type="button" class="sp-pop-yes" data-prep="pop|ok">Confirm</button></div></div></div>`;
-  if (pop.kind === 'inbox') {
-    const notices = myNotices(), lists = allLists();
-    const card = (one: NoticeRow) => { const list = lists.find(each => each.key === one.details.list), day = one.details.prep_date === source?.prepDate && list ? list.section.dayNumber(prep.prepStart) : null;
-      return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${list ? `<img src="${ITEM(TITLE_PICTURE[list.title])}" alt="">` : ''}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
-        `<i>${list ? TITLE_NAME[list.title] : ''}</i></span><span class="sp-notice-when">${day === null ? '' : dateText(day)}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>${one.details.from === undefined ? '' : `<small>was ${spotText(one.details.from)}</small>`}</span></div>`; };
-    return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Inbox</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
-      `<div class="sp-notices">${notices.length ? notices.map(card).join('') : '<p class="sp-notice-none">Nothing yet.</p>'}</div></div></div>`;
-  }
   const all = source?.accounts ?? [], me = meNow();
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Answer for</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div><div class="sp-pop-accounts">` +
     all.map(one => { const face = faceOf(one); return `<button type="button" class="sp-pop-account${me && one.id === me.id ? ' on' : ''}" data-prep="as|${one.id}">${face.picture}<b>${escapeForPage(face.name)}</b></button>`; }).join('') +
@@ -1025,14 +1021,15 @@ function person(one: Holder, held: boolean): string {
 
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
 // R4s; under them what he has and his comments for the day's buffs.
-function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean }): string {
+function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean; rejected?: boolean }): string {
   // R4s: Confirm; on the one who has the spot it is Remove (her, 24 Dec 22:49: "The second button should turn into remove");
   // beside Confirm, Reject (25 Dec 17:58), which takes the application out of that spot and tells the player.
-  const confirm = extra.confirmKey === undefined ? '' :
+  const confirm = extra.rejected ? `<span class="sp-app-acts"><em class="sp-app-state">Rejected</em>${extra.confirmKey === undefined ? '' : `<button type="button" class="sp-btn" data-prep="unreject|${extra.confirmKey}|${one.id}">Add back</button>`}</span>`
+    : extra.confirmKey === undefined ? '' :
     `<span class="sp-app-acts"><button type="button" class="sp-btn" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? 'Remove' : 'Confirm'}</button>` +
-    (extra.confirmed ? '' : `<button type="button" class="sp-btn sp-reject" data-prep="reject|${extra.confirmKey}|${one.id}">Reject</button>`) + `</span>`;
+    (extra.confirmed ? '' : `<button type="button" class="sp-btn sp-reject" data-prep="pop|reject|${extra.confirmKey}|${one.id}">Reject</button>`) + `</span>`;
   const face = faceOf(one);
-  return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${one.id === myId() ? ' me' : ''}">` +
+  return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${extra.rejected ? ' rejected' : ''}${one.id === myId() ? ' me' : ''}">` +
     `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
@@ -1080,18 +1077,22 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}${narrow ? ' more' : ''}</span>` : '');
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine && prep.rejected.has(`${key}|${myId()}`) ? `<span class="sp-btn sp-rejected">Rejected</span>`
-      : isMine ? `<button type="button" class="sp-note" data-prep="pop|comment|${section.buffs[0]?.id ?? ''}" aria-label="Comment" title="Comment">${PENCIL}</button><button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
+      : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
       // An R4 who has opened a free spot adds a player there, where Apply was (her, 25 Dec 18:15: "we are gonna replace apply with add player").
-      : admin && open && !confirmed ? `<button type="button" class="sp-btn sp-add-here" data-prep="addhere|${key}">${PLUS}Add player</button>`
+      : admin && open && !confirmed ? `<button type="button" class="sp-btn sp-apply sp-add-here" data-prep="addhere|${key}">${PLUS}Add player</button>`
       : `<button type="button" class="sp-btn sp-apply" data-prep="apply|${listKey}|${spot}">${PLUS}Apply</button>`;
     const state = (confirmed ? ' taken' : '') + (confirmed?.id === myId() || isMine ? ' mine' : '');
     rows += `<div class="sp-spot${state}${open ? ' open' : ''}">` +
-      `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${applications.length || confirmed || admin ? '' : ' disabled'}>` +
-      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${who}</span></button>${button}`;
+      `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${applications.length || confirmed || admin || all.some(one => section.spotsOf(one, title).includes(spot)) ? '' : ' disabled'}>` +
+      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${open ? '' : who}</span></button>${button}`;
     if (open) {
       const holder = confirmed && !applications.some(one => one.id === confirmed.id) ? [everyone.get(confirmed.id) ?? confirmed] : [];
+      // Those turned down stay on show under the others, marked, with a way back (her, 25 Dec 18:26: "We need to see them
+      // there still and that they were rejected. Maybe we are gonna change our mind and add them back").
+      const turnedDown = all.filter(one => section.spotsOf(one, title).includes(spot) && prep.rejected.has(`${key}|${one.id}`));
       const lines = [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
-        { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('');
+        { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('') +
+        turnedDown.map(one => applicationLine(section, one, words(one.id), { listKey, confirmKey: admin ? key : undefined, rejected: true })).join('');
       rows += `<div class="sp-applications">${lines}</div>`;
     }
     rows += '</div>';
@@ -1221,12 +1222,12 @@ function saveSettings(): void {
 // wait about three seconds (her, 25 Dec 18:15: "You're not gonna send any message until that pop-up disappears"). A
 // player taken off one spot and given another of the same list in that time gets one notice, that his time changed
 // ("it's not being removed ... just show the time change").
-let waiting: { player: string; kind: string; list: string; spot: number; batch: number }[] = [], batch = 0, noticeTimer = 0;
-function tell(playerId: string, kind: string, key: string): void {
+let waiting: { player: string; kind: string; list: string; spot: number; batch: number; words?: string }[] = [], batch = 0, noticeTimer = 0;
+function tell(playerId: string, kind: string, key: string, words = ''): void {
   const [day, title, spot] = key.split('|');
-  waiting.push({ player: playerId, kind, list: day + '|' + title, spot: Number(spot), batch });
+  waiting.push({ player: playerId, kind, list: day + '|' + title, spot: Number(spot), batch, words: words || undefined });
   window.clearTimeout(noticeTimer);
-  noticeTimer = window.setTimeout(sendNotices, 3000);
+  noticeTimer = window.setTimeout(sendNotices, 2500);
 }
 // A new action: its notices are one batch, the one Undo takes back.
 const nextBatch = () => { batch++; };
@@ -1238,17 +1239,31 @@ function sendNotices(): void {
   for (const one of all) {
     const pair = one.kind === 'prep-confirmed' ? all.find(other => other.kind === 'prep-removed' && other.player === one.player && other.list === one.list && other.spot !== one.spot) : undefined;
     if (one.kind === 'prep-removed' && all.some(other => other.kind === 'prep-confirmed' && other.player === one.player && other.list === one.list && other.spot !== one.spot)) continue;
-    out.push({ player: one.player, kind: pair ? 'prep-moved' : one.kind, details: { prep_date: date, list: one.list, spot: one.spot, ...(pair ? { from: pair.spot } : {}) } });
+    out.push({ player: one.player, kind: pair ? 'prep-moved' : one.kind, details: { prep_date: date, list: one.list, spot: one.spot, ...(pair ? { from: pair.spot } : {}), ...(one.words ? { words: one.words } : {}) } });
   }
   for (const one of out) saving(sendNotice(one.player, one.kind, one.details), 'The notice was not sent');
   document.querySelector('.sp-toast')?.remove();
   prep.toast = null;
 }
-// The notices of the account answered for, the newest first.
-const myNotices = (): NoticeRow[] => (source?.inbox ?? []).filter(one => String(one.player_id) === myId()).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
 const NOTICE_WORDS: Record<string, string> = { 'prep-confirmed': 'Confirmed', 'prep-removed': 'Removed', 'prep-rejected': 'Rejected', 'prep-moved': 'Time changed' };
 const FOLD = '<svg class="sp-fold-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
-const BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+// The inbox, opened from the profile's menu at the top of the site (her, 25 Dec 18:26: "My profile is at the top, not
+// there"): the notices of the person's own accounts, the newest first; opening it marks them read. What a notice is about
+// is read from the notice itself, so it shows on any page.
+let inboxOpen = false, inboxRows: NoticeRow[] = [], inboxRead: () => void = () => undefined;
+const DAY_AFTER: Record<string, number> = { mon: 0, tue: 1, thu: 3 };
+export function inboxPop(rows: NoticeRow[], reread: () => void): string {
+  inboxRows = rows.slice().sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
+  inboxRead = reread;
+  if (!inboxOpen) return '';
+  const card = (one: NoticeRow) => { const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
+    const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
+    return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
+      `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +
+      `${one.details.from === undefined ? '' : `<small>was ${spotText(one.details.from)}</small>`}</span></div>`; };
+  return `<div class="sp-pop" data-prep="inbox|close"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Inbox</b><button type="button" class="sp-pop-x" data-prep="inbox|close" aria-label="Close">${CLOSE_MARK}</button></div>` +
+    `<div class="sp-notices">${inboxRows.length ? inboxRows.map(card).join('') : '<p class="sp-notice-none">Nothing yet.</p>'}</div></div></div>`;
+}
 function saveSpot(key: string, holder: Holder | null): void {
   if (!source) return;
   const [day, title, spot] = key.split('|');
@@ -1289,8 +1304,9 @@ function takeSaved(next: PrepSource): void {
 let toastShown: unknown = null, toastDrawn: unknown = null, toastTimer = 0;
 export function prepPage(admin: boolean, prepStart: number, today: number, topTier: number, saved: PrepSource): string {
   takeSaved(saved);
-  if (prep.toast && prep.toast !== toastShown) { const shown = prep.toast; toastShown = shown; window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => { if (prep.toast === shown) { prep.toast = null; document.querySelector('.sp-toast')?.remove(); } }, 3200); }
+  if (prep.toast && prep.toast.until !== undefined && Date.now() > prep.toast.until) prep.toast = null;
+  if (prep.toast && prep.toast !== toastShown) { const shown = prep.toast; toastShown = shown; shown.until = Date.now() + 2600; window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { if (prep.toast === shown) prep.toast = null; document.querySelector('.sp-toast')?.remove(); }, 2600); }
   prep.prepStart = prepStart;
   prep.topTier = topTier;
   const list = sections();
@@ -1389,7 +1405,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('pointercancel', () => { pressing = false; }, true);
   document.addEventListener('input', event => {
     const input = event.target as HTMLInputElement;
-    if (input.tagName !== 'INPUT' || !input.closest('.sp-forms')) return;
+    if ((input.tagName !== 'INPUT' && !(input.tagName === 'TEXTAREA' && input.dataset.comment)) || !input.closest('.sp-forms')) return;
     if (input.dataset.comment) { prep.mine.comments[input.dataset.comment] = input.value; saveMineSoon(); return; }
     if (input.dataset.amount) setAmount(input.dataset.amount as keyof Amounts, input.value);
     else if (input.dataset.plan) setPlan(input.dataset.plan, input.value);
@@ -1422,6 +1438,10 @@ export function prepClick(target: HTMLElement): boolean {
   const [what, ...rest] = (button.dataset.prep as string).split('|');
   const undo = prep.toast?.undo;
   prep.toast = null;
+  if (what === 'inbox') { inboxOpen = rest[0] === 'open';
+    const unread = inboxRows.filter(one => !one.read_at).map(one => one.id);
+    if (inboxOpen && unread.length) void markNoticesRead(unread).then(() => inboxRead()).catch(() => undefined);
+    return true; }
   if (what === 'undo') { if (undo) { undo(); dropNotices(); prep.toast = { words: 'Undone' }; } return true; }
   if (what === 'settings') prep.settingsOpen = true;
   else if (what === 'close') prep.settingsOpen = false;
@@ -1443,6 +1463,7 @@ export function prepClick(target: HTMLElement): boolean {
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
+    else if (rest[0] === 'reject') prep.pop = { kind: 'reject', key: rest.slice(1, 4).join('|'), player: rest[4] };
     else if (rest[0] === 'rlevel') { const what = Number(rest[1]), row = prep.mine.plans.research.rows.find(one => one.what === what);
       const box = button.closest('.sp-node')?.getBoundingClientRect(), wide = window.innerWidth >= 1000;
       prep.pop = { kind: 'rlevel', what, field: rest[2] === 'to' ? 'to' : 'from', picture: rest[3], was: row ? { from: row.from, to: row.to } : null,
@@ -1450,16 +1471,13 @@ export function prepClick(target: HTMLElement): boolean {
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'rlevel') { const pop = prep.pop, row = prep.mine.plans.research.rows.find(one => one.what === pop.what);
       if (row) { row.from = pop.was?.from ?? 0; row.to = pop.was?.to ?? 0; saveMineSoon(); } prep.pop = null; }
     else if (rest[0] === 'comment') { prep.pop = { kind: 'comment', key: rest[1], was: prep.mine.comments[rest[1]] ?? '' };
-      window.setTimeout(() => document.querySelector<HTMLInputElement>('.sp-pop [data-comment]')?.focus(), 0); }
+      window.setTimeout(() => document.querySelector<HTMLTextAreaElement>('.sp-pop [data-comment]')?.focus(), 0); }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'comment') { prep.mine.comments[prep.pop.key] = prep.pop.was; saveMineSoon(); prep.pop = null; }
     else if (rest[0] === 'level') { const key = rest[1] + '|' + rest[2], row = prep.mine.plans.construction.rows[Number(rest[2])];
       const card = button.closest('.sp-bcard')?.getBoundingClientRect(), wide = window.innerWidth >= 1000;
       if (row) prep.pop = { kind: 'level', key, field: rest[3] === 'to' ? 'to' : 'from', was: rest[3] === 'to' ? row.to : row.from,
         near: card && wide ? [Math.min(card.right + 10, window.innerWidth - 330), Math.max(12, Math.min(card.top, window.innerHeight - 340))] : undefined }; }
     else if (rest[0] === 'cancel' && prep.pop?.kind === 'level') { setPlan(`${prep.pop.key}|${prep.pop.field}`, String(prep.pop.was)); saveMineSoon(); prep.pop = null; }
-    else if (rest[0] === 'inbox') { prep.pop = { kind: 'inbox' };
-      const unread = myNotices().filter(one => !one.read_at).map(one => one.id);
-      if (unread.length) saving(markNoticesRead(unread), 'The notices were not marked as read'); }
     else { if (rest[0] === 'cancel' && prep.pop?.kind === 'amount') { setAmount(prep.pop.key as keyof Amounts, String(prep.pop.was)); saveMineSoon(); } prep.pop = null; }
   }
   else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
@@ -1512,12 +1530,18 @@ export function prepClick(target: HTMLElement): boolean {
     // Turned down for that spot: out of its list, and the player is told.
     const key = rest.slice(0, 3).join('|'), player = rest[3];
     if (!source || !player) return true;
-    const from = source;
+    const from = source, said = (document.querySelector<HTMLTextAreaElement>('[data-reject-words]')?.value ?? '').trim();
+    prep.pop = null;
     prep.rejected.add(`${key}|${player}`);
     saving(savePrepRejected(from.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, true), 'The rejection was not saved');
-    nextBatch(); tell(player, 'prep-rejected', key);
+    nextBatch(); tell(player, 'prep-rejected', key, said);
     prep.toast = { words: `${escapeForPage(holderOf(player)?.name ?? player)} rejected for ${spotText(Number(rest[2]))}`,
       undo: () => { prep.rejected.delete(`${key}|${player}`); saving(savePrepRejected(from.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, false), 'The rejection was not taken back'); } };
+  } else if (what === 'unreject') {
+    const key = rest.slice(0, 3).join('|'), player = rest[3];
+    if (!source || !player) return true;
+    prep.rejected.delete(`${key}|${player}`);
+    saving(savePrepRejected(source.prepDate, rest[0] + '|' + rest[1], Number(rest[2]), player, false), 'The rejection was not taken back');
   } else if (what === 'addhere') {
     prep.adding = { open: true, title: rest[1] as Title, list: rest[0] + '|' + rest[1], missing: '', spot: Number(rest[2]) };
     forgetPlayerSearch(ADD_SEARCH);
