@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:03 on her word; nothing live; git ls-remote origin preview for the commit)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:08 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -60,6 +60,9 @@ differ by troop type at every tier (onechilledgamer.com/whiteout-survival-troop-
 data/captures/troops.md says of WOS Nerds up to T10), no source has T12's base cost, and an account pays less by its
 research (her screenshot 19:49: 1 Exalted Marksman 3,759 meat, 5,562 wood, 933 coal, 301 iron; 1 Helios to Exalted
 926 / 1,370 / 230 / 74). Asked her which troop type the cost is for.
+20:06: Train's troops is a box (her: "only suggestions ... input the number ourselves to check"): empty, its
+placeholder is what the speedups left can train (RowOutcome.most) and that is what counts; a number typed is counted as
+a promotion's is, with what is missing under it (TrainingWork.row in svs-prep-plan.ts).
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
