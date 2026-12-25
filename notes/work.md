@@ -3,7 +3,19 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (8d75499e, pushed 16:37 on her word; nothing live)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (02ccdadc, pushed 17:59 on her word; nothing live)
+
+On the preview since 17:59 (25 Dec), reviewed by her as pictures first: the phone version (schedule line with the lion
+opening the settings, account and stockpile in one panel with pop-ups for an amount and for swapping the account, the
+calculator as one line that opens a page of its own, the site's day tabs, tight lists), the trees with lines carried to
+the pictures' middles and one tree at a time on a phone (tabs or a swipe), troop names as coloured class logos without
+the diamond, the Research Center's hexagon and line colour from her screenshots, her calculator logo, tabs as wide as
+their line, the schedule's line light blue. Her FC10 building pictures are in public/images/buildings/*-fc10.png, not used yet.
+- Asked for, not built (17:35-17:58): choosing FC10 with the maxed picture and the total cost, Research first when all
+  eight are maxed; a "More buildings" button with the buildings before FC1 (phone and computer); a Reject for admins with
+  its notification; on a phone, admins add a player from the opened spot; the inbox for notifications (needs tables: her
+  yes); the real click-through of the preview as a player and as an admin.
+- public/images/troops/*-exalted.png and *-helios.png exist (profile): candidates for the top of the Exalted trees.
 
 First buff day is Monday 28 Dec. She approves looks from pictures in the chat first; the preview only on her word.
 On the preview, at desktop sizes: the schedule and the lists as before; the player's panel with the stockpile row and the
