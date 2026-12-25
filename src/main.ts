@@ -7744,6 +7744,19 @@ function startListening(): void {
     document.addEventListener('keydown', stepWithKeys);
     document.addEventListener('wheel', stepWithWheel, { passive: false });
     window.addEventListener('popstate', returnToPlace);
+    // The phone's keyboard: how much of the screen's foot it covers, kept in --keyboard, so that whatever is open over the
+    // page with a box to type in sits above it (her, 26 Dec 00:33: "when that keyboard rises ... move the panel upwards so
+    // it's above the keyboard"). Not while the page is zoomed, and not for the address bar coming and going.
+    const screenNow = window.visualViewport;
+    if (screenNow) {
+      const tellKeyboard = () => {
+        const covered = screenNow.scale > 1.01 ? 0 : Math.round(window.innerHeight - screenNow.height - screenNow.offsetTop);
+        document.documentElement.style.setProperty('--keyboard', `${covered < 80 ? 0 : covered}px`);
+      };
+      screenNow.addEventListener('resize', tellKeyboard);
+      screenNow.addEventListener('scroll', tellKeyboard);
+      tellKeyboard();
+    }
     // The site puts every scroll back itself; the browser's own would jump to the top
     // whenever the history steps back.
     history.scrollRestoration = 'manual';

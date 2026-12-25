@@ -2101,3 +2101,14 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 @media (max-width: 999px) {
   .sp-tree-head > .sp-setmax { display: inline-flex; height: 1.5rem; padding: 0 0.5rem; border-radius: 0.4375rem; font-size: 0.75rem; }
 }
+
+/* Above the phone's keyboard (26 Dec 00:33): a pop-up keeps to the part of the screen the keyboard leaves, and moves
+   there smoothly; what does not fit scrolls inside it. */
+@media (max-width: 999px) {
+  .sp-pop:not(.near) { bottom: var(--keyboard, 0px); transition: bottom 180ms ease-out; }
+  .sp-pop:not(.near) > .sp-pop-card { max-height: calc(100dvh - var(--keyboard, 0px) - 1rem); overflow-y: auto; overscroll-behavior: contain; }
+  .sp-pop:not(.near) > .sp-pop-card.sp-pop-bug { max-height: min(40rem, calc(100dvh - var(--keyboard, 0px) - 1rem)); }
+}
+/* A spot never gives up height to the others in the phone's scrolling list: an opened one keeps all of its own, and the
+   spots after it move down (her, 26 Dec 00:34: the opened spot's applicant was drawn over the next rows). */
+@media (max-width: 999px) { .sp-page > .sp-card.sp-day-card.shown .sp-spots > .sp-spot { flex: none; } }
