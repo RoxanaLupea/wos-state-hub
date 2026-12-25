@@ -314,6 +314,8 @@ abstract class BuffKind {
   abstract readonly name: string;
   // The words of the button that adds a row to its calculator.
   abstract readonly addWords: string;
+  // What the Add button says, by what is planned already.
+  protected addWordsNow(_plans: Plans): string { return this.addWords; }
   // The boxes of what the player has for this buff; what the buffs before it left comes with its outcome.
   abstract have(a: Amounts, outcome: BuffOutcome): string;
   // A row of its calculator, and a new one.
@@ -367,7 +369,9 @@ abstract class BuffKind {
       `<span class="sp-setting-text"><span class="sp-setting-top"><b>${shown(name)}</b>${control}</span><span class="sp-setting-gives">${gives}</span></span></button>`;
     // A skill's level is picked in the site's own picker, opened by its card.
     const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => { const at = values.indexOf(Math.round(Number(a[key])));
-      return card(picture, name, `<span class="sp-set-box"><span class="sp-set-pick sp-level">${at < 0 ? '—' : `Lv. ${at + 1}`}</span></span>`, gives, Number(a[key]) > 0, `pop|skill|${key}|${picture}|${name}|${values.join(',')}`); };
+      // Its level is a small chip, "Lv. ?" until it is set (her, 25 Dec 19:25: "it makes no sense to have that line in an
+      // arrow. Something has to tell us that we can set the level. The level has to be like a question mark").
+      return card(picture, name, `<span class="sp-skill-level${at < 0 ? ' unset' : ''}">Lv. ${at < 0 ? '?' : at + 1}</span>`, gives, Number(a[key]) > 0, `pop|skill|${key}|${picture}|${name}|${values.join(',')}`); };
     const flip = (picture: string, name: string, key: 'doubleTime' | 'noState' | 'noTitle', on: boolean, gives: string) => card(picture, name,
       `<i class="sp-switch${on ? ' on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}"><i></i></i>`, gives, on, `switch|${key}`);
     // Grouped as they are alike (her, 25 Dec 05:47: "3 and 3"): first what has a level, the pet and the two experts; under
@@ -414,7 +418,7 @@ abstract class BuffKind {
       // No rows yet: the place keeps its size and says what it is for (page-style: one faint sentence, never an empty box).
       `<div class="sp-rows">` + (plans[this.id].rows.length ? plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('')
         : this.fromStock(amounts, outcome) + `<div class="sp-rows-empty"><span>${this.emptyWords}</span></div>`) + `</div>` +
-      `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>` +
+      `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWordsNow(plans)}</button>` +
       `</div>`;
   }
   // Nothing calculated yet: where the estimate comes from, a row for each thing in the stockpile that counts for this buff,
@@ -707,7 +711,10 @@ class ResearchBuff extends UpgradeKind {
 class TrainingBuff extends BuffKind {
   readonly id = 'training' as const;
   readonly name = 'Training';
-  readonly addWords = 'Add troops';
+  // Not "Add troops" (her, 25 Dec 19:25: "It's I don't know, add training or something"): the first press adds the
+  // training, a promotion and the Train; after that it adds one more promotion.
+  readonly addWords = 'Add training';
+  protected override addWordsNow(plans: Plans): string { return plans.training.rows.length ? 'Add promotion' : 'Add training'; }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const tier = prep.topTier || 11;
     return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, a.trainingSpeed) * valeriaBonus(a))) : '';
