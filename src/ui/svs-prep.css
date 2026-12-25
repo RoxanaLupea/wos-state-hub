@@ -2051,17 +2051,17 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 /* The warning on cancelling upgrades (25 Dec 23:12, 23:19: "Make it look like a warning"): a button in the calculator's
    head on Construction and Research, as the site's own icon buttons are, in the warning's amber; pressed, the game's rule
    in a pop-up whose head is the warning: the mark, the word, what happens. */
-.sp-page .edit-button.sp-rule-open { --edit-colour: #FFB73D; --words-tint: 85%; flex: none; min-width: 0; height: auto; padding: 0.25rem 0.25rem; border: none; background: none; white-space: nowrap; font-size: 0.9375rem; }
+.sp-page .edit-button.sp-rule-open { --edit-colour: #FF9A4A; --words-tint: 90%; flex: none; min-width: 0; height: auto; padding: 0.25rem 0.25rem; border: none; background: none; white-space: nowrap; font-size: 0.9375rem; }
 .sp-page .sp-rule-open .sp-warn-mark { filter: drop-shadow(0 0 0.3125rem rgba(255, 170, 60, 0.55)); }
-.sp-pop-card.sp-pop-rule { width: min(25rem, calc(100vw - 2.5rem)); padding: 0; overflow: hidden; box-shadow: var(--popup-edge), 0 0 0 1px rgba(255, 183, 61, 0.7), 0 1.25rem 3rem rgba(0, 0, 0, 0.6); }
-.sp-rule-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 0.75rem 0.875rem 1rem; background: linear-gradient(90deg, rgba(255, 183, 61, 0.3), rgba(255, 154, 82, 0.12)); border-bottom: 1px solid rgba(255, 183, 61, 0.55); }
+.sp-pop-card.sp-pop-rule { width: min(25rem, calc(100vw - 2.5rem)); padding: 0; overflow: hidden; background: linear-gradient(160deg, rgba(128, 76, 38, 0.95), rgba(92, 54, 38, 0.95)); box-shadow: 0 0 0 1px rgba(255, 160, 80, 0.85), 0 1.25rem 3rem rgba(0, 0, 0, 0.6); }
+.sp-rule-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 0.75rem 0.875rem 1rem; background: linear-gradient(90deg, rgba(255, 154, 70, 0.42), rgba(255, 138, 61, 0.2)); border-bottom: 1px solid rgba(255, 160, 80, 0.6); }
 .sp-rule-head .sp-warn-mark { flex: none; width: 2.25rem; height: 2.25rem; overflow: visible; filter: drop-shadow(0 0 0.375rem rgba(255, 170, 60, 0.6)); }
 .sp-rule-head > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1875rem; }
-.sp-rule-head em { font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FFCB66; }
+.sp-rule-head em { font-style: normal; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FFB870; }
 .sp-rule-head b { font-size: 1.0625rem; font-weight: 800; line-height: 1.3125rem; color: #fff; }
 .sp-pop-rule .sp-pop-line { margin: 0.625rem 1rem 0; font-weight: 600; line-height: 1.3125rem; }
 .sp-pop-rule .sp-rule-head + .sp-pop-line { margin-top: 0.875rem; }
-.sp-pop-rule .sp-pop-from { margin: 0.75rem 1rem 0.875rem; font-size: 0.75rem; font-weight: 700; color: #AAB8D8; }
+.sp-pop-rule .sp-pop-from { margin: 0.75rem 1rem 0.875rem; font-size: 0.75rem; font-weight: 700; color: #F0C8A4; }
 @media (max-width: 999px) {
   .sp-calculator:not(.open) .sp-rule-open { display: none; }
   .sp-page .sp-calculator.open .edit-button.sp-rule-open { margin-left: auto; padding: 0.25rem; }

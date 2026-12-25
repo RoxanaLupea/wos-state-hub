@@ -70,7 +70,7 @@ const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 // defined once on the page (PLUS_COLOURS), not in each button: the site's own definition sits in Add appointment, which
 // a phone does not show, and a plus that points at a hidden definition is not drawn.
 const SPOT_PLUS = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15" fill="none" stroke="url(#sp-plus-colour)" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const PLUS_COLOURS = '<svg class="sp-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="sp-plus-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient><linearGradient id="sp-warn-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FF9A52"/></linearGradient></defs></svg>';
+const PLUS_COLOURS = '<svg class="sp-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="sp-plus-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--accent)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient><linearGradient id="sp-warn-colour" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs></svg>';
 
 // A number as it is shown in a box: with its thousands, nothing for zero.
 const typed = (value: number) => value ? value.toLocaleString('en-US', { maximumFractionDigits: 2 }) : '';
@@ -329,7 +329,7 @@ const RESEARCH_AT = new Map<string, number>();
 // A lock, on a piece the game has not opened yet.
 // The warning mark, drawn as the site's own marks are (the plus of Add appointment): round strokes, a colour that
 // runs across it; here the warning's amber.
-const WARN_MARK = `<svg class="edit-icon sp-warn-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 21.4 19.8H2.6ZM12 9.8v4.4M12 17.1v.01" fill="none" stroke="url(#sp-warn-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const WARN_MARK = `<svg class="edit-icon sp-warn-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.52 5.99 20.08 17.21Q21.6 19.8 18.6 19.8H5.4Q2.4 19.8 3.92 17.21L10.48 5.99Q12 3.4 13.52 5.99ZM12 9.9v4.1M12 16.9v.01" fill="none" stroke="url(#sp-warn-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 // The game's rule on taking an upgrade back during Preparation (its update of 21 Dec 2026, patch notes point 27), said
 // in the site's words; guide: https://whiteoutsurvival.wiki/sneak-peek/121935948en (her, 25 Dec 23:12: "a warning that we can tap").
 const CANCEL_RULE = ['Three actions give materials back to you: cancelling a building upgrade, stopping a Tech research, and reforging Hero Gear Mastery.',
