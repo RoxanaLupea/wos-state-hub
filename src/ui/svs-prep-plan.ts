@@ -69,7 +69,8 @@ interface Stock { crystals: number; refined: number; shards: number; own: number
 // What a row used, or what it lacks for its next step: items, and seconds of the buff's own and of the general speedups.
 export interface Used { crystals: number; refined: number; shards: number; own: number; general: number }
 // A row worked: the level reached (or how many troops), its points, what it used, what its next step still needs.
-export interface RowOutcome { reached: number; points: number; used: Used; missing: Used | null }
+// most: for troops, how many the speedups left would allow.
+export interface RowOutcome { reached: number; points: number; used: Used; missing: Used | null; most?: number }
 // A buff worked: calculated or not, its points, its days of speedups (Training not calculated), its rows, and what the
 // buffs before it left: seconds of general speedups and Refined Fire Crystals.
 export interface BuffOutcome { calculated: boolean; points: number; days: number; rows: RowOutcome[]; generalLeft: number; refinedLeft: number }
@@ -191,10 +192,15 @@ class TrainingWork extends Work<TroopRow> {
     if (!top || !under || top.seconds <= under.seconds) return one;
     const each = (top.seconds - under.seconds) / speed;
     const fits = Math.floor((stock.own + stock.general) / each);
-    one.reached = row.kind === 'promote' ? Math.min(Math.max(0, Math.floor(row.count)), fits) : fits;
+    // Training takes all the speedups left unless the player types how many troops himself (her, 25 Dec 20:06: "Those
+    // are only suggestions. We should still be able to input the number ourselves to check"); then it is counted as a
+    // promotion is: that many, as far as the speedups reach.
+    const asked = Math.max(0, Math.floor(row.count));
+    one.most = fits;
+    one.reached = row.kind === 'promote' || asked > 0 ? Math.min(asked, fits) : fits;
     this.take(stock, one.used, one.reached * each);
     one.points = one.reached * (top.points - under.points);
-    if (row.kind === 'promote' && one.reached < row.count) one.missing = { ...nothing(), own: (row.count - one.reached) * each - stock.own - stock.general };
+    if ((row.kind === 'promote' || asked > 0) && one.reached < row.count) one.missing = { ...nothing(), own: (row.count - one.reached) * each - stock.own - stock.general };
     return one;
   }
   // Not calculated: its days of speedups, its own and the general ones left, as her old sheet showed them.

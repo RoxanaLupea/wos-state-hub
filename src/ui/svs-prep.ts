@@ -763,8 +763,10 @@ class TrainingBuff extends BuffKind {
     const promote = row.kind === 'promote';
     const troops = promote
       ? `<label class="sp-box troops" title="Troops to promote"><input class="sp-box-in" inputmode="numeric" placeholder="0" aria-label="Troops to promote" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`
-      : `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
-    const lacking = promote && outcome.missing
+      // Train: left empty, the box shows how many troops the speedups left can train, as a suggestion; a number typed
+      // there is the player's own, to check it (her, 25 Dec 20:06).
+      : `<label class="sp-box troops left${row.count > 0 ? ' own' : outcome.reached ? ' reach' : ''}" title="Troops to train; left empty, as many as the speedups left can train"><input class="sp-box-in" inputmode="numeric" placeholder="${whole(outcome.most ?? outcome.reached)}" aria-label="Troops to train" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`;
+    const lacking = outcome.missing && row.count > outcome.reached
       ? `<span class="short">${whole(row.count - outcome.reached)} more need ${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}</span>` : '';
     const planned = outcome.points > 0;
     // Only a row beyond the two (one saved before) can be taken out.

@@ -1533,7 +1533,8 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-bcard.troop .sp-box.troops { height: 2rem; width: 9rem; max-width: 100%; }
 .sp-bcard.troop .sp-box.troops .sp-box-in { min-width: 0; flex: 1; text-align: right; }
 .sp-bcard.troop .sp-box.troops.left { justify-content: center; }
-.sp-bcard.troop .sp-bcard-needs .short { display: inline-flex; align-items: center; gap: 0.25rem; color: #FFA8A0; }
+/* What is missing goes on its own line, under what is used. */
+.sp-bcard.troop .sp-bcard-needs .short { display: flex; flex-basis: 100%; align-items: center; justify-content: center; gap: 0.25rem; color: #FFA8A0; }
 /* A days box is wide enough for its largest number, 9,999. */
 .sp-stock-items .sp-item-field:has(i) .sp-box-in { width: 2.75rem; max-width: none; }
 /* The speed's card on the one line of skills: its picture at the left, as tall as the name and the numbers beside it, so
