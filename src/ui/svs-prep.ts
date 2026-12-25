@@ -89,39 +89,31 @@ function generalShareBox(key: OwnShare, a: Amounts, seconds: number): string {
 }
 // An item and its amount, said in a line: its picture, the number.
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
-
 // Each buff is a kind of thing with its own card: what the player has for it and a comment as on her old form; and its
 // own part of the calculator under the cards. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
-// A Helios tree as the War Academy draws it, top to bottom for each troop (her screenshots and words, 25 Dec 14:12: "I think
-// we can put them from top to bottom for all three"): where each place sits, in the tree's own units, the middle of its
-// picture across from the tree's middle and its top down; and the lines between them, each leaving a picture by a side or
-// its foot so that it does not run through the words under it.
-const TREE = { width: 236, height: 310, node: 38 };
-const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 22], lethality: [-56, 59], health: [56, 59], legion: [0, 96], attack: [-88, 133], defense: [88, 133],
-  unlock: [0, 170], healing: [-64, 207], firstAid: [64, 207], training: [0, 244] };
-// over: out of the side, across, then down onto the next one's head; a number: out of the side, down, into the next one's
-// side, turning at that distance from the middle; down: straight down. The two numbers after it move where the line leaves
-// and arrives, up or down, so that two lines never run over each other (her, 25 Dec 14:54: "careful because you're
-// overlapping some").
-const TREE_LINES: [HeliosRole, HeliosRole, 'over' | 'down' | number, number?, number?][] = [['squad', 'lethality', 'over'], ['squad', 'health', 'over'], ['lethality', 'legion', 28], ['health', 'legion', 28],
-  ['lethality', 'attack', 'over'], ['health', 'defense', 'over'], ['legion', 'unlock', 'down'], ['attack', 'unlock', 44, 0, -8], ['defense', 'unlock', 44, 0, -8],
-  ['unlock', 'healing', 'over', 8], ['unlock', 'firstAid', 'over', 8], ['unlock', 'training', 'down']];
+// A troop's Helios tree, left to right, one troop at a time (her, 25 Dec 15:03-15:10: "we see a whole tree from left to
+// right"; "we expect it to have bigger picture, a clearer image about what we have, what we are gonna select to upgrade,
+// and what it's gonna give you"). Seven steps across and three rows: attack above, defence under, what joins them in the
+// middle. Counted in the tree's own units; a place is its step and its row.
+const TREE = { width: 770, height: 330, node: 70, step: 111, row: 104, left: 52, top: 37 };
+const TREE_PLACES: Record<HeliosRole, [number, number]> = { squad: [0, 1], lethality: [1, 0], health: [1, 2], legion: [2, 1], attack: [3, 0], defense: [3, 2],
+  unlock: [4, 1], healing: [5, 0], firstAid: [5, 2], training: [6, 1] };
+const treeAt = (role: HeliosRole): [number, number] => [TREE.left + TREE_PLACES[role][0] * TREE.step, TREE.top + TREE_PLACES[role][1] * TREE.row];
+const TREE_LINES: [HeliosRole, HeliosRole][] = [['squad', 'lethality'], ['squad', 'health'], ['lethality', 'legion'], ['health', 'legion'], ['lethality', 'attack'], ['health', 'defense'],
+  ['legion', 'unlock'], ['attack', 'unlock'], ['defense', 'unlock'], ['unlock', 'healing'], ['unlock', 'firstAid'], ['unlock', 'training']];
 // A line through its points, every turn rounded (her, 14:54: "I want rounded edges for all those lines").
-const roundedLine = (points: [number, number][], radius = 7): string => points.map(([x, y], at) => {
+const roundedLine = (points: [number, number][], radius = 12): string => points.map(([x, y], at) => {
   if (!at) return `M${x} ${y}`;
   if (at === points.length - 1) return `L${x} ${y}`;
   const [px, py] = points[at - 1], [nx, ny] = points[at + 1];
   const back = Math.min(radius, Math.hypot(x - px, y - py) / 2), on = Math.min(radius, Math.hypot(nx - x, ny - y) / 2);
   return `L${x - Math.sign(x - px) * back} ${y - Math.sign(y - py) * back}Q${x} ${y} ${x + Math.sign(nx - x) * on} ${y + Math.sign(ny - y) * on}`;
 }).join('');
-const TREE_PATHS: string = TREE_LINES.map(([from, to, how, leave = 0, arrive = 0]) => {
-  const half = TREE.node / 2, middle = TREE.width / 2;
-  const [x1, y1] = TREE_PLACES[from], [x2, y2] = TREE_PLACES[to];
-  const side = Math.sign(x2 - x1 || x1) || 1;
-  if (how === 'down') return roundedLine([[middle + x1, y1 + TREE.node], [middle + x2, y2]]);
-  if (how === 'over') return roundedLine([[middle + x1 + side * half, y1 + half + leave], [middle + x2, y1 + half + leave], [middle + x2, y2]]);
-  const turn = Math.sign(x1) * how;
-  return roundedLine([[middle + x1 - Math.sign(x1) * half, y1 + half + leave], [middle + turn, y1 + half + leave], [middle + turn, y2 + half + arrive], [middle + x2 + Math.sign(x1) * half, y2 + half + arrive]]);
+// From a picture's side to the next one's side, straight when they are in one row, else turning half a step before it.
+// Lines that share a stretch lie exactly on each other and are one full colour, so nothing shows where they meet.
+const TREE_PATHS: string = TREE_LINES.map(([from, to]) => {
+  const [x1, y1] = treeAt(from), [x2, y2] = treeAt(to), tuck = TREE.node / 2 - 5, turn = x2 - TREE.step / 2;
+  return roundedLine(y1 === y2 ? [[x1 + tuck, y1], [x2 - tuck, y2]] : [[x1 + tuck, y1], [turn, y1], [turn, y2], [x2 - tuck, y2]]);
 }).map(path => `<path d="${path}"/>`).join('');
 const RESEARCH_AT = new Map<string, number>();
 
@@ -250,6 +242,9 @@ abstract class UpgradeKind extends BuffKind {
   // can be dimmed if not used"). A plan may go past the stockpile: what it is missing shows in red next to its picture,
   // in place of the amount ("it's enough to put the 182 and 15 in red next to their icons"); the points count what the
   // stockpile covers. key: where its two picks are saved, "<buff>|<row>", or "<buff>|n<what>" before it has a row.
+  // What a plan is missing of one thing: its picture and the amount, red (her, 06:35: "It's enough to put the 182 and 15
+  // in red next to their icons").
+  protected lackChip(icon: string, full: string, words: string): string { return `<span class="short" title="${full}: ${words} missing"><img src="${ITEM(icon)}" alt="">${words}</span>`; }
   protected upgradeCard(key: string, row: UpgradeRow, title: string, picture: string, amounts: Amounts, points: number, short: Missing | undefined): string {
     const thing = UPGRADES[this.id][row.what];
     const planned = row.to > row.from;
@@ -257,7 +252,7 @@ abstract class UpgradeKind extends BuffKind {
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const field = (path: string, words: string, options: string, on = false) => `<span class="sp-set-box${on ? ' on' : ''}"><select class="sp-set-pick" aria-label="${words}" data-plan="${path}">${options}</select></span>`;
     const need = (icon: string, full: string, amount: number, lacking: number, words: (value: number) => string) => !amount ? ''
-      : lacking ? `<span class="short" title="${full}: ${words(lacking)} missing"><img src="${ITEM(icon)}" alt="">${words(lacking)}</span>` : chip(icon, full, words(amount));
+      : lacking ? this.lackChip(icon, full, words(lacking)) : chip(icon, full, words(amount));
     return `<div class="sp-bcard${planned ? ' planned' : ''}"><div class="sp-bcard-head">${picture ? `<img src="${ITEM(picture)}" alt="">` : ''}` +
       `<div class="sp-bcard-what"><b>${title}</b>${field(`${key}|from`, `${title}, level now`, thing.levels.slice(0, -1).map((name, at) => option(at, this.levelWords(name), at === row.from)).join(''))}</div></div>` +
       `<label class="sp-bcard-up"><span>Upgrade to</span>${field(`${key}|to`, `${title}, upgrade to`, option(row.from, '—', !planned) + thing.levels.map((name, at) => at <= row.from ? '' : option(at, this.levelWords(name), at === row.to)).join(''), planned)}</label>` +
@@ -359,10 +354,15 @@ class ResearchBuff extends UpgradeKind {
       // The research total less what the other kinds give, so that it reads the same as the calculator's total when only Helios is planned.
       const points = Math.max(0, outcome.points - rows.reduce((sum, row, index) => sum + (UPGRADES.research[row.what].group.startsWith('Helios, ') ? 0 : outcome.rows[index]?.points ?? 0), 0));
       const kindTabs = `<div class="sp-tabs" role="tablist" aria-label="Research">${kinds.map(one => tab(groups.find(name => name.startsWith(one + ', ')) ?? one, one, one === kind, plannedIn(name => name.startsWith(one + ', ')))).join('')}</div>`;
+      // The troops to swap between, each with its diamond as the game draws it (her, 15:03: "we swap between infantry,
+      // lancer and marksman, and we see a whole tree from left to right"), and how many upgrades are planned in each.
+      const shown = HELIOS_TREES.find(tree => 'Helios, ' + tree.troop === group) ?? HELIOS_TREES[0];
+      const troopTabs = `<div class="sp-tabs sp-troops" role="tablist" aria-label="Helios">${HELIOS_TREES.map(tree => { const to = 'Helios, ' + tree.troop, on = tree === shown, count = plannedIn(name => name === to), troop = tree.troop.toLowerCase();
+        return `<button type="button" role="tab" class="sp-tab sp-troop ${troop}${on ? ' on' : ''}" aria-selected="${on}" data-prep="rgroup|${to}" title="${tree.troop}"><span class="sp-diamond"><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></span><span class="sp-troop-name">${tree.troop}</span>${count ? `<i>${count}</i>` : ''}</button>`; }).join('')}</div>`;
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
-      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
-        `<div class="sp-trees">${HELIOS_TREES.map(tree => this.tree(tree, rows, missing, outcome)).join('')}</div>`;
+      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}${troopTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
+        `<div class="sp-trees">${this.tree(shown, rows, missing, outcome)}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
@@ -372,10 +372,12 @@ class ResearchBuff extends UpgradeKind {
     }).join('');
     return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div>${picks}<div class="sp-bgrid">${cards}</div>`;
   }
-  // A troop's Helios tree (her, 25 Dec 14:12-14:24): each research its picture with its level written on it as the game
-  // writes it ("6/12", "MAX"), picked by tapping the picture; under it its name and the upgrade planned, picked by tapping
-  // that ("The upgrades can be written under"). No cards and no points on a research: the trees have one total. One that
-  // the others do not open yet is dimmed; an upgrade planned past what the others allow says what it needs.
+  // A troop's Helios tree. A research is its picture, as big as the place allows, with the level it is at written on it
+  // as the game writes it ("6/12", "MAX") and set by tapping it (her, 15:03: "I would prefer we would have the current
+  // level inside the picture ... and we can set it in there"). Under it only the upgrade: a quiet "Upgrade" until one is
+  // picked, then the level it goes to, marked as a building's is, and under that what it gives. Its name comes when the
+  // pointer rests on it. One that the others do not open yet is dark; an upgrade planned past what the others allow says
+  // what it needs. The only colour is the troop's, the one on the pictures' frames (her, 15:09).
   private tree(tree: { troop: string; roles: Record<HeliosRole, string> }, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     const places = Object.keys(TREE_PLACES) as HeliosRole[];
@@ -384,7 +386,7 @@ class ResearchBuff extends UpgradeKind {
     const short = (role: HeliosRole) => role === 'squad' || role === 'legion' ? tree.roles[role].replace(/^\w+: /, '') : role === 'unlock' ? tree.roles[role]
       : role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : tree.roles[role].split(' ').pop() ?? '';
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
-    const troop = tree.troop.toLowerCase();
+    const troop = tree.troop.toLowerCase(), width = TREE.left * 2;
     const nodes = places.map(role => {
       const { what, index, row } = rowOf(role);
       if (what < 0) return '';
@@ -394,27 +396,23 @@ class ResearchBuff extends UpgradeKind {
       const asks = HELIOS_ASKS[role];
       let lacks: [HeliosRole, number] | undefined;
       for (let level = row.from + 1; level <= Math.max(row.to, Math.min(top, row.from + 1)) && !lacks; level++) lacks = (asks[level - 1] ?? []).find(([other, needed]) => reached(other) < needed);
-      const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '') +
-        (planned && index >= 0 && missing[index] && (missing[index].shards || missing[index].refined || missing[index].seconds) ? ' short' : '');
+      const lack = planned && index >= 0 ? missing[index] : undefined;
+      const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '');
       const key = index < 0 ? `research|n${what}` : `research|${index}`;
-      const [x, y] = TREE_PLACES[role];
+      const [x, y] = treeAt(role);
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
       const points = index >= 0 ? outcome.rows[index]?.points ?? 0 : 0;
-      const levels = thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('');
-      // The picture alone, the lines running straight to it; its name comes when the pointer rests on it (her, 14:54: "The
-      // name should only show up if we hover for like more than one second"). Under it the level it is at, which is what
-      // is set, in the troop's colour, and next to it the upgrade; under those what the upgrade gives, once one is set.
-      return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${TREE.width / 2 + x - TREE.node / 2});top:calc(var(--u) * ${y})">` +
-        `<label class="sp-node-pic"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt="${full}"><select aria-label="${full}, level now" data-plan="${key}|from">${levels}</select></label>` +
-        `<span class="sp-node-line"><label class="sp-node-level"><b>${words(row.from)}</b><select aria-label="${full}, level now" data-plan="${key}|from">${levels}</select></label>` +
-        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${row.to === top ? 'MAX' : row.to}` : '+'}</span>` +
-          `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') + `</span>` +
-        `<span class="sp-node-points">${planned && lacks ? `needs ${short(lacks[0])} ${lacks[1]}` : planned && points > 0 ? `+${whole(points)}` : ''}</span></div>`;
+      const gives = !planned ? '' : lacks ? `<span class="needs">needs ${short(lacks[0])}${lacks[0] === 'unlock' ? '' : ' ' + lacks[1]}</span>`
+        : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
+          (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
+      return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${x - width / 2});top:calc(var(--u) * ${y - TREE.node / 2});width:calc(var(--u) * ${width})">` +
+        `<label class="sp-node-pic"><img src="${ITEM(`research/helios-${troop}-${role === 'firstAid' ? 'first-aid' : role}`)}" alt="${full}"><b>${words(row.from)}</b>` +
+        `<select aria-label="${full}, level now" data-plan="${key}|from">${thing.levels.map((_, at) => option(at, words(at), at === row.from)).join('')}</select></label>` +
+        (row.from < top ? `<label class="sp-node-up"><span>${planned ? `→ ${words(row.to)}` : 'Upgrade'}</span>` +
+          `<select aria-label="${full}, upgrade to" data-plan="${key}|to">${option(row.from, '—', !planned)}${thing.levels.map((_, at) => at <= row.from ? '' : option(at, words(at), at === row.to)).join('')}</select></label>` : '') +
+        `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
-    // At its head the troop's diamond with its class picture and the troop's name, the two centred over the tree, no line
-    // from them to it (her, 14:36: "I liked the diamond shape"; 14:54: "have the icon and infantry and then center that").
-    return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><div class="sp-tree-head"><i><img src="${ITEM(`troops/${troop === 'marksman' ? 'marksmen' : troop}-class`)}" alt=""></i><span>${tree.troop}</span></div>` +
-      `<svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true"><g>${TREE_PATHS}</g></svg>${nodes}</div></div>`;
+    return `<div class="sp-tree-slot"><div class="sp-tree ${troop}"><svg viewBox="0 0 ${TREE.width} ${TREE.height}" aria-hidden="true">${TREE_PATHS}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
