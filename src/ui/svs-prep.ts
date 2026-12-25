@@ -630,12 +630,15 @@ class ResearchBuff extends UpgradeKind {
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';
         return shows === 'pieces' ? both.pieces : both.tree; });
       const shown = Math.min(prep.treeAt, shapes.length - 1);
+      // All MAX shows only while something of the kind is below its last level (her, 26 Dec 00:22: "Hide the button after
+      // it's already set").
+      const allSet = UPGRADES.research.every((thing, at) => !thing.group.startsWith(kind + ', ') || (rows.find(row => row.what === at)?.from ?? 0) >= thing.levels.length - 1);
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
-      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<button type="button" class="sp-btn sp-allmax" data-prep="allmax|${kind}" title="Set every ${kind} research to its last level">All MAX</button><span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
+      return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}${allSet ? '' : `<button type="button" class="sp-btn sp-allmax" data-prep="allmax|${kind}" title="Set every ${kind} research to its last level">All MAX</button>`}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
         `<div class="sp-tabs sp-tree-tabs" role="tablist">${shapes.map((shape, at) => `<button type="button" role="tab" class="sp-tab sp-tree-tab ${shape.tone}${at === shown ? ' on' : ''}" aria-selected="${at === shown}" data-prep="treeat|${at}">` +
           `${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></button>`).join('')}</div>` +
-        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}"><button type="button" class="sp-btn sp-allmax in-tree" data-prep="allmax|${kind}">All ${kind} MAX</button>`)).join('')}</div>`;
+        `<div class="sp-trees in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}">${shapes.map((shape, at) => this.tree(shape, treeRows, missing, outcome, amounts).replace('<div class="sp-tree-slot">', `<div class="sp-tree-slot in-${kind.toLowerCase().replace(/[^a-z]+/g, '-')}-${at}${at === shown ? ' at' : ''}">${allSet ? '' : `<button type="button" class="sp-btn sp-allmax in-tree" data-prep="allmax|${kind}">All ${kind} MAX</button>`}`)).join('')}</div>`;
     }
     const cards = UPGRADES.research.map((thing, what) => {
       if (thing.group !== group) return '';
