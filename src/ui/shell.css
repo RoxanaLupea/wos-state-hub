@@ -586,3 +586,10 @@
 .top-bar .bug-button { border-color: transparent; background: none; }
 @media (hover: hover) { .top-bar .bug-button:hover img { filter: brightness(1.12); } }
 .top-bar .bug-button .menu-dot { position: absolute; top: 0.25rem; right: 0.25rem; }
+/* On a phone the bug takes its room from the space left of the clock, so the logo, the clock, the bug and the player
+   stay on the first row with a long name too (her, 25 Dec 21:37: "The bug logo pushes the header on the phone"). */
+@media (max-width: 999px) {
+  .top-bar > .clock { padding-left: clamp(0rem, calc(100vw - 24.25rem), 3rem); }
+  .top-bar .bug-button { width: 2rem; min-height: 2rem; }
+  .top-bar .bug-button img { width: 1.5rem; height: 1.5rem; }
+}
