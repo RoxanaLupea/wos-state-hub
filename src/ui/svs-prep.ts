@@ -136,8 +136,13 @@ abstract class BuffKind {
     const building = this.id === 'construction', research = this.id === 'research';
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
     const speed = this.name.toLowerCase() + ' speed';
+    // Four skills or fewer (Research, Training) sit on one line with the speed (her, 25 Dec 14:07: "All 5 will be on one
+    // line"); there a long name goes on two lines, broken at its middle space ("research advancement on 2").
+    const oneLine = !building;
+    const shown = (name: string) => { if (!oneLine || name.length < 13) return name; const spaces = Array.from(name.matchAll(/ /g)).map(one => one.index ?? 0);
+      const at = spaces.sort((x, y) => Math.abs(x - name.length / 2) - Math.abs(y - name.length / 2))[0]; return at ? `${name.slice(0, at)}<br>${name.slice(at + 1)}` : name; };
     const card = (picture: string, name: string, control: string, gives: string, on: boolean) => `<div class="sp-setting${on ? ' on' : ''}">${picture ? `<img src="${ITEM(picture)}" alt="">` : SPEED_ICON}` +
-      `<b>${name}</b>${control}<span class="sp-setting-gives">${gives}</span></div>`;
+      `<b>${shown(name)}</b>${control}<span class="sp-setting-gives">${gives}</span></div>`;
     const pick = (picture: string, name: string, key: PlainAmount, values: number[], gives: string) => card(picture, name,
       `<span class="sp-set-box"><select class="sp-set-pick" aria-label="${name}" data-amount="${key}"><option value="0"${a[key] ? '' : ' selected'}>—</option>` +
       values.map((value, at) => `<option value="${value}"${Math.round(Number(a[key])) === value ? ' selected' : ''}>Lv. ${at + 1}</option>`).join('') + `</select></span>`, gives, Number(a[key]) > 0);
@@ -157,9 +162,6 @@ abstract class BuffKind {
     const holder = this.id === 'training' ? 'moe' : 'vp';
     switches.push(flip(TITLE_PICTURE[holder], TITLE_NAME[holder], 'noTitle', !a.noTitle, a.noTitle ? 'Title: off' : `+${title}% ${speed}`));
     const blank = (list: string[]) => list.concat(Array.from({ length: 3 - list.length }, () => '<span></span>')).join('');
-    // Four skills or fewer (Research, Training) sit on one line (her, 25 Dec 14:01: "Put all skills on the same line, they
-    // can fit"), the speed on its own line over them.
-    const oneLine = levels.length + switches.length <= 4;
     // The buff's speed, before and after: what the account types from Bonus Overview, and what it is once everything set
     // here is added (her, 05:40: "we should be able to see the current speed after all the buffs are applied"; 05:47: "it's
     // not your speed, it's construction speed", at the right of the others).

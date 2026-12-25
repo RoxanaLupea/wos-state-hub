@@ -1061,14 +1061,27 @@
     font-style: normal; font-size: 0.6875rem; line-height: 1.125rem; font-weight: 800; text-align: center; }
   .sp-bgrid { overflow-y: auto; scrollbar-width: thin; }
   .sp-bcard-head:not(:has(img)) .sp-bcard-what { gap: 0.25rem; }
-  /* Four skills or fewer (Research, Training): all on one line, each as wide as it needs and sharing what is left; the
-     speed a line of its own over them. */
-  .sp-buffs.line, .sp-page.lists-three .sp-buffs.line { display: flex; flex-wrap: wrap; }
-  .sp-buffs.line .sp-setting { flex: 1 1 auto; }
-  .sp-buffs.line .sp-setting > b { overflow: visible; text-overflow: clip; }
-  .sp-buffs.line .sp-speedcard { order: -1; flex: 0 0 100%; box-sizing: border-box; flex-direction: row; align-items: center; justify-content: space-between; }
+  /* 25 Dec 14:07, her words: the skills' cards smaller and alike everywhere: a level's box the same size on every card and
+     right after the name ("There's no reason to have space between them and the text"); a card as wide as what is in it.
+     Research and Training: everything on one line, the speed too ("All 5 will be on one line"), a long name on two lines
+     and what a skill gives wrapped under it. Construction's six do not fit on one line: three and three, each column as
+     wide as its wider card, the speed's card taking the rest. */
+  .sp-buffs .sp-setting { grid-template-columns: auto auto auto; justify-content: start; gap: 0.125rem 0.3125rem; padding: 0.3125rem 0.4375rem 0.375rem; }
+  .sp-buffs .sp-setting > img { width: 1.875rem; height: 1.875rem; }
+  .sp-buffs .sp-set-box:has(.sp-set-pick) { width: 3.375rem; box-sizing: border-box; }
+  .sp-buffs .sp-set-pick { width: 100%; }
+  .sp-buffs:not(.line) { grid-template-columns: repeat(3, auto) minmax(0, 1fr); }
+  .sp-buffs.line, .sp-page.lists-three .sp-buffs.line { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 0.3125rem; }
+  .sp-buffs.line .sp-speedcard-line { gap: 0.3125rem; }
+  .sp-buffs.line .sp-setting { flex: 0 0 auto; align-content: center; }
+  .sp-buffs.line .sp-setting > b { white-space: nowrap; overflow: visible; text-overflow: clip; line-height: 1.15; }
+  .sp-buffs.line .sp-setting-gives { width: 0; min-width: 100%; white-space: normal; overflow: visible; }
+  .sp-buffs.line .sp-speedcard { order: 0; flex: 1 1 auto; box-sizing: border-box; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1875rem; padding: 0.3125rem 0.5rem 0.375rem; }
   .sp-buffs.line .sp-speedcard em { display: none; }
-  .sp-page.lists-three .sp-buffs.line .sp-setting { flex: 1 1 40%; }
+  .sp-buffs.line .sp-speedcard-name .sp-setting-icon { display: none; }
+  .sp-buffs.line .sp-speedcard .sp-set-box { height: 1.5rem; }
+  .sp-buffs.line .sp-speedcard-total { font-size: 1.0625rem; }
+  .sp-page.lists-three .sp-buffs.line { flex-wrap: wrap; }
   /* Research has many cards: one with no upgrade keeps only its two lines, so more of them show at once. */
   .sp-calculator[data-buff="research"] .sp-bcard-needs:empty, .sp-calculator[data-buff="research"] .sp-bcard-points:empty { display: none; }
 }
