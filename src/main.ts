@@ -130,7 +130,7 @@ import {
 import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
@@ -2032,7 +2032,7 @@ function leaderboardsMarkup(mode: BoardsMode): string {
 
 // The open page of the open section: the one picked, else the first the section shows now.
 function openSubPageId(): string {
-  if (view.openSubPage) return view.openSubPage;
+  if (view.openSubPage && !isHiddenSubPage(view.openSubPage)) return view.openSubPage;
   const page = pageById(view.openPage);
   return page ? shownSubPages(page, currentEventTypeId(), isAdmin(person), seesAsGuest(person), limitedView())[0]?.id ?? '' : '';
 }
@@ -3669,6 +3669,7 @@ function drawPage(app: HTMLElement): void {
   // The alliance My alliance shows: the player's own, or the one an admin picked there.
   const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
   const mainOfMine = myAlliance?.mainAllianceId ? alliances.find(one => one.id === myAlliance.mainAllianceId) ?? null : null;
+  setHiddenSubPages(svsHiddenTabs());
   // The person's inbox: the notices of their own accounts; opened from the profile's menu, on any page.
   const mine = new Set(person ? allMyAccounts().filter(one => one.in_game_id).map(one => String(one.in_game_id)) : []);
   const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id))) : [];
@@ -3907,6 +3908,18 @@ function prepSource(): PrepSource {
       });
     }
   };
+}
+
+// SvS's tabs by where its week is (her, 25 Dec 18:41): until the preparation starts, only Preparation; once it has
+// started, Battle and Rules too, and Side by side once the opponent state is set. Admins keep every tab (16 Dec: "Admins
+// can do everything on the site").
+function svsHiddenTabs(): string[] {
+  if (currentEventTypeId() !== 'svs' || !person || isAdmin(person)) return [];
+  const start = prepStartDay(), now = nowMinute();
+  if (todayNumber() < start) return ['side-by-side', 'battle', 'battle-map'];
+  const drawn = runsBetween(start - 1, start + 7).some(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now);
+  const run = drawn ? lastSvsRun() : null;
+  return run && svsOpponentOf(run).state ? [] : ['side-by-side'];
 }
 
 // SvS Preparation's Monday: the preparation running now, or the next.

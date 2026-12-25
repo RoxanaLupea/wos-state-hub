@@ -1264,8 +1264,6 @@
 .sp-tree-go { position: absolute; right: 0; top: 0; height: 100%; padding: 0 calc(var(--u) * 7); border-radius: calc(var(--u) * 5); border: 1px solid color-mix(in srgb, var(--ours) 70%, transparent); background: color-mix(in srgb, var(--ours) 14%, #1E263E);
   font: inherit; font-size: calc(var(--u) * 11.5); font-weight: 800; letter-spacing: 0; text-transform: none; color: #fff; cursor: pointer; }
 /* A piece the game has not opened yet: there to see, dimmed, with a lock. */
-.sp-node.closed .sp-node-pic img { filter: grayscale(0.75) brightness(0.62); }
-.sp-node.closed .sp-node-pic img.sp-node-ring { filter: grayscale(0.55) brightness(0.72); }
 .sp-node-lock { position: relative; z-index: 2; width: calc(var(--u) * 9); height: calc(var(--u) * 9); margin-bottom: calc(var(--u) * 4.5); color: #E4E9F5; filter: drop-shadow(0 1px 1px #000); }
 .sp-node.closed .sp-node-pic { cursor: default; }
 .sp-node.closed .sp-node-pic b::after { content: none; }
@@ -1284,7 +1282,6 @@
 .sp-node-gives { width: max-content; max-width: calc(var(--u) * 96); }
 .sp-node-gives .needs { white-space: nowrap; color: #FFC56B; font-weight: 700; }
 /* Not open yet: the picture dark, without colour. */
-.sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
 /* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
 .sp-tree { --frame: #5C6B8F; }
 .sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 50%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
@@ -1299,16 +1296,13 @@ button.sp-node-up { font: inherit; }
 .sp-tree.center .sp-node-pic.tile::before { content: ''; position: absolute; left: 4%; right: 4%; top: -4%; bottom: -4%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23489FF7'/%3E%3Cstop offset='1' stop-color='%235CBFF9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,13 87,34 87,78 50,99 13,78 13,34' fill='%23367BBF' stroke='%23367BBF' stroke-width='22' stroke-linejoin='round'/%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='url(%23g)' stroke='url(%23g)' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .sp-tree.center .sp-node-pic.tile img { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='%23000' stroke='%23000' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 92% 108% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='%23000' stroke='%23000' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 92% 108% no-repeat; }
 .sp-tree.center .sp-node-pic.tile b { z-index: 1; }
-.sp-tree.center .sp-node.locked .sp-node-pic.tile::before { filter: grayscale(0.8) brightness(0.6); }
 /* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
 .sp-node-pic.ring { border: none; padding: 0; font: inherit; background: none; }
 .sp-node-pic.ring::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: #1B1216; }
 .sp-node-pic img.sp-node-ring { width: calc(var(--u) * 54); height: calc(var(--u) * 54); z-index: 1; }
 .sp-node-pic.ring b { z-index: 2; }
-.sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.6) brightness(0.6); }
 .sp-node.low.planned .sp-node-gives { margin-top: calc(var(--u) * 13); }
 .sp-node-gives { flex-wrap: wrap; row-gap: 0; }
-.sp-node.locked .sp-node-pic b { color: #C3CADB; }
 .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
 /* The settings apart from what is planned under them (her, 15:30: "we are not separating at all the cards for the
    buildings, for the cards for the skills"). */
@@ -1323,8 +1317,6 @@ button.sp-node-up { font: inherit; }
 /* A piece the game has not opened yet, as the game shows it: its ring whole, the piece dark inside, a lock in the
    middle (her, 25 Dec 17:11: "when they're dimmed, they look really ugly"). */
 .sp-up-arrow { font-style: normal; }
-.sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
-.sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(1) brightness(0.3); }
 .sp-node.closed .sp-node-pic .sp-node-lock { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 14); height: calc(var(--u) * 14); margin: calc(var(--u) * -7) 0 0 calc(var(--u) * -7); color: #F1F4FB; }
 .sp-tree-head { --troop: #5CC982; }
 .sp-tree.lancer .sp-tree-head { --troop: #6AAEF0; }
@@ -1335,6 +1327,8 @@ button.sp-node-up { font: inherit; }
 .sp-troop-mark { flex: none; width: calc(var(--u) * 15); height: calc(var(--u) * 15); background: var(--troop); -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; }
 /* What opens over the page, in the site's pop-up look: an amount to set and the accounts to answer for (phone), the
    inbox (everywhere). */
+/* Today's list: a light blue border round it. */
+.sp-page .sp-day-card.today { border-color: var(--sp-blue); box-shadow: 0 0 0 1px var(--sp-blue), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0.625rem 1.625rem rgba(0, 0, 0, 0.18); }
 /* No dark sheet over the page behind a pop-up (her, 25 Dec 18:34: "The dim is ugly, it makes the page heavy"): the page
    stays as it is and the pop-up stands off it by its own edge and shadow. */
 .sp-pop { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: none; }
@@ -1422,16 +1416,12 @@ button.sp-node-up { font: inherit; }
   text-shadow: -1px -1px 0 #10172A, 1px -1px 0 #10172A, -1px 1px 0 #10172A, 1px 1px 0 #10172A, 0 0 3px #10172A; }
 /* A research that cannot be researched yet: a little fainter, its colours kept; the line to it grey. A locked piece: its
    picture dimmed only enough for the lock to read (her, 25 Dec 18:31: "It's way too dark"; "no color at all, it kind of sucks"). */
-.sp-tree .sp-node.locked .sp-node-pic img { filter: grayscale(0.3) brightness(0.74); }
-.sp-tree .sp-node.locked .sp-node-pic img.sp-node-ring { filter: grayscale(0.2) brightness(0.85); }
-.sp-tree.center .sp-node.locked .sp-node-pic.tile::before { filter: grayscale(0.3) brightness(0.74); }
-.sp-tree .sp-node.closed.locked .sp-node-pic img:not(.sp-node-ring) { filter: grayscale(0.5) brightness(0.55); }
-.sp-tree .sp-node.closed.locked .sp-node-pic img.sp-node-ring { filter: none; }
 .sp-tree > svg path.off { stroke: #6B7386; }
 .sp-chev { position: absolute; width: max(calc(var(--u) * 8.5), 9px); height: max(calc(var(--u) * 8.5), 9px); margin: calc(max(calc(var(--u) * 8.5), 9px) / -2) 0 0 calc(max(calc(var(--u) * 8.5), 9px) / -2); background: var(--line, var(--troop)); opacity: var(--o, 1); pointer-events: none;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1.9L6 4L2 6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M2 1.9L6 4L2 6.1' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(atan2(calc(var(--dy) * var(--uy, var(--u))), calc(var(--dx) * var(--ux, var(--u))))); }
+  transform: rotate(atan2(calc(var(--dy) * var(--uy, var(--u)) + var(--doy) * var(--u)), calc(var(--dx) * var(--ux, var(--u)) + var(--dox) * var(--u)))); }
 .sp-chev.off { background: #8A93A8; }
+.sp-chev.wide { display: none; }
 /* A tree taller than its room runs to the calculator's edge and fades out there, never cut short of it. */
 .sp-trees { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); }
 .sp-trees { margin-bottom: -0.875rem; }
@@ -1634,6 +1624,7 @@ button.sp-speed-note b { font-weight: 800; color: #fff; }
   .sp-tree-slot.at { display: flex; flex: 0 0 100%; justify-content: center; container-type: size; overflow-x: hidden; overflow-y: auto; }
   .sp-tree { --u: 1.2px; --trim: 16; --ux: calc(100cqw / var(--w)); --uy: max(100cqh / (var(--h) - var(--trim)), 1px); margin-top: calc(var(--uy) * var(--trim) * -1); }
   .sp-tree.pieces { --u: 1.25px; --trim: 8; --ux: calc(100cqw / 178); }
+  .sp-tree.pieces .sp-chev.wide { display: block; }
   .sp-tree.center { --trim: 6; }
   .sp-trees { margin-bottom: -0.5rem; }
   .sp-tree { margin-bottom: 0; }

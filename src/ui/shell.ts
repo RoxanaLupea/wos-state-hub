@@ -64,11 +64,11 @@ export const PAGES: Page[] = [
   {
     // Without the planning (her, 13 Dec 04:01): Frostdragon Tyrant's timeline and Info, and the SvS Rules.
     id: 'event', label: 'Event', forLimited: true, pages: [
-      // The two states' leaderboards side by side, first while it is SvS (Roxanne, 29 Nov: "I want a page under svs tab
-      // called side by side", then "Put the side by side first").
-      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
-      // The title appointments of the preparation days (her, 23 Dec: "a mock-up of that form turned into a page under SvS").
+      // The title appointments of the preparation days (her, 23 Dec: "a mock-up of that form turned into a page under SvS"),
+      // SvS's first page (25 Dec 18:41: "preparation is gonna be the first tab").
       { id: 'preparation', label: 'Preparation', onlyFor: 'svs' },
+      // The two states' leaderboards side by side (Roxanne, 29 Nov: "I want a page under svs tab called side by side").
+      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
       // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
@@ -141,8 +141,13 @@ export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 let viewerLeads = false;
 export function setViewerLeads(leads: boolean): void { viewerLeads = leads; }
 
+// Pages kept out of the tabs for now, set by the page before it draws them (SvS's, by where its week is).
+let hiddenSubPages = new Set<string>();
+export function setHiddenSubPages(ids: Iterable<string>): void { hiddenSubPages = new Set(ids); }
+export function isHiddenSubPage(id: string): boolean { return hiddenSubPages.has(id); }
+
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false, isLimited = false): SubPage[] {
-  return page.pages.filter(sub => (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
+  return page.pages.filter(sub => !hiddenSubPages.has(sub.id) && (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
     (!sub.adminOnly || isAdmin) && (!sub.leadersOnly || viewerLeads) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
 }
 

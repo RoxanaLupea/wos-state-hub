@@ -106,7 +106,11 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][]; tile?: boolean; ring?: string; low?: boolean; parts?: string[]; opens?: string; big?: boolean; scale?: number; strict?: boolean }
 // lay: a tree given by its rows places them anew each time, by which rows have an upgrade planned.
 // leads: for each line, the research it leads to; the line is grey while that one cannot be researched yet.
-interface TreeLaid { places: TreePlace[]; paths: string[]; height: number; leads?: string[] }
+// An arrow on the way from one picture to the next: where it stands and which way it points, each as a part counted in
+// the tree's units (the pictures' centres) and a part counted in the pictures' own unit (from a centre out to its edge),
+// so it leaves one picture's edge and arrives at the other's however far apart the tree is spread on the screen.
+interface TreeMark { x: number; y: number; ox: number; oy: number; dx: number; dy: number; dox: number; doy: number; strength: number; wide?: boolean }
+interface TreeLaid { places: TreePlace[]; paths: string[]; height: number; leads?: string[]; marks?: TreeMark[][] }
 interface TreeLevel { from: number; to: number; top: number }
 interface TreeShape extends TreeLaid { title: string; tone: string; line: string; width: number; head: boolean; lay?: (level: (name: string) => TreeLevel) => TreeLaid }
 const TREE = { width: 260, node: 45, top: 43 };
@@ -239,10 +243,44 @@ const piecesShape = (troop: string, parts: Omit<TreePlace, 'x' | 'y'>[]): TreeSh
     const rim = (place: TreePlace) => (place.big ? PIECES.big : PIECES.small) / 2 - 3;
     const route = (from: TreePlace, to: TreePlace): [number, number][] => { const far = Math.hypot(to.x - from.x, to.y - from.y), across = (to.x - from.x) / far, down = (to.y - from.y) / far;
       return [[Math.round(from.x + across * rim(from)), Math.round(from.y + down * rim(from))], [Math.round(to.x - across * rim(to)), Math.round(to.y - down * rim(to))]]; };
+    // The arrows from one piece to the next leave from the first one's frame and arrive at the next one's (her, 25 Dec
+    // 18:43, drawn: "aware of the element"): straight from stud to stud where the two stand in a line; where they do not,
+    // in a light curve between the lower edge of the higher one, on the side the other stands, and the stud on top of
+    // the lower one (clear of the chip under the big piece).
+    const edge = (place: TreePlace) => (place.big ? PIECES.big : PIECES.small) / 2 + 7;
+    const arrowsBetween = (from: TreePlace, to: TreePlace): TreeMark[] => {
+      const level = from.y === to.y, curved = from.x !== to.x && !level, way = level ? Math.sign(to.x - from.x) : Math.sign(to.y - from.y);
+      const higher = from.y < to.y ? from : to, side = Math.sign((higher === from ? to : from).x - higher.x), slant = Math.SQRT1_2;
+      // Where it touches a piece's frame, and which way is out from there.
+      const touch = (place: TreePlace, towards: number): { step: number[]; out: number[] } =>
+        level ? { step: [towards * edge(place), 0], out: [towards, 0] }
+          : curved && place === higher ? { step: [side * slant * edge(place), slant * edge(place)], out: [side * slant, slant] }
+            : curved ? { step: [0, -edge(place)], out: [0, -1] } : { step: [0, towards * edge(place)], out: [0, towards] };
+      const leaves = touch(from, way), arrives = touch(to, -way), pull = 12;
+      // The four points of the curve, each as a share of the two centres and a step in the pictures' unit.
+      const points = curved
+        ? [{ share: 0, step: leaves.step }, { share: 0, step: [leaves.step[0] + leaves.out[0] * pull, leaves.step[1] + leaves.out[1] * pull] },
+          { share: 1, step: [arrives.step[0] + arrives.out[0] * pull, arrives.step[1] + arrives.out[1] * pull] }, { share: 1, step: arrives.step }]
+        : [0, 1, 2, 3].map(which => ({ share: which / 3, step: [0, 1].map(axis => leaves.step[axis] * (3 - which) / 3 + arrives.step[axis] * which / 3) }));
+      const at = (t: number) => { const weights = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3], turn = [-3 * (1 - t) ** 2, 3 * (1 - t) * (1 - 3 * t), 3 * t * (2 - 3 * t), 3 * t * t];
+        const sum = (list: number[], pick: (point: typeof points[number]) => number) => list.reduce((total, weight, which) => total + weight * pick(points[which]), 0);
+        const share = sum(weights, point => point.share), shareTurn = sum(turn, point => point.share);
+        return { x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, ox: sum(weights, point => point.step[0]), oy: sum(weights, point => point.step[1]),
+          dx: (to.x - from.x) * shareTurn, dy: (to.y - from.y) * shareTurn, dox: sum(turn, point => point.step[0]), doy: sum(turn, point => point.step[1]) }; };
+      // Evenly along the way, measured with every unit the same.
+      const steps = Array.from({ length: 41 }, (_, index) => at(index / 40)), lengths = [0];
+      steps.slice(1).forEach((point, index) => lengths.push(lengths[index] + Math.hypot(point.x + point.ox - steps[index].x - steps[index].ox, point.y + point.oy - steps[index].y - steps[index].oy)));
+      // Across, the pieces stand wider apart on a phone: five arrows there, of which a computer shows three.
+      const whole = lengths[40], count = level ? 5 : Math.max(3, Math.round(whole / 11));
+      return Array.from({ length: count }, (_, index) => { const reach = whole * (index + 0.5) / count, past = lengths.findIndex(length => length >= reach);
+        const t = (past - 1 + (reach - lengths[past - 1]) / (lengths[past] - lengths[past - 1] || 1)) / 40;
+        return { ...at(t), strength: 0.3 + 0.7 * index / (count - 1), wide: level && index % 2 === 1 }; });
+    };
     const low = places.some(place => place.y === PIECES.rows[1] && level(place.name).to > level(place.name).from);
     // In their order, the first to the last: when the next one is the big one at the top the order runs round from it.
     const order = parts.map((_, index) => places[index]);
-    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words : 4), leads: order.slice(1).map(place => place.name), paths: linePaths(order.slice(0, -1).map((from, index) => route(from, order[index + 1]))) };
+    return { places, height: PIECES.rows[1] + PIECES.small / 2 + (low ? ROWS.words : 4), leads: order.slice(1).map(place => place.name), paths: linePaths(order.slice(0, -1).map((from, index) => route(from, order[index + 1]))),
+      marks: order.slice(0, -1).map((from, index) => arrowsBetween(from, order[index + 1])) };
   };
   return { title: troop, tone: troop.toLowerCase(), line: 'exalted', width: TREE.width, head: true, lay, ...lay(() => ({ from: 0, to: 0, top: 1 })) };
 };
@@ -589,10 +627,9 @@ class ResearchBuff extends UpgradeKind {
     // Each arrow is its own small mark on the page, turned to the way its line runs on the screen (so its angle is right
     // however the tree is spread), fainter at the piece it leaves and stronger towards the one it leads to (her, 18:37:
     // "try going from faded to stronger and fix the angles").
-    const arrows = (path: string, grey: boolean): string => { const [x1, y1, x2, y2] = (path.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
-      const far = Math.hypot(x2 - x1, y2 - y1), across = (x2 - x1) / far, down = (y2 - y1) / far, count = Math.max(2, Math.floor((far - 2) / 10)), start = (far - (count - 1) * 10) / 2;
-      return Array.from({ length: count }, (_, at) => `<i class="sp-chev${grey ? ' off' : ''}" style="left:calc(var(--ux, var(--u)) * ${(x1 + across * (start + at * 10)).toFixed(1)});top:calc(var(--uy, var(--u)) * ${(y1 + down * (start + at * 10)).toFixed(1)});` +
-        `--dx:${across.toFixed(3)};--dy:${down.toFixed(3)};--o:${(0.3 + 0.7 * at / (count - 1)).toFixed(2)}"></i>`).join(''); };
+    const number = (value: number) => value.toFixed(2).replace(/\.?0+$/, '');
+    const arrows = (marks: TreeMark[], grey: boolean): string => marks.map(mark => `<i class="sp-chev${grey ? ' off' : ''}${mark.wide ? ' wide' : ''}" style="left:calc(var(--ux, var(--u)) * ${number(mark.x)} + var(--u) * ${number(mark.ox)});` +
+      `top:calc(var(--uy, var(--u)) * ${number(mark.y)} + var(--u) * ${number(mark.oy)});--dx:${number(mark.dx)};--dy:${number(mark.dy)};--dox:${number(mark.dox)};--doy:${number(mark.doy)};--o:${mark.strength.toFixed(2)}"></i>`).join('');
     const nodes = laid.places.map(place => {
       const [across, down] = corner(place), from = was?.at.get(place.name), moved = !!from && (from[0] !== across || from[1] !== down);
       const scaleWas = was?.scales.get(place.name), resized = scaleWas !== undefined && scaleWas !== (place.scale ?? 1);
@@ -638,7 +675,7 @@ class ResearchBuff extends UpgradeKind {
       ? `<button type="button" class="sp-tree-go" data-prep="xstep|tree|${shape.title}">Research ›</button>` : '';
     const head = !shape.head ? '' : `<div class="sp-tree-head">${toTree}${shape.tone === 'center' ? '' : `<i class="sp-troop-mark" style="--mask:url('${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}')"></i>`}<span>${shape.title}</span></div>`;
     return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}${laid.places.every(place => place.strict) ? ' pieces' : ''}" style="--w:${shape.width};--h:${laid.height}">${head}<svg viewBox="0 0 ${shape.width} ${laid.height}" preserveAspectRatio="none" aria-hidden="true">${pieces ? '' : paths.map((path, at) => { const before = was?.paths[at];
-      return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${pieces ? laid.paths.map((path, at) => arrows(path, off(at))).join('') : ''}${nodes}</div></div>`;
+      return before && before !== path ? `<path class="moved${off(at) ? ' off' : ''}" d="${path}" style="--was:path('${before}')"/>` : `<path${off(at) ? ' class="off"' : ''} d="${path}"/>`; }).join('')}</svg>${pieces ? (laid.marks ?? []).map((marks, at) => arrows(marks, off(at))).join('') : ''}${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.shards * POINTS.shards) / POINTS.refined));
@@ -1072,7 +1109,7 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
 // Applied, his own spot Confirmed: a tap on either asks before taking it back. A tap on a row with people opens it:
 // everyone who applied, with what they have; R4s have Confirm there. wide: two lists only, with room for more names
 // (two columns of times were tried and dropped; her, 25 Dec 03:15: "we display nothing").
-function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, _wide: boolean): string {
+function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, isToday: boolean): string {
   const listKey = section.listKey(title);
   const mine = prep.mine.spots[listKey] ?? [];
   const everyone = applicants();
@@ -1133,7 +1170,8 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   // weekday, the date and "1 of 7 confirmed".
   const buffs = titleBuffs(title, section);
   const lines = buffs.length === 1 ? [buffs[0][0], `<em>${buffs[0][1]}</em>`] : buffs.slice(0, 2).map(([name, value]) => `${name} <em>${value}</em>`);
-  return `<div class="sp-card glass sp-day-card${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
+  // Today's list has a light border round it (her, 25 Dec 18:41: "highlighted with a border or something").
+  return `<div class="sp-card glass sp-day-card${isToday ? ' today' : ''}${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
     `<div class="sp-head"><img class="sp-head-pic" src="${ITEM(TITLE_PICTURE[title])}" alt="">` +
     `<div class="sp-head-title"><b>${TITLE_NAME[title]}</b>${lines.map(text => `<span>${text}</span>`).join('')}</div>` +
     `<div class="sp-head-day">${dateText(section.dayNumber(prepStart))}<span class="sp-head-count"><em>${placed.length}</em> of <em>${people.size}</em> confirmed</span></div></div>` +
@@ -1341,12 +1379,13 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   prep.prepStart = prepStart;
   prep.topTier = topTier;
   const list = sections();
-  if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = list[0].key;
+  // On a phone the day shown first is today's, when today is one of the days (her, 25 Dec 18:41: "the current table for today, visible too").
+  if (!list.some(section => section.key === prep.phoneCard)) prep.phoneCard = (list.find(section => section.dayNumber(prepStart) === today) ?? list[0]).key;
   const lists = list.flatMap((section, index) => section.titles.map(title => ({ section, title, index })));
   const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}">${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
     `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
-    lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, lists.length <= 2)).join('') +
+    lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, section.dayNumber(prepStart) === today)).join('') +
     (prep.toast ? `<div class="sp-toast${prep.toast === toastDrawn ? '' : ' fresh'}" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? `<button type="button" class="sp-toast-act" data-prep="undo">Undo</button>` : ''}${prep.toast.comment ? `<button type="button" class="sp-toast-act" data-prep="pop|comment|${prep.toast.comment}">Add comment</button>` : ''}</div>` : '') + addPop(prepStart) + `</div>`;
   toastDrawn = prep.toast;
   return drawn;
