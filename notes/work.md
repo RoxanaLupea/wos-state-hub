@@ -5,6 +5,17 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 21:10-21:25 (1b241e60, preview), her 21:05-21:11: a building card has three centred looks (nothing planned:
+larger picture; planned: the settled card; maxed: blue) and moves from one to the other (CARD_WAS / .turn); your own
+comment in an opened spot is pressed to change it; the rejection comment is KEPT (svs_prep_rejected.reason, applied
+with her yes) and shown under the rejected player; Report a bug is a button in the TOP BAR of every page (not in the
+menu: "it has to be visible"), src/ui/bug-report.ts, sends a player_inbox row (kind bug-report, player_id owner) shown
+in the owner's inbox.
+WAITS FOR HER YES: supabase/bug-reports.sql (two policies on player_inbox so that players who are not admins can send
+a report). Until then only admins' reports arrive.
+Still to do: test on the real preview (reject sent, add back, add player saved, comment, account swap); phone lists
+still end on a cut spot (spots there are of different heights).
+
 Pushed 21:03 (b213e444, preview), her 20:45-20:58: NO CUTS: the building cards' box shows whole rows only (.sp-bscroll,
 --fit/--rows, stops on a row) and every list shows whole spots only (fitLists); the building card is the settled
 two-list card at every number of lists (picture 3.25rem, never scaled up; do not change it again); Construction for

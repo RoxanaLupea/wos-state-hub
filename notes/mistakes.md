@@ -359,4 +359,6 @@ Mistakes: 50
 - 25 Dec 20:53-20:56: three lists: went from giant building cards to tiny pictures instead of using the settled two-list card; the fix was to give three lists the two-list arrangement. Do not invent a new size when a settled view exists.
 - 25 Dec 20:58: the speed card was wider than the skill cards and off the buildings' columns; she had to point it out.
 - 25 Dec 21:03: worked about 12 minutes without showing her anything while she waited to send the page.
+- 25 Dec 21:05: building cards with nothing planned kept empty lines under the picture (half the card empty); she had to ask for the centred looks.
+- 25 Dec 21:10: put Report a bug in the profile menu; she had asked for a button "permanently on the site": visible, not in a menu.
 
