@@ -1004,7 +1004,7 @@ const SIGN_OUT_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="non
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>' +
   '<path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>';
 
-const ACCOUNT_KIND_NAMES: Record<string, string> = { main: 'Main', alt: 'Alt', farm: 'Farm' };
+const ACCOUNT_KIND_NAMES: Record<string, string> = { main: 'Main', alt: 'Alt' };
 
 // The menu under the player's name in the top bar: their main and alts, each with its
 // picture and name, the one they are on lit; Add account; their profile; for admins, the
@@ -1028,22 +1028,12 @@ const INSTALL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none
 const CLOCK_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"' +
   ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
-// Swapping account (her, 25 Dec 03:01: "I literally need them to be able to swap accounts like any normal site would"): a
-// person with several accounts has them at the top of the menu, main, alts and farms, each its picture, what it is over its
-// name; the one they are on is ringed. A tap puts them on it, on the page they are looking at.
 export function accountMenu(isAdmin: boolean, submissionsDot = false, installOffered = false,
-  availability: { word: string; answer: string; dot: boolean } | null = null, accounts: BarAccount[] = [], onId: number | null = null): string {
-  const switcher = accounts.length < 2 ? '' : accounts.map(account => {
-    const on = Number(account.row.id) === onId;
-    return `<button type="button" class="account-choice${on ? ' open' : ''}" role="menuitemradio" aria-checked="${on}" data-switch-account="${escapeForPage(String(account.row.id))}">` +
-      `<span class="choice-pic">${pictureOf(account.avatar, account.name)}</span>` +
-      `<span class="account-choice-text"><span class="account-choice-kind">${ACCOUNT_KIND_NAMES[String(account.row.kind)] ?? ''}</span>` +
-      `<span class="account-choice-name">${escapeForPage(account.name)}</span></span></button>`;
-  }).join('') + '<div class="account-menu-line"></div>';
+  availability: { word: string; answer: string; dot: boolean } | null = null): string {
   const item = (attributes: string, icon: string, label: string, extra = '') =>
     `<button type="button" class="account-menu-item${extra}" role="menuitem" ${attributes}>` +
     `<span class="account-menu-plus">${icon}</span>${label}</button>`;
-  return '<div class="account-menu glass" role="menu">' + switcher +
+  return '<div class="account-menu glass" role="menu">' +
     (isAdmin ? item('data-page="admin"', GEAR, 'Admin') : '') +
     (availability ? item('data-svs-availability', CLOCK_ICON, '<span class="menu-two-lines">' + escapeForPage(availability.word) + ' availability' +
       `<small>${escapeForPage(availability.answer)}</small></span>` + (availability.dot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) : '') +

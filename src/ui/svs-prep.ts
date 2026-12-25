@@ -59,8 +59,6 @@ function timeText(seconds: number): string {
   return minutes >= 60 ? `${Math.floor(minutes / 60)}h${minutes % 60 ? ' ' + minutes % 60 + 'm' : ''}` : `${minutes}m`;
 }
 const daysText = (days: number) => `${Math.round(days * 10) / 10} days`;
-const CHEVRON = '<svg class="sp-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const CHEVRON_UP = CHEVRON.replace('M6 9l6 6 6-6', 'M6 15l6-6 6 6');
 const CALCULATOR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
@@ -88,9 +86,8 @@ function generalShareBox(key: OwnShare, a: Amounts, seconds: number): string {
 // An item and its amount, said in a line: its picture, the number.
 const chip = (icon: string, full: string, words: string) => `<span title="${full}"><img src="${ITEM(icon)}" alt="">${words}</span>`;
 
-// Each buff is a kind of thing with its own card: what the player has for it, a comment as on her old form, then its
-// calculator, closed until he opens it, with its estimate: beside the button while it is closed, inside the calculator, as
-// its rows' total, once it is open (her, 24 Dec 22:26: "outside when they should be inside"). The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
+// Each buff is a kind of thing with its own card: what the player has for it and a comment as on her old form; and its
+// own part of the calculator under the cards. The cards are built the same way; the buffs differ in their boxes and in their calculator's rows.
 abstract class BuffKind {
   abstract readonly id: Buff;
   abstract readonly name: string;
@@ -111,20 +108,28 @@ abstract class BuffKind {
       (used.general >= 30 ? chip('speedup-general', 'General speedups', timeText(used.general)) : '');
   }
   protected uses(used: Used): string { const items = this.items(used); return items ? `<span class="sp-soft">Uses</span>${items}` : ''; }
-  card(a: Amounts, plans: Plans, all: Outcomes, comment: string, shown: string, order: number): string {
-    const plan = plans[this.id], outcome = all[this.id];
+  // The card: only what the player has for this buff and his comment (her, 25 Dec 03:15: "cards for construction, research,
+  // and training, only to put data in"); its estimate at the right of its name, in the size of the name.
+  card(a: Amounts, all: Outcomes, comment: string, shown: string, order: number): string {
+    const outcome = all[this.id];
     const estimate = this.estimate(outcome);
-    const total = `<span class="sp-estimate"><span>${estimate.words}</span><b data-live="estimate-${this.id}">${estimate.value}</b></span>`;
-    const toggle = `<button type="button" class="sp-calc-toggle${plan.open ? ' open' : ''}" data-prep="calc|${this.id}" aria-expanded="${plan.open}">${CALCULATOR}Calculator${plan.open ? CHEVRON_UP : CHEVRON}</button>`;
-    const calculator = plan.open
-      ? `<div class="sp-calc"><div class="sp-calc-head">${toggle}<label class="sp-box speed" title="${this.name} speed, from Bonus Overview"><em>Speed</em>` +
-        `<input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></label></div>` +
-        plan.rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('') +
-        `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>${total}</div></div>`
-      : `<div class="sp-card-foot">${toggle}${total}</div>`;
-    return `<div class="sp-card glass sp-mine sp-buff${shown}" data-buff="${this.id}" style="order:${order}"><b class="sp-buff-name">${this.name}</b>` +
+    return `<div class="sp-card glass sp-mine sp-buff${shown}" data-buff="${this.id}" style="order:${order}">` +
+      `<div class="sp-buff-head"><b class="sp-buff-name">${this.name}</b><span class="sp-estimate"><span>${estimate.words}</span><b data-live="estimate-${this.id}">${estimate.value}</b></span></div>` +
       `<div class="sp-have">${this.have(a, outcome)}</div>` +
-      `<input class="sp-comment" type="text" maxlength="200" placeholder="Comment" aria-label="${this.name} comment" data-comment="${this.id}" value="${escapeForPage(comment)}">${calculator}</div>`;
+      `<input class="sp-comment" type="text" maxlength="200" placeholder="Comment" aria-label="${this.name} comment" data-comment="${this.id}" value="${escapeForPage(comment)}"></div>`;
+  }
+  // The buff's speed in the calculator, typed by the player from his Bonus Overview.
+  speedBox(a: Amounts): string {
+    return `<label class="sp-box speed" title="${this.name} speed, from Bonus Overview"><em>Speed</em>` +
+      `<input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></label>`;
+  }
+  // The buff's part of the calculator: a row per upgrade or troops, then the button that adds one and the total.
+  calculator(plans: Plans, all: Outcomes): string {
+    const outcome = all[this.id];
+    const estimate = this.estimate(outcome);
+    return plans[this.id].rows.map((_, index) => outcome.rows[index] ? this.row(index, plans, outcome.rows[index]) : '').join('') +
+      `<div class="sp-calc-foot"><button type="button" class="sp-btn sp-add-row" data-prep="addrow|${this.id}">${PLUS}${this.addWords}</button>` +
+      `<span class="sp-estimate"><span>${estimate.words}</span><b>${estimate.value}</b></span></div>`;
   }
 }
 // Construction and Research: upgrades. A row: what, the level it starts from, the level it gets to, green once reached:
@@ -251,12 +256,14 @@ const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days -
 
 // What the page reads and saves, given by the site each time it draws: the preparation's Monday, the person's account
 // that applies (null when he has none), the rows saved, what to do after a save, a player's name, picture and alliance
-// by his in-game ID (null while they are not read or he is not known).
-export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
+// by his in-game ID (null while they are not read or he is not known), and all the person's accounts that can answer here
+// (main, alts, farms), for the swap on the page.
+export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; accounts: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
   confirmed: PrepConfirmedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null }
 let source: PrepSource | null = null;
-// The account that applies: the one the player is on in the site, swapped in the bar's menu (her, 25 Dec 03:01).
-const meNow = (): Holder | null => source?.me ?? null;
+// The account answered for: the one picked on this page, else the one the player is on in the site. The pick is the page's
+// own (her, 25 Dec 03:10: "I need to swap accounts strictly for this page").
+const meNow = (): Holder | null => source?.accounts.find(one => one.id === prep.account) ?? source?.me ?? null;
 const myId = () => meNow()?.id ?? 'me';
 // The other accounts' applications, as saved.
 function othersApplications(): Applicant[] {
@@ -274,6 +281,8 @@ const prep = {
   confirmed: {} as Record<string, Holder>,  // "<day>|<title>|<spot>": who holds it
   saving: 0,                       // saves on their way; until they are back the page keeps its own copy
   loadedFor: '',                   // the preparation and account the player's application was read for
+  account: '' as string,           // the account picked on the page to answer for ('' = the one he is on in the site)
+  calculator: 'construction' as Buff,  // the buff the calculator shows
   prepStart: 0,                    // the day number of the preparation's Monday
   topTier: 0,                      // the person's highest troop tier, 0 until read
   // The player's application: what he has, his calculators, his comments, his spots per list.
@@ -334,14 +343,42 @@ function announcement(prepStart: number, today: number): string {
     `<div class="sp-ann-days">${days}</div></section>`;
 }
 
-// What the player has and his calculators: a card per buff, in the order they are worked.
+// Who is answered for (her, 25 Dec 03:13: "I need to see for which account I'm answering for"), for a person with several
+// accounts: his picture, what the account is over its name; beside it the photos of his other accounts, farms too: a tap on
+// one swaps to it, as on the profile (notes/pages/player-page.md), for this page only.
+const KIND_NAMES: Record<string, string> = { main: 'Main', alt: 'Alt', farm: 'Farm' };
+function accountLine(): string {
+  const all = source?.accounts ?? [];
+  const me = meNow();
+  if (all.length < 2 || !me) return '';
+  const kind = (id: string) => KIND_NAMES[all.find(one => one.id === id)?.kind ?? ''] ?? '';
+  const others = all.filter(one => one.id !== me.id).map(one => { const face = faceOf(one);
+    return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
+  const face = faceOf(me);
+  return `<div class="sp-account" style="order:0"><span class="sp-account-on">${face.picture}<span class="sp-account-text">` +
+    `<small>Applying as${kind(me.id) ? ' · ' + kind(me.id) : ''}</small><b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
+}
+
+// The calculator, one under the cards, always there (her, 25 Dec 03:15: "the calculator will be under those cards, and we
+// can swap between construction, research, and training"): its name and the speed of the buff shown, the switch between
+// the three buffs, then that buff's rows, the button that adds one and the total. A buff without a row is estimated from
+// the amounts alone.
+function calculatorCard(all: Outcomes, list: Section[]): string {
+  const kind = BUFF_KINDS[prep.calculator];
+  const tabs = BUFF_ORDER.map(id => `<button type="button" role="tab" class="sp-tab${id === prep.calculator ? ' on' : ''}" aria-selected="${id === prep.calculator}" data-prep="calctab|${id}">${BUFF_KINDS[id].name}</button>`).join('');
+  const order = Math.max(0, list.findIndex(one => one.key === prep.phoneCard)) * 3 + 1;
+  return `<div class="sp-card glass sp-mine sp-calculator shown" style="order:${order}"><div class="sp-calc-head"><b class="sp-calc-name">${CALCULATOR}Calculator</b>${kind.speedBox(prep.mine.amounts)}</div>` +
+    `<div class="sp-tabs" role="tablist">${tabs}</div>${kind.calculator(prep.mine.plans, all)}</div>`;
+}
+
+// The left side: who is answered for, a card per buff for what he has, then the calculator.
 function formsMarkup(): string {
   const all = outcomes(prep.mine.amounts, prep.mine.plans);
   const list = sections();
-  return BUFF_ORDER.map(id => {
+  return accountLine() + BUFF_ORDER.map(id => {
     const section = list.find(one => one.has(id)) as Section;
-    return BUFF_KINDS[id].card(prep.mine.amounts, prep.mine.plans, all, prep.mine.comments[id] ?? '', phoneShown(section), list.indexOf(section) * 3 + 1);
-  }).join('');
+    return BUFF_KINDS[id].card(prep.mine.amounts, all, prep.mine.comments[id] ?? '', phoneShown(section), list.indexOf(section) * 3 + 1);
+  }).join('') + calculatorCard(all, list);
 }
 
 // Everyone who applied anywhere, the player with what is on the page now: by in-game ID.
@@ -377,12 +414,9 @@ function faceOf(one: Holder): { name: string; picture: string; tag: string } {
 
 // Someone in a list's row: his picture (the first letter of his name on his colour when he has none), his name, his
 // estimate; a tick once the spot is his.
-// compact: only his picture, his name and estimate told when it is pointed at (the lists with two columns of times, whose
-// rows stay one line; her, 25 Dec 03:03: "2 columns are useless if the rows are taller").
-function person(one: Holder, estimate: string, listKey: string, held: boolean, compact = false): string {
+function person(one: Holder, estimate: string, listKey: string, held: boolean): string {
   const face = faceOf(one);
   const me = one.id === myId();
-  if (compact) return `<span class="sp-person compact${held ? ' held' : ''}${me ? ' me' : ''}" title="${escapeForPage(face.name)}${estimate ? ' · ' + estimate : ''}">${face.picture}${held ? TICK : ''}</span>`;
   return `<span class="sp-person${held ? ' held' : ''}${me ? ' me' : ''}">${face.picture}` +
     `<b>${escapeForPage(face.name)}</b>${estimate ? `<em${me ? ` data-live="list-${listKey}"` : ''}>${estimate}</em>` : ''}${held ? TICK : ''}</span>`;
 }
@@ -404,8 +438,8 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
 // A list, as the game's appointments (her screenshots): the header, then the 48 half-hour spots. A row: the time; who has
 // the spot, with a tick; who applied, the best first, as many as fit, then how many more; Apply. His own application says
 // Applied, his own spot Confirmed: a tap on either asks before taking it back. A tap on a row with people opens it:
-// everyone who applied, with what they have; R4s have Confirm there. wide: two lists only, each with its times in two
-// columns (her, 24 Dec 22:27: "Can we fit 2 columns when we're only displaying 2?"), every row one line: a picture and a count.
+// everyone who applied, with what they have; R4s have Confirm there. wide: two lists only, with room for more names
+// (two columns of times were tried and dropped; her, 25 Dec 03:15: "we display nothing").
 function listCard(section: Section, title: Title, admin: boolean, index: number, prepStart: number, wide: boolean): string {
   const listKey = section.listKey(title);
   const mine = prep.mine.spots[listKey] ?? [];
@@ -419,12 +453,9 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   const people = new Set([...all.map(one => one.id), ...placed]);
   // As many names as the row has room for, counted in letters (on a phone they have their own line under the time); the rest is "+2 more".
   const narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
-  const halves = wide && !narrow;
-  const room = narrow ? 28 : 17;
+  const room = narrow ? 28 : wide ? 35 : 17;
   const letters = (one: Holder) => faceOf(one).name.length + words(one.id).length + 5;
   let rows = '';
-  // wide: the opened spot's applications sit above the times, as wide as the list, with the time and a cross to close.
-  let opened = '';
   for (let spot = 0; spot < 48; spot++) {
     const key = `${listKey}|${spot}`;
     const applications = ranked(spot);
@@ -440,12 +471,8 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       fit.push(one);
       used += letters(one);
     }
-    // Two columns of times: one picture, who has the spot or else the best of those who applied, and how many more.
-    const first = confirmed ?? others[0] ?? null;
-    const rest = first ? others.length - (confirmed ? 0 : 1) : 0;
-    const who = halves ? (first ? person(first, words(first.id), listKey, !!confirmed, true) + (rest ? `<span class="sp-more">+${rest}</span>` : '') : '')
-      : (confirmed ? person(confirmed, words(confirmed.id), listKey, true) : '') + fit.map(one => person(one, words(one.id), listKey, false)).join('') +
-        (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length} more</span>` : '');
+    const who = (confirmed ? person(confirmed, words(confirmed.id), listKey, true) : '') + fit.map(one => person(one, words(one.id), listKey, false)).join('') +
+      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length} more</span>` : '');
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
       : `<button type="button" class="sp-btn sp-apply" data-prep="apply|${listKey}|${spot}">Apply</button>`;
@@ -457,9 +484,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       const holder = confirmed && !applications.some(one => one.id === confirmed.id) ? [everyone.get(confirmed.id) ?? confirmed] : [];
       const lines = [...holder, ...applications].map((one, place) => applicationLine(section, one, words(one.id),
         { listKey, best: place === 0 && !holder.length && applications.length > 1, confirmKey: admin ? key : undefined, confirmed: confirmed?.id === one.id })).join('');
-      if (halves) opened = `<div class="sp-opened"><div class="sp-opened-head"><b>${spotText(spot)}</b>` +
-        `<button type="button" class="sp-close" data-prep="open|${key}" aria-label="Close">×</button></div><div class="sp-applications">${lines}</div></div>`;
-      else rows += `<div class="sp-applications">${lines}</div>`;
+      rows += `<div class="sp-applications">${lines}</div>`;
     }
     rows += '</div>';
   }
@@ -468,11 +493,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
   // weekday, the date and "1 of 7 confirmed".
   const buffs = titleBuffs(title, section);
   const lines = buffs.length === 1 ? [buffs[0][0], `<em>${buffs[0][1]}</em>`] : buffs.slice(0, 2).map(([name, value]) => `${name} <em>${value}</em>`);
-  return `<div class="sp-card glass sp-day-card${wide ? ' halves' : ''}${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
+  return `<div class="sp-card glass sp-day-card${phoneShown(section)}" style="${dayStyle(section)};order:${index * 3 + 2}">` +
     `<div class="sp-head"><img class="sp-head-pic" src="${ITEM(TITLE_PICTURE[title])}" alt="">` +
     `<div class="sp-head-title"><b>${TITLE_NAME[title]}</b>${lines.map(text => `<span>${text}</span>`).join('')}</div>` +
     `<div class="sp-head-day">${dateText(section.dayNumber(prepStart))}<span class="sp-head-count"><em>${placed.length}</em> of <em>${people.size}</em> confirmed</span></div></div>` +
-    `${opened}<div class="sp-spots">${rows}</div></div>`;
+    `<div class="sp-spots">${rows}</div></div>`;
 }
 
 // The question before a player takes back his application or gives up his confirmed spot (her, 24 Dec: "make sure that is
@@ -591,8 +616,9 @@ function takeSaved(next: PrepSource): void {
   }
   prep.confirmed = Object.fromEntries(next.confirmed.map(row => [`${row.list}|${row.spot}`,
     { id: String(row.player_id), name: row.player_name || String(row.player_id), tag: row.alliance_tag || '' }]));
+  if (prep.account && !next.accounts.some(one => one.id === prep.account)) prep.account = '';
   const loadKey = next.prepDate + '|' + (meNow()?.id ?? '');
-  // Read once the applications and the person's accounts have arrived, and again when another character is picked.
+  // Read once the applications and the person's accounts have arrived, and again when another account is picked.
   if (next.ready && prep.loadedFor !== loadKey) {
     prep.loadedFor = loadKey;
     const mine = next.applications.find(row => String(row.player_id) === meNow()?.id);
@@ -722,12 +748,12 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'open') prep.opened = prep.opened === rest.join('|') ? '' : rest.join('|');
   else if (what === 'card') prep.phoneCard = rest[0];
 
-  else if (what === 'calc') {
-    // The calculator opens with its first rows, and closes keeping them.
-    const plan = prep.mine.plans[rest[0] as Buff];
-    plan.open = !plan.open;
-    if (plan.open && !plan.rows.length) BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, prep.topTier);
-    saveMineSoon();
+  else if (what === 'calctab') prep.calculator = rest[0] as Buff;
+  else if (what === 'as') {
+    // Another account: what was typed for this one is saved first; the page then reads the other's application.
+    if (typingTimer) { window.clearTimeout(typingTimer); typingTimer = 0; saveMine(); }
+    prep.account = rest[0];
+    prep.opened = '';
   } else if (what === 'addrow') { BUFF_KINDS[rest[0] as Buff].addRow(prep.mine.plans, prep.topTier); saveMineSoon(); }
   else if (what === 'delrow') { prep.mine.plans[rest[0] as Buff].rows.splice(Number(rest[1]), 1); saveMineSoon(); }
   else if (what === 'apply') {

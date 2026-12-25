@@ -1,8 +1,9 @@
 // The calculator of SvS > Preparation: what an account has, what it plans to do with it, and the points that makes.
 // Her, 24 Dec: "use a calculator to help them figure out how many points they can get for their research or construction
 // or training troops or promoting them"; "this is my starting point, this is what I have, and it should be able to tell
-// you like how far you can go". What they have is one thing, the calculator another, opened only by those who want it
-// (her, 24 Dec 13:11: "maybe they won't want to calculate it every time").
+// you like how far you can go". What they have is one thing, the calculator another (her, 24 Dec 13:11: "maybe they won't
+// want to calculate it every time"): a buff is calculated once its calculator has a row, otherwise it is estimated from
+// the amounts alone (25 Dec 03:15: "Otherwise, we're just gonna estimate the values they give us").
 // The general speedups and the Refined Fire Crystals are typed once, and each buff finds what the ones worked before it
 // left (her, 24 Dec 06:55: "on the next one it will have like remaining general days"). The order: Construction, Research,
 // Training, the calculated ones before the others.
@@ -104,7 +105,7 @@ abstract class Work<Row> {
   constructor(readonly id: BuffId, private readonly ownDays: PlainAmount, private readonly ownSpeed: PlainAmount) {}
   outcome(stock: Stock, amounts: Amounts, plan: BuffPlan<Row>, title: number): BuffOutcome {
     stock.own = amounts[this.ownDays] * DAY_SECONDS;
-    const outcome: BuffOutcome = { calculated: plan.open && plan.rows.length > 0, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
+    const outcome: BuffOutcome = { calculated: plan.rows.length > 0, points: 0, days: 0, rows: [], generalLeft: stock.general, refinedLeft: stock.refined };
     if (outcome.calculated) {
       const speed = 1 + amounts[this.ownSpeed] / 100 + STATE_SPEED[this.id] + title;
       for (const row of plan.rows) { const one = this.row(stock, row, speed); outcome.rows.push(one); outcome.points += one.points; }
@@ -194,7 +195,7 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
   const refinedFirst: Pool = { left: amounts.refined };
   const refined: Record<BuffId, Pool> = { construction: refinedFirst, research: own(amounts.researchRefined, refinedFirst), training: { left: 0 } };
   const stock: Stock = { crystals: amounts.fireCrystals, refined: 0, shards: amounts.shards, own: 0, general: 0 };
-  const calculated = (buff: BuffId) => plans[buff].open && plans[buff].rows.length > 0;
+  const calculated = (buff: BuffId) => plans[buff].rows.length > 0;
   const worked: Partial<Outcomes> = {};
   // What a card not calculated is told is left of the general speedups: what the cards before it left, whatever a later
   // card's plan takes afterwards (it uses none itself).

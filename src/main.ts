@@ -3665,7 +3665,7 @@ function drawPage(app: HTMLElement): void {
   }
 
   usePreviewSample();
-  const onAccount = person ? accountOnAny() : null;
+  const onAccount = person ? myAccountRow() : null;
   // The alliance My alliance shows: the player's own, or the one an admin picked there.
   const myAlliance = alliances.find(one => one.id === (viewedAllianceId() ?? view.myAllianceId)) ?? null;
   const mainOfMine = myAlliance?.mainAllianceId ? alliances.find(one => one.id === myAlliance.mainAllianceId) ?? null : null;
@@ -3676,8 +3676,7 @@ function drawPage(app: HTMLElement): void {
     // Signed in: the name and picture of the game account they are on, otherwise "Me".
     playerName: person ? (onAccount ? barAccountOf(onAccount).name : '') || 'Me' : null,
     playerPicture: onAccount ? barAccountOf(onAccount).avatar : null,
-    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem(),
-      allMyAccounts().map(row => ({ ...barAccountOf(row), name: accountNameOf(row) })), onAccount ? Number(onAccount.id) : null) : null,
+    accountMenu: person ? accountMenu(isAdmin(person), submissionsDot(), installOffered(), availabilityMenuItem()) : null,
     menuDot: submissionsDot() || availabilityDot(),
     eventTypeId: currentEventTypeId(),
     // Those who switch events get every planned event in the top bar, the ones not running now a little dim (Roxanne,
@@ -3866,12 +3865,12 @@ function myTopTroopTier(): number {
   return tiers.length ? Math.max(...tiers) : 0;
 }
 
-// SvS Preparation's saved rows for its week, and the account the player is on, which applies, a farm too
-// (supabase/svs-prep.sql); her, 24 Dec: "My user is already set by the site"; swapped in the bar's menu (25 Dec).
+// SvS Preparation's saved rows for its week, the account the player is on, which answers unless another is picked on the
+// page, and all the person's accounts for that pick (supabase/svs-prep.sql).
 // After a save the tables are read again; the page draws again unless the player is typing.
 function prepSource(): PrepSource {
   const prepDate = textFromDay(prepStartDay());
-  const main = accountOnAny() ?? myGameAccounts()[0];
+  const main = myAccountRow() ?? myGameAccounts()[0];
   // Names and pictures: the person's own accounts as the game said them, everyone else from the state's rosters, by in-game
   // ID (the accounts table has neither); the rosters are asked for the first time they are needed and the page draws again
   // when they are read.
@@ -3884,9 +3883,16 @@ function prepSource(): PrepSource {
   };
   const me = main?.in_game_id ? { id: String(main.in_game_id), name: accountNameOf(main),
     tag: alliances.find(one => one.id === allianceIdOfAccount(main))?.tag ?? known(String(main.in_game_id))?.tag ?? '' } : null;
+  // Every account of the person that can answer here: the main, the alts and, on this page only, the farms (her, 24 Dec
+  // 22:11: "prep is a new thing and they can apply because I say so"); those of this state, and one the rosters do not know.
+  const accounts = allMyAccounts().filter(one => one.in_game_id).map(one => {
+    const id = String(one.in_game_id);
+    return { id, name: accountNameOf(one), tag: alliances.find(alliance => alliance.id === allianceIdOfAccount(one))?.tag ?? known(id)?.tag ?? '',
+      kind: String(one.kind ?? ''), state: rosterEntries.get(id)?.state ?? null };
+  }).filter(one => one.state === null || one.state === Number(STATE_NUMBER));
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
   return {
-    prepDate, me, known, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
+    prepDate, me, known, accounts, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
@@ -4114,14 +4120,6 @@ function handleClicks(event: MouseEvent): void {
   }
   if (openMenu && !target.closest('.account-menu')) {
     setAccountMenu(false);
-    return;
-  }
-  const swap = target.closest<HTMLElement>('[data-switch-account]');
-  if (swap) {
-    // Another account, on the page they are looking at.
-    setAccountMenu(false);
-    setActiveAccount(Number(swap.dataset.switchAccount));
-    draw();
     return;
   }
   if (target.closest('[data-install-app]')) {
@@ -5935,12 +5933,6 @@ function savedOf(part: string, column: string): unknown {
   return savedValue(column);
 }
 
-// The account the player is on, a farm too: Preparation and the bar's name and picture go by it. The other pages go by
-// myAccountRow(), for which a farm is its main (farms do not answer there).
-function accountOnAny(): Row | null {
-  const on = typeof openGameAccount === 'number' ? allMyAccounts().find(one => Number(one.id) === openGameAccount) : undefined;
-  return on ?? myAccountRow();
-}
 // An account's name for a page: what the game said, else the rosters', else its ID.
 function accountNameOf(row: Row): string {
   const id = String(row.in_game_id ?? '');
