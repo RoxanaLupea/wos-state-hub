@@ -728,26 +728,30 @@ class TrainingBuff extends BuffKind {
     const fresh = newTroopRows(topTier);
     if (!rows.length) { rows.push(...fresh); return; }
     const training = rows.findIndex(row => row.kind === 'train');
-    rows.splice(training < 0 ? rows.length : training, 0, fresh[0]);
+    // The Train is always there: where it was taken out before, it comes back first.
+    if (training < 0) rows.push(fresh[fresh.length - 1]); else rows.splice(training, 0, fresh[0]);
   }
   row(index: number, plans: Plans, outcome: RowOutcome): string {
     const row = plans.training.rows[index];
     const key = `training|${index}`;
-    // A card as a building's is (her, 25 Dec 19:08: "nothing is okay here ... the color is wrong ... fix the selection"):
-    // everything on its middle line; promote or train as two chips, the one chosen lit the way a planned level is; a
-    // tier in the same chip as a building's level, picked in the site's picker; then the troops, what they use, the points.
+    // Training is one panel (her, 25 Dec 19:15: "I don't understand why we have 2 panels to promote or train"; 19:20:
+    // "make the training good"): each row is a part of it, named for what it does, Promote or Train, with no choice
+    // between the two to make; built as a building's card is, on its middle line: the tiers in the same chips as a
+    // building's levels, picked in the site's picker, then the troops, what they use, the points. The one Train stays;
+    // a promotion, or a second Train saved before, can be taken out.
     const tier = (field: 'from' | 'to', words: string, shown: number, on = false) =>
       `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
-    const way = (value: 'promote' | 'train', words: string) => `<button type="button" class="sp-way${row.kind === value ? ' on' : ''}" aria-pressed="${row.kind === value}" data-prep="plan|${key}|kind|${value}">${words}</button>`;
-    const troops = row.kind === 'promote'
+    const promote = row.kind === 'promote';
+    const troops = promote
       ? `<label class="sp-box troops" title="Troops to promote"><input class="sp-box-in" inputmode="numeric" placeholder="0" aria-label="Troops to promote" data-plan="${key}|count" value="${typed(row.count)}"><i>troops</i></label>`
       : `<span class="sp-box troops left${outcome.reached ? ' reach' : ''}" title="Troops the speedups left can train"><b>${whole(outcome.reached)}</b><i>troops</i></span>`;
-    const lacking = row.kind === 'promote' && outcome.missing
+    const lacking = promote && outcome.missing
       ? `<span class="short">${whole(row.count - outcome.reached)} more need ${chip(this.speedup, 'Training speedups', timeText(outcome.missing.own))}</span>` : '';
     const planned = outcome.points > 0;
-    return `<div class="sp-bcard building troop${planned ? ' planned' : ''}"><button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>` +
-      `<span class="sp-ways" role="group" aria-label="Promote or train">${way('promote', 'Promote')}${way('train', 'Train')}</span>` +
-      `<div class="sp-bcard-levels">${row.kind === 'promote' ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
+    const stays = !promote && plans.training.rows.filter(one => one.kind === 'train').length === 1;
+    return `<div class="sp-bcard building troop${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
+      `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
+      `<div class="sp-bcard-levels">${promote ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
       troops + `<div class="sp-bcard-needs">${this.uses(outcome.used)}${lacking}</div>` +
       `<b class="sp-bcard-points">${planned ? `+${whole(outcome.points)}` : ''}</b></div>`;
   }
