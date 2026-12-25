@@ -1231,38 +1231,22 @@
   .sp-node.planned .sp-node-up { padding: 0 calc(var(--u) * 5); border-radius: calc(var(--u) * 4); border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, #1E263E); }
   .sp-node.planned .sp-node-up span { font-size: calc(var(--u) * 11.5); color: #fff; }
   .sp-node-gives { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 3); margin-top: calc(var(--u) * 1); padding: 0 calc(var(--u) * 2); border-radius: calc(var(--u) * 3); background: #1E263E;
-    font-size: calc(var(--u) * 11); line-height: calc(var(--u) * 12); font-weight: 800; white-space: nowrap; }
+    font-size: calc(var(--u) * 10.5); line-height: calc(var(--u) * 12); font-weight: 800; white-space: nowrap; letter-spacing: -0.01em; }
   .sp-node-gives:empty { display: none; }
   .sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
   .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
   .sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
-  .sp-node-gives .needs { max-width: calc(var(--u) * 62); overflow: hidden; text-overflow: ellipsis; color: #FFC56B; font-weight: 700; }
+  .sp-node-gives .needs { max-width: calc(var(--u) * 84); white-space: normal; text-align: center; color: #FFC56B; font-weight: 700; }
   /* Not open yet: the picture dark, without colour. */
   .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
   /* A picture with no frame of its own gets one; the lines of a tree of such pictures take its colour. */
   .sp-tree { --frame: #5C6B8F; }
-  .sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 16%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
+  .sp-node-pic.tile { border: none; padding: 0; font: inherit; border-radius: 50%; background: #141B2E; box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--frame); }
   .sp-tree.exalted .sp-node-pic.tile { box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--line); }
   button.sp-node-up { font: inherit; }
   .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
   .sp-node-pic.tile { overflow: hidden; }
-  .sp-tree-rowhead { --troop: #24D33C; position: absolute; left: 0; display: flex; align-items: center; gap: calc(var(--u) * 6); transform: translateY(-50%); font-size: calc(var(--u) * 13); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--troop); }
-  .sp-tree-rowhead.lancer { --troop: #69BDED; }
-  .sp-tree-rowhead.marksman { --troop: #FF8A51; }
-  .sp-tree-rowhead .sp-diamond { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
-  /* The troops to swap between, next to the kinds. */
-  .sp-groups { gap: 0.75rem; }
-  .sp-groups .sp-tabs { gap: 1rem; flex: none; }
-  .sp-groups .sp-tab { white-space: nowrap; }
-  .sp-groups .sp-troops { gap: 0.625rem; }
-  .sp-groups .sp-troop { gap: 0.25rem; }
-  .sp-troop { --troop: #24D33C; }
-  .sp-troop.lancer { --troop: #69BDED; }
-  .sp-troop.marksman { --troop: #FF8A51; }
-  .sp-troop .sp-diamond { width: 1.25rem; height: 1.25rem; }
-  .sp-troop:not(.on) .sp-diamond { opacity: 0.75; }
-  .sp-page.lists-three .sp-troops { gap: 0.625rem; }
-  .sp-page.lists-three .sp-troop:not(.on) .sp-troop-name { display: none; }
+  .sp-node-gives { flex-wrap: wrap; row-gap: 0; }
   .sp-node.locked .sp-node-pic b { color: #C3CADB; }
   .sp-node-up:focus-within, .sp-node-pic:focus-within { outline: 2px solid #fff; outline-offset: 1px; }
   /* The settings apart from what is planned under them (her, 15:30: "we are not separating at all the cards for the
