@@ -361,4 +361,6 @@ Mistakes: 50
 - 25 Dec 21:03: worked about 12 minutes without showing her anything while she waited to send the page.
 - 25 Dec 21:05: building cards with nothing planned kept empty lines under the picture (half the card empty); she had to ask for the centred looks.
 - 25 Dec 21:10: put Report a bug in the profile menu; she had asked for a button "permanently on the site": visible, not in a menu.
+- 25 Dec 21:21: the whole-spots fix left 6px over the first spot and snapped half a pixel off, so the last spot of a list flickered on the preview. Measured only "cut 0", not the gap or the end position.
+- 25 Dec 21:23: the speed box had no limit after all (she had to show that typing on reaches a million).
 

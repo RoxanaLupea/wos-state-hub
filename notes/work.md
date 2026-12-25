@@ -5,14 +5,24 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 21:30-21:45 (preview), her 21:13-21:28: BUG REPORTS ARE TICKETS (her: "Build the ticket too"): tables bug_reports
+and bug_report_messages (supabase/bug-reports.sql, applied), src/ui/bug-report.ts + src/data/bug-reports.ts; the top
+bar button is her bug picture alone (public/images/site/report-a-bug.png, "Report a bug" on hover), with a mark when a
+report waits; it opens the reports as cards (Open / Fixed), a new report, and a report's thread; admins set New / In
+progress / Fixed; the sender gets an inbox notice when an admin writes and when it is fixed (pressing it opens the
+report). Lists: spots fill the list exactly (fitLists sets --spot-h; no gap over the first spot, none under the last, no
+snapping: snapping made the last spot jump). Advanced Training on by default (noAdvancedTraining). Research tabs close
+under the skills; a skill's level has no Confirm (press away keeps it); the speed box stops at 999.9; three lists:
+what a skill gives wraps so the row stays in the panel.
+OPEN: her saved plan has Infantry: Exalted Armament 0 -> MAX, so Exalted shows 1; she could not see it because a troop
+whose five pieces are at or planned to their last level shows its tree, not its pieces (told her; waits for her word).
+
 Pushed 21:10-21:25 (1b241e60, preview), her 21:05-21:11: a building card has three centred looks (nothing planned:
 larger picture; planned: the settled card; maxed: blue) and moves from one to the other (CARD_WAS / .turn); your own
 comment in an opened spot is pressed to change it; the rejection comment is KEPT (svs_prep_rejected.reason, applied
 with her yes) and shown under the rejected player; Report a bug is a button in the TOP BAR of every page (not in the
 menu: "it has to be visible"), src/ui/bug-report.ts, sends a player_inbox row (kind bug-report, player_id owner) shown
 in the owner's inbox.
-WAITS FOR HER YES: supabase/bug-reports.sql (two policies on player_inbox so that players who are not admins can send
-a report). Until then only admins' reports arrive.
 Still to do: test on the real preview (reject sent, add back, add player saved, comment, account swap); phone lists
 still end on a cut spot (spots there are of different heights).
 

@@ -465,3 +465,7 @@ exalted-{infantry,lancer,marksman}-ring.png: the ring of each troop's Solar Supr
 the five pieces, which come without one (her, 16:13: "You have the ring already from the other elements. Use that").
 public/images/buildings/ (her eight pictures, 25 Dec 05:56, cropped to their content) and form/cave-hyena, double-time,
 builders-aide (her screenshots, 05:27-05:32).
+public/images/site/report-a-bug.png: her picture for the Report a bug button (25 Dec 21:26, a ladybird on a page, white
+background); cut along its own edge with the grey shadow under it taken off (cut-on-white.py kept the shadow as a white
+patch, so this one was cut by colour: the page and shadow are neutral, the paper is cream).
+
