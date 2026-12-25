@@ -1825,23 +1825,37 @@ label.sp-speedcard { cursor: text; }
 .sp-page .sp-bscroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; container: sp-cards / size; scroll-snap-type: y mandatory; }
 .sp-page .sp-calc-tools + .sp-bscroll { margin-top: 0.75rem; }
 .sp-page .sp-bscroll > .sp-bgrid { --fit: 1; --rows: 2; --bgap: 0.625rem; --show: min(var(--fit), var(--rows));
-  --row: calc((100cqh - (var(--show) - 1) * var(--bgap)) / var(--show)); --card: 10.25rem; --pic: clamp(2.5rem, calc(var(--row) - 7rem), 3.25rem);
+  --row: calc((100cqh - (var(--show) - 1) * var(--bgap)) / var(--show)); --pic: clamp(2.5rem, calc(var(--row) - 7rem), 3.25rem); --pic-idle: clamp(2.5rem, calc(var(--row) - 4.75rem), 4.75rem); --pic-maxed: clamp(2.5rem, calc(var(--row) - 5.5rem), 4.25rem);
   flex: none !important; height: auto !important; min-height: 0; margin-top: 0; padding-bottom: 0 !important; overflow: visible !important; row-gap: var(--bgap);
   grid-template-rows: none !important; grid-auto-rows: var(--row) !important; align-content: start; }
 .sp-page .sp-bscroll .sp-bcard { min-height: 0; overflow: hidden; scroll-snap-align: start; }
-/* The card is the one settled for two lists, at every number of lists (her, 20:56: "We already settled it for the
-   other view"): its picture 3.25rem (3.75rem on a phone), never larger; only where a row is a few pixels short of its
-   card is the picture a little smaller (--pic, down to 2.5rem). In a row taller than its card (--card) every card starts
-   the same way down, so the pictures of a row stay level, a maxed building's too. */
-.sp-page .sp-bscroll .sp-bcard.building .sp-bcard-pic { flex: none; width: var(--pic); height: var(--pic); }
-.sp-page .sp-bscroll .sp-bcard.building, .sp-page .sp-bscroll .sp-bcard.building.planned { justify-content: flex-start; padding-top: calc(0.5rem + max(0px, (var(--row) - var(--card)) / 2)); }
+/* A building's card has three looks, all with their lines in the middle of the card (her, 25 Dec 21:05: "the entire
+   content should be centered"): nothing planned (the picture larger, nothing kept empty under it), an upgrade planned
+   (the card settled for two lists: its picture 3.25rem, 3.75rem on a phone), and at its last level (the picture
+   larger again, the card blue: "once it's maxed, it should just stay blue"). Going from one look to another the
+   picture grows or shrinks and the new lines come in. Only where a row is a few pixels short of its card is the
+   picture a little smaller. */
+.sp-page .sp-bscroll .sp-bcard.building, .sp-page .sp-bscroll .sp-bcard.building.planned { justify-content: center; }
+.sp-page .sp-bscroll .sp-bcard.building .sp-bcard-needs:empty, .sp-page .sp-bscroll .sp-bcard.building .sp-bcard-points:empty { display: none; }
+.sp-page .sp-bscroll .sp-bcard.building .sp-bcard-pic { flex: none; width: var(--pic-idle); height: var(--pic-idle); }
+.sp-page .sp-bscroll .sp-bcard.building.planned .sp-bcard-pic { width: var(--pic); height: var(--pic); }
+.sp-page .sp-bscroll .sp-bcard.building.maxed .sp-bcard-pic { width: var(--pic-maxed); height: var(--pic-maxed); }
+.sp-page .sp-bscroll .sp-bcard.building.maxed { background: var(--card-on); }
+.sp-bcard.building.from-idle { --pic-from: var(--pic-idle); }
+.sp-bcard.building.from-planned { --pic-from: var(--pic); }
+.sp-bcard.building.from-maxed { --pic-from: var(--pic-maxed); }
+.sp-page .sp-bscroll .sp-bcard.building.turn .sp-bcard-pic { animation: sp-card-pic 300ms ease-out both; animation-delay: calc(var(--since, 0) * -1ms); }
+.sp-page .sp-bscroll .sp-bcard.building.turn :is(.sp-bcard-needs, .sp-bcard-points, .sp-bcard-total, .sp-bcard-max) { animation: sp-card-line 300ms ease-out both; animation-delay: calc(var(--since, 0) * -1ms); }
+@keyframes sp-card-pic { from { width: var(--pic-from); height: var(--pic-from); } }
+@keyframes sp-card-line { from { opacity: 0; transform: translateY(-0.375rem); } }
+@media (prefers-reduced-motion: reduce) { .sp-page .sp-bscroll .sp-bcard.building.turn * { animation: none !important; } }
 @media (min-width: 1000px) {
   @container sp-cards (min-height: 19.625rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 2; } }
   @container sp-cards (min-height: 29.75rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 3; } }
   @container sp-cards (min-height: 39.875rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 4; } }
 }
 @media (max-width: 999px) {
-  .sp-page .sp-bscroll > .sp-bgrid { --rows: 4; --bgap: 0.5rem; --card: 11.25rem; --pic: clamp(3.25rem, calc(var(--row) - 7.5rem), 3.75rem); }
+  .sp-page .sp-bscroll > .sp-bgrid { --rows: 4; --bgap: 0.5rem; --pic: clamp(3.25rem, calc(var(--row) - 7.5rem), 3.75rem); --pic-idle: clamp(3.25rem, calc(var(--row) - 5.25rem), 5.25rem); --pic-maxed: clamp(3.25rem, calc(var(--row) - 6rem), 4.75rem); }
   @container sp-cards (min-height: 22rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 2; } }
   @container sp-cards (min-height: 33.25rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 3; } }
   @container sp-cards (min-height: 44.5rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 4; } }

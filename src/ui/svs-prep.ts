@@ -152,6 +152,16 @@ const heliosPaths = (at: Record<HeliosRole, [number, number]>): string[] => line
   return [[middle + x1 - Math.sign(x1) * half, y1 + leave], [middle + turn, y1 + leave], [middle + turn, y2 + arrive], [middle + x2 + Math.sign(x1) * half, y2 + arrive]];
 }));
 const HELIOS_PATHS: string[] = heliosPaths(HELIOS_PLACES);
+// A building's card has three looks: nothing planned, an upgrade planned, at its last level. When a card changes from
+// one to another it moves there (her, 25 Dec 21:05: "we have an animation that takes you from that to the other
+// view"): for a short while after the change its card says which look it came from.
+const CARD_WAS = new Map<string, { look: string; from: string; at: number }>();
+const cardTurn = (key: string, look: string): string => {
+  const was = CARD_WAS.get(key), now = Date.now();
+  if (!was) { CARD_WAS.set(key, { look, from: look, at: 0 }); return ''; }
+  if (was.look !== look) { was.from = was.look; was.look = look; was.at = now; }
+  return now - was.at < 320 ? ` turn from-${was.from}" style="--since:${now - was.at}` : '';
+};
 const HELIOS_ROOM = 8;
 // Where the cost of a planned upgrade is written under it (a computer showing the calculator at its full width), every
 // tree gives the rows with an upgrade planned this much more room, for its three lines.
@@ -475,13 +485,13 @@ abstract class UpgradeKind extends BuffKind {
     // label that's going to sit like on the building ... and everything will become shorter"; 19:15: "a tiny thing, sits on
     // the right side in a pill"; the whole card opens its levels), and at the bottom what it cost in all under "Total cost".
     if (maxed) { const all = upgradeNeeds(this.id, amounts, { ...row, from: 0, to: top });
-      return `<button type="button" class="sp-bcard building maxed" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><span class="sp-bcard-shot"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-max">MAX</b></span><b class="sp-bcard-name">${title}</b>` +
+      return `<button type="button" class="sp-bcard building maxed${cardTurn(key, 'maxed')}" aria-label="${title}, level now" data-prep="pop|level|${key}|from"><span class="sp-bcard-shot"><img class="sp-bcard-pic" src="${ITEM(picture + '-fc10')}" alt=""><b class="sp-bcard-max">MAX</b></span><b class="sp-bcard-name">${title}</b>` +
         `<span class="sp-bcard-total"><span>Total cost</span><span class="sp-bcard-needs">${chip('form/FC', 'Fire Crystals', whole(all.crystals))}${all.refined ? chip('form/RFC', 'Refined Fire Crystals', whole(all.refined)) : ''}</span></span></button>`; }
     // Every building's card says what its upgrade is worth, whether or not the stockpile covers it (her, 25 Dec 20:12:
     // "I'm missing the estimated points ... Aren't the cards an object?"); where it does not, what is short is red and
     // the points are paler, and the calculator's total still counts only what the stockpile reaches.
     const worth = Math.round((needs.crystals * POINTS.crystals + needs.refined * POINTS.refined + needs.shards * POINTS.shards + needs.seconds / 60 * POINTS.minute) * valeriaBonus(amounts));
-    if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
+    if (building) return `<div class="sp-bcard building${planned ? ' planned' : ''}${cardTurn(key, planned ? 'planned' : 'idle')}"><img class="sp-bcard-pic" src="${ITEM(picture)}" alt=""><b class="sp-bcard-name">${title}</b>` +
       `<div class="sp-bcard-levels">${level('from', `${title}, level now`, this.levelWords(thing.levels[row.from]))}<span class="sp-arrow">→</span>${level('to', `${title}, upgrade to`, planned ? this.levelWords(thing.levels[row.to]) : '—', planned)}</div>` +
       `<div class="sp-bcard-needs">${planned ? need('form/FC', 'Fire Crystals', needs.crystals, short?.crystals ?? 0, whole) + need('form/FCS', 'Fire Crystal Shards', needs.shards, short?.shards ?? 0, whole) +
         need('form/RFC', 'Refined Fire Crystals', needs.refined, short?.refined ?? 0, whole) + need(this.speedup, 'Speedups', needs.seconds, short?.seconds ?? 0, timeText) : ''}</div>` +
