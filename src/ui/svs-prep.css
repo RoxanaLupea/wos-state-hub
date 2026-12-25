@@ -1374,6 +1374,24 @@ button.sp-node-up { font: inherit; }
 .sp-steps .tr-pick:disabled { opacity: 0.35; cursor: default; }
 .sp-pop-level .sp-pop-acts { margin-top: 0.75rem; }
 .sp-bcard.maxed .sp-bcard-up span { font-weight: 800; letter-spacing: 0.08em; color: var(--sp-green); }
+/* On a computer the level's picker opens beside its building's card, not in the middle of the screen (her, 25 Dec 18:15). */
+.sp-pop.near { background: none; display: block; }
+.sp-pop.near .sp-pop-card { position: fixed; }
+/* Adding a player from a spot, and a comment: the same pop-up, a box to type in. */
+.sp-pop-add .sp-pop-head img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+.sp-pop-add .sp-pop-what i { display: flex; align-items: baseline; gap: 0.375rem; }
+.sp-pop-add .sp-pop-what .sp-date { display: inline-flex; gap: 0.3125rem; align-items: baseline; }
+.sp-pop-add .sp-pop-what em { font-style: normal; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.sp-pop-add .player-search { display: flex; flex-wrap: wrap; width: 100%; margin: 0.75rem 0 0; }
+.sp-pop-add .player-search .ps-list { position: static !important; flex: 0 0 100%; width: 100% !important; left: auto; top: auto; box-sizing: border-box; margin-top: 0.375rem; max-height: 12rem; overflow-y: auto; }
+.sp-pop-add .sp-pop-acts, .sp-pop-words + .sp-pop-acts { margin-top: 0.75rem; }
+.sp-pop-words { margin-top: 0.75rem; }
+.sp-pop-words .sp-box-in { font-size: 0.9375rem; font-weight: 600; text-align: left; }
+.sp-toast-act { flex: none; height: 1.75rem; padding: 0 0.625rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.08); font: inherit; font-size: 0.8125rem; font-weight: 800; color: #fff; cursor: pointer; }
+.sp-spot > .sp-note { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; padding: 0; border: none; background: none; color: #DCE3F2; cursor: pointer; }
+.sp-spot > .sp-note svg { width: 0.9375rem; height: 0.9375rem; }
+.sp-spot:has(> .sp-note) { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.125rem; }
+.sp-notice-when small { font-size: 0.6875rem; font-weight: 600; color: #B9C2D9; }
 .sp-notices { display: grid; gap: 0.375rem; max-height: 60vh; margin-top: 0.75rem; overflow-y: auto; }
 .sp-notice { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: center; gap: 0.625rem; padding: 0.5rem 0.625rem; border-radius: 0.75rem; background: rgba(255, 255, 255, 0.06); border-left: 3px solid transparent; }
 .sp-notice.new { border-left-color: var(--sp-blue); background: rgba(255, 255, 255, 0.1); }
@@ -1402,7 +1420,6 @@ button.sp-node-up { font: inherit; }
 .sp-application > .sp-has, .sp-application > .sp-app-comment { grid-column: 1 / -1; }
 .sp-app-acts { display: inline-flex; align-items: center; gap: 0.375rem; }
 .sp-app-acts .sp-btn { min-width: 4.25rem; }
-.sp-add-here { display: none; }
 .sp-account-on { pointer-events: none; }
 .sp-ann-set { pointer-events: none; }
 .sp-calc-cells, .sp-calc-close, .sp-item-short, .sp-dayrow, .sp-tree-tabs { display: none; }
@@ -1455,8 +1472,7 @@ button.sp-node-up { font: inherit; }
   .sp-account-on { pointer-events: auto; }
   .sp-account .sp-bell { position: absolute; right: 0.125rem; top: 0.125rem; width: 1.5rem; height: 1.5rem; border: none; background: none; }
   .sp-account .sp-bell svg { width: 1rem; height: 1rem; }
-  .sp-account .sp-bell i { right: -0.125rem; top: -0.125rem; }
-  .sp-add-here { display: inline-flex; align-self: flex-start; width: auto; margin: 0.25rem 0 0.375rem; }
+  .sp-account .sp-bell i { right: -0.5rem; top: -0.4375rem; min-width: 0.875rem; height: 0.875rem; line-height: 0.875rem; font-size: 0.625rem; }
   .sp-app-acts .sp-btn { min-width: 0; padding: 0 0.5rem; }
   .sp-account { padding-right: 1rem !important; }
   .sp-account .sp-bell { width: 1.125rem; height: 1.125rem; right: 0.1875rem; top: 0.25rem; }
