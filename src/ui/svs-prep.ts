@@ -11,6 +11,7 @@
 // Saved per preparation week (src/data/svs-prep.ts): the settings, each account's application, the confirmed spots.
 import './svs-prep.css';
 import { HELIOS_ASKS, HELIOS_TREES, type HeliosRole } from '../data/prep-costs.ts';
+import { RESEARCH_CENTER } from '../data/prep-research-center.ts';
 import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
 import { ADD_ICON } from './invite-row.ts';
@@ -94,7 +95,8 @@ const chip = (icon: string, full: string, words: string) => `<span title="${full
 // A research tree as the page draws it: its places, each a research with its picture, and the lines between them. Counted
 // in the tree's own units, 260 across; the middle of each picture, across and down. Every tree on the page is one of these
 // (Helios, Exalted, the Research Center's), so they are drawn and behave the same way.
-interface TreePlace { name: string; x: number; y: number; picture: string; box: number; role?: HeliosRole }
+// asks: what each level asks of the tree's other researches, [research, its level]; short: its name in few words.
+interface TreePlace { name: string; x: number; y: number; picture: string; box: number; short: string; asks: [string, number][][] }
 interface TreeShape { title: string; tone: string; line: string; height: number; places: TreePlace[]; paths: string }
 const TREE = { width: 260, node: 45, top: 43 };
 // A line through its points. A turn is rounded; where it meets another line, splitting or joining, it is square (her,
@@ -135,12 +137,14 @@ const HELIOS_PATHS: string = linePaths(HELIOS_LINES.map(([from, to, how, leave =
   return [[middle + x1 - Math.sign(x1) * half, y1 + leave], [middle + turn, y1 + leave], [middle + turn, y2 + arrive], [middle + x2 + Math.sign(x1) * half, y2 + arrive]];
 }));
 const heliosShape = (tree: { troop: string; roles: Record<HeliosRole, string> }): TreeShape => ({ title: tree.troop, tone: tree.troop.toLowerCase(), line: '', height: 336, paths: HELIOS_PATHS,
-  places: (Object.keys(HELIOS_PLACES) as HeliosRole[]).map(role => ({ name: tree.roles[role], role, x: TREE.width / 2 + HELIOS_PLACES[role][0], y: HELIOS_PLACES[role][1], box: 53,
-    picture: `research/helios-${tree.troop.toLowerCase()}-${role === 'firstAid' ? 'first-aid' : role}` })) });
+  places: (Object.keys(HELIOS_PLACES) as HeliosRole[]).map(role => { const plain = tree.roles[role].replace(/^\w+: /, '');
+    return { name: tree.roles[role], x: TREE.width / 2 + HELIOS_PLACES[role][0], y: HELIOS_PLACES[role][1], box: 53, picture: `research/helios-${tree.troop.toLowerCase()}-${role === 'firstAid' ? 'first-aid' : role}`,
+      short: role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : role === 'squad' || role === 'legion' || role === 'unlock' ? plain : plain.split(' ').pop() ?? plain,
+      asks: HELIOS_ASKS[role].map(level => level.map(([other, needed]) => [tree.roles[other], needed] as [string, number])) }; }) });
 // A tree given by its rows, top to bottom, as the game draws the Exalted ones (her screenshots, 25 Dec 14:59): the
 // researches of a row side by side, and every one of a row joined to every one of the next by a bar between the rows; or
 // only the pairs given. The bar runs under the words of the row above.
-const rowsShape = (title: string, tone: string, line: string, rows: { name: string; picture: string; box: number }[][], pairs?: [string, string][]): TreeShape => {
+const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePlace, 'x' | 'y'>[][], pairs?: [string, string][]): TreeShape => {
   const pitch = 88, step = 64, half = TREE.node / 2 - 2;
   const places: TreePlace[] = rows.flatMap((row, at) => row.map((one, index) => ({ ...one, x: TREE.width / 2 + (index - (row.length - 1) / 2) * step, y: TREE.top + at * pitch })));
   const at = new Map(places.map(place => [place.name, place]));
@@ -156,12 +160,20 @@ const rowsShape = (title: string, tone: string, line: string, rows: { name: stri
 const EXALTED_ROWS = [[0], [1, 2, 3, 4], [5, 6, 7, 8], [9], [10, 11], [12], [13, 14, 15, 16], [17], [18, 19, 20, 21]];
 const exaltedShape = (troop: string): TreeShape => {
   const own = UPGRADES.research.filter(one => one.group === `Exalted, ${troop}`).map(one => one.name);
-  const place = (name: string, piece: boolean) => ({ name, box: piece ? 100 : 54, picture: `research/exalted-${troop.toLowerCase()}-${name.replace(/^\w+: /, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` });
+  const place = (name: string, piece: boolean) => ({ name, box: piece ? 100 : 54, short: name.replace(/^\w+: /, ''), asks: [], picture: `research/exalted-${troop.toLowerCase()}-${name.replace(/^\w+: /, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}` });
   return rowsShape(troop, troop.toLowerCase(), 'exalted', EXALTED_ROWS.map((row, at) => row.map(index => place(own[index], at < 2))));
+};
+// A Research Center tree (Growth, Economy, Battle): its rows and what opens what from WOS Nerds' data, where a research
+// is always opened by ones in the row above it. Its pictures have no frame, so its lines are plain.
+const centerShape = (tree: string): TreeShape => {
+  const own = RESEARCH_CENTER.filter(one => one.tree === tree), rows: Omit<TreePlace, 'x' | 'y'>[][] = [];
+  own.forEach(one => { (rows[one.row - 1] ??= []).push({ name: one.name, box: 74, short: one.name, picture: `research/center-${one.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    asks: one.seconds.map((_, level) => one.needs.filter(need => need[0] === level + 1).map(need => [need[1], need[2]] as [string, number])) }); });
+  return rowsShape(tree, 'center', '', rows.filter(Boolean), own.flatMap(one => one.needs.filter(need => need[0] === 1).map(need => [need[1], one.name] as [string, string])));
 };
 const TREE_SHAPES = new Map<string, TreeShape[]>();
 const treesOf = (kind: string): TreeShape[] => {
-  if (!TREE_SHAPES.has(kind)) TREE_SHAPES.set(kind, kind === 'Helios' ? HELIOS_TREES.map(heliosShape) : kind === 'Exalted' ? ['Infantry', 'Lancer', 'Marksman'].map(exaltedShape) : []);
+  if (!TREE_SHAPES.has(kind)) TREE_SHAPES.set(kind, kind === 'Helios' ? HELIOS_TREES.map(heliosShape) : kind === 'Exalted' ? ['Infantry', 'Lancer', 'Marksman'].map(exaltedShape) : kind === 'Research Center' ? ['Growth', 'Economy', 'Battle'].map(centerShape) : []);
   return TREE_SHAPES.get(kind)!;
 };
 const RESEARCH_AT = new Map<string, number>();
@@ -425,10 +437,8 @@ class ResearchBuff extends UpgradeKind {
   private tree(shape: TreeShape, rows: UpgradeRow[], missing: Missing[], outcome: BuffOutcome): string {
     if (!RESEARCH_AT.size) UPGRADES.research.forEach((one, at) => RESEARCH_AT.set(one.name, at));
     const rowOf = (name: string) => { const what = RESEARCH_AT.get(name) ?? -1; const index = rows.findIndex(row => row.what === what); return { what, index, row: index < 0 ? { what, from: 0, to: 0 } : rows[index] }; };
-    const byRole = new Map(shape.places.flatMap(place => place.role ? [[place.role, place] as [HeliosRole, TreePlace]] : []));
-    const reached = (role: HeliosRole) => { const place = byRole.get(role); if (!place) return 0; const { row } = rowOf(place.name); return Math.max(row.from, row.to); };
-    const short = (role: HeliosRole) => { const name = (byRole.get(role)?.name ?? '').replace(/^\w+: /, '');
-      return role === 'healing' ? 'Healing' : role === 'firstAid' ? 'First Aid' : role === 'training' ? 'Training' : role === 'squad' || role === 'legion' || role === 'unlock' ? name : name.split(' ').pop() ?? ''; };
+    const reached = (name: string) => { const { row } = rowOf(name); return Math.max(row.from, row.to); };
+    const shortOf = new Map(shape.places.map(place => [place.name, place.short]));
     const option = (value: number, words: string, picked: boolean) => `<option value="${value}"${picked ? ' selected' : ''}>${words}</option>`;
     const nodes = shape.places.map(place => {
       const { what, index, row } = rowOf(place.name);
@@ -436,15 +446,16 @@ class ResearchBuff extends UpgradeKind {
       const thing = UPGRADES.research[what], top = thing.levels.length - 1, planned = row.to > row.from;
       const full = thing.name.replace(/^\w+: /, '');
       // The first level, from the one it is at to the one planned (or the next one), that the other researches do not allow.
-      const asks = place.role ? HELIOS_ASKS[place.role] : [];
-      let lacks: [HeliosRole, number] | undefined;
-      for (let level = row.from + 1; level <= Math.max(row.to, Math.min(top, row.from + 1)) && !lacks; level++) lacks = (asks[level - 1] ?? []).find(([other, needed]) => reached(other) < needed);
+      let lacks: [string, number] | undefined;
+      for (let level = row.from + 1; level <= Math.max(row.to, Math.min(top, row.from + 1)) && !lacks; level++) lacks = (place.asks[level - 1] ?? []).find(([other, needed]) => reached(other) < needed);
+      // What it needs, in few words; the level is left out when that research has only one.
+      const needs = lacks ? `needs ${shortOf.get(lacks[0]) ?? lacks[0]}${(UPGRADES.research[RESEARCH_AT.get(lacks[0]) ?? -1]?.levels.length ?? 0) > 2 ? ' ' + lacks[1] : ''}` : '';
       const lack = planned && index >= 0 ? missing[index] : undefined;
       const state = (planned ? ' planned' : '') + (lacks ? planned ? ' blocked' : ' locked' : '');
       const key = index < 0 ? `research|n${what}` : `research|${index}`;
       const words = (level: number) => level === top ? 'MAX' : `${level}/${top}`;
       const points = index >= 0 ? outcome.rows[index]?.points ?? 0 : 0;
-      const gives = !planned ? '' : lacks ? `<span class="needs">needs ${short(lacks[0])}${lacks[0] === 'unlock' ? '' : ' ' + lacks[1]}</span>`
+      const gives = !planned ? '' : lacks ? `<span class="needs" title="${needs}">${needs}</span>`
         : (points > 0 ? `<b>+${whole(points)}</b>` : '') + (lack?.shards ? this.lackChip('form/FCS', 'Fire Crystal Shards', whole(lack.shards)) : '') +
           (lack?.refined ? this.lackChip('form/RFC', 'Refined Fire Crystals', whole(lack.refined)) : '') + (lack?.seconds ? this.lackChip(this.speedup, 'Speedups', timeText(lack.seconds)) : '');
       return `<div class="sp-node${state}" title="${full}" style="left:calc(var(--u) * ${place.x - TREE.node / 2});top:calc(var(--u) * ${place.y - TREE.node / 2})">` +
@@ -455,7 +466,7 @@ class ResearchBuff extends UpgradeKind {
         `<span class="sp-node-gives">${gives}</span></div>`;
     }).join('');
     // At its head the troop's diamond with its class picture and the troop's name, centred over the tree (her, 14:54).
-    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--h:${shape.height}"><div class="sp-tree-head"><span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span><span>${shape.title}</span></div>` +
+    return `<div class="sp-tree-slot"><div class="sp-tree ${shape.tone}${shape.line ? ' ' + shape.line : ''}" style="--h:${shape.height}"><div class="sp-tree-head">${shape.tone === 'center' ? '' : `<span class="sp-diamond"><img src="${ITEM(`troops/${shape.tone === 'marksman' ? 'marksmen' : shape.tone}-class`)}" alt=""></span>`}<span>${shape.title}</span></div>` +
       `<svg viewBox="0 0 ${TREE.width} ${shape.height}" aria-hidden="true">${shape.paths}</svg>${nodes}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {

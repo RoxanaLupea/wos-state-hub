@@ -1200,6 +1200,7 @@
   .sp-trees { flex: 1; min-height: 0; display: flex; align-items: flex-start; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
   .sp-tree-slot { flex: 1; min-width: 0; display: flex; justify-content: center; container-type: inline-size; }
   .sp-tree { --troop: #24D33C; --u: min(100cqw / 260, 1.4px); position: relative; flex: none; width: calc(var(--u) * 260); height: calc(var(--u) * var(--h)); }
+  .sp-tree.center { --troop: #DCE3F2; --line: #6F7C9B; }
   .sp-tree.exalted { --line: #F5BD54; }
   .sp-tree.lancer { --troop: #69BDED; }
   .sp-tree.marksman { --troop: #FF8A51; }
@@ -1235,7 +1236,7 @@
   .sp-node-gives b { font-weight: 800; color: var(--sp-blue); font-variant-numeric: tabular-nums; }
   .sp-node-gives .short { display: inline-flex; align-items: center; gap: calc(var(--u) * 1); color: #FF8A80; }
   .sp-node-gives .short img { width: calc(var(--u) * 11); height: calc(var(--u) * 11); object-fit: contain; }
-  .sp-node-gives .needs { color: #FFC56B; font-weight: 700; }
+  .sp-node-gives .needs { max-width: calc(var(--u) * 62); overflow: hidden; text-overflow: ellipsis; color: #FFC56B; font-weight: 700; }
   /* Not open yet: the picture dark, without colour. */
   .sp-node.locked .sp-node-pic img { filter: grayscale(0.85) brightness(0.5); }
   .sp-node.locked .sp-node-pic b { color: #C3CADB; }
