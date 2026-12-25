@@ -69,25 +69,6 @@
 .sp-box-in::placeholder { color: #B9C2D9; font-weight: 700; }
 .sp-box.left .sp-box-in::placeholder { color: #fff; font-weight: 800; }
 .sp-box.left i { color: var(--sp-green); font-weight: 700; }
-/* Who applies: one line above the cards, as wide as they are, in the day's own blue: the picture, "Applying as", the name,
-   the chevron; open, the list of the person's characters under it, the one applying lit, each with what it is. */
-.sp-as-wrap { position: relative; }
-.sp-as { display: flex; align-items: center; gap: 0.5rem; width: 100%; height: 2.5rem; padding: 0 0.75rem 0 0.5rem; box-sizing: border-box; border-radius: 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--section) 55%, transparent); background: color-mix(in srgb, var(--section) 14%, transparent); font: inherit; color: #fff; cursor: pointer; }
-@media (hover: hover) { .sp-as:hover { background: color-mix(in srgb, var(--section) 26%, transparent); } }
-.sp-as small { font-size: 0.75rem; font-weight: 600; color: #DCE3F2; }
-.sp-as b { min-width: 0; font-size: 0.9375rem; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sp-as .sp-chevron { flex: none; width: 0.875rem; height: 0.875rem; margin-left: auto; }
-.sp-as .sp-face, .sp-as .sp-initial, .sp-as-one .sp-face, .sp-as-one .sp-initial { width: 1.625rem; height: 1.625rem; }
-.sp-as-list { position: absolute; left: 0; right: 0; top: calc(100% + 0.25rem); z-index: 30; display: grid; gap: 0.125rem; max-height: 20rem; overflow-y: auto; padding: 0.375rem;
-  border-radius: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.2); background: #18223a; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
-.sp-as-one { display: flex; align-items: center; gap: 0.5rem; height: 2.25rem; padding: 0 0.5rem; border: none; border-radius: 0.5rem; background: none; font: inherit;
-  font-size: 0.9375rem; color: #fff; cursor: pointer; text-align: left; }
-.sp-as-one b { min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sp-as-one small { margin-left: auto; font-size: 0.75rem; font-weight: 600; color: #DCE3F2; }
-.sp-as-one.on { background: color-mix(in srgb, var(--section) 26%, transparent); }
-@media (hover: hover) { .sp-as-one:hover { background: rgba(255, 255, 255, 0.1); } }
-
 /* His comment for the buff: one line under the boxes, a box as they are. */
 .sp-comment { display: block; width: 100%; height: 2.25rem; margin-top: 0.5rem; padding: 0 0.625rem; box-sizing: border-box; border-radius: 0.625rem;
   border: 1px solid rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.1); outline: none; font: inherit; font-size: 0.9375rem; font-weight: 600; color: #fff; }
@@ -279,15 +260,15 @@
   .sp-day-card .sp-spots { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin: 0 -0.875rem; padding: 0 0.875rem 0.75rem; }
   .sp-forms { min-height: 0; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; gap: var(--sp-gap); }
   .sp-forms > .sp-card { flex: none; height: auto; overflow: visible; }
-  /* Two lists only: each shows its times in two columns, the morning at the left, the rest of the day at the right. A spot:
-     the time and Apply on a line, who has it and who applied on their own line under the time. */
+  /* Two lists only: each shows its times in two columns, the morning at the left, the rest of the day at the right. Every
+     row stays one line (her, 25 Dec 03:03): the time, one picture and how many more, Apply. */
   .sp-day-card.halves .sp-spots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(24, auto); grid-auto-flow: column; align-content: start; }
   .sp-day-card.halves .sp-spot:nth-child(-n+24) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
-  .sp-day-card.halves .sp-spot { display: block; position: relative; }
-  .sp-day-card.halves .sp-spot-line { grid-template-columns: minmax(0, 1fr); gap: 0.125rem 0; width: 100%; min-height: 2.4375rem; padding-top: 0.3125rem; padding-bottom: 0.3125rem; align-content: center; }
-  .sp-day-card.halves .sp-who:empty { display: none; }
-  .sp-day-card.halves .sp-spot > .sp-btn { position: absolute; top: 0.3125rem; right: 0.75rem; }
-  .sp-day-card.halves .sp-time { display: flex; align-items: center; min-height: 1.75rem; }
+  .sp-day-card.halves .sp-spot-line { grid-template-columns: auto minmax(0, 1fr); gap: 0 0.5rem; }
+  .sp-day-card.halves .sp-who { gap: 0.3125rem; }
+  .sp-day-card.halves .sp-spot > .sp-btn { min-width: 4rem; padding: 0 0.5rem; }
+  .sp-person.compact { gap: 0.1875rem; }
+  .sp-person.compact.me .sp-face, .sp-person.compact.me .sp-initial { box-shadow: 0 0 0 0.125rem #9BE6B3; }
   /* An opened spot: its applications above the times, as wide as the list: the time, a cross to close, then the lines. */
   .sp-opened { flex: none; max-height: 45%; overflow-y: auto; scrollbar-width: thin; border-bottom: 2px solid color-mix(in srgb, var(--ours) 55%, transparent);
     background: color-mix(in srgb, var(--ours) 12%, transparent); }
