@@ -7,8 +7,9 @@
 // The general speedups and the Refined Fire Crystals are typed once, and each buff finds what the ones worked before it
 // left (her, 24 Dec 06:55: "on the next one it will have like remaining general days"). The order: Construction, Research,
 // Training, the calculated ones before the others.
-// A buff not calculated (her, 24 Dec 06:2x: "we're probably gonna ignore the speeds and only count the amounts of other
-// items"): its items count, its speedups do not. Training has no items, so it shows its days of speedups (13:20).
+// A buff not calculated is a rough estimate from all the account could put into it: its items and its speedups (her,
+// 26 Dec 00:31, in place of 24 Dec 06:2x "ignore the speeds"). Training has no items, so it shows its days of speedups
+// (13:20). A buff with everything at its last level counts 0 (26 Dec 00:03).
 import { BUILDINGS, RESEARCHES, TROOPS } from '../data/prep-costs.ts';
 
 export type BuffId = 'construction' | 'research' | 'training';
@@ -184,10 +185,12 @@ class UpgradeWork extends Work<UpgradeRow> {
     one.points = Math.round(one.points);
     return one;
   }
-  // Not calculated: the buff's item and the Refined count, all of them; the speedups stay for the next buff.
+  // Not calculated: rough, from everything the account could put into the buff (her, 26 Dec 00:31: "based on the amount
+  // of ... materials we have to use and speeds. They're gonna be like rough ... but it shouldn't be 0"): the buff's
+  // item and the Refined count, all of them, and its speedups, its own and the general ones it finds, by the minute.
   protected notCalculated(stock: Stock, outcome: BuffOutcome): void {
-    outcome.points = stock[this.item] * POINTS[this.item] + stock.refined * POINTS.refined;
-    stock[this.item] = 0; stock.refined = 0;
+    outcome.points = stock[this.item] * POINTS[this.item] + stock.refined * POINTS.refined + (stock.own + stock.general) / 60 * POINTS.minute;
+    stock[this.item] = 0; stock.refined = 0; stock.own = 0; stock.general = 0;
   }
 }
 // Training: the troops make the points, not the speedups. A promotion scores, and takes, the difference between the two
@@ -238,12 +241,17 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
   // What a card not calculated is told is left of the general speedups: what the cards before it left, whatever a later
   // card's plan takes afterwards (it uses none itself).
   const told: Partial<Record<BuffId, number>> = {};
+  // The general speedups a rough estimate of Construction or Research counted are not spent: Training is another day,
+  // and finds them again (each day counts the most the account could bring to it).
+  const counted = new Map<Pool, number>();
   for (const buff of [...BUFF_ORDER.filter(calculated), ...BUFF_ORDER.filter(one => !calculated(one))]) {
     for (const before of BUFF_ORDER.slice(0, BUFF_ORDER.indexOf(buff))) if (!calculated(before) && told[before] === undefined) told[before] = general[before].left;
-    stock.general = general[buff].left;
+    const found = general[buff].left + (buff === 'training' ? counted.get(general.training) ?? 0 : 0);
+    stock.general = found;
     stock.refined = refined[buff].left;
     worked[buff] = buff === 'training' ? WORKS.training.outcome(stock, amounts, plans.training, trainingTitle)
       : WORKS[buff].outcome(stock, amounts, plans[buff], VICE_PRESIDENT);
+    if (buff !== 'training' && !(worked[buff] as BuffOutcome).calculated) counted.set(general[buff], (counted.get(general[buff]) ?? 0) + found - stock.general);
     general[buff].left = stock.general;
     refined[buff].left = stock.refined;
   }
