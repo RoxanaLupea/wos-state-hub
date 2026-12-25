@@ -17,6 +17,9 @@ export interface SubPage {
   notFor?: string | string[];
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
+  // Not released yet: on the preview only, never on the live site (25 Dec: Preparation was released; the Map, the Hive
+  // and Skills were not, and stay on the preview until she releases them).
+  previewOnly?: boolean;
   // A page only R4s (alliance managers) and admins see (Fortress › Leads; her, 16 Dec).
   leadersOnly?: boolean;
   // A tab only on the phone: on a computer its content is on the page beside the others (Tyrant's Crystal Skills, Map).
@@ -92,7 +95,7 @@ export const PAGES: Page[] = [
     pages: [{ id: 'overview', label: 'Alliances', forGuests: true }, { id: 'results', label: 'Results', forLimited: true },
       { id: 'leaderboards', label: 'Leaderboards' },
       // The map as it is, the same for everyone; each alliance plans on its own Hive (her, 18 Dec 23:16).
-      { id: 'map', label: 'Map' }] },
+      { id: 'map', label: 'Map', previewOnly: true }] },
   {
     // The alliance's own pages (Roxanne, 3 Dec): Times is its card (logo, name, leader, event times), Members its
     // members as cards. Academies and Opponents are hidden for now, not deleted ("just hide it for now ... Ask me
@@ -102,7 +105,7 @@ export const PAGES: Page[] = [
       { id: 'times', label: 'Times', forLimited: true },
       { id: 'members', label: 'Members', forLimited: true },
       // The Hive map: the whole state, opening on the alliance's area (her, 15 Dec 13:15-13:43).
-      { id: 'hive', label: 'Hive' },
+      { id: 'hive', label: 'Hive', previewOnly: true },
       // { id: 'academies', label: 'Academies' },
       { id: 'results', label: 'Results' }
       // { id: 'opponents', label: 'Opponents' }
@@ -127,7 +130,7 @@ export const ADMIN_PAGE: Page = {
     // Settings, Roles and Alliance requests on one page, a card each (her, 12 Dec).
     { id: 'settings', label: 'Settings', adminOnly: true },
     // Every hero skill sorted into its group, what is confirmed and what only by label (her, 18 Dec 21:34; admins only).
-    { id: 'skills', label: 'Skills', adminOnly: true }
+    { id: 'skills', label: 'Skills', adminOnly: true, previewOnly: true }
   ]
 };
 
@@ -144,10 +147,11 @@ export function setViewerLeads(leads: boolean): void { viewerLeads = leads; }
 // Pages kept out of the tabs for now, set by the page before it draws them (SvS's, by where its week is).
 let hiddenSubPages = new Set<string>();
 export function setHiddenSubPages(ids: Iterable<string>): void { hiddenSubPages = new Set(ids); }
-export function isHiddenSubPage(id: string): boolean { return hiddenSubPages.has(id); }
+const UNRELEASED = (): Set<string> => new Set(isPreview ? [] : PAGES.flatMap(page => page.pages.filter(sub => sub.previewOnly).map(sub => sub.id)));
+export function isHiddenSubPage(id: string): boolean { return hiddenSubPages.has(id) || UNRELEASED().has(id); }
 
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false, isLimited = false): SubPage[] {
-  return page.pages.filter(sub => !hiddenSubPages.has(sub.id) && (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
+  return page.pages.filter(sub => !hiddenSubPages.has(sub.id) && (!sub.previewOnly || isPreview) && (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
     (!sub.adminOnly || isAdmin) && (!sub.leadersOnly || viewerLeads) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
 }
 
