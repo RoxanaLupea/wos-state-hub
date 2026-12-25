@@ -398,7 +398,7 @@ abstract class BuffKind {
     const logo = `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">`;
     const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${logo}<b>${this.name} speed</b></span>` +
       `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
-      `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span><em>with the buffs</em></label>`;
+      `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span></label>`;
     // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
     // deactivate them in the calculation").
@@ -753,7 +753,11 @@ class TrainingBuff extends BuffKind {
     // on the same line with promote and train?"). There is no choice between the two to make (19:15), and only these
     // two (19:31). The tiers sit in the same chips as a building's levels and are picked in the site's picker.
     const troopPicture = (kind: string, tierOf: number) => ITEM(`troops/${kind}-${tierOf >= 12 ? 'exalted' : tierOf === 11 ? 'helios' : 't' + Math.max(1, Math.min(10, tierOf))}`);
-    const pictures = `<span class="sp-troop-pics">${['infantry', 'lancer', 'marksmen'].map(kind => `<img src="${troopPicture(kind, row.to)}" alt="">`).join('')}</span>`;
+    // Laid out as the game's own screens are (her screenshots of Troop Promotion and of a camp, 25 Dec 19:49): the
+    // troops promoted at the left, two green arrows, the troops they become at the right, each tier under its pictures;
+    // for Train the one tier's troops. A tier's three troops stand as one group, a little over each other.
+    const group = (tierOf: number, chipOf: string) => `<span class="sp-troop-side"><span class="sp-troop-pics">${['infantry', 'lancer', 'marksmen'].map(kind => `<img src="${troopPicture(kind, tierOf)}" alt="">`).join('')}</span>${chipOf}</span>`;
+    const ARROWS = '<svg class="sp-troop-go" viewBox="0 0 40 24" aria-hidden="true"><path class="faint" d="M3 2h8l8 10-8 10H3l8-10z"/><path d="M21 2h8l8 10-8 10h-8l8-10z"/></svg>';
     const tier = (field: 'from' | 'to', words: string, shown: number, on = false) =>
       `<span class="sp-set-box${on ? ' on' : ''}"><button type="button" class="sp-set-pick sp-level" aria-label="${words}" data-prep="pop|tier|${key}|${field}|${words}">T${shown}</button></span>`;
     const promote = row.kind === 'promote';
@@ -766,8 +770,8 @@ class TrainingBuff extends BuffKind {
     // Only a row beyond the two (one saved before) can be taken out.
     const stays = plans.training.rows.findIndex(one => one.kind === row.kind) === index;
     return `<div class="sp-bcard building troop${planned ? ' planned' : ''}">${stays ? '' : `<button type="button" class="sp-row-remove" data-prep="delrow|${key}" aria-label="Remove" title="Remove">×</button>`}` +
-      pictures + `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
-      `<div class="sp-bcard-levels">${promote ? `${tier('from', 'From tier', row.from)}<span class="sp-arrow">→</span>${tier('to', 'To tier', row.to, true)}` : tier('to', 'Tier', row.to, true)}</div>` +
+      `<b class="sp-bcard-name">${promote ? 'Promote' : 'Train'}</b>` +
+      `<div class="sp-troop-line">${promote ? group(row.from, tier('from', 'From tier', row.from)) + ARROWS + group(row.to, tier('to', 'To tier', row.to, true)) : group(row.to, tier('to', 'Tier', row.to, true))}</div>` +
       troops + `<div class="sp-bcard-needs">${this.uses(outcome.used)}${lacking}</div>` +
       `<b class="sp-bcard-points">${planned ? `+${whole(outcome.points)}` : ''}</b></div>`;
   }

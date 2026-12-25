@@ -1519,8 +1519,14 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-bcard.building.troop:not(.planned) { background: rgba(255, 255, 255, 0.04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); }
 .sp-bcard.troop .sp-bcard-name, .sp-bcard.building.troop:not(.planned) .sp-bcard-name { font-size: 1rem; color: #fff; }
 .sp-bcard.troop .sp-row-remove { position: absolute; top: 0.125rem; right: 0.25rem; margin: 0; }
-.sp-troop-pics { display: flex; align-items: flex-end; justify-content: center; gap: 0.25rem; }
-.sp-troop-pics img { width: 3.5rem; height: 3.5rem; object-fit: contain; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.4)); }
+.sp-troop-line { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+.sp-troop-side { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; }
+.sp-troop-pics { display: flex; align-items: flex-end; justify-content: center; }
+.sp-troop-pics img { width: 3.5rem; height: 3.5rem; object-fit: contain; filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.45)); }
+.sp-troop-pics img + img { margin-left: -1.125rem; }
+.sp-troop-pics img:nth-child(2) { position: relative; z-index: 1; transform: translateY(-0.25rem); }
+.sp-troop-go { flex: none; width: 2.25rem; height: 1.375rem; margin-bottom: 2.25rem; fill: var(--sp-green); }
+.sp-troop-go .faint { opacity: 0.4; }
 .sp-bcard.troop .sp-set-box { height: 1.875rem; }
 .sp-bcard.troop .sp-set-pick { font-size: 0.9375rem; }
 .sp-bcard.troop .sp-box.troops { height: 2rem; width: 9rem; max-width: 100%; }
@@ -1730,6 +1736,7 @@ label.sp-speedcard { cursor: text; }
 @media (max-width: 999px) {
   .sp-rows:has(> .sp-bcard.troop) { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
   .sp-troop-pics img { width: 4rem; height: 4rem; }
+  .sp-troop-pics img + img { margin-left: -1.375rem; }
 }
 /* A skill's switch or level sits at the same place on every card, its top right corner, whatever the length of the name
    beside it (her, 25 Dec 19:41: "The toggle ... should be on the same spot on all of them ... It doesn't move with the
