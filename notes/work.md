@@ -5,6 +5,17 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 21:03 (b213e444, preview), her 20:45-20:58: NO CUTS: the building cards' box shows whole rows only (.sp-bscroll,
+--fit/--rows, stops on a row) and every list shows whole spots only (fitLists); the building card is the settled
+two-list card at every number of lists (picture 3.25rem, never scaled up; do not change it again); Construction for
+two AND three lists stands on the same four columns: skills, the speed card (one column, beside the two skill rows)
+and the buildings; four lists or more on a computer are shown by day with the phone's day tabs (the four-list left
+column and tools/css/four-lists.py are gone).
+STILL TO DO from her 20:45: tap (phone) / double click (computer) on your own comment edits it; keep the rejection
+comment in the database (she said "Keep the rejection comment because that is needed": add the reason column and
+write it); test on the real preview: reject sent, add back, add player saved, comment, account swap; propose a
+"Report a bug" button, generic for the site, that sends her a message (mockup first).
+
 Pushed 20:40 (5be330cf, preview), her 20:15-20:37 review: four lists keep the calculator OPEN IN THE LEFT COLUMN in the
 phone's formatting (not a pop-up; rules written by tools/css/four-lists.py, run it after any phone rule of the left
 panel changes), Train and Promote both fit there; the building cards' grid sits in .sp-bscroll so every card is one
