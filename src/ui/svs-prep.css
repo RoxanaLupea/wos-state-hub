@@ -2033,3 +2033,17 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-page.lists-three.lists-three .sp-speedcard em { display: none; }
   .sp-page.lists-three.lists-three .sp-speedcard .sp-set-box .sp-box-in { width: 3.25rem !important; }
 }
+
+/* An applicant's calculator, for R4s (25 Dec 22:31): Details under what he has opens the calculator as he filled it, over
+   the page, as wide and tall as the one on the page; nothing in it can be changed. */
+.sp-application > .sp-details-open { grid-column: 1; justify-self: start; min-width: 0; margin-top: 0.25rem; }
+.sp-pop:has(> .sp-details) { background: rgba(4, 7, 16, 0.6); }
+.sp-calculator.sp-details { flex: none; box-sizing: border-box; margin: 0; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 1rem; background: #131A2E; box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, 0.6); overflow: hidden; cursor: default; }
+.sp-calculator.sp-details .sp-calc-close { display: inline-flex; align-items: center; justify-content: center; margin-left: 0.75rem; width: 2rem; height: 2rem; padding: 0; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; cursor: pointer; }
+.sp-details-who { display: inline-flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 1rem; font-weight: 800; color: #fff; }
+.sp-details-who small { font-size: 0.75rem; font-weight: 700; color: #AAB8D8; }
+.sp-details :is(input, select, textarea):disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.sp-details [data-prep]:not(.sp-tab, .sp-calc-close, [data-prep^="rgroup"], [data-prep^="xstep"], [data-prep^="treeat"]) { cursor: default; }
+@media (max-width: 999px) { .sp-calculator.sp-details.open { border: none; border-radius: 0; box-shadow: none; } }
+.sp-calculator.sp-details .sp-calc-close svg { width: 0.875rem; height: 0.875rem; }
+@media (min-width: 1000px) { .sp-calculator.sp-details .sp-calc-close { order: 9; } }

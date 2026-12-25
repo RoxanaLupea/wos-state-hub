@@ -889,7 +889,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -1072,9 +1072,38 @@ function stockMarkup(a: Amounts, all: Outcomes): string {
 // On a phone, what opens over the page (her, 25 Dec 17:11: "setting elements will be done through a pop-up. We tap on
 // them, we get the pop-up, we enter the quantity, we hit confirm or cancel"): an amount of the stockpile, with its
 // picture, the amount and its name under it; or the accounts to answer for, each a tile with its picture and its name.
+// A copy of someone's plans made ready for the calculators, as the player's own are before they draw.
+function tidied(saved: Plans): Plans {
+  const plans = readPlans(JSON.parse(JSON.stringify(saved)));
+  ConstructionBuff.everyBuilding(plans);
+  ResearchBuff.tidy(plans);
+  return plans;
+}
+// An applicant's calculator, for R4s: the calculator as it is on the page, filled with what he planned, as wide and tall
+// as the one on the page (on a phone over the whole screen, as the player's own opens). Its tabs are the day's buffs.
+// Nothing in it can be changed: its boxes are off and a press on anything but its tabs and its trees' steps does nothing.
+function detailsPop(pop: { player: string; buff: Buff; buffs: Buff[]; size?: [number, number] }): string {
+  const one = applicants().get(pop.player);
+  if (!one) return '';
+  const plans = tidied(one.plans);
+  const all = outcomes(one.amounts, plans), kind = BUFF_KINDS[pop.buff], face = faceOf(one);
+  // The calculators read the page's own player in a few places (his tier, his training speed): his for as long as they draw.
+  const mine = prep.mine, tier = prep.topTier;
+  let body = '', estimate = { words: '', value: '' };
+  prep.mine = { ...mine, amounts: one.amounts, plans };
+  prep.topTier = (one.id !== myId() ? source?.tier?.(one.id) : tier) || tier;
+  try { estimate = kind.estimate(all[pop.buff]); body = kind.calculator(plans, all, one.amounts); } finally { prep.mine = mine; prep.topTier = tier; }
+  body = body.replace(/<(input|select|textarea) /g, '<$1 disabled ');
+  const tabs = pop.buffs.length > 1 ? `<div class="sp-tabs" role="tablist">${pop.buffs.map(id => `<button type="button" role="tab" class="sp-tab${id === pop.buff ? ' on' : ''}" aria-selected="${id === pop.buff}" data-prep="details|${id}">${BUFF_KINDS[id].name}</button>`).join('')}</div>` : '';
+  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-calculator sp-details${pop.size ? '' : ' open'}" data-buff="${pop.buff}" data-prep="pop|stay"${pop.size ? ` style="width:${pop.size[0]}px;height:${pop.size[1]}px"` : ''}>` +
+    `<div class="sp-calc-head"><span class="sp-details-who">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small></span>` +
+    `<span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span><button type="button" class="sp-calc-close" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button>${tabs}</div>` +
+    body + `</div></div>`;
+}
 function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
+  if (pop.kind === 'details') return detailsPop(pop);
   if (pop.kind === 'amount') return `<div class="sp-pop" data-prep="pop|cancel"><div class="sp-pop-card sp-pop-amount" data-prep="pop|stay"><img class="sp-pop-pic" src="${ITEM(pop.icon)}" alt="">` +
     `<label class="sp-pop-field"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${pop.unit ? STOCK_DIGITS.days : STOCK_DIGITS.items}" aria-label="${pop.name}" data-amount="${pop.key}" data-pop-input value="${typed(prep.mine.amounts[pop.key as PlainAmount])}">${pop.unit ? '<i>days</i>' : ''}</label>` +
     `<span class="sp-pop-name">${pop.name}</span>` +
@@ -1214,6 +1243,11 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
     `<span class="sp-app-acts"><button type="button" class="sp-btn" data-prep="confirm|${extra.confirmKey}|${extra.confirmed ? '' : one.id}">${extra.confirmed ? 'Remove' : 'Confirm'}</button>` +
     (extra.confirmed ? '' : `<button type="button" class="sp-btn sp-reject" data-prep="pop|reject|${extra.confirmKey}|${one.id}">Reject</button>`) + `</span>`;
   const face = faceOf(one);
+  // R4s: Details, under what he has, when he planned something in one of the day's calculators; it opens his calculator
+  // as he filled it, over the page, to look at only (her, 25 Dec 22:31: "we show the calculator thing that they have
+  // filled up as a pop-up without changing anything").
+  const planned = extra.confirmKey !== undefined && 'plans' in one ? (all => section.buffs.filter(buff => all[buff.id].calculated))(outcomes(one.amounts, tidied(one.plans))) : [];
+  const details = planned.length ? `<button type="button" class="sp-btn sp-details-open" data-prep="pop|details|${one.id}|${planned[0].id}|${section.buffs.map(buff => buff.id).join(',')}">Details</button>` : '';
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${extra.rejected ? ' rejected' : ''}${one.id === myId() ? ' me' : ''}">` +
     `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>estimate</small></span>${confirm}` +
@@ -1223,7 +1257,7 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
     ('comments' in one ? section.buffs.map((buff, at) => { const words = (one.comments[buff.id] ?? '').trim(), mine = one.id === myId() && at === 0 && !extra.rejected;
       return mine ? `<button type="button" class="sp-app-comment mine${words ? '' : ' none'}" data-prep="pop|comment|${buff.id}" title="Change your comment">${words ? escapeForPage(words) : 'Add a comment'}</button>`
         : words ? `<span class="sp-app-comment">${escapeForPage(words)}</span>` : ''; }).join('') : '') +
-    (extra.rejected && extra.why ? `<span class="sp-app-comment why">Rejected: ${escapeForPage(extra.why)}</span>` : '') + `</div>`;
+    (extra.rejected && extra.why ? `<span class="sp-app-comment why">Rejected: ${escapeForPage(extra.why)}</span>` : '') + details + `</div>`;
 }
 
 // A list, as the game's appointments (her screenshots): the header, then the 48 half-hour spots. A row: the time; who has
@@ -1445,7 +1479,7 @@ function sendNotices(): void {
   document.querySelector('.sp-toast')?.remove();
   prep.toast = null;
 }
-const NOTICE_WORDS: Record<string, string> = { 'prep-confirmed': 'Confirmed', 'prep-removed': 'Removed', 'prep-rejected': 'Rejected', 'prep-moved': 'Time changed' };
+const NOTICE_WORDS: Record<string, string> = { 'prep-confirmed': 'Confirmed', 'prep-removed': 'Removed', 'prep-rejected': 'Rejected', 'prep-moved': 'Time changed', 'prep-cancelled': 'Cancelled by the player' };
 const FOLD = '<svg class="sp-fold-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
 // The inbox, opened from the profile's menu at the top of the site (her, 25 Dec 18:26: "My profile is at the top, not
 // there"): the notices of the person's own accounts, the newest first; opening it marks them read. What a notice is about
@@ -1463,7 +1497,7 @@ export function inboxPop(rows: NoticeRow[], reread: () => void): string {
     `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}</span></button>`;
   const card = (one: NoticeRow) => { if (one.kind === 'bug-fixed' || one.kind === 'bug-reply') return aboutReport(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
     const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
-    return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
+    return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${one.kind === 'prep-cancelled' && one.details.name ? escapeForPage(one.details.name) + ' cancelled' : NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
       `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +
       `${one.details.from === undefined ? '' : `<small>was ${spotText(one.details.from)}</small>`}</span></div>`; };
   return `<div class="sp-pop" data-prep="inbox|close"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Inbox</b><button type="button" class="sp-pop-x" data-prep="inbox|close" aria-label="Close">${CLOSE_MARK}</button></div>` +
@@ -1683,6 +1717,16 @@ export function prepClick(target: HTMLElement): boolean {
   if (!button) return !target.closest('.sp-add-panel, .sp-settings, .sp-pop-card, .sp-inbox, .ps-list') && prep.adding.open && prep.adding.spot < 0 ? closeOpened('') : false;
   if (button.tagName === 'SELECT') return false;
   const [what, ...rest] = (button.dataset.prep as string).split('|');
+  // An applicant's calculator is looked at only: its tabs, its trees' steps and its close work, nothing else in it.
+  if (prep.pop?.kind === 'details' && button.closest('.sp-details')) {
+    if (what === 'details') prep.pop = { ...prep.pop, buff: rest[0] as Buff };
+    else if (what === 'rgroup') { prep.researchGroup = rest[0]; prep.exaltedShows = {}; }
+    else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
+    else if (what === 'treeat') prep.treeAt = Number(rest[0]);
+    else if (what === 'pop' && rest[0] === 'ok') prep.pop = null;
+    else return false;
+    return true;
+  }
   const opens = what === 'settings' ? 'settings' : what === 'add' || what === 'addhere' ? 'add' : what === 'inbox' ? 'inbox' : what === 'pop' ? 'pop' : '';
   if (opens) closeOpened(opens);
   // Anything else pressed outside New appointment closes it too.
@@ -1724,6 +1768,9 @@ export function prepClick(target: HTMLElement): boolean {
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
+    else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
+      prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
+        size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
     else if (rest[0] === 'reject') prep.pop = { kind: 'reject', key: rest.slice(1, 4).join('|'), player: rest[4] };
     else if (rest[0] === 'rlevel') { const what = Number(rest[1]), row = prep.mine.plans.research.rows.find(one => one.what === what);
       const box = button.closest('.sp-node')?.getBoundingClientRect(), wide = window.innerWidth >= 1000;
