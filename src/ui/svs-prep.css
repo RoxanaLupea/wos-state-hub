@@ -1290,12 +1290,12 @@
 button.sp-node-up { font: inherit; }
 .sp-node-up[data-prep] span { font-size: calc(var(--u) * 11); }
 /* The Research Center's frame, as the game draws it (her screenshots, 25 Dec 17:37: "It's not a square, it's not a
-   circle, so use it"): a hexagon standing on its point, blue with a darker edge; the lines in the game's light blue. */
+   circle, so use it"): a hexagon standing on its point with round corners, blue with a darker edge; the lines in the game's light blue. */
 .sp-node-pic.tile { overflow: hidden; }
 .sp-tree.center { --line: #6EBBF8; }
 .sp-tree.center .sp-node-pic.tile { overflow: visible; border-radius: 0; background: none; box-shadow: none; }
-.sp-tree.center .sp-node-pic.tile::before { content: ''; position: absolute; left: 4%; right: 4%; top: -4%; bottom: -4%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23489FF7'/%3E%3Cstop offset='1' stop-color='%235CBFF9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,5 94,29 94,83 50,107 6,83 6,29' fill='url(%23g)' stroke='%23367BBF' stroke-width='7' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
-.sp-tree.center .sp-node-pic.tile img { clip-path: polygon(50% 0%, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%); }
+.sp-tree.center .sp-node-pic.tile::before { content: ''; position: absolute; left: 4%; right: 4%; top: -4%; bottom: -4%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23489FF7'/%3E%3Cstop offset='1' stop-color='%235CBFF9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon points='50,13 87,34 87,78 50,99 13,78 13,34' fill='%23367BBF' stroke='%23367BBF' stroke-width='22' stroke-linejoin='round'/%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='url(%23g)' stroke='url(%23g)' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.sp-tree.center .sp-node-pic.tile img { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='%23000' stroke='%23000' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 92% 108% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cpolygon points='50,18 83,36.5 83,75.5 50,94 17,75.5 17,36.5' fill='%23000' stroke='%23000' stroke-width='22' stroke-linejoin='round'/%3E%3C/svg%3E") center / 92% 108% no-repeat; }
 .sp-tree.center .sp-node-pic.tile b { z-index: 1; }
 .sp-tree.center .sp-node.locked .sp-node-pic.tile::before { filter: grayscale(0.8) brightness(0.6); }
 /* A piece in the game's ring: the ring whole, the dark of its middle, the piece inside it. */
