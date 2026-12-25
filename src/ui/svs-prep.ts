@@ -985,6 +985,11 @@ function announcement(prepStart: number, today: number, admin: boolean): string 
 // accounts: his picture, what the account is over its name; beside it the photos of his other accounts, farms too: a tap on
 // one swaps to it, as on the profile (notes/pages/player-page.md), for this page only.
 const KIND_NAMES: Record<string, string> = { main: 'Main', alt: 'Alt', farm: 'Farm' };
+// A name written so that it breaks where its parts meet (her, 26 Dec 00:38: "names like mine ... have to be split where
+// you find the space first ... a space or an underscore"). The game's names often hold a space no browser breaks at
+// (hers is a no-break space), so the line broke inside the word after it: such spaces are written as plain ones, and a
+// break is allowed after an underscore, a dot or a dash.
+const nameInParts = (name: string): string => escapeForPage(name).replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ').replace(/([_.\-·|])(?=.)/g, '$1<wbr>');
 function accountLine(): string {
   const all = source?.accounts ?? [];
   const me = meNow();
@@ -994,7 +999,7 @@ function accountLine(): string {
     return `<button type="button" class="sp-account-other" data-prep="as|${one.id}" title="${escapeForPage(face.name)}${kind(one.id) ? ' · ' + kind(one.id) : ''}" aria-label="Answer for ${escapeForPage(face.name)}">${face.picture}</button>`; }).join('');
   const face = faceOf(me);
   return `<div class="sp-account" style="order:0"><span class="sp-account-on" data-prep="pop|accounts">${face.picture}<span class="sp-account-text">` +
-    `<b>${escapeForPage(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
+    `<b>${nameInParts(face.name)}</b></span></span><span class="sp-account-others">${others}</span></div>`;
 }
 
 // The calculator, one under the cards, always there (her, 25 Dec 03:15: "the calculator will be under those cards, and we
