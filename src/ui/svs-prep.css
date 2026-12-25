@@ -1800,6 +1800,23 @@ label.sp-speedcard { cursor: text; }
   .sp-page.by-day > .sp-day-card { grid-row: 3; }
   .sp-page.by-day.lists-1 > .sp-day-card { grid-column: 3 / -1; }
 }
+/* Construction on a computer: the skills, the speed card and the buildings stand on the same four columns, with two
+   lists or three (her, 25 Dec 20:58: "if we have 4 cards like that and then construction speed, and we also have 4
+   cards for buildings, why ... are you not using the same width?"; 20:56: "We already settled it for the other view").
+   The speed card is one column wide, beside the two rows of skills. */
+@media (min-width: 1000px) {
+  .sp-page .sp-buffs:not(.line), .sp-page.lists-three .sp-buffs:not(.line) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 0.625rem; }
+  .sp-page .sp-buffs:not(.line) > .sp-setting { min-width: 0; }
+  .sp-page .sp-buffs:not(.line) > .sp-speedcard, .sp-page.lists-three .sp-buffs:not(.line) > .sp-speedcard { grid-column: 4; grid-row: 1 / span 2; min-width: 0; flex-direction: column; align-items: center; justify-content: center; }
+  .sp-page.lists-three .sp-bgrid, .sp-page.lists-three .sp-bscroll > .sp-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Three lists leave these columns a little narrower: the same cards, their small print a size down so that every line
+     still fits its card. */
+  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting-top b { font-size: 0.75rem; }
+  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting-gives { font-size: 0.625rem; white-space: nowrap; letter-spacing: -0.01em; }
+  .sp-page.lists-three .sp-buffs:not(.line) .sp-setting { gap: 0.3125rem; padding-right: 0.3125rem; }
+  .sp-page.lists-three .sp-bcard.building .sp-bcard-needs { flex-wrap: nowrap; gap: 0.25rem; font-size: 0.6875rem; white-space: nowrap; }
+  .sp-page.lists-three .sp-bcard.building .sp-bcard-needs img { width: 0.75rem; height: 0.75rem; }
+}
 /* The building cards' grid inside its scrolling box shows whole rows only, never a card cut by the box's edge (her,
    25 Dec 20:45: "we cannot accept any cuts or looking like it's cut"): the box is shared by as many rows as fit it
    (--fit, from the box's own height; at most the rows there are, --rows), every row the same height, and scrolling
@@ -1808,24 +1825,23 @@ label.sp-speedcard { cursor: text; }
 .sp-page .sp-bscroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; container: sp-cards / size; scroll-snap-type: y mandatory; }
 .sp-page .sp-calc-tools + .sp-bscroll { margin-top: 0.75rem; }
 .sp-page .sp-bscroll > .sp-bgrid { --fit: 1; --rows: 2; --bgap: 0.625rem; --show: min(var(--fit), var(--rows));
-  --row: calc((100cqh - (var(--show) - 1) * var(--bgap)) / var(--show)); --pic: clamp(2.75rem, calc(var(--row) - 7rem), 3.25rem);
+  --row: calc((100cqh - (var(--show) - 1) * var(--bgap)) / var(--show)); --card: 10.25rem; --pic: clamp(2.5rem, calc(var(--row) - 7rem), 3.25rem);
   flex: none !important; height: auto !important; min-height: 0; margin-top: 0; padding-bottom: 0 !important; overflow: visible !important; row-gap: var(--bgap);
   grid-template-rows: none !important; grid-auto-rows: var(--row) !important; align-content: start; }
-.sp-page.lists-three .sp-bscroll > .sp-bgrid { --rows: 3; }
 .sp-page .sp-bscroll .sp-bcard { min-height: 0; overflow: hidden; scroll-snap-align: start; }
 /* The card is the one settled for two lists, at every number of lists (her, 20:56: "We already settled it for the
    other view"): its picture 3.25rem (3.75rem on a phone), never larger; only where a row is a few pixels short of its
-   card is the picture a little smaller (--pic, down to 2.75rem). A row taller than its card has the card's lines in
-   its middle. */
+   card is the picture a little smaller (--pic, down to 2.5rem). In a row taller than its card (--card) every card starts
+   the same way down, so the pictures of a row stay level, a maxed building's too. */
 .sp-page .sp-bscroll .sp-bcard.building .sp-bcard-pic { flex: none; width: var(--pic); height: var(--pic); }
-.sp-page .sp-bscroll .sp-bcard.building { justify-content: center; }
+.sp-page .sp-bscroll .sp-bcard.building, .sp-page .sp-bscroll .sp-bcard.building.planned { justify-content: flex-start; padding-top: calc(0.5rem + max(0px, (var(--row) - var(--card)) / 2)); }
 @media (min-width: 1000px) {
-  @container sp-cards (min-height: 20.125rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 2; } }
-  @container sp-cards (min-height: 30.5rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 3; } }
-  @container sp-cards (min-height: 40.875rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 4; } }
+  @container sp-cards (min-height: 19.625rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 2; } }
+  @container sp-cards (min-height: 29.75rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 3; } }
+  @container sp-cards (min-height: 39.875rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 4; } }
 }
 @media (max-width: 999px) {
-  .sp-page .sp-bscroll > .sp-bgrid { --rows: 4; --bgap: 0.5rem; --pic: clamp(3.25rem, calc(var(--row) - 7.5rem), 3.75rem); }
+  .sp-page .sp-bscroll > .sp-bgrid { --rows: 4; --bgap: 0.5rem; --card: 11.25rem; --pic: clamp(3.25rem, calc(var(--row) - 7.5rem), 3.75rem); }
   @container sp-cards (min-height: 22rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 2; } }
   @container sp-cards (min-height: 33.25rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 3; } }
   @container sp-cards (min-height: 44.5rem) { .sp-page .sp-bscroll > .sp-bgrid { --fit: 4; } }
