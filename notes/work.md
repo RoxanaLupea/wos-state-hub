@@ -5,6 +5,16 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+Pushed 21:50-22:00 (d8f64f02, preview), her 21:33-21:43: a skill's name and bonus are a pair centred beside its picture
+(switch or level top right); three lists: Research and Training skills on the four columns; the phone top bar stays on
+one row with the bug button and a long name; the stockpile folded is one line, each amount short beside its small
+picture; the phone's calculator line IS the button ("Go to calculator", the blue of chosen buttons, tap anywhere). She
+REFUSED boxes inside the panel and arrows there (21:42-21:43): never add a panel inside a panel, or arrows, to say
+"tappable".
+WAITS FOR HER WORD: the phone list "very wide and empty" (she does not want two columns: "fix that one column"); a
+mock-up with one line per spot (names beside the time) was sent, NOT built; Exalted pieces staying on show while one
+is only planned.
+
 Pushed 21:30-21:45 (preview), her 21:13-21:28: BUG REPORTS ARE TICKETS (her: "Build the ticket too"): tables bug_reports
 and bug_report_messages (supabase/bug-reports.sql, applied), src/ui/bug-report.ts + src/data/bug-reports.ts; the top
 bar button is her bug picture alone (public/images/site/report-a-bug.png, "Report a bug" on hover), with a mark when a
