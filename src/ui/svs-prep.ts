@@ -179,12 +179,13 @@ const rowsShape = (title: string, tone: string, line: string, rows: Omit<TreePla
 };
 // A troop's Exalted research, the three troops side by side, top to bottom (her, 25 Dec 15:57: "why can't we make it fit
 // on 3 columns for each type?"). The tree is the game's (her screenshots, 14:59): the Exalted troop at the top, then four,
-// the wall, Healing and First Aid, Training, four, Solar Supremacy, four. Until the troop is unlocked its top is instead
-// the five pieces that unlock it, as the game's Gear Forging shows them (seen on a YouTube capture, 25 Dec 16:14): five
-// rings in a row, joined in their order, each needing the one before it at its last level (her, 15:57: "There's no way you
-// can have one without maxing the other one"), and the tree under them stays dark. Once the five are at their last level
-// they give way to the Exalted troop alone (her, 15:47: "There's no trace of the other thing"); tapping it brings them
-// back. The pieces' pictures come without a ring, so each sits in the game's own ring, taken from the troop's medallions
+// the wall, Healing and First Aid, Training, four, Solar Supremacy, four. Unlocking is separate from it (her, 15:47:
+// "unlocking them is completely separate"; 16:18: "Did I not say they are separate?"): until the troop is unlocked its
+// column holds only the five pieces that unlock it, as the game's Gear Forging shows them (seen on a YouTube capture,
+// 25 Dec 16:14): five rings in a row, joined in their order, each needing the one before it at its last level (her,
+// 15:57: "There's no way you can have one without maxing the other one"). Once the five are at their last level the
+// column holds only the tree ("There's no trace of the other thing"); tapping the Exalted troop at its top brings the
+// pieces back. The pieces' pictures come without a ring, so each sits in the game's own ring, taken from the troop's medallions
 // (her, 16:13: "You have the ring already from the other elements. Use that"). What else each research asks is not in
 // yet; the pieces' order is the order outof.games lists them in. The lines are the game's gold (sampled from her screenshot).
 const EXALTED_ROWS = [[5, 6, 7, 8], [9], [10, 11], [12], [13, 14, 15, 16], [17], [18, 19, 20, 21]];
@@ -199,8 +200,8 @@ const exaltedShapes = (troop: string): { tree: TreeShape; pieces: TreeShape } =>
   const skills = EXALTED_ROWS.map(row => row.map(index => ({ name: own[index].name, box: 54, short: own[index].name.replace(/^\w+: /, ''), picture: picture(own[index].name), asks: own[index].levels.slice(1).map(() => unlock) })));
   const between = skills.slice(0, -1).flatMap((row, at) => row.flatMap(from => skills[at + 1].map(to => [from.name, to.name] as [string, string])));
   return { tree: rowsShape(troop, troop.toLowerCase(), 'exalted', [[whole], ...skills], { width: TREE.width, step: 64 }, [...skills[0].map(to => [whole.name, to.name] as [string, string]), ...between]),
-    pieces: rowsShape(troop, troop.toLowerCase(), 'exalted', [parts.map((_, index) => piece(index)), ...skills], { width: TREE.width, step: 64 },
-      [...parts.slice(0, -1).map((one, index) => [one.name, parts[index + 1].name] as [string, string]), ...skills[0].map(to => [parts[2].name, to.name] as [string, string]), ...between]) };
+    pieces: rowsShape(troop, troop.toLowerCase(), 'exalted', [parts.map((_, index) => piece(index))], { width: TREE.width, step: 64 },
+      parts.slice(0, -1).map((one, index) => [one.name, parts[index + 1].name] as [string, string])) };
 };
 // A Research Center tree (Growth, Economy, Battle): its rows and what opens what from WOS Nerds' data, where a research
 // is always opened by ones in the row above it. Its pictures have no frame, so each is put in one and the lines take the
