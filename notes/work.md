@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 19:18 on her word; nothing live; git ls-remote origin preview for the commit)
+## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 19:40 on her word; nothing live; git ls-remote origin preview for the commit)
 
 Her 18:37-18:49 messages, built and pushed: the arrows between the Exalted pieces are marks turned along their way,
 faint to strong, from one piece's edge to the stud on the next (arrowsBetween in piecesShape; TreeMark); no picture is
@@ -24,7 +24,18 @@ a tiny pill at the right of the maxed building's picture; New appointment has it
 and the time on one line that opens the list of free times (prep.adding.times); her transparent pictures for the speeds
 are in public/images/form (construction-speed.png, research-speed.png; cropped to their content and made 512 px, not
 cut). Training's two panels: she said they make no sense; asked her whether it becomes one panel, NOT rebuilt yet.
-Waiting on her: the answer on Training's panel; whether the notice to set the buffs a week before goes to admins' inbox; the
+19:19-19:31: an opened spot nobody applied for keeps its size; Training is ONE panel with one Promote and one Train
+(the Add training button is gone once both are there; only an extra row saved before has a cross) and the chief order
+Advanced Training (+20% training speed, data/captures/svs-prep-buffs.md); a skill's level is a chip, "Lv. ?" until set;
+stockpile pictures no longer lift on hover or focus (they jumped at every key, because the page is drawn again while
+typing) and a stockpile box takes at most 9,999 days or 999,999 items (STOCK_MOST; the limit's size was my choice, she
+asked for a limit); the speed card on the one line of skills is a grid with its picture at the left; .sp-backdrop no
+longer dims. Power: the captured list of point actions (wostools-daily-brief.json, a guide) has none for building,
+research or troop power on any of the five days; told her.
+Tested on the real preview in her Chrome (1491 x 766): apply, its toast, withdraw, an empty spot opened, a confirmed
+spot opened, the building / research / skill pickers and Cancel. NOT yet tested there: confirm, reject, add back, add
+player, Add appointment, the inbox, the settings, account swap, the phone layout.
+Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
 
