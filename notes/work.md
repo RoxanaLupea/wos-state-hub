@@ -33,8 +33,10 @@ asked for a limit); the speed card on the one line of skills is a grid with its 
 longer dims. Power: the captured list of point actions (wostools-daily-brief.json, a guide) has none for building,
 research or troop power on any of the five days; told her.
 Tested on the real preview in her Chrome (1491 x 766): apply, its toast, withdraw, an empty spot opened, a confirmed
-spot opened, the building / research / skill pickers and Cancel. NOT yet tested there: confirm, reject, add back, add
-player, Add appointment, the inbox, the settings, account swap, the phone layout.
+spot opened, the building / research / skill pickers and Cancel, confirm with Undo, the reject pop-up (cancelled), the
+inbox, New appointment (opened, not saved), the settings (opened, not changed); no errors in the console; her data left
+as it was. NOT tested there: a reject sent, add back, a player added, a comment, the account swap, and the phone layout
+(her Chrome window cannot be made narrow; the phone is checked in the local renders only).
 Waiting on her: whether the notice to set the buffs a week before goes to admins' inbox; the
 page hidden from players until the buffs are set is NOT built.
 
