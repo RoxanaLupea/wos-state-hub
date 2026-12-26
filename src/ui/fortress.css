@@ -396,6 +396,31 @@
 .fort-phase-card .fort-board > .fort-spots-line:first-of-type { display: none; }
 .fort-phase-row .next-transfer-tab, .fort-season > .next-transfer-tab { background: var(--head-fill); color: #FFFFFF; }
 
+/* Edit on the picked phase (her, 26 Dec): in the card's head, at its right end; while editing Cancel stands at the left end
+   and Save at the right, so nothing under the head moves. */
+.fort-phase-act { position: absolute; top: 50%; transform: translateY(-50%); height: 2rem; font-size: 0.875rem; font-weight: 800; --edit-colour: #FFFFFF; }
+/* The cross and the tick are drawn dark for the page's ground; on the head's purple they are lighter. */
+.fort-phase-act.quiet-word .line-icon { filter: brightness(2.2); }
+.fort-phase-act.start { left: 0.875rem; }
+.fort-phase-act.end { right: 0.875rem; margin: 0; }
+/* A tapped fort's choices float over the card, as wide as its four buildings, under the tapped line; the last two lines
+   open upwards, so all of it stays on the card. */
+.fort-spots .fort-spot.editable { position: relative; --across: calc(100% + var(--spot-gap)); --spot-gap: 0rem; }
+.fort-spots .fort-spot.editable:has(> .fort-card-choices) { z-index: 20; }
+.fort-spots .fort-spot.editable > .fort-card-choices { position: absolute; top: calc(100% + 0.25rem); left: 0; margin: 0;
+  width: calc(4 * var(--across) - var(--spot-gap)); padding: 0.5rem; border-radius: 0.75rem; background: var(--popup-glass);
+  border: 1px solid var(--glass-border); box-shadow: var(--popup-edge), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.55); }
+.fort-spots .fort-spot.editable:nth-child(4n+2) > .fort-card-choices { left: calc(-1 * var(--across)); }
+.fort-spots .fort-spot.editable:nth-child(4n+3) > .fort-card-choices { left: calc(-2 * var(--across)); }
+.fort-spots .fort-spot.editable:nth-child(4n) > .fort-card-choices { left: calc(-3 * var(--across)); }
+.fort-spots .fort-spot.editable:nth-child(n+9) > .fort-card-choices,
+.fort-spots.strongholds .fort-spot.editable > .fort-card-choices { top: auto; bottom: calc(100% + 0.25rem); }
+.fort-spots .fort-card-choices .fort-choices.holders > .fort-choices-row:first-child { flex: 1 0 100%; }
+/* The fort whose choices are open wears the same ring as the choice picked in them. */
+.fort-spots .fort-spot.editable:has(> .fort-card-choices) .fort-spot-tag:not(.was) { box-shadow: 0 0 0 2px var(--event-mark); }
+.fort-spots .fort-card-choices .fort-choices-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3125rem; }
+@media (min-width: 700px) { .fort-spots .fort-spot.editable { --spot-gap: 0.5rem; } }
+
 /* ---------- Fortress Season and Rewards as one page on a computer (Roxanne, 7 Dec; layout.md "Page templates") ---------- */
 /* Season over columns 1 to 7, the alliances' season totals over the other 4, 1rem apart; each area headed by its title
    row (2.75rem), its title written like the tabs, Edit ending where the area ends. Two panels a side, Fortresses in the

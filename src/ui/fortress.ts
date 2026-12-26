@@ -107,6 +107,10 @@ export interface FortressBoardOptions {
   weekText: string;
   // A phase beside the one picked (a computer shows three): smaller and quieter, and its title opens it.
   isSide: boolean;
+  // Who holds each fort is put in on the card itself (her, 26 Dec: "Give me the edit"), or null to look only.
+  editing: InPlaceEditing | null;
+  // Edit, or Cancel and Save, at the ends of the card's head; '' for those who cannot edit and on the side cards.
+  actions: string;
 }
 
 const STEP_LEFT = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
@@ -197,7 +201,7 @@ export function phaseHead(
     '</div>';
 }
 
-// The phase being played, to look at, not to plan (planning is on Season):
+// The phase being played; Edit puts in who holds each fort (her, 26 Dec), planning a season is on Season:
 // "Season N • Phase N" under the tabs, over every fortress, four to a line, and the
 // strongholds on a line of their own. A building shows
 // the game's name for the fort, its reward in its tile with the amount and the reward's
@@ -213,6 +217,7 @@ export function fortressBoard(options: FortressBoardOptions): string {
     return holders;
   };
   const holders = mainHolderOf(options.assignments);
+  const showsAlliances = options.showsAlliances || Boolean(options.editing);
   const previousHolders = mainHolderOf(options.previousAssignments);
   const comparing = options.previousAssignments.length > 0;
 
@@ -222,18 +227,22 @@ export function fortressBoard(options: FortressBoardOptions): string {
   const spot = (fort: string) => {
     const main = holders.get(fort);
     const before = previousHolders.get(fort);
-    const changed = comparing && before?.id !== main?.id;
+    // A fort not filled in yet, in this phase or the one before, is not a change of hands (her, 26 Dec: the season is
+    // put in after each battle).
+    const changed = comparing && Boolean(before && main) && before?.id !== main?.id;
     const reward = fortRewardOf(fort, options.phase, options.battleDay);
     const shortName = (isStronghold(fort) ? 'SH ' : 'Fort ') + fort.replace(/^\D+/, '');
     const tag = `<span class="fort-spot-tag${main ? ' held' : ''}"` +
       (main ? ` style="${bannerStyle(main)}"` : '') + `>${escapeForPage(main ? main.tag : '—')}</span>`;
     const was = `<span class="fort-spot-tag was${before ? ' held' : ''}"` +
       (before ? ` style="${bannerStyle(before)}"` : '') + `>${escapeForPage(before ? before.tag : '—')}</span>`;
-    return `<article class="fort-spot${changed ? ' changed' : ''}${options.showsAlliances ? '' : ' no-alliance'}">` +
+    return `<article class="fort-spot${changed ? ' changed' : ''}${showsAlliances ? '' : ' no-alliance'}${options.editing ? ' editable' : ''}"` +
+      `${editingAttributes(options.editing, options.phase, fort)}>` +
       `<span class="fort-spot-name">${escapeForPage(shortName)}</span>` +
       (reward ? namedReward(reward, 'fort-spot-reward') : '') +
-      (!options.showsAlliances ? ''
+      (!showsAlliances ? ''
         : changed ? `<span class="fort-spot-holders">${was}<span class="fort-spot-arrow">›</span>${tag}</span>` : tag) +
+      openChoices(options.editing, options.phase, fort, options.assignments.find(one => one.fort === fort)) +
       '</article>';
   };
 
@@ -244,9 +253,9 @@ export function fortressBoard(options: FortressBoardOptions): string {
   const title = `<span class="fort-phase-text"><span>Season ${options.season} · <span class="fort-phase-word">` +
     `Phase ${options.phase}</span></span><small>${escapeForPage(options.weekText)}</small></span>`;
   return '<section class="fort-board">' +
-    '<h2 class="fort-phase-title">' + (options.isPlayedPhase ? `<span class="fort-phase-pin">${PIN_ICON}</span>` : '') +
+    '<h2 class="fort-phase-title">' + (options.isPlayedPhase && !options.editing ? `<span class="fort-phase-pin">${PIN_ICON}</span>` : '') +
     (options.isSide ? `<button type="button" class="fort-phase-open" data-fortress-phase-day="${options.battleDay}">${title}</button>`
-      : title) + '</h2>' +
+      : title) + options.actions + '</h2>' +
     '<hr class="fort-spots-line">' +
     `<div class="fort-spots">${forts}</div>` +
     '<hr class="fort-spots-line">' +
