@@ -85,6 +85,12 @@ async function sessionOf(email: string, password: string) {
   return { access_token: data.session.access_token, refresh_token: data.session.refresh_token };
 }
 
+async function signedInUser(request: Request): Promise<string> {
+  const { data } = await admin.auth.getUser((request.headers.get('authorization') ?? '').replace(/^Bearer /i, ''));
+  if (!data.user) throw new Problem('signed-out');
+  return data.user.id;
+}
+
 type Fields = Record<string, unknown>;
 const actions: Record<string, (fields: Fields, request: Request) => Promise<unknown>> = {
   // The name and picture of a typed ID, so the player sees it is the right account.
@@ -159,12 +165,28 @@ const actions: Record<string, (fields: Fields, request: Request) => Promise<unkn
 
   // An admin makes the code he sends in the game's chat; it is shown to him once.
   async helpCode(fields, request) {
-    const { data } = await admin.auth.getUser((request.headers.get('authorization') ?? '').replace(/^Bearer /i, ''));
-    if (!data.user) throw new Problem('not-admin');
-    const code = newCode();
-    const player = await ask<string | null>('login_help_code', { request: Number(fields.request), admin_account: data.user.id, new_hash: await scrambledCode(code) });
+    const user = await signedInUser(request), code = newCode();
+    const player = await ask<string | null>('login_help_code', { request: Number(fields.request), admin_account: user, new_hash: await scrambledCode(code) });
     if (!player) throw new Problem('closed');
     return { code, player };
+  },
+
+  // Someone signed in adds an ID that another login already has: an admin is asked to move it to him.
+  async askLink(fields, request) {
+    const id = idOf(fields.id), user = await signedInUser(request);
+    await countTry('link:' + user, HELP_ASKS);
+    const said = await ask<string>('login_ask_link', { asker: user, player: id });
+    if (said !== 'asked') throw new Problem(said);
+    return { asked: true };
+  },
+
+  // With the code from the game, every account of the old login moves to him (her: "they can steal their whole family").
+  async useLink(fields, request) {
+    const id = idOf(fields.id), user = await signedInUser(request);
+    const tried = await countTry('account:' + user, ACCOUNT_TRIES);
+    if (!await ask<boolean>('login_link_used', { asker: user, player: id, given_hash: await scrambledCode(textOf(fields.code)) })) throw new Problem('wrong-code');
+    await ask('login_try_was_right', { try_id: tried });
+    return { linked: true };
   }
 };
 
