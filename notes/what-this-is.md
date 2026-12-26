@@ -38,6 +38,9 @@ decisions made over the design sessions, so none of it has to be said twice.
   in the game ("No admin will reset any password without confirmation in game"). Works once, for 3 days.
 - An ID that another login has can be moved to the one asking, with the same code in the game; one code moves the main, alts
   and farms together, and the roles except the admins'.
+- Someone with a password adds Google or Discord on their own profile (src/ui/connect-login.ts): only the logos, a plus or a
+  green tick, after the characters' plus on a computer, on Refresh's line on a phone (her, 26 Dec). Needs Supabase's "Allow
+  manual linking", which she turned on. The password keeps working.
 - 50 wrong tries an hour for each account. A role waiting for an ID is given to a password account only after a code from the game.
 - Replaces the earlier decision against a name with a password and recovery codes (26 Dec). Rejected again: an email
   ("a link to an email that they didn't add because they're paranoid"), a fingerprint ("I highly doubt it").

@@ -20,6 +20,8 @@ export interface SignedInPerson {
   isStateMember: boolean;
   // The trial admin (Roxanne, 12 Dec 14:56): sees all she sees, saves nothing (trial-sandbox.ts).
   isTrialAdmin?: boolean;
+  // How they can sign in: 'email' (the password), 'discord', 'google'.
+  signInWays?: string[];
 }
 
 // Who is signed in on this browser, or null for a guest. The login's own row (time zone,
@@ -47,6 +49,7 @@ export async function signedInPerson(): Promise<SignedInPerson | null> {
     preferences: (keptResult.data as { preferences?: unknown } | null)?.preferences ?? null,
     isStateMember: memberResult.data === true,
     isTrialAdmin,
+    signInWays: isTrialAdmin ? [] : (user.app_metadata?.providers as string[] | undefined) ?? [],
     roles: ((rolesResult.data ?? []) as Record<string, unknown>[]).map(one => ({
       role: String(one.role),
       allianceId: one.alliance_id ? String(one.alliance_id) : null
@@ -74,6 +77,16 @@ export async function signInWith(provider: SignInProvider): Promise<void> {
     options: { redirectTo: window.location.origin + window.location.pathname }
   });
   if (error) throw new Error('Could not start signing in: ' + error.message);
+}
+
+// Adds Discord or Google to the account signed in now; the browser comes back here with it connected, or with why not
+// (connect-login.ts).
+export async function connectWith(provider: SignInProvider): Promise<void> {
+  const { error } = await database().auth.linkIdentity({
+    provider,
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  if (error) throw error;
 }
 
 export async function signOut(): Promise<void> {
