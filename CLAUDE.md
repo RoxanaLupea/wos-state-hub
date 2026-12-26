@@ -49,7 +49,8 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
   384 x 832 at scale 2.8125, laptop window 1864 x 950 at 1, monitor 2560 x 1440 at 1. `python3 tools/render/panels.py /tmp/rb OUT` checks every event's tabs in
   text; tools/render/columns-overlay.js draws the grid on a picture.
 - Where site changes go: the preview (site address + /preview/, preview branch) or main (live), as she last said for
-  that work. A new look she has not seen goes to the preview first, even on a live page (her, 12 Dec: "why is it live?"). Merge main into preview before working on it. Notes, tools and
+  that work. A new look she has not seen goes to the preview first, even on a live page (her, 12 Dec: "why is it live?"). The preview always has the latest
+  live (her, 26 Dec): every push to main that changes the site is merged into preview and pushed there in the same go. Notes, tools and
   SQL go on main and publish nothing.
 - A preview push runs "Publish the preview", which asks for "Build and publish": check both for your own push (by
   time), never just the newest run.

@@ -849,4 +849,4 @@ and Alliance requests as three cards on one page.
 
 ## Fortress: filling in the season after each battle (26 Dec)
 - Live 26 Dec (her "Straight to live"): Edit on Phase, Season plan for an empty season, the drafts' list on a phone.
-  Rules in notes/pages/fortress.md, last section. Not on the preview branch: merge main into preview before working on it.
+  Rules in notes/pages/fortress.md, last section. On the preview too, the same as live.
