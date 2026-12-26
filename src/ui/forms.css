@@ -25,19 +25,9 @@ select.text-input option { color: #1C2333; }
 
 /* The pencil: the cue to edit or add, next to what it changes. */
 
-/* The sign-in page: a fixed title, Discord first and filled, Google outlined, and
-   "Continue as a guest" under a line. */
+/* The sign-in page's card; what is in it is in sign-in.css. */
 .sign-in { width: calc(100% - 2rem); max-width: 23.75rem; margin: 2rem auto; padding: 1.75rem 1.5rem 1rem;
   display: flex; flex-direction: column; gap: 0.75rem; text-align: center; }
-.sign-in h2 { margin: 0 0 0.5rem; font-size: 1.5rem; font-weight: 800; }
-.sign-in-button { width: 100%; min-height: 3.125rem; border-radius: 0.75rem; border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.06); color: var(--text); font: inherit; font-size: 1rem; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; cursor: pointer; }
-.sign-in-button.primary-button { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-@media (hover: hover) { .sign-in-button:hover { filter: brightness(1.08); } }
-.guest-link { margin-top: 0.5rem; padding: 1rem 0.5rem 0.25rem; border: none; border-top: 1px solid var(--glass-border);
-  background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
-.sign-in .form-message:empty { display: none; }
 
 /* The edit button, as on the profile's "Update skill level" (owner's example, 24 Nov): the
    edit icon in one stroke from the page's colour into white, with a soft glow, then the

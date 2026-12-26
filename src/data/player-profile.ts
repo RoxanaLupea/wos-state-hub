@@ -3,8 +3,11 @@
 import { database } from './database.ts';
 import type { Row } from './records.ts';
 
+// The ID is on another login: the page offers to ask an admin to move it (login-help.ts).
+export class IdTaken extends Error {}
+
 function problemText(error: { code?: string; message: string }): Error {
-  if (error.code === '23505') return new Error('That in-game id is already on another account. Raise it with an admin.');
+  if (error.code === '23505') return new IdTaken();
   return new Error('Could not save: ' + error.message);
 }
 

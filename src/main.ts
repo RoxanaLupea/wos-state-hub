@@ -85,8 +85,8 @@ import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFac
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, readUnanswered, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isMapKeeper, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signInWith, signOut,
-  isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson, type SignInProvider
+  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isMapKeeper, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signOut,
+  isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson
 } from './data/auth.ts';
 import {
   addAllianceTime, cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, saveScheduleRepeat
@@ -98,7 +98,7 @@ import {
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
 import { RESULT_ALREADY_SAVED, deleteRow, loadRows, saveRow, setRosterLevelSix, type Row } from './data/records.ts';
 import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
-import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
+import { IdTaken, removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
@@ -151,6 +151,8 @@ import { fitNextTiles, nextUpTiles } from './ui/next-up.ts';
 import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
+import { startSignIn } from './ui/sign-in.ts';
+import { linkRequest, startLoginHelp } from './ui/login-help.ts';
 import { fitBarLabels, layoutBars, shortenDayNames, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
 import { startTabIcon } from './tab-icon.ts';
@@ -3720,7 +3722,7 @@ function drawPage(app: HTMLElement): void {
   setPageColour(allianceColour);
   if (view.openPage === 'player') {
     app.innerHTML = bar + `<main class="page" data-section="player">${playerPage({
-      signedIn: person !== null, stateNumber: STATE_NUMBER, profile: profileOptions(), adding: addOptions(),
+      signedIn: person !== null, profile: profileOptions(), adding: addOptions(),
       leavePrompt: pendingLeave !== null
     })}</main>`;
     // The player page has the colour of the account's alliance, evened to the sections'
@@ -4173,15 +4175,6 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
 
-  // Signing in sends the browser to Discord or Google, which bring it back here.
-  const signInButton = target.closest<HTMLElement>('[data-sign-in]');
-  if (signInButton) {
-    signInWith(signInButton.dataset.signIn as SignInProvider).catch(problem => {
-      const message = document.querySelector('[data-sign-in-message]');
-      if (message) message.textContent = problem instanceof Error ? problem.message : String(problem);
-    });
-    return;
-  }
   // Leaving the player's page with changes not saved asks first, then goes on.
   const leavingButton = target.closest<HTMLElement>('[data-page], [data-sign-out]');
   if (leavingButton && view.openPage === 'player' && !leavingButton.closest('.leave-prompt')) {
@@ -6253,6 +6246,7 @@ async function saveNewAccount(): Promise<boolean> {
       throw problem;
     }
   } catch (problem) {
+    if (problem instanceof IdTaken) { linkRequest.offer(String(listedDraft.in_game_id)); draw(); return false; }
     showPlayerNote('in_game_id', problem instanceof Error ? problem.message : String(problem));
     return false;
   }
@@ -7671,6 +7665,9 @@ function startListening(): void {
     });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);
+    // An ID moved to this login changes what the person sees everywhere: the page starts again.
+    startLoginHelp(() => draw(), () => window.location.reload());
+    startSignIn(() => { if (!person && view.openPage === 'player') draw(); });
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
     // Typing a nickname keeps what is typed and lights Save; Enter saves, Escape cancels (nickname-field.ts).

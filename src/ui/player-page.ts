@@ -1,16 +1,14 @@
-// The page behind "Sign in". Signed out, it is the sign-in page: a fixed title,
-// signing in with Discord (first, because every alliance already uses it) or Google,
-// and "Continue as a guest". Signed in, it is the player's own page: the account they
+// The page behind "Sign in". Signed out, it is the sign-in page
+// (sign-in.ts). Signed in, it is the player's own page: the account they
 // are on (or the farm they opened from the photo bar), as the game shows it; before
 // their first account, and from "Add account" in the menu, the way to add one.
 import './pages.css';
 import './forms.css';
-import { escapeForPage } from './escape.ts';
+import { signInPage } from './sign-in.ts';
 import { addAccountPage, playerProfile, type AddOptions, type ProfileOptions } from './player-profile.ts';
 
 export interface PlayerPageOptions {
   signedIn: boolean;
-  stateNumber: string;
   // The account shown, or, while an account is being added, the form for it.
   profile: ProfileOptions | null;
   adding: AddOptions | null;
@@ -18,16 +16,8 @@ export interface PlayerPageOptions {
   leavePrompt: boolean;
 }
 
-function signInPage(stateNumber: string): string {
-  return `<section class="sign-in glass"><h2>${escapeForPage(stateNumber)} State Hub</h2>` +
-    '<button type="button" class="primary-button sign-in-button" data-sign-in="discord">Sign in with Discord</button>' +
-    '<button type="button" class="sign-in-button" data-sign-in="google">Sign in with Google</button>' +
-    '<button type="button" class="guest-link" data-page="calendar">Continue as a guest</button>' +
-    '<p class="form-message" data-sign-in-message></p></section>';
-}
-
 export function playerPage(options: PlayerPageOptions): string {
-  if (!options.signedIn) return signInPage(options.stateNumber);
+  if (!options.signedIn) return signInPage();
   const body = options.adding ? addAccountPage(options.adding) : options.profile ? playerProfile(options.profile) : '';
   return `<div class="player-page admin-page">${body}</div>` + (options.leavePrompt ? leavePromptHtml() : '');
 }

@@ -2,8 +2,7 @@
 // accounts (main, alts, farms) are in game_accounts, and everything the game says about
 // them in the game data.
 //
-// Sign-in is through Discord or Google. Discord first, because every alliance already
-// uses it. Guests keep browsing without signing in.
+// Sign-in is through Discord, Google or a password (password-login.ts). Guests keep browsing without signing in.
 import { database, useSandbox } from './database.ts';
 
 export type SignInProvider = 'discord' | 'google';
