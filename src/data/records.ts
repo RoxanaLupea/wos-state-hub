@@ -6,6 +6,9 @@ import { readEveryRow } from './read-every-row.ts';
 
 export type Row = Record<string, unknown>;
 
+// Said when a second result is saved for the same event, date and alliance.
+export const RESULT_ALREADY_SAVED = 'A result is already saved for this date.';
+
 // Frostdragon Tyrant: an alliance's "Level 6 reached", set by its R4s and R5s (supabase/tyrant-level-six.sql).
 export async function setRosterLevelSix(rosterId: number, reached: boolean): Promise<void> {
   const { error } = await database().rpc('set_roster_level_six', { roster: rosterId, reached });
@@ -46,6 +49,7 @@ export async function saveRow(table: string, row: Row, uniqueColumns = ''): Prom
     : uniqueColumns
       ? await database().from(table).upsert(withoutId(row), { onConflict: uniqueColumns }).select().single()
       : await database().from(table).insert(withoutId(row)).select().single();
+  if (result.error && table === 'results' && result.error.code === '23505') throw new Error(RESULT_ALREADY_SAVED);
   if (result.error) throw new Error(`Could not save: ${result.error.message}`);
   return (result.data ?? row) as Row;
 }
