@@ -20,6 +20,7 @@ import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { helpNotice } from './login-help.ts';
 import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
+import { EDIT_ICON } from './edit-icon.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
@@ -631,12 +632,12 @@ class ResearchBuff extends UpgradeKind {
         if (shows === 'pieces') prep.exaltedShows[troop] = 'pieces';
         return shows === 'pieces' ? both.pieces : both.tree; });
       const shown = Math.min(prep.treeAt, shapes.length - 1);
-      // Set max works by tab, each troop's or tree's own (her, 26 Dec 00:23: "it works per tab, so inf and lancers and each
-      // under tab"), and is the first setup only: it shows while nothing under the tab is set, and not again once
-      // anything is, unless everything is put back to nothing (00:27: "That's a first setup ... it's one time"). It
-      // sits at the right of the tree's title, never bigger than the title.
-      const untouched = (group: string) => UPGRADES.research.every((thing, at) => { if (thing.group !== group) return true; const row = rows.find(one => one.what === at); return !row || (row.from <= 0 && row.to <= row.from); });
-      const setMax = (group: string) => untouched(group) ? `<button type="button" class="sp-setmax" data-prep="allmax|${group}" title="Set every research under ${group.split(', ')[1]} to its last level">Set max</button>` : '';
+      // Each tab (a troop's or a tree's own) has one Edit at the right of its title, never bigger than the title; it
+      // opens what can be done to the whole tab: its levels to their last, its levels back to nothing, its plan cleared
+      // (her, 26 Dec 13:42: "a reset button for the calculator, per tab also, like the max one"; 13:48: the levels now and
+      // the planning are two things, and one must not be mistaken for the other; 13:56: "an edit button that gives you
+      // options").
+      const setMax = (group: string) => `<button type="button" class="edit-button sp-tab-edit" data-prep="pop|tabedit|${group}" title="Levels and plan under ${group.split(', ')[1]}">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
       // One total for the trees, at the top right (her, 14:13: "we are just gonna keep one total somewhere"; 14:25: "The
       // points will be written at the top right").
       return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-groups">${kindTabs}<span class="sp-kind-total"><b>${points ? '+' + whole(points) : '0'}</b><span>points</span></span></div>` +
@@ -924,7 +925,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'rule' } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'rule' } | { kind: 'tabedit'; group: string; near?: [number, number] } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -1144,6 +1145,14 @@ function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
+  if (pop.kind === 'tabedit') {
+    const rows = prep.mine.plans.research.rows, mine = UPGRADES.research.map((thing, at) => ({ thing, row: rows.find(one => one.what === at) })).filter(one => one.thing.group === pop.group);
+    const can = { max: mine.some(one => (one.row?.from ?? 0) < one.thing.levels.length - 1), reset: mine.some(one => (one.row?.from ?? 0) > 0),
+      clear: mine.some(one => !!one.row && (one.row.to < 0 || one.row.to > one.row.from)) };
+    const act = (on: boolean, verb: string, words: string) => on ? `<button type="button" class="sp-btn" data-prep="${verb}|${pop.group}">${words}</button>` : '';
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-tabedit" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><b>${escapeForPage(pop.group.replace(', ', ' · '))}</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
+      `<div class="sp-tabedit-acts">${act(can.max, 'allmax', 'Max levels')}${act(can.reset, 'tabreset', 'Reset levels')}${act(can.clear, 'tabclear', 'Clear plan')}</div></div></div>`;
+  }
   if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
     `<p class="sp-pop-line sp-rule-lead">${CANCEL_RULE.lead}</p><p class="sp-rule-acts">${CANCEL_RULE.acts.map(act => `<span>${act}</span>`).join('')}</p>` +
     `<p class="sp-pop-line sp-rule-result">${CANCEL_RULE.result}</p><p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
@@ -1654,8 +1663,9 @@ function setPlan(path: string, value: string): void {
   const row = at.startsWith('n') ? rows[rows.length - 1] : rows[Number(at)];
   if (!row) return;
   if (field === 'what') { row.what = Number(value); row.from = 0; row.to = -1; }
-  // A level now at or over the target leaves no upgrade.
-  else if (field === 'from') { row.from = Number(value); if (row.to <= row.from) row.to = row.from; }
+  // A level now at or over the target leaves no upgrade; and with no upgrade planned, changing the level now plans none:
+  // a level lowered after Max levels was read as an upgrade back to the last level (26 Dec).
+  else if (field === 'from') { const planned = row.to < 0 || row.to > row.from; row.from = Number(value); if (!planned || (row.to >= 0 && row.to <= row.from)) row.to = row.from; }
   // A target may go past what the stockpile covers (her, 25 Dec 06:35); its card then says what is missing.
   else if (field === 'to') row.to = Math.max(row.from, Number(value));
 }
@@ -1841,6 +1851,8 @@ export function prepClick(target: HTMLElement): boolean {
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
     else if (rest[0] === 'rule') prep.pop = { kind: 'rule' };
+    else if (rest[0] === 'tabedit') { const box = button.getBoundingClientRect();
+      prep.pop = { kind: 'tabedit', group: rest.slice(1).join('|'), near: window.innerWidth >= 1000 ? [Math.max(12, Math.min(box.left - 40, window.innerWidth - 330)), Math.min(box.bottom + 8, window.innerHeight - 160)] : undefined }; }
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
@@ -1874,11 +1886,16 @@ export function prepClick(target: HTMLElement): boolean {
   // Every research under one tab (Helios Infantry, Research Center Growth ...) at its last level in one press, for the
   // ones who have it all (her, 26 Dec 00:09: "Let me just set them all to max with one click"; 00:23: per tab); Undo puts
   // back what was there.
-  else if (what === 'allmax') { const was = JSON.stringify(prep.mine.plans.research.rows), rows = prep.mine.plans.research.rows;
-    UPGRADES.research.forEach((thing, at) => { if (thing.group !== rest[0]) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
-      if (row) { row.from = top; row.to = top; } else rows.push({ what: at, from: top, to: top }); });
+  // A whole tab at once, from its Edit: its levels to their last, its levels back to nothing (its plan with them), or
+  // its plan cleared and its levels kept. Undo puts back what was there.
+  else if (what === 'allmax' || what === 'tabreset' || what === 'tabclear') {
+    const group = rest.join('|'), was = JSON.stringify(prep.mine.plans.research.rows), rows = prep.mine.plans.research.rows;
+    UPGRADES.research.forEach((thing, at) => { if (thing.group !== group) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
+      if (what === 'allmax') { if (row) { row.from = top; row.to = top; } else rows.push({ what: at, from: top, to: top }); }
+      else if (row) { if (what === 'tabreset') row.from = 0; row.to = row.from; } });
     saveMineSoon();
-    prep.toast = { words: `${escapeForPage(rest[0].replace(', ', ' '))}: set to max`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
+    prep.pop = null;
+    prep.toast = { words: `${escapeForPage(group.replace(', ', ' '))}: ${what === 'allmax' ? 'levels set to max' : what === 'tabreset' ? 'levels reset' : 'plan cleared'}`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {

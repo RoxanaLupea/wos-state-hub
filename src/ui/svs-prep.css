@@ -2122,3 +2122,19 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-application > .sp-has { grid-column: 1 / -1; flex-wrap: nowrap; gap: 0.125rem 0.625rem; white-space: nowrap; }
   .sp-application > .sp-app-acts { grid-row: 3 / span 4; }
 }
+
+/* A tab's Edit (26 Dec 13:56), in the place Set max had: the site's own Edit button, at the right of the tree's title and
+   no bigger than it; its pop-up holds what can be done to the whole tab, each as one of the page's buttons. */
+.sp-details .sp-tab-edit { display: none; }
+.sp-page .edit-button.sp-tab-edit { flex: none; min-width: 0; height: auto; padding: 0; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+@media (min-width: 1000px) {
+  .sp-tree-head > .sp-tab-edit { grid-column: 3; justify-self: start; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 11); }
+  .sp-tree-head > .sp-tab-edit .edit-icon { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+}
+@media (max-width: 999px) {
+  .sp-tree-head > .sp-tab-edit { display: inline-flex; font-size: 0.75rem; gap: 0.25rem; }
+  .sp-tree-head > .sp-tab-edit .edit-icon { width: 1rem; height: 1rem; }
+}
+.sp-pop-card.sp-pop-tabedit { width: auto; min-width: 13rem; max-width: calc(100vw - 2.5rem); }
+.sp-tabedit-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sp-tabedit-acts > .sp-btn { flex: 1 1 auto; min-width: 0; padding: 0 0.75rem; white-space: nowrap; }
