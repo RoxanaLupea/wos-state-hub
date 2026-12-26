@@ -4,6 +4,8 @@ import './fortress.css';
 import './pages.css';
 import { fortRewardOf, isBuffItem, itemLabel, itemName, itemShortName } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
+import { CANCEL_ICON } from './data-table.ts';
+import { ADD_ICON } from './invite-row.ts';
 import type { FortReward } from '../data/catalog.ts';
 import { allianceById, allianceGroups, inAllianceOrder } from '../data/alliances.ts';
 import {
@@ -135,15 +137,30 @@ export interface InPlaceEditing {
   brush: string;
   // Chips: the card whose choices are open, as "<season>|<phase>|<fort>".
   openPlace: string;
-  // Admins: a tag no alliance has, typed in More's search, is offered as a new alliance (her, 26 Dec: "an alliance i
-  // haven't heard of is holding a fort").
-  mayAddAlliance?: boolean;
+  // Admins: Add alliance under the tags, for one the site does not know yet (her, 26 Dec: "an alliance i haven't heard of
+  // is holding a fort"); 'typing' while its tag is typed.
+  addAlliance?: 'closed' | 'typing';
 }
 
 // One choice, drawn as the alliance's own label so the choices look like the result.
 export function choiceChip(choice: string, label: string, alliance: Alliance | undefined, isOn: boolean, attribute: string): string {
   return `<button type="button" class="fort-choice${alliance ? ' held' : ''}${isOn ? ' on' : ''}" ${attribute}="${escapeForPage(choice)}"` +
     (alliance ? ` style="${bannerStyle(alliance)}"` : '') + `>${escapeForPage(label)}</button>`;
+}
+
+// Add alliance in a fort's choices, as Leads has it: the button, then in its place a box for the tag with Cancel and Add.
+// The alliances written the same but for their capitals show beside the box as it is typed, so one is not added twice.
+function addAllianceRow(editing: InPlaceEditing): string {
+  if (!editing.addAlliance) return '';
+  if (editing.addAlliance === 'closed') {
+    return `<div class="fort-add-alliance"><button type="button" class="edit-button" data-fort-add="open">${ADD_ICON}` +
+      '<span><span class="words">Add alliance</span></span></button></div>';
+  }
+  return '<div class="fort-add-alliance typing">' +
+    '<input type="text" class="text-input fort-add-tag" maxlength="4" placeholder="Alliance tag" aria-label="Alliance tag" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+    '<span class="fort-add-matches"></span>' +
+    `<button type="button" class="quiet-word cancel" data-fort-add="cancel">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
+    `<button type="button" class="edit-button" data-fort-add="add" disabled>${ADD_ICON}<span><span class="words">Add</span></span></button></div>`;
 }
 
 function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: string) => boolean): string {
@@ -155,12 +172,10 @@ function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: s
   // and "—" (nobody). Every other alliance (linked ones, those that left) waits under More, with a search.
   const [states, mains, academies, others, extras] = allianceGroups(sorted, true);
   const picked = others.find(alliance => isOn('holder|' + alliance.id));
-  const more = others.length || editing.mayAddAlliance
+  const more = others.length
     ? `<details class="fort-more"${picked ? ' open' : ''}><summary class="fort-choice">More</summary>` +
-      `<div class="fort-more-list"><input type="search" class="fort-more-search" placeholder="${editing.mayAddAlliance ? 'Search or new tag' : 'Search'}" aria-label="Search alliances" autocomplete="off" autocapitalize="off" spellcheck="false">` +
-      `<div class="fort-choices-row">${chips(others)}` +
-      (editing.mayAddAlliance ? '<button type="button" class="fort-choice fort-new-tag" data-fort-new-tag="" hidden></button>' : '') +
-      '</div></div></details>' : '';
+      `<div class="fort-more-list"><input type="search" class="fort-more-search" placeholder="Search" aria-label="Search alliances">` +
+      `<div class="fort-choices-row">${chips(others)}</div></div></details>` : '';
   const holders = `<div class="fort-choices-row">${chips([...states, ...mains])}</div>` +
     `<div class="fort-choices-row">${chips(academies)}${choiceChip('holder|', '—', undefined, isOn('holder|'), attribute)}</div>` +
     (extras.length ? `<div class="fort-choices-row">${chips(extras)}</div>` : '') + more;
@@ -169,7 +184,7 @@ function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: s
   const credits = choiceChip('credit|' + SHARED_WITH_STATE, 'state', undefined, isOn('credit|' + SHARED_WITH_STATE), attribute) +
     sorted.filter(alliance => !alliance.mainAllianceId && !alliance.connectedToId && !alliance.id.startsWith('@EXTRA'))
       .map(alliance => choiceChip('credit|' + alliance.id, alliance.tag, undefined, isOn('credit|' + alliance.id), attribute)).join('');
-  return `<div class="fort-choices holders">${holders}</div>` +
+  return `<div class="fort-choices holders">${holders}</div>` + addAllianceRow(editing) +
     `<div class="fort-choices credits"><span>Reward for</span>${credits}</div>`;
 }
 

@@ -20,7 +20,7 @@ import {
 import { escapeForPage } from './ui/escape.ts';
 import { watchBrokenPictures } from './ui/broken-picture.ts';
 import { battleDayOf, phaseOf, seasonNumberOf, seasonStartFor, FORT_PHASES, SHARED_WITH_STATE } from './calendar/fort-season.ts';
-import { placeColour, rankMore, rankPill, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, phoneSeasonPanels, type InPlaceEditing, type SeasonTableOptions } from './ui/fortress.ts';
+import { placeColour, rankMore, rankPill, fortressBoard, leadBuffsCard, seasonPlanPage, seasonTable, phoneSeasonPanels, choiceChip, type InPlaceEditing, type SeasonTableOptions } from './ui/fortress.ts';
 import { CANCEL_ICON, SAVE_ICON, privateChoice } from './ui/battle-common.ts';
 import { fortLeadsPage, LEADS_ADD_SEARCH } from './ui/fort-leads.ts';
 import {
@@ -270,6 +270,8 @@ const view = {
   fortressPickStyle: 'paint' as 'paint' | 'chips',
   fortressBrush: '',
   fortressOpenPlace: '',
+  // Add alliance's box open in the fort's choices.
+  fortAddingAlliance: false,
   // The rank whose academy and extra are being picked under the season's SvS ranking (her, 17 Dec 00:30).
   fortressRankOpen: null as number | null,
   // The drafts' pick in the planning row is open.
@@ -1094,7 +1096,7 @@ function fortressBoardMarkup(): string {
     const place = fortPlaceOf(battleDay);
     const editing = !isSide && fortPhaseEdit.isOpen && plansForts(person)
       ? { season: place.season, seasonStart: place.seasonStart, style: 'chips' as const, alliances, brush: '',
-          openPlace: view.fortressOpenPlace, mayAddAlliance: isAdmin(person) } : null;
+          openPlace: view.fortressOpenPlace, addAlliance: !isAdmin(person) ? undefined : view.fortAddingAlliance ? 'typing' as const : 'closed' as const } : null;
     return fortressBoard({
       season: place.season, phase: place.phase, battleDay,
       assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
@@ -1714,7 +1716,7 @@ const fortPhaseEdit = {
     if (this.isOpen && !this.before.has(placeText)) this.before.set(placeText, held ?? null);
   },
   open(): void { this.isOpen = true; this.before.clear(); },
-  close(): void { this.isOpen = false; this.before.clear(); view.fortressOpenPlace = ''; },
+  close(): void { this.isOpen = false; this.before.clear(); view.fortressOpenPlace = ''; view.fortAddingAlliance = false; },
   // Every fort changed goes back to who held it at Edit.
   async cancel(): Promise<void> {
     const changed = Array.from(this.before);
@@ -1878,7 +1880,7 @@ function fortressSeasonMarkup(): string {
         // edit phase 1"): a pick saves straight to the season.
         : fortPlans.planning && plansForts(person)
           ? { season: shown, seasonStart, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace,
-              mayAddAlliance: isAdmin(person) }
+              addAlliance: !isAdmin(person) ? undefined : view.fortAddingAlliance ? 'typing' as const : 'closed' as const }
           : null,
       places: '',
       // While planning, the lines of what is planned, first (her, 16 Dec 23:49).
@@ -4404,14 +4406,24 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
-  const newTag = target.closest<HTMLElement>('[data-fort-new-tag]');
-  if (newTag && view.fortressOpenPlace) { void giveFortToNewAlliance(view.fortressOpenPlace, newTag.dataset.fortNewTag as string); return; }
+  const fortAdd = target.closest<HTMLElement>('[data-fort-add]');
+  if (fortAdd) {
+    if (fortAdd.dataset.fortAdd === 'add') {
+      const tag = document.querySelector<HTMLInputElement>('.fort-add-tag')?.value.trim() ?? '';
+      if (view.fortressOpenPlace) void giveFortToNewAlliance(view.fortressOpenPlace, tag);
+      return;
+    }
+    view.fortAddingAlliance = fortAdd.dataset.fortAdd === 'open';
+    draw();
+    document.querySelector<HTMLInputElement>('.fort-add-tag')?.focus();
+    return;
+  }
   const chooseButton = target.closest<HTMLElement>('[data-fort-choose]');
   if (chooseButton && view.fortressOpenPlace) {
     const choice = chooseButton.dataset.fortChoose as string;
     const placeText = view.fortressOpenPlace;
     // An alliance picked closes the card; who the reward is for keeps it open.
-    if (choice.startsWith('holder|')) view.fortressOpenPlace = '';
+    if (choice.startsWith('holder|')) { view.fortressOpenPlace = ''; view.fortAddingAlliance = false; }
     saveFortChoice(placeText, choice);
     return;
   }
@@ -4439,7 +4451,7 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
   // More and its search open and type in place; they are not a tap on the card.
-  if (target.closest('.fort-more summary, .fort-more-search')) return;
+  if (target.closest('.fort-more summary, .fort-more-search, .fort-add-alliance')) return;
   const fortTap = target.closest<HTMLElement>('[data-fort-tap]');
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
@@ -4449,6 +4461,7 @@ function handleClicks(event: MouseEvent): void {
       if (view.fortressBrush) saveFortChoice(placeText, view.fortressBrush);
     } else {
       view.fortressOpenPlace = view.fortressOpenPlace === placeText ? '' : placeText;
+      view.fortAddingAlliance = false;
       draw();
     }
     return;
@@ -6745,7 +6758,7 @@ function savedResultOf(eventTypeId: string, date: string, allianceId: string | n
     (one.alliance_id ?? null) === allianceId && (one.legion ?? null) === legion);
 }
 
-// A tag no alliance had, typed under More: the alliance is added, approved, and holds the fort (her, 26 Dec). Capitals
+// The tag typed under Add alliance: the alliance is added when no one has it, approved, and holds the fort (her, 26 Dec). Capitals
 // count: TOP and top are two alliances.
 let addingFortAlliance = false;
 async function giveFortToNewAlliance(placeText: string, tag: string): Promise<void> {
@@ -6757,6 +6770,7 @@ async function giveFortToNewAlliance(placeText: string, tag: string): Promise<vo
     alliances = await loadAlliances().catch(() => alliances);
     rememberAlliances(alliances);
     view.fortressOpenPlace = '';
+    view.fortAddingAlliance = false;
     saveFortChoice(placeText, 'holder|' + id);
   } catch (problem) {
     fortSaveProblem = 'Could not add ' + tag + ': ' + (problem instanceof Error ? problem.message : String(problem));
@@ -7767,14 +7781,24 @@ function startListening(): void {
         const alliance = alliances.find(one => (chip.dataset.fortChoose ?? chip.dataset.fortBrush) === 'holder|' + one.id);
         chip.hidden = Boolean(wanted) && !`${alliance?.tag ?? chip.textContent} ${alliance?.name ?? ''}`.toLowerCase().includes(wanted);
       }
-      // A whole tag (three characters in the game) that no alliance has: it can be added.
-      const added = box.closest('.fort-more')?.querySelector<HTMLElement>('.fort-new-tag');
-      if (added) {
-        const tag = box.value.trim();
-        added.hidden = Array.from(tag).length !== 3 || alliances.some(one => one.tag === tag);
-        added.dataset.fortNewTag = added.hidden ? '' : tag;
-        added.textContent = added.hidden ? '' : '+ ' + tag;
-      }
+    });
+    // Add alliance in a fort's choices: Add lights up with a tag; those that differ only in capitals show beside it.
+    document.addEventListener('input', event => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || !box.matches('.fort-add-tag')) return;
+      const row = box.closest('.fort-add-alliance');
+      const tag = box.value.trim();
+      const add = row?.querySelector<HTMLButtonElement>('[data-fort-add="add"]');
+      if (add) add.disabled = !tag;
+      const matches = row?.querySelector<HTMLElement>('.fort-add-matches');
+      if (matches) matches.innerHTML = !tag ? '' : alliances.filter(one => one.tag.toLowerCase() === tag.toLowerCase())
+        .map(one => choiceChip('holder|' + one.id, one.tag, one, false, 'data-fort-choose')).join('');
+    });
+    document.addEventListener('keydown', event => {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || !box.matches('.fort-add-tag') || event.key !== 'Enter') return;
+      event.preventDefault();
+      box.closest('.fort-add-alliance')?.querySelector<HTMLElement>('[data-fort-add="add"]')?.click();
     });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
     document.addEventListener('pointerdown', battlePointerDown);
