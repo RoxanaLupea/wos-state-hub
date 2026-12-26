@@ -5,6 +5,14 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
+RELEASED to the live site 26 Dec 02:08 (her word: "Yes."): main and preview are both 62034cff. In it: the phone's
+calculator line shows Training's estimate (it read 0 with nothing planned); the phone list goes down to 8px from the
+foot of the screen; Best ranks a plan worth under 0.7 of the stockpile's estimate by the stockpile (PARTIAL_PLAN,
+Section.estimate; rough numbers marked with the approximately sign and "estimate", exact ones "points"); no
+Cancel/Confirm on any level picker, so an upgrade let go by pressing its level again stays let go; what an applicant
+has is one row on a computer. Open: she reported being able to pick "downgrades"; not reproduced (the upgrade picker
+only offers higher levels, a level now over the target clears it); waiting for which building or research.
+
 RELEASED to the live site 26 Dec 00:47 (her word: "Yes, everything"): main and preview are both e00eac63. In it:
 an opened spot keeps its height in the phone's list (it was drawn over the next rows after the 00:06 list fix); one
 site-wide rule lifts the pop-up being typed in to just above the phone's keyboard (src/ui/keyboard-lift.ts; tested
