@@ -96,7 +96,7 @@ import {
   type AllianceTimesRowsOptions, type TimesTimelineRow
 } from './ui/alliance-times-rows.ts';
 import { EDIT_ICON, allianceTimeForm, dateChangeForm, editButton, fortForm, pencilButton, scheduleForm } from './ui/edit-forms.ts';
-import { deleteRow, loadRows, saveRow, setRosterLevelSix, type Row } from './data/records.ts';
+import { RESULT_ALREADY_SAVED, deleteRow, loadRows, saveRow, setRosterLevelSix, type Row } from './data/records.ts';
 import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
 import { removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
@@ -4829,13 +4829,22 @@ async function reloadTransfers(): Promise<void> {
 }
 
 // Forms: the player's account, a farm or alt to add, and the forms the pencils open.
+// A form being saved is not saved again until it is done, however many times Save is pressed (her, 26 Dec: Sunfire was
+// saved twice, because Save stands outside its form and stayed lit).
+const formsBeingSaved = new Set<string>();
+
 // Saves one of the working pages' forms and reads its tables again. The form is found
 // again on the page, since the page may have been drawn again in between.
 // With accounts given (an event's answer), it is saved for each of them in turn.
 function submitWorkingForm(formName: string, key: string, values: FormData, userId: string, accountIds: string[] = []): void {
+  const savedForm = `${formName}|${key}`;
+  if (formsBeingSaved.has(savedForm)) return;
+  formsBeingSaved.add(savedForm);
   const text = (name: string) => String(values.get(name) ?? '').trim();
   const liveForm = () => document.querySelector<HTMLFormElement>(`form[data-form="${formName}"]`);
-  const buttonsOf = (form: HTMLFormElement | null) => Array.from(form?.querySelectorAll('button') ?? []);
+  // Its own buttons, also those standing outside it (form="..."), as Save on the tabs' line.
+  const buttonsOf = (form: HTMLFormElement | null) => Array.from(form?.elements ?? [])
+    .filter((one): one is HTMLButtonElement => one instanceof HTMLButtonElement);
   for (const button of buttonsOf(liveForm())) button.disabled = true;
   const saving = accountIds.length === 0 ? saveWorkingForm(formName, key, text, values, userId) : (async () => {
     let tables: string[] = [];
@@ -4852,7 +4861,8 @@ function submitWorkingForm(formName: string, key: string, values: FormData, user
       for (const button of buttonsOf(form)) button.disabled = false;
       const message = form?.querySelector<HTMLElement>('[data-form-message]');
       if (message) message.textContent = problem instanceof Error ? problem.message : String(problem);
-    });
+    })
+    .finally(() => { formsBeingSaved.delete(savedForm); });
 }
 
 // ---------------------------------------------------------------------------
@@ -6649,6 +6659,12 @@ function saveFortChoice(placeText: string, choice: string): void {
   });
 }
 
+// The result saved for an event's date, of an alliance and a legion where it has them.
+function savedResultOf(eventTypeId: string, date: string, allianceId: string | null, legion: string | null): Record<string, unknown> | undefined {
+  return (tableRows.get('results') ?? []).find(one => one.event_type_id === eventTypeId && one.event_date === date &&
+    (one.alliance_id ?? null) === allianceId && (one.legion ?? null) === legion);
+}
+
 // What a working page's form saves, and the tables to read again after it.
 async function saveWorkingForm(
   formName: string, key: string, text: (name: string) => string, values: FormData, userId: string
@@ -6720,6 +6736,7 @@ async function saveWorkingForm(
   if (formName === 'result') {
     const [eventTypeId, date, keyAllianceId, existingId] = key.split('|');
     const allianceId = keyAllianceId || orNull('alliance_id');
+    const legion = orNull('detail_legion');
     // A Championship round left as it was (no opponent typed, no lane tapped) is not
     // a result yet: it is left out rather than kept as a 0:3 loss.
     if (eventTypeId === 'alliance-championship') {
@@ -6776,9 +6793,15 @@ async function saveWorkingForm(
     // president are turned into the details and columns it is kept as, and the SvS's State
     // of Power result follows from its two parts.
     const president = eventTypeId === 'svs' || eventTypeId === 'sunfire' ? svsDetailsFromEdit(values, eventTypeId === 'svs') : null;
+    // One result per event, date and alliance, and per legion where it has them (her, 26 Dec): the database refuses a
+    // second one too (supabase/one-result-per-event.sql).
+    if (!existingId) {
+      await rereadTables('results');
+      if (savedResultOf(eventTypeId, date, allianceId, legion)) throw new Error(RESULT_ALREADY_SAVED);
+    }
     const saved = await saveRow('results', {
       id: existingId ? Number(existingId) : undefined, event_type_id: eventTypeId, event_date: date,
-      alliance_id: allianceId, state_alliance_id: orNull('state_alliance_id'),
+      alliance_id: allianceId, ...(legion ? { legion } : {}), state_alliance_id: orNull('state_alliance_id'),
       outcome, rank, note: orNull('note'),
       ...(president ? { president_alliance_id: president.allianceId, president_name: president.name } : {}),
       updated_by: userId, updated_at: now
@@ -6859,8 +6882,11 @@ async function saveWorkingForm(
     const [runDate, resultId] = key.split('|');
     const state = text('opponent_state').replace(/^#/, '');
     if (state && !/^\d+$/.test(state)) throw new Error(`"${state}" is not a state number.`);
+    // One result per SvS: one made since the page was drawn is used, not doubled.
+    if (!resultId) await rereadTables('results');
+    const madeId = resultId || savedResultOf('svs', runDate, null, null)?.id;
     const saved = await saveRow('results', {
-      ...(resultId ? { id: Number(resultId) } : { event_type_id: 'svs', event_date: runDate }), updated_by: userId, updated_at: now
+      ...(madeId ? { id: Number(madeId) } : { event_type_id: 'svs', event_date: runDate }), updated_by: userId, updated_at: now
     });
     await deleteRow('result_opponents', 'result_id', saved.id);
     if (state) await saveRow('result_opponents', { result_id: saved.id, slot: 1, opponent_state: Number(state), opponent_alliance: null }, 'result_id,slot');
