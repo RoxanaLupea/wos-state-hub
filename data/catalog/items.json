@@ -1625,7 +1625,8 @@
     "imageFile": "items/aurora-express.png"
   },
   {
-    "id": "sea-shanty-inn"
+    "id": "sea-shanty-inn",
+    "imageFile": "items/sea-shanty-inn.png"
   },
   {
     "id": "sea-shanty-choice",
@@ -1658,8 +1659,12 @@
     "imageFile": "items/winters-marvel.png"
   },
   {
-    "id": "starlight-dreamer",
-    "imageFile": "items/starlight-dreamer.png"
+    "id": "snow-globe-reindeer-unnamed",
+    "imageFile": "items/snow-globe-reindeer.png"
+  },
+  {
+    "id": "christmas-city-skin-chest-unnamed",
+    "imageFile": "items/christmas-city-skin-chest.png"
   },
   {
     "id": "shovel-unnamed",

@@ -117,6 +117,4 @@ The items she will name too are marked "name not seen"; renaming one is one line
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| Sea Shanty Inn (Lv. 1) | Christmas: Lost Loot, inside the Sea Shanty chest | not set yet |
-| Gold chest with something red, white and green (name not seen) | Christmas: Penguin Shop, the second 45,000 item (shows the pet materials chest, wrong) | not set yet |
 | Free and gold trees | Holiday Greetings, track heads (now written) | clubMedals in event-types.json |
