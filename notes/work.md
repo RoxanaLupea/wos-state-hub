@@ -3,16 +3,14 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: signing in with an in-game ID and a password (26 Dec), on the PREVIEW (f70c360a), waiting for her to try it
+## Now: signing in with an in-game ID and a password, RELEASED to the live site 26 Dec 10:15 (her word: "I want it live")
 
-What it is: notes/what-this-is.md on the preview branch, "Signing in". Database and server function are already applied (both
-sites use the same ones); live's page does not offer it. The same preview holds the Save fix: a result is saved once however often
-Save is pressed, and the database keeps one result per event, date, alliance and legion (supabase/one-result-per-event.sql).
-- She turns on "Allow manual linking" in Supabase (Authentication); then build "Connect Discord / Google" in the profile, for
-  someone signed in with a password (she asked 04:53). Mockup first.
-- Delete the test login: password_logins.in_game_id 187247619, username Test_Fox (a state 1811 player's ID); Supabase asks her.
-- Next, she liked it (04:25): the fox animated while the page loads with nothing to show. Mockup first; a small file, not the 727 KB one.
-- Told to her, not changed: an inbox request shows its bare name on the live site until the login goes live.
+With it: a result saved once and one per event, date, alliance and legion (supabase/one-result-per-event.sql); the fox while the
+page loads (index.html; public/icons/fox-loading.webp). What the login is: notes/what-this-is.md, "Signing in". The test login is
+deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as picture" on a phone.
+- She turns on "Allow manual linking" in Supabase (Authentication, Sign In / Providers); then "Connect Discord / Google" in the
+  profile for someone signed in with a password (she asked 26 Dec 04:53). Mockup first.
+- Known and accepted by her (26 Dec 09:57, "it is what it is"): signing up with a 1458 ID shows what the state's players see.
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
 
