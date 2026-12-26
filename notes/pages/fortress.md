@@ -260,3 +260,16 @@ Follows the standards; this file holds what is particular to Fortress.
   phone too. Edit opens the same plans' bar (Current/Next, Rank/Tag, drafts, Private/Publish/Delete, Cancel/Save),
   wrapping over the screen; a tapped fort's choices float as a pop-up; under the season the lines, Fort, SH and the SvS
   ranking with its rank pop-up. Seen: the Season tab still names the season on screen (16) while 17 is planned.
+
+## Filling in the season after each battle (her, 26 Dec 09:58-10:17)
+- Her: "all we can do is track after the fact": nobody announces the distribution, so who holds each fort is put in from
+  the map after the battle, with no proposal and nothing to publish.
+- Edit on Phase, always, planned season or not (her: "Give me the edit"), for those who can edit the season
+  (plansForts). In the card's head at the right; while editing Cancel at the left, Save at the right. A pick saves at once to
+  the season (never to a draft left open on Season); Cancel puts back every fort changed since Edit (main.ts
+  fortPhaseEdit). Phases can be swiped while editing. This replaces Phase being only to look at (23 Nov).
+- A change of hands shows only when both phases have a holder: a phase not filled in is not "TOP > -".
+- Season: "Season plan" is in the drafts' list for the season being played even when nothing is published, and Edit opens
+  on it; the next season still opens on the drafts. Its Cancel does not put picks back.
+- Drafts' list on a phone: moved left until all of it is on the screen (it hung off the right edge; she could not reach
+  + New draft).

@@ -846,3 +846,7 @@ and Alliance requests as three cards on one page.
   Still missing: notifications (need a table: described to her, no yes yet); game pictures for the picker (she would send them);
   Helios Healing / First Aid / Training (outof.games rounds their last two levels).
   Costs: buildings and research from guides, not checked in the game; training times match her screenshots of 23 Dec 18:07-18:15 (Drive).
+
+## Fortress: filling in the season after each battle (26 Dec)
+- Live 26 Dec (her "Straight to live"): Edit on Phase, Season plan for an empty season, the drafts' list on a phone.
+  Rules in notes/pages/fortress.md, last section. Not on the preview branch: merge main into preview before working on it.
