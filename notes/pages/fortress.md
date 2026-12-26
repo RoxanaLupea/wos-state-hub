@@ -282,3 +282,5 @@ Follows the standards; this file holds what is particular to Fortress.
 - The way back on a phone (predictions.css, main.ts wakeWaysBack; every page's): shown by a scroll or a swipe, never by a
   tap, so a tap where it has faded goes to the fort under it; 6.25rem wide with room at both ends; not on Phase while
   editing (her, 26 Dec 11:34).
+- Season on a phone has no row for the dates alone (her, 26 Dec 11:36): looking, they share the row of Rewards / Bars and
+  Edit; editing, the row of Cancel and Save; with a proposal open its own actions fill that row and the dates are left out.

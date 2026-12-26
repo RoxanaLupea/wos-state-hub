@@ -797,6 +797,14 @@
     font-size: 0.875rem; font-weight: 800; }
   .fort-season-head .bt-drafts button.fp-draft-pick { background-position: right 0.5rem center; }
   .fort-season-head .bt-drafts > .bt-draft-acts:last-child { margin-left: auto; }
+  /* No row for the dates alone (her, 26 Dec 11:36): looking, they share the row of Rewards / Bars and Edit; editing, the row
+     of Cancel and Save. A proposal's own actions fill that row, and it belongs to no season, so its dates are left out. */
+  .fort-season-head:has(.bt-drafts) { gap: 0.5rem 0.75rem; }
+  .fort-season-head .bt-drafts.fp-season-tools { width: auto; flex: 0 1 auto; }
+  .fort-season-head .bt-drafts:has(> .fp-draft-pick-at) { display: contents; }
+  .fort-season-head:has(.fp-draft-pick-at) .fort-season-days { order: 1; }
+  .fort-season-head:has(.fp-draft-pick-at) .bt-draft-acts { order: 2; }
+  .fort-season-head:has(.fp-draft-acts) .fort-season-days { display: none; }
   /* A tapped fort's choices float over the season as on the computer, rows of pills across, opening towards the
      middle of the screen. */
   /* Anchored to the fort's row, in the middle of the screen, so every phase's choices stay on screen (her, 17 Dec
