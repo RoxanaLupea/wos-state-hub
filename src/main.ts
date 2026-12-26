@@ -52,7 +52,9 @@ import {
   predictionsPage, predictionsControls, wayBackTab, wordChoice, type PredictionsOptions
 } from './ui/predictions.ts';
 import { statePage } from './ui/state-page.ts';
-import { allianceCard, allianceMembersPage, allianceOverviewPage } from './ui/alliance-page.ts';
+import {
+  allianceCard, allianceMembersPage, allianceOverviewPage, groupOfSlot, utcFromShownHour, type CardTimesEditing
+} from './ui/alliance-page.ts';
 import { choiceRow } from './ui/data-table.ts';
 import { loadDateChanges, loadSchedules, loadSettings } from './data/schedules.ts';
 import {
@@ -89,7 +91,8 @@ import {
   isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson
 } from './data/auth.ts';
 import {
-  addAllianceTime, cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, saveScheduleRepeat
+  cleanTime, removeAllianceTime, saveAllianceTime, saveDateChange, saveFortAssignment, savedAllianceTime, saveScheduleRepeat,
+  setAllianceTime
 } from './data/editing.ts';
 import {
   allianceTimesAsk, allianceTimesHead, allianceTimesRows, allianceTimesTimeline, eyeIcon, freeSlots, type AllianceTimeEntry,
@@ -876,6 +879,98 @@ function handleTimesTap(target: HTMLElement): boolean {
   return true;
 }
 
+// The times edited on an alliance's own card (alliance-page.ts): the same schedules the calendar edits.
+const cardTimes: { editingId: string | null; typed: Map<string, string>; asking: string | null; isSaving: boolean } =
+  { editingId: null, typed: new Map(), asking: null, isSaving: false };
+
+function closeCardTimes(): void {
+  cardTimes.editingId = null;
+  cardTimes.typed.clear();
+  cardTimes.asking = null;
+}
+
+function cardTimesEditing(): CardTimesEditing {
+  const editable = new Set(timesEditableAlliances().map(one => one.id));
+  return { mayEdit: id => editable.has(id), editingId: cardTimes.editingId, typed: cardTimes.typed, asking: cardTimes.asking };
+}
+
+// Leaving the alliance's times leaves editing: no page opens in editing mode (notes/standards/editing.md).
+function leaveCardTimesWhenGone(): void {
+  if (!cardTimes.editingId) return;
+  const subPage = openSubPageId();
+  const isShown = view.openPage === 'alliance' && (subPage === 'times' || (subPage === 'members' && onComputer())) &&
+    allianceFamilyOf(viewedAllianceId()).includes(cardTimes.editingId);
+  if (!isShown) closeCardTimes();
+}
+
+function handleCardTimesTap(target: HTMLElement): boolean {
+  const button = target.closest<HTMLElement>('[data-card-times]');
+  if (!button) return false;
+  // A tap inside the pop-up's box, not on one of its buttons, does nothing.
+  if (target.closest('.leave-prompt-box') && !target.closest('button')) return true;
+  const [action, value] = (button.dataset.cardTimes as string).split('|');
+  if (action === 'edit') { closeCardTimes(); cardTimes.editingId = value; }
+  else if (action === 'cancel') closeCardTimes();
+  else if (action === 'remove') cardTimes.asking = value;
+  else if (action === 'ask-cancel') cardTimes.asking = null;
+  else if (action === 'ask-remove') {
+    cardTimes.asking = null;
+    void removeAllianceTime(value).then(() => reloadAfterEdit('times')).catch(error => window.alert((error as Error).message));
+    return true;
+  } else if (action === 'save') {
+    if (cardTimes.isSaving) return true;
+    cardTimes.isSaving = true;
+    void saveCardTimes().catch(error => window.alert((error as Error).message)).finally(() => { cardTimes.isSaving = false; });
+    return true;
+  }
+  draw();
+  return true;
+}
+
+// Typing in a card's box keeps what is typed, in UTC, and lights Save without redrawing.
+function handleCardTimesTyping(target: HTMLElement): void {
+  if (!(target instanceof HTMLInputElement) || !target.dataset.cardTime) return;
+  cardTimes.typed.set(target.dataset.cardTime, utcFromShownHour(target.value));
+  const save = target.closest('.ap-card')?.querySelector<HTMLButtonElement>('[data-card-times="save"]');
+  if (save) save.disabled = false;
+}
+
+// The days an alliance's time falls on. An event the whole state has (Foundry, Canyon, Mercenaries): the last day of
+// its run on now, or its next one, repeating with it. Bear and Crazy Joe: the days the other alliances play that slot.
+function daysOfAllianceTime(eventTypeId: string, group: number | null): { firstDate: string; repeatEveryDays: number | null } | null {
+  const today = todayNumber();
+  const run = runsBetween(today, today + 60)
+    .filter(one => one.eventTypeId === eventTypeId && one.allianceIds.length === 0 && one.endDay >= today)
+    .sort((left, right) => left.startDay - right.startDay)[0];
+  if (run) {
+    return { firstDate: textFromDay(run.endDay), repeatEveryDays: schedules.find(one => one.id === run.scheduleId)?.repeatEveryDays ?? null };
+  }
+  const other = schedules.find(one => one.eventTypeId === eventTypeId && one.allianceIds && (one.groupNumber ?? 1) === (group ?? 1));
+  return other ? { firstDate: other.firstDate, repeatEveryDays: other.repeatEveryDays } : null;
+}
+
+async function saveCardTimes(): Promise<void> {
+  const userId = person?.userId;
+  const allianceId = cardTimes.editingId;
+  if (!userId || !allianceId) throw new Error('Sign in to change times.');
+  // What is saved now, so a time someone else just added is changed, not added twice.
+  schedules = await loadSchedules();
+  for (const [key, typed] of Array.from(cardTimes.typed)) {
+    const time = cleanTime(typed);
+    if (!time) continue;
+    const [eventTypeId, words, savedId] = key.split('|');
+    const group = groupOfSlot(eventTypeId, words);
+    const saved = schedules.find(one => one.id === savedId) ?? savedAllianceTime(schedules, eventTypeId, allianceId, group);
+    if (saved && time === (saved.startTimeUtc ?? '').slice(0, 5)) continue;
+    if (saved) { await saveAllianceTime(saved.id, { startTimeUtc: time, endTimeUtc: null }, userId); continue; }
+    const days = daysOfAllianceTime(eventTypeId, group);
+    if (!days) throw new Error(`No alliance has a time for ${eventTypeName(eventTypeId)} yet, so its days are not known.`);
+    await setAllianceTime({ eventTypeId, allianceId, group, ...days, startTimeUtc: time }, undefined, userId);
+  }
+  closeCardTimes();
+  await reloadAfterEdit('times');
+}
+
 async function saveTimes(times: OpenTimes): Promise<void> {
   const userId = person?.userId;
   if (!userId) throw new Error('Sign in to change times.');
@@ -886,14 +981,15 @@ async function saveTimes(times: OpenTimes): Promise<void> {
     if (!entry || !time || time === entry.timeUtc) continue;
     await saveAllianceTime(scheduleId, { startTimeUtc: time, endTimeUtc: null }, userId);
   }
+  if (draft.adding.length) schedules = await loadSchedules();
   for (const adding of draft.adding) {
     const time = cleanTime(adding.time);
     if (!time) throw new Error('Type a time for every new ' + times.options.groupWord.toLowerCase() + '.');
-    await addAllianceTime({
-      eventTypeId: times.eventTypeId, allianceId: adding.allianceId,
-      group: times.options.groupCount > 1 ? adding.group : null,
+    const group = times.options.groupCount > 1 ? adding.group : null;
+    await setAllianceTime({
+      eventTypeId: times.eventTypeId, allianceId: adding.allianceId, group,
       firstDate: textFromDay(times.dayOfGroup?.(adding.group) ?? times.day), repeatEveryDays: times.repeatEveryDays, startTimeUtc: time
-    }, userId);
+    }, savedAllianceTime(schedules, times.eventTypeId, adding.allianceId, group), userId);
   }
   closeTimes();
   await reloadAfterEdit('times');
@@ -3081,6 +3177,7 @@ function drawSoon(): void {
 }
 
 function draw(): void {
+  leaveCardTimesWhenGone();
   maybeAskAvailability();
   const app = document.getElementById('app');
   if (!app) return;
@@ -3847,10 +3944,10 @@ function drawPage(app: HTMLElement): void {
       // On a computer Times and Members are one page (Roxanne, 10 Dec: "4 columns on the left for the alliance cards and
       // the members on the right, each member 3 columns").
       view.openPage === 'alliance' && (subPage === 'times' || subPage === 'members') && onComputer()
-        ? '<div class="alliance-merged">' + allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) +
+        ? '<div class="alliance-merged">' + allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules, cardTimesEditing()) +
           allianceMembersPage(workContext(), allianceFamilyOf(viewedAllianceId())) + '</div>' :
       view.openPage === 'alliance' && subPage === 'times'
-        ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules) :
+        ? allianceOverviewPage(workContext(), allianceFamilyOf(viewedAllianceId()), schedules, cardTimesEditing()) :
       view.openPage === 'transfers' && subPage === 'timeline' ? predictionsMarkup() :
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
@@ -4157,6 +4254,7 @@ function handleClicks(event: MouseEvent): void {
   if (picked === TYRANT_ADD_SEARCH) return;
   if (picked) { battlePicked(picked); return; }
   if (handleTimesTap(target)) return;
+  if (handleCardTimesTap(target)) return;
   // Another member row on a Foundry result being edited, without redrawing what is typed.
   const addMember = target.closest<HTMLElement>('[data-result-add-member]');
   if (addMember) {
@@ -7815,7 +7913,7 @@ function startListening(): void {
     document.addEventListener('input', event => nicknameTyping(event.target));
     document.addEventListener('keydown', nicknameKey);
     setNicknameRedraw(() => draw());
-    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) handleTimesTyping(event.target); });
+    document.addEventListener('input', event => { if (event.target instanceof HTMLElement) { handleTimesTyping(event.target); handleCardTimesTyping(event.target); } });
     // Showdown's bars, horns and total follow its points as they are typed.
     document.addEventListener('input', event => {
       const form = event.target instanceof HTMLElement ? event.target.closest<HTMLFormElement>('#' + SHOWDOWN_RESULT_FORM_ID) : null;

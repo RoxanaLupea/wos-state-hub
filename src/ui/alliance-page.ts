@@ -13,10 +13,13 @@
 // it never stretches them.
 import './alliance-page.css';
 import { logoColors, eventTypeName, eventTypeShortName } from '../data/catalog.ts';
-import { clockText, showsLocalTime } from '../calendar/time-mode.ts';
-import { minutesFromTime } from '../calendar/days.ts';
+import { clockText, gameClockText, shiftAt, showsLocalTime } from '../calendar/time-mode.ts';
+import { MINUTES_PER_DAY, minutesFromTime, todayNumber } from '../calendar/days.ts';
 import { escapeForPage } from './escape.ts';
 import { eventIcon, imageUrl } from './event-icon.ts';
+import { BIN, CROSS, TICK, lineIcon, removeTimeAsk, wordButton } from './alliance-times-rows.ts';
+import { EDIT_ICON } from './edit-forms.ts';
+import { timeField } from './time-field.ts';
 import { pictureOf, profileOpener } from './player-profile.ts';
 import { LINK_ICON, shortNumber, troopIcons } from './invite-row.ts';
 import { troopScore, type WorkContext } from './working-pages.ts';
@@ -165,9 +168,54 @@ const MAIN_SLOTS: Record<string, string[]> = {
   'crazy-joe': ['Tuesday', 'Thursday'], 'mercenaries': ['']
 };
 
+// Editing the times on an alliance's card, in place (Roxanne, 27 Dec: "we need to be able to edit the times in the
+// alliance page and those should be the same in the calendar"): both save the same schedules.
+export interface CardTimesEditing {
+  mayEdit: (allianceId: string) => boolean;
+  // The alliance whose card is being edited; one at a time.
+  editingId: string | null;
+  // The typed times in UTC, by "event|slot|saved time's id"; '' while a box is empty.
+  typed: Map<string, string>;
+  // The saved time whose removal is being asked about.
+  asking: string | null;
+}
+
+// An hour saved in UTC as the page shows it (UTC or Mine), with today's distance between the two; '' for none.
+function shownHour(timeUtc: string | null | undefined): string {
+  return timeUtc ? clockText(todayNumber() * MINUTES_PER_DAY + minutesFromTime(timeUtc)) : '';
+}
+
+// An hour typed as the page shows it, in UTC.
+export function utcFromShownHour(shown: string): string {
+  if (!shown) return '';
+  const minute = todayNumber() * MINUTES_PER_DAY + minutesFromTime(shown);
+  return gameClockText(minute - shiftAt(minute));
+}
+
+// Which of an event's slots the words are: BT2 and Thursday are the second; none for an event with one slot.
+export function groupOfSlot(eventTypeId: string, words: string): number | null {
+  const slots = MAIN_SLOTS[eventTypeId] ?? [];
+  if (slots.length <= 1) return null;
+  const at = slots.indexOf(words);
+  return at < 0 ? null : at + 1;
+}
+
+// A slot while editing: its hour becomes the box where it stood, in the time the page shows (UTC or Mine), and the
+// bin stands where the small UTC was.
+function slotBox(eventTypeId: string, words: string, saved: Schedule | undefined, editing: CardTimesEditing): string {
+  const key = [eventTypeId, words, saved?.id ?? ''].join('|');
+  const label = `${eventWords(eventTypeId)}${words ? ' ' + words : ''}`;
+  const value = shownHour(editing.typed.get(key) ?? saved?.startTimeUtc);
+  const bin = saved ? `<button type="button" class="quiet-word remove ap-remove" data-card-times="remove|${escapeForPage(saved.id)}"` +
+    ` aria-label="Remove ${escapeForPage(label)}">${lineIcon(BIN)}</button>` : '';
+  return `<span class="ap-slot editing">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>` +
+    timeField({ value, className: 'ap-time-box', label, extra: ` data-card-time="${escapeForPage(key)}"` }) +
+    `${bin}</b></span>`;
+}
+
 // One slot of an event: its words small, its hour under them; "--:--" while no hour is set (Roxanne, 9 Dec).
 function slot(words: string, startTimeUtc: string | null | undefined): string {
-  const hour = startTimeUtc ? clockText(minutesFromTime(startTimeUtc)) : '--:--';
+  const hour = shownHour(startTimeUtc) || '--:--';
   // In game time the hour says so, small and in capitals after it (notes/standards/alliance-times.md).
   const utc = startTimeUtc && !showsLocalTime() ? '<small>UTC</small>' : '';
   return `<span class="ap-slot">${words ? `<i>${escapeForPage(words)}</i>` : ''}<b>${escapeForPage(hour)}${utc}</b></span>`;
@@ -175,7 +223,7 @@ function slot(words: string, startTimeUtc: string | null | undefined): string {
 
 // One row per event: its logo and name, then its slots side by side, each with its hour, in the event's colours.
 // everySlot: a main alliance's card, with every event and slot of MAIN_SLOTS, a dash where none is set.
-function eventRows(allianceId: string, schedules: Schedule[], everySlot: boolean): string {
+function eventRows(allianceId: string, schedules: Schedule[], everySlot: boolean, editing: CardTimesEditing | null = null): string {
   const own = schedules.filter(one => (one.allianceIds ?? '').split(',').map(id => id.trim()).includes(allianceId));
   const rank = (id: string) => { const at = EVENT_ORDER.indexOf(id); return at < 0 ? EVENT_ORDER.length : at; };
   const eventIds = Array.from(new Set([...(everySlot ? EVENT_ORDER : []), ...own.map(one => one.eventTypeId)]))
@@ -186,8 +234,10 @@ function eventRows(allianceId: string, schedules: Schedule[], everySlot: boolean
     const set = own.filter(one => one.eventTypeId === eventTypeId)
       .sort((left, right) => (left.groupNumber ?? 0) - (right.groupNumber ?? 0));
     const expected = everySlot ? MAIN_SLOTS[eventTypeId] ?? [] : [];
-    const slots = expected.map(words => slot(words, set.find(one => slotWords(one) === words)?.startTimeUtc)).join('') +
-      set.filter(one => !expected.includes(slotWords(one))).map(one => slot(slotWords(one), one.startTimeUtc)).join('');
+    const draw = (words: string, saved: Schedule | undefined) =>
+      editing ? slotBox(eventTypeId, words, saved, editing) : slot(words, saved?.startTimeUtc);
+    const slots = expected.map(words => draw(words, set.find(one => slotWords(one) === words))).join('') +
+      set.filter(one => !expected.includes(slotWords(one))).map(one => draw(slotWords(one), one)).join('');
     return `<div class="ap-event" style="--e1: ${escapeForPage(colours.dark)}; --e2: ${escapeForPage(colours.light)}">` +
       `<span class="ap-event-head"><span class="ap-event-icon">${eventIcon(eventTypeId)}</span>` +
       `<span class="ap-event-name">${escapeForPage(eventWords(eventTypeId))}</span></span>` +
@@ -201,7 +251,7 @@ function fact(caption: string, value: string): string {
 }
 
 // The alliance's card: the poster of the alliance, made to be shown on the State page too.
-export function allianceCard(context: WorkContext, alliance: Alliance, schedules: Schedule[]): string {
+export function allianceCard(context: WorkContext, alliance: Alliance, schedules: Schedule[], times: CardTimesEditing | null = null): string {
   const members = context.membersOf(alliance.id) ?? [];
   const leader = members.find(entry => String(entry.member.alliance_rank_label ?? '') === 'Leader');
   const leaderName = leader ? String(leader.member.nick_name ?? '') : '';
@@ -211,10 +261,17 @@ export function allianceCard(context: WorkContext, alliance: Alliance, schedules
     power ? fact('Power', shortNumber(power)) : ''
   ].join('');
 
-  const rows = eventRows(alliance.id, schedules, alliance.isMain);
+  const isEditing = times?.editingId === alliance.id;
+  // While editing every slot shows, so a missing time can be added on an academy's card too.
+  const rows = eventRows(alliance.id, schedules, alliance.isMain || isEditing, isEditing ? times : null);
+  // Edit sits at the card's top right; Cancel and Save take its place (notes/standards/editing.md).
+  const actions = !times?.mayEdit(alliance.id) ? '' : `<span class="ap-actions">${isEditing
+    ? wordButton('cancel', 'var(--notice-red)', CROSS, 'Cancel', 'cancel', false, 'data-card-times') +
+      wordButton('confirm', 'var(--save-green)', TICK, 'Save', 'save', !times.typed.size, 'data-card-times')
+    : `<button type="button" class="edit-button" data-card-times="edit|${escapeForPage(alliance.id)}">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`}</span>`;
   const leaderPicture = leader ? pictureOf(leader.member.avatar_url ? String(leader.member.avatar_url) : null, leaderName) : '';
   return `<section class="ap-card"${colourStyle(alliance, context.alliances)}>` +
-    `<span class="ap-snow">${SNOWFLAKE}${SNOWFLAKE}${SNOWFLAKE}</span>` +
+    `<span class="ap-snow">${SNOWFLAKE}${SNOWFLAKE}${SNOWFLAKE}</span>` + actions +
     '<div class="ap-head">' +
       `<span class="ap-logo">${logoOf(alliance)}</span>` +
       '<div class="ap-title">' +
@@ -229,11 +286,17 @@ export function allianceCard(context: WorkContext, alliance: Alliance, schedules
     '</section>';
 }
 
-export function allianceOverviewPage(context: WorkContext, familyIds: string[], schedules: Schedule[]): string {
+export function allianceOverviewPage(context: WorkContext, familyIds: string[], schedules: Schedule[],
+  times: CardTimesEditing | null = null): string {
   const family = familyIds.map(id => context.alliances.find(one => one.id === id)).filter((one): one is Alliance => !!one);
   if (!family.length) {
     return '<div class="work-page"><p class="work-empty">The character you are on is not in one of our alliances.</p></div>';
   }
   // The same cards as on the State page, at the same size (Roxanne, 10 Dec: the cards were stretched and cut).
-  return '<div class="work-page alliance-page alliance-cards alliance-times">' + family.map(alliance => allianceCard(context, alliance, schedules)).join('') + '</div>';
+  const asked = times?.asking ? schedules.find(one => one.id === times.asking) : undefined;
+  const askedAlliance = asked && context.alliances.find(one => one.id === (asked.allianceIds ?? '').trim());
+  const ask = asked ? removeTimeAsk([askedAlliance?.tag ?? '', eventWords(asked.eventTypeId), slotWords(asked)].filter(Boolean).join(' '),
+    asked.id, 'data-card-times') : '';
+  return '<div class="work-page alliance-page alliance-cards alliance-times">' +
+    family.map(alliance => allianceCard(context, alliance, schedules, times)).join('') + '</div>' + ask;
 }

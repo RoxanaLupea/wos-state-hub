@@ -53,12 +53,12 @@ export interface AllianceTimesRowsOptions {
 
 const EYE = 'M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z';
 const EYE_OFF = EYE + 'M4 4l16 16';
-const CROSS = 'M6 6l12 12M18 6L6 18';
-const BIN = 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M13.8 11v5';
-const TICK = 'M4.5 12.5l5 5L19.5 6.5';
+export const CROSS = 'M6 6l12 12M18 6L6 18';
+export const BIN = 'M4 7h16M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.2 11v5M13.8 11v5';
+export const TICK = 'M4.5 12.5l5 5L19.5 6.5';
 
 let iconCount = 0;
-function lineIcon(path: string, width = 2.4): string {
+export function lineIcon(path: string, width = 2.4): string {
   const id = 'times-icon-' + (iconCount++);
   return `<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
     `<stop offset="0" style="stop-color: var(--word-tint)"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
@@ -141,8 +141,9 @@ function rowMaker(line: string, dot: string): { row: RowMaker; solid: string; ho
   return { row, solid, hollow };
 }
 
-function wordButton(cls: string, tint: string, path: string, words: string, data: string, disabled = false): string {
-  return `<button type="button" class="quiet-word ${cls}" style="--word-tint: ${tint}" data-times="${data}"${disabled ? ' disabled' : ''}>` +
+export function wordButton(cls: string, tint: string, path: string, words: string, data: string, disabled = false,
+  attribute = 'data-times'): string {
+  return `<button type="button" class="quiet-word ${cls}" style="--word-tint: ${tint}" ${attribute}="${data}"${disabled ? ' disabled' : ''}>` +
     `${lineIcon(path)}<span class="words">${escapeForPage(words)}</span></button>`;
 }
 
@@ -289,9 +290,13 @@ export function allianceTimesTimeline(options: AllianceTimesRowsOptions, rows: T
 // deletion. That's how we did it everywhere").
 export function allianceTimesAsk(options: AllianceTimesRowsOptions): string {
   const asking = options.entries.find(entry => entry.scheduleId === options.draft.asking);
-  if (!asking) return '';
-  return '<div class="leave-prompt" data-times="ask-cancel"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">' +
-    `<p class="leave-prompt-text">Are you sure you want to remove <span class="times-nowrap">${escapeForPage(plainName(asking, options))}</span>?</p>` +
-    '<div class="leave-prompt-actions"><button type="button" class="ghost-button" data-times="ask-cancel">Cancel</button>' +
-    `<button type="button" class="danger-button" data-times="ask-remove|${escapeForPage(asking.scheduleId)}">Remove</button></div></div></div>`;
+  return asking ? removeTimeAsk(plainName(asking, options), asking.scheduleId) : '';
+}
+
+// The pop-up itself, for the alliance page's card too; attribute: what its buttons are read by.
+export function removeTimeAsk(name: string, scheduleId: string, attribute = 'data-times'): string {
+  return `<div class="leave-prompt" ${attribute}="ask-cancel"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">` +
+    `<p class="leave-prompt-text">Are you sure you want to remove <span class="times-nowrap">${escapeForPage(name)}</span>?</p>` +
+    `<div class="leave-prompt-actions"><button type="button" class="ghost-button" ${attribute}="ask-cancel">Cancel</button>` +
+    `<button type="button" class="danger-button" ${attribute}="ask-remove|${escapeForPage(scheduleId)}">Remove</button></div></div></div>`;
 }

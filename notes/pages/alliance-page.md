@@ -86,3 +86,12 @@ Her words, as she gave them, then what was built.
 - No alliance name on the page. Settings at the right of the tabs opens a sheet with only what is set per event
   (Showdown Star Rating; Championship tier and stars; Winter Siege tier), small boxes, each value on one line. The
   events' on/off switches are not asked there.
+
+## Editing the times (her, 27 Dec)
+
+- "We need to be able to edit the times in the alliance page and those should be the same in the calendar, and if we
+  change them in the calendar we should see it in the alliance page too." Mockup accepted 27 Dec 00:55.
+- Edit at the card's top right for whoever may change that alliance's times; Cancel and Save take its place. Each hour
+  becomes a box where it stood, in the time the page shows (UTC or Mine); the bin stands where the small UTC was and
+  asks in the calendar's pop-up. While editing, an academy's card shows every slot, so a missing time can be added.
+- Both places save the same schedules through setAllianceTime / saveAllianceTime (src/data/editing.ts).

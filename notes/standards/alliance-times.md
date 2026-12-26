@@ -111,3 +111,5 @@ Applies to every event and page. A page or event never draws this element anothe
   show and hide with the eye after each name once "Follow another" is open. Mercenaries the same way. To build for the next
   push.
 - Foundry's and Canyon's legion times get the small UTC too (Roxanne, 28 Nov: "Yes").
+- One time per slot (her, 27 Dec: "random mercs on the calendar"): adding a time from the calendar or the alliance page
+  changes the one the alliance already has for that slot, even when it sits on other days, and never saves a second.

@@ -1,6 +1,7 @@
 // Saving what is edited in place: an event's repeat, one date's change, a fort's holder
 // and battle time. Who may do which is decided where the pencils are drawn; the
 // database's own access rules are the real check.
+import type { Schedule } from '../calendar/occurrences.ts';
 import { database } from './database.ts';
 import { refuseWhileSampleShown } from './preview-sample.ts';
 
@@ -124,7 +125,29 @@ export interface NewAllianceTime {
   startTimeUtc: string;
 }
 
-export async function addAllianceTime(time: NewAllianceTime, userId: string): Promise<void> {
+// The time an alliance already has for an event's slot, whatever days it is on. A slot is saved once: the calendar
+// shows only the times on the open run's days, so it can miss one (Roxanne, 27 Dec: "random mercs on the calendar").
+export function savedAllianceTime(schedules: Schedule[], eventTypeId: string, allianceId: string, group: number | null): Schedule | undefined {
+  return schedules.find(one => one.eventTypeId === eventTypeId && (one.allianceIds ?? '').trim() === allianceId &&
+    (one.groupNumber ?? 1) === (group ?? 1));
+}
+
+// Saves an alliance's time for a slot: the one it has is changed, and only a missing one is added. The calendar and
+// the alliance page both save through here.
+export async function setAllianceTime(time: NewAllianceTime, saved: Schedule | undefined, userId: string): Promise<void> {
+  if (!saved) return addAllianceTime(time, userId);
+  const { error } = await database().from('schedules').update({
+    first_date: time.firstDate,
+    repeat_every_days: time.repeatEveryDays,
+    start_time_utc: time.startTimeUtc,
+    end_time_utc: null,
+    updated_by: userId,
+    updated_at: new Date().toISOString()
+  }).eq('id', saved.id);
+  failed('the time', error);
+}
+
+async function addAllianceTime(time: NewAllianceTime, userId: string): Promise<void> {
   const { error } = await database().from('schedules').upsert({
     id: `d-${time.allianceId}-${time.eventTypeId}-${time.group ?? 1}`,
     event_type_id: time.eventTypeId,

@@ -76,6 +76,23 @@
 .alliance-page .ap-slot b small { margin-left: 0.3em; font-family: var(--font); font-size: 0.48em; font-weight: 700; letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.65); }
 
+/* Edit at the card's top right; Cancel and Save take its place. */
+.alliance-page .ap-actions { position: absolute; top: 1.1em; right: 1.4em; display: flex; gap: 1.1rem; }
+.alliance-page .ap-actions .edit-button { --edit-colour: var(--ca, var(--accent)); }
+/* Editing in place: the hour becomes a box of the same size where it stood, and the bin sits at the slot's right. */
+.alliance-page .ap-slot.editing { align-items: stretch; }
+.alliance-page .ap-slot.editing b { display: flex; align-items: center; justify-content: space-between; }
+.alliance-page .time-field.ap-time-box { flex: none; height: 1.1em; margin-left: -0.25em; padding: 0 0.12em; border-radius: 0.3em; color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 0.0625rem rgba(255, 255, 255, 0.45); }
+.alliance-page .time-field.ap-time-box { font-size: 0.9em; height: 1.22em; }
+.alliance-page .time-field.ap-time-box .tf-part { width: 2.05ch; }
+.alliance-page .time-field.ap-time-box .tf-part::placeholder { color: rgba(255, 255, 255, 0.75); }
+.alliance-page .time-field.ap-time-box > i { max-width: none; font-size: 1em; font-weight: 800; color: #FFFFFF; opacity: 1; }
+.alliance-page .time-field.ap-time-box:focus-within { box-shadow: 0 0 0 0.125rem #FFFFFF; }
+/* The bin keeps the height of the line it sits on, with room around it for a finger. */
+.alliance-page .ap-remove { margin: -0.5rem -0.3rem -0.5rem 0; padding: 0.5rem 0.3rem 0.5rem 0.1rem; }
+.alliance-page .ap-remove .line-icon { width: 0.875rem; height: 0.875rem; }
+
 /* ---------------------------------------------------------------- the members */
 
 .alliance-page .am-colours { font-size: 0.8125rem; }
@@ -155,7 +172,7 @@
     column-gap: var(--gutter); height: calc(100vh - 9.375rem); align-items: start; }
   .alliance-merged > .work-page { max-width: none; margin: 0; padding: 0; max-height: 100%; overflow-y: auto; }
   .alliance-merged .alliance-times { display: flex; flex-direction: column; gap: var(--gutter); }
-  .alliance-merged .alliance-times .ap-card { flex: none; }
+  .alliance-merged .alliance-times .ap-card { flex: none; width: 100%; box-sizing: border-box; }
   .alliance-merged .am-grid { grid-template-columns: repeat(4, calc(var(--column) * 3 + var(--gutter) * 2)); gap: var(--gutter); }
   .page[data-section="alliance"] .section-tab[data-sub-page="members"] { display: none; }
   /* A member's card here (Roxanne, 10 Dec, pushed on her word though she doesn't like it yet): picture, the name a size
