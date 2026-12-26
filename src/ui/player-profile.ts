@@ -20,6 +20,7 @@ const ADD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">
 import './player-profile.css';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
+import { linkRequest } from './login-help.ts';
 import { imageUrl } from './event-icon.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Row } from '../data/records.ts';
@@ -986,14 +987,15 @@ export function addAccountPage(options: AddOptions): string {
   else if (lookUp.kind === 'missing') answer = '<p class="add-answer problem">The game has no player with this ID.</p>';
   else if (lookUp.kind === 'taken') answer = '<p class="add-answer problem">This ID is already one of your characters.</p>';
   const chosen = String(draft.kind ?? 'alt');
-  const kinds = found && !options.first ? '<div class="kind-words" role="group" aria-label="Character">' + ACCOUNT_KINDS.map(([kind, label]) =>
+  const kinds = found && !options.first && !linkRequest.isFor(id) ? '<div class="kind-words" role="group" aria-label="Character">' + ACCOUNT_KINDS.map(([kind, label]) =>
     `<button type="button" class="kind-word${chosen === kind ? ' selected' : ''}" data-kind-pick="${kind}" aria-pressed="${chosen === kind}">${label}</button>`).join('') + '</div>' : '';
   return '<div class="pp adding"><section class="add"><h2>Add character</h2>' +
     '<div class="add-id"><input class="info-field id-entry" id="player-in_game_id" data-player-field="in_game_id" inputmode="numeric"' +
     ` autocomplete="off" placeholder="In-game ID" aria-label="In-game ID" value="${escapeForPage(id)}">` +
     '<small class="player-note" data-note-for="in_game_id"></small></div>' + answer + kinds +
+    (linkRequest.isFor(id) ? linkRequest.html(found?.name ?? '') : '') +
     '<div class="saverow">' + (options.first ? '' : '<button type="button" class="ghost-button" data-cancel-part="listed">Cancel</button>') +
-    `<button type="button" class="primary-button save" data-player-save="listed"${found && options.changed ? '' : ' disabled'}>Save</button></div>` +
+    (linkRequest.isFor(id) ? '' : `<button type="button" class="primary-button save" data-player-save="listed"${found && options.changed ? '' : ' disabled'}>Save</button>`) + '</div>' +
     '</section></div>';
 }
 

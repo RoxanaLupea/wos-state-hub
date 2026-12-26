@@ -82,6 +82,8 @@ function query(table) {
       if (action !== 'select') (window.__standInWrites = window.__standInWrites ?? []).push(action + ' ' + table);
       if (action === 'insert' || action === 'upsert') {
         const list = Array.isArray(payload) ? payload : [payload];
+        // An in-game ID another login has, refused as the database refuses it.
+        if (table === 'game_accounts' && list.some(one => one.in_game_id === '999999999')) return resolve({ data: null, error: { code: '23505', message: 'duplicate' } });
         data = list.map(values => {
           // An upsert updates the row that has the same values in its conflict columns.
           const existing = action === 'upsert' && conflictColumns.every(column => values[column] !== undefined)
@@ -119,6 +121,10 @@ const auth = {
     }));
     window.location.reload();
     return { data: {}, error: null };
+  },
+  async setSession() {
+    localStorage.setItem('standInSession', JSON.stringify({ user: { id: '00000000-0000-0000-0000-00000000aaaa', user_metadata: { name: 'TestPlayer' } } }));
+    return { error: null };
   },
   async signOut() {
     window.localStorage.removeItem('standInSession');
@@ -321,8 +327,25 @@ async function rpc(name, args) {
   return { data: null, error: { message: 'The stand-in has no function ' + name } };
 }
 
+// The password login's server function (supabase/functions/password-login), as it answers: the password "right-pass" and
+// the code TEST-CODE-1234 are the right ones, 87654321 and 999999999 already have an account.
+async function invoke(name, { body }) {
+  (window.__standInWrites = window.__standInWrites ?? []).push(`function ${body.action}`);
+  await new Promise(done => setTimeout(done, 120));
+  const taken = ['87654321', '999999999'], session = { access_token: 'stand-in', refresh_token: 'stand-in' }, code = 'K7QM-4TXR-9WHD';
+  const answers = {
+    look: () => body.id === '11111111' ? { problem: 'no-player' } : { player: { name: 'SnowFox', avatar: null, state: 1458, alliance: 'DVL' } },
+    signUp: () => taken.includes(body.id) ? { problem: 'taken-id' } : body.password.length < 8 ? { problem: 'password' } : { session, code },
+    signIn: () => body.password === 'right-pass' ? { session } : { problem: 'wrong' },
+    setPassword: () => body.code === 'TEST-CODE-1234' ? { session, code } : { problem: 'wrong-code' },
+    askAdmin: () => ({ asked: true }), askLink: () => ({ asked: true }), helpCode: () => ({ code, player: '123456789' }),
+    useLink: () => body.code === 'TEST-CODE-1234' ? { linked: true } : { problem: 'wrong-code' }
+  };
+  return { data: answers[body.action](), error: null };
+}
+
 export function createClient() {
   // Live changes from others never come in a render: a channel that does nothing.
   const channel = () => ({ on() { return this; }, subscribe() { return this; }, unsubscribe() {} });
-  return { from: query, auth, rpc, channel, removeChannel() {} };
+  return { from: query, auth, rpc, functions: { invoke }, channel, removeChannel() {} };
 }

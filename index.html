@@ -43,9 +43,47 @@
       });
     })();
   </script>
+  <!-- The fox while there is nothing to show yet (Roxanne, 26 Dec: "Why can't we display the pretty fox with an animation
+       until it is loaded?"). Here and not in the site's code, so it is up before that code arrives. It waits a moment, so a
+       page drawn at once from its kept copy never flashes it, and goes as soon as #app has something in it. -->
+  <style>
+    #fox-wait { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0;
+      animation: fox-in 0.3s ease-out 0.2s forwards; transition: opacity 0.35s ease-out; }
+    #app:not(:empty) ~ #fox-wait { animation: none; opacity: 0; }
+    #fox-wait div { position: relative; width: 8.5rem; height: 8.5rem; animation: fox-breathe 2.4s ease-in-out infinite; }
+    #fox-wait img { display: block; width: 100%; height: 100%; opacity: 0.42; }
+    #fox-wait div::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--fox) center / 100% 100% no-repeat;
+      mask: var(--fox) center / 100% 100% no-repeat; animation: fox-light 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      background: linear-gradient(115deg, transparent 30%, #6FA8F5 40%, #9DDCF0 46%, #FFFFFF 50%, #C9A9F5 56%, #A78BFA 61%, transparent 71%)
+        100% 0 / 320% 100% no-repeat; }
+    @keyframes fox-in { to { opacity: 1; } }
+    @keyframes fox-light { from { background-position: 100% 0; } to { background-position: 0 0; } }
+    @keyframes fox-breathe {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0.5rem rgba(111, 168, 245, 0.15)); }
+      50% { transform: scale(1.03); filter: drop-shadow(0 0 1.5rem rgba(157, 220, 240, 0.45)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #fox-wait div, #fox-wait div::after { animation: none; }
+      #fox-wait img { opacity: 1; }
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>
+  <div id="fox-wait" aria-hidden="true"><div><img src="/icons/fox-loading.webp" alt="" width="136" height="136"></div></div>
+  <script>
+    (function () {
+      var wait = document.getElementById('fox-wait'), app = document.getElementById('app'), fox = wait.querySelector('img');
+      // The light moves only inside the fox's own lines.
+      wait.firstElementChild.style.setProperty('--fox', 'url("' + fox.src + '")');
+      fox.onerror = function () { wait.remove(); };
+      new MutationObserver(function (changes, watching) {
+        if (!app.childElementCount) return;
+        watching.disconnect();
+        setTimeout(function () { wait.remove(); }, 600);
+      }).observe(app, { childList: true });
+    })();
+  </script>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

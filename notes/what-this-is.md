@@ -31,12 +31,16 @@ decisions made over the design sessions, so none of it has to be said twice.
 
 ## Signing in
 
-- Discord and Google. Discord first, because every alliance already uses it.
-- Guests keep browsing without signing in. The sign-in page offers the account, a
-  sign-in button and "Continue as a guest", under a fixed title.
-- Rejected: an email code (the user's mail blocks the sender), and a name with a
-  password and recovery codes (players will not keep codes, and admins would spend
-  their time resetting them).
+- One page (her, 26 Dec 2026): in-game ID or username and password, Sign up, Google, Discord, Continue as a guest.
+  Code: src/ui/sign-in.ts, login-help.ts; the server part is supabase/password-login.sql and supabase/functions/password-login.
+- Sign up takes the in-game ID and a password; a username is optional. It gives a recovery code once, to save as a picture.
+- Lost the code: "Ask an admin". The request comes to the admins' inbox; one makes a code there and sends it to the account
+  in the game ("No admin will reset any password without confirmation in game"). Works once, for 3 days.
+- An ID that another login has can be moved to the one asking, with the same code in the game; one code moves the main, alts
+  and farms together, and the roles except the admins'.
+- 50 wrong tries an hour for each account. A role waiting for an ID is given to a password account only after a code from the game.
+- Replaces the earlier decision against a name with a password and recovery codes (26 Dec). Rejected again: an email
+  ("a link to an email that they didn't add because they're paranoid"), a fingerprint ("I highly doubt it").
 
 ## Who may do what
 
