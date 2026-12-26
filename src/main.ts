@@ -1462,14 +1462,14 @@ function fortDraftsPick(): string {
   const open = openFortDraft();
   // The season's published plan is a choice only when there is one (Roxanne, 9 Dec: "if we have nothing we show
   // nothing").
-  const hasPlan = fortSeasonHasPlan(fortPlans.season);
+  const offersPlan = fortSeasonPlanOffered(fortPlans.season);
   // The site's pop-up pick (battle-common.css, as the Invites status), not the device's list (Roxanne, 9 Dec: "make
   // the dropdown in the site style not windows98").
   const choice = (value: string, words: string, picked: boolean) =>
     `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}"` +
     ` data-fort-draft-choose="${value}"><span class="bt-ow"><span>${escapeForPage(words)}</span></span>${picked ? TICK : ''}</button>`;
   // Nothing published and no draft yet: nothing to pick from, only a draft to start.
-  if (!open && !hasPlan) {
+  if (!open && !offersPlan) {
     return '<button type="button" class="text-input fp-draft-pick" data-fort-draft-choose="new">+ New draft</button>';
   }
   // While planning the open draft's name is typed in place (the editing standard: a box in the space the value
@@ -1487,7 +1487,7 @@ function fortDraftsPick(): string {
       ` aria-expanded="${view.fortDraftsOpen}" aria-label="Draft">Season plan</button>`;
   return '<span class="bt-pick-at fp-draft-pick-at">' + button +
     (view.fortDraftsOpen ? '<div class="bt-pick" role="menu">' +
-      (hasPlan ? choice('', 'Season plan', fortPlans.open === null) : '') +
+      (offersPlan ? choice('', 'Season plan', fortPlans.open === null) : '') +
       (fortPlans.drafts ?? []).map(draft => choice(String(draft.id), wordsOf(draft), fortPlans.open === draft.id)).join('') +
       choice('new', '+ New draft', false) + '</div>' : '') + '</span>';
 }
@@ -1495,6 +1495,13 @@ function fortDraftsPick(): string {
 // Whether anything is published for a season.
 function fortSeasonHasPlan(season: number | null): boolean {
   return fortAssignments.some(one => one.season === season);
+}
+
+// Whether the season's own plan can be opened while planning: always for the season being played, published or not, so
+// who holds each fort on the map is put in after the battles, without a draft (her, 26 Dec); any other season once
+// something is published for it.
+function fortSeasonPlanOffered(season: number | null): boolean {
+  return fortSeasonHasPlan(season) || season === fortPlaceOf(playedFortBattleDay()).season;
 }
 
 // What can be done with the open draft, beside the drop-down.
@@ -1619,7 +1626,7 @@ function fortPlansClick(target: HTMLElement): boolean {
     // A draft being looked at opens for editing.
     if (fortPlans.viewing !== null) { fortPlans.open = fortPlans.viewing; fortPlans.viewing = null; }
     // No draft yet: Edit makes the first one (her, 12 Dec: "an edit button creates the first draft").
-    if (!(fortPlans.drafts ?? []).length) startNewFortDraft();
+    if (!(fortPlans.drafts ?? []).length && !fortSeasonPlanOffered(fortPlans.season)) startNewFortDraft();
   }
   if (action === 'season') fortPlans.season = Number(first);
   if (action === 'open') fortPlans.open = fortPlans.open === Number(first) ? null : Number(first);
@@ -1769,7 +1776,7 @@ function fortressSeasonMarkup(): string {
     const firstDay = shown === place.season ? null : fortBattleDayOf(shown, 1);
     const seasonStart = firstDay === null ? place.seasonStart : fortPlaceOf(firstDay).seasonStart;
     // With nothing published there is no plan to show, so planning opens on a draft when there is one.
-    if (fortPlans.planning && fortPlans.open === null && !fortSeasonHasPlan(shown) && fortPlans.drafts?.length) {
+    if (fortPlans.planning && fortPlans.open === null && !fortSeasonPlanOffered(shown) && fortPlans.drafts?.length) {
       fortPlans.open = fortPlans.drafts[0].id;
     }
     const open = fortPlans.planning ? openFortDraft() : null;
@@ -1791,7 +1798,7 @@ function fortressSeasonMarkup(): string {
             ? rankMore(rank, [MAIN_PLACES[rank].toLowerCase(), EXTRA_PLACES[rank]], places, ours) : ''
         } : undefined),
       playedPhase: played.season === shown ? played.phase : null,
-      showsAlliances: !seesAsGuest(person) && !limitedView() && (Boolean(open || viewedDraft) || fortAssignments.some(one => one.season === shown)),
+      showsAlliances: !seesAsGuest(person) && !limitedView() && (fortPlans.planning || Boolean(viewedDraft) || fortSeasonHasPlan(shown)),
       assignments: open ? draftAssignments(open, shown) : viewedDraft ? draftAssignments(viewedDraft, shown)
         : fortAssignments.filter(one => one.season === shown)
           .map(one => fortPlans.planning
@@ -3049,6 +3056,7 @@ function draw(): void {
   // it is hidden, so the sheet can fade at its edges into the same background.
   app.classList.toggle('sheet-open', view.isPanelOpen && view.openPage === 'calendar');
   matchSeasonSide(app);
+  keepDraftListOnScreen(app);
   watchScrollEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
@@ -3365,6 +3373,15 @@ window.addEventListener('resize', () => {
   const app = document.getElementById('app');
   if (app) matchSeasonSide(app);
 });
+
+// The drafts' list opens under its pick; on a phone the pick can sit at the right, so the list moves left until all of it
+// is on the screen (her, 26 Dec: a new draft could not be made from the phone).
+function keepDraftListOnScreen(app: HTMLElement): void {
+  const list = app.querySelector<HTMLElement>('.fp-draft-pick-at > .bt-pick');
+  if (!list) return;
+  const over = list.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+  if (over > 0) list.style.left = -over + 'px';
+}
 
 // While planning, the side beside the season ends exactly where the season's table ends (her, 17 Dec 00:27: "those are
 // not aligned. I have eyes"): its height is measured from the table, and its lines take what is left (fortress.css).
