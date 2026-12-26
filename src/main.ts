@@ -1092,6 +1092,9 @@ function fortressBoardMarkup(): string {
   const fortRunDays = schedules.find(one => one.eventTypeId === 'fortress-battles')?.lengthDays ?? 4;
   const board = (battleDay: number, isSide: boolean) => {
     const place = fortPlaceOf(battleDay);
+    const editing = !isSide && fortPhaseEdit.isOpen && plansForts(person)
+      ? { season: place.season, seasonStart: place.seasonStart, style: 'chips' as const, alliances, brush: '',
+          openPlace: view.fortressOpenPlace } : null;
     return fortressBoard({
       season: place.season, phase: place.phase, battleDay,
       assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
@@ -1100,7 +1103,8 @@ function fortressBoardMarkup(): string {
         : [],
       // With no plan published for the season, the rewards only, no empty pills (Roxanne, 8 Dec).
       showsAlliances: !seesAsGuest(person) && !limitedView() && fortAssignments.some(one => one.season === place.season),
-      isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay)
+      isPlayedPhase: battleDay === playedDay, isSide, weekText: dayRangeText(battleDay - fortRunDays + 1, battleDay),
+      editing, actions: isSide || !plansForts(person) ? '' : fortPhaseEdit.buttons()
     });
   };
   // Out of sight: on a computer beyond the three cards, on a phone anything but the picked one (fortress.css hides the
@@ -1134,7 +1138,7 @@ function fortressBoardMarkup(): string {
   return `<div class="fort-phase-layout${leads ? ' with-leads' : ''}">` + side(-1, 'Phase before', ARROW_LEFT, 'left') +
     '<div class="fort-phase-row">' +
     card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
-    wayBack(0, 'phone') + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>';
+    wayBack(0, 'phone') + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>' + fortProblemLine();
 }
 
 // The Fortress tabs carry the phase and season on screen, so no row is spent on them: they follow the arrows, and the
@@ -1692,6 +1696,66 @@ function fortPlaceChange(target: HTMLElement): void {
   open.places = resolvedPlaces(open);
   setFortDraftPlaces(open.id, open.places).catch(fortPlansProblem);
   draw();
+}
+
+// Editing on the Phase page (her, 26 Dec): a pick saves at once to the season, as Season's own plan does. The forts
+// changed since Edit are kept as they were, so Cancel puts them back; the phases can be stepped through meanwhile.
+const fortPhaseEdit = {
+  isOpen: false,
+  before: new Map<string, FortAssignment | null>(),
+  buttons(): string {
+    return this.isOpen
+      ? `<button type="button" class="quiet-word cancel fort-phase-act start" data-fort-phase="cancel">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
+        `<button type="button" class="quiet-word confirm fort-phase-act end" data-fort-phase="save">${SAVE_ICON}<span class="words">Save</span></button>`
+      : `<button type="button" class="edit-button fort-phase-act end" data-fort-phase="edit">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
+  },
+  // A fort about to change, as it is now; only its first change since Edit counts.
+  remember(placeText: string, held: FortAssignment | undefined): void {
+    if (this.isOpen && !this.before.has(placeText)) this.before.set(placeText, held ?? null);
+  },
+  open(): void { this.isOpen = true; this.before.clear(); },
+  close(): void { this.isOpen = false; this.before.clear(); view.fortressOpenPlace = ''; },
+  // Every fort changed goes back to who held it at Edit.
+  async cancel(): Promise<void> {
+    const changed = Array.from(this.before);
+    this.close();
+    draw();
+    if (!person || !changed.length) return;
+    const userId = person.userId;
+    try {
+      await fortSaving;
+      for (const [placeText, held] of changed) {
+        const [season, phase, fort] = placeText.split('|');
+        const place = { season: Number(season), phase: Number(phase), fort };
+        if (held) {
+          await saveFortAssignment(place, { allianceId: held.allianceId, creditedTo: held.creditedTo, battleAt: fortBattleAt(held) }, userId);
+        } else {
+          const now = fortAssignments.find(one => one.season === place.season && one.phase === place.phase && one.fort === fort);
+          if (now) await deleteRow('fort_assignments', 'id', now.id);
+        }
+      }
+      fortSaveProblem = '';
+    } catch (problem) { fortSaveProblem = problem instanceof Error ? problem.message : String(problem); }
+    fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
+    draw();
+  },
+  // A tap on Edit, Cancel or Save. Returns true when it was one of them.
+  click(target: HTMLElement): boolean {
+    const button = target.closest<HTMLElement>('[data-fort-phase]');
+    if (!button) return false;
+    if (button.dataset.fortPhase === 'cancel') { void this.cancel(); return true; }
+    if (button.dataset.fortPhase === 'edit') this.open(); else this.close();
+    draw();
+    return true;
+  }
+};
+// The fort picks still being saved, one after the other, so Cancel puts back only what has arrived.
+let fortSaving: Promise<void> = Promise.resolve();
+
+// A fort's battle time as the database keeps it, with its date, or null.
+function fortBattleAt(held: FortAssignment | undefined): string | null {
+  const battleDay = held ? fortBattleDayOf(held.season, held.phase) : null;
+  return held?.battleTimeUtc && battleDay !== null ? textFromDay(battleDay) + 'T' + held.battleTimeUtc + ':00Z' : null;
 }
 
 // While a draft is being edited, a building's alliance or who its reward is for goes into the draft, not to what
@@ -4082,6 +4146,7 @@ function handleClicks(event: MouseEvent): void {
   if (prepClick(target)) { draw(); return; }
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;
+  if (fortPhaseEdit.click(target)) return;
   const picked = handlePlayerSearchClick(target);
   if (picked === ANSWER_FOR_SEARCH) { answerForPicked(); return; }
   if (picked === TYRANT_ADD_SEARCH) return;
@@ -4376,7 +4441,7 @@ function handleClicks(event: MouseEvent): void {
   if (fortTap) {
     const placeText = fortTap.dataset.fortTap as string;
     // A draft being edited picks with dropdowns (her pick, 7 Dec); the older editing keeps its own style.
-    const dropdowns = fortPlans.planning;
+    const dropdowns = fortPlans.planning || isOnFortressPhase();
     if (view.fortressPickStyle === 'paint' && !dropdowns) {
       if (view.fortressBrush) saveFortChoice(placeText, view.fortressBrush);
     } else {
@@ -6642,14 +6707,14 @@ async function removeFromWorkingPage(edit: string): Promise<void> {
 // The choice is "holder|<alliance id or empty>" or "credit|<'', 'shared' or an id>".
 function saveFortChoice(placeText: string, choice: string): void {
   if (!person) return;
-  if (fortDraftTakes(placeText, choice)) return;
+  // The Phase page always writes the season itself, never a draft left open on Season.
+  if (!isOnFortressPhase() && fortDraftTakes(placeText, choice)) return;
   const [season, phase, fort] = placeText.split('|');
   const [field, value] = choice.split('|');
   const place = { season: Number(season), phase: Number(phase), fort };
   const held = fortAssignments.find(one => one.season === place.season && one.phase === place.phase && one.fort === fort);
-  const battleDay = fortBattleDayOf(place.season, place.phase);
-  const battleAt = held?.battleTimeUtc && battleDay !== null
-    ? textFromDay(battleDay) + 'T' + held.battleTimeUtc + ':00Z' : null;
+  if (isOnFortressPhase()) fortPhaseEdit.remember(placeText, held);
+  const battleAt = fortBattleAt(held);
   const userId = person.userId;
   // Giving a reward to the one it already goes to gives it back to the holder.
   const creditedTo = field === 'credit' && held?.creditedTo === value ? '' : value;
@@ -6660,7 +6725,7 @@ function saveFortChoice(placeText: string, choice: string): void {
       // A new holder starts counting for its own default; the same holder keeps who it counts for (her, 17 Dec 00:09).
       ? saveFortAssignment(place, { allianceId: value, creditedTo: held && held.allianceId === value ? held.creditedTo : '', battleAt }, userId)
       : held ? deleteRow('fort_assignments', 'id', held.id) : Promise.resolve();
-  save.then(async () => {
+  const saved = save.then(async () => {
     fortAssignments = await loadFortAssignments().catch(() => fortAssignments);
     fortSaveProblem = '';
     draw();
@@ -6668,6 +6733,7 @@ function saveFortChoice(placeText: string, choice: string): void {
     fortSaveProblem = problem instanceof Error ? problem.message : String(problem);
     draw();
   });
+  fortSaving = Promise.all([fortSaving, saved]).then(() => undefined);
 }
 
 // The result saved for an event's date, of an alliance and a legion where it has them.
@@ -7754,7 +7820,7 @@ function startListening(): void {
     }
     // A newer version gone live: reloaded in the background, offered on screen; never
     // reloaded by itself while something is being edited.
-    watchForNewVersion(() => view.editing !== null || view.fortressEditing || (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)));
+    watchForNewVersion(() => view.editing !== null || view.fortressEditing || fortPhaseEdit.isOpen || (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)));
     // Closing or reloading the tab with changes not saved: the browser asks in its own words.
     window.addEventListener('beforeunload', event => {
       if (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)) event.preventDefault();
