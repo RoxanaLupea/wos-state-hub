@@ -850,3 +850,15 @@ and Alliance requests as three cards on one page.
 ## Fortress: filling in the season after each battle (26 Dec)
 - Live 26 Dec (her "Straight to live"): Edit on Phase, Season plan for an empty season, the drafts' list on a phone.
   Rules in notes/pages/fortress.md, last section. On the preview too, the same as live.
+
+## SvS Preparation, 26 Dec afternoon: Edit per tab (NOT on preview, NOT live)
+
+- Branch prep-phone (80d16bcd), pushed only there. Each research tab's "Set max" is replaced by the site's Edit button,
+  which opens three options: Max levels, Reset levels, Clear plan (each with Undo in the toast). Construction has the
+  same Edit for the eight buildings, at the right end of the line above the bonuses. Also in it: a level lowered with
+  nothing planned no longer becomes an upgrade back to MAX (setPlan).
+- She saw the research one ("good enough. Push it") and was sent the Construction pictures. Waiting on her: preview or
+  live. Training gets no Edit unless she asks.
+- "More buildings": only ideas were given to her (one "Other buildings" card with a build time typed in, or every
+  building as its own card, which needs guide times and her pictures). Nothing built; she decides.
+

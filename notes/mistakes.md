@@ -375,3 +375,7 @@ Mistakes: 50
 - 26 Dec 10:29: Edit on Phase was released and could not save: season 17 had no row in fort_plans, which only Publish
   made. Tested only on the render's copy, which has none of the database's rules, and she was told so only after it was
   live. Her: "Unacceptable". Fixed in the database (supabase/fort-season-record.sql); the rule is in CLAUDE.md, Facts.
+- 26 Dec 13:43: asked where a per-tab reset could go, Claude ran commands in silence and came back with three ideas she
+  did not want ("Why the fuck can't you fucking speak to me!?", "Just speak first! Short clear ideas"). Speak first, in
+  short ideas, then work.
+
