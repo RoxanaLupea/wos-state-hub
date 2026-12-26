@@ -275,3 +275,7 @@ Follows the standards; this file holds what is particular to Fortress.
   + New draft).
 - A season's row in fort_plans is made with its first fort, marked draft (trigger fort_season_record,
   supabase/fort-season-record.sql, 26 Dec); Publish turns it to published.
+- Add alliance in a fort's choices (Phase and Season plan; her, 26 Dec 10:34: "an alliance i haven't heard of is holding a
+  fort"): the site's button under the tags, admins only as the database allows; pressed, the tag's box with Cancel and Add,
+  as on Leads. Add makes the alliance and gives it the fort. Capitals count; the same tag in other capitals shows beside
+  the box. First tried as a tile inside More's search: "That's not too clear, is it?".
