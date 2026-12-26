@@ -375,3 +375,6 @@ Mistakes: 50
 - 26 Dec 10:29: Edit on Phase was released and could not save: season 17 had no row in fort_plans, which only Publish
   made. Tested only on the render's copy, which has none of the database's rules, and she was told so only after it was
   live. Her: "Unacceptable". Fixed in the database (supabase/fort-season-record.sql); the rule is in CLAUDE.md, Facts.
+- 26 Dec 10:39: the Christmas event showed 52 "?" tiles while most pictures were already on the site: her snowflake picture
+  sat on Lost Loot's badge, and known items (general speedup, Chief Gear Materials Chest, Skin Token) were left as "name not
+  seen". Look at the item pictures themselves, not only their names, before calling one missing.

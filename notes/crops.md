@@ -263,13 +263,16 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 | public/images/events/find-the-santa.png | 2026-12-04-picture-09.jpg | Find the Santa logo | not yet |
 | public/images/items/good-buddy-emote.png | 2026-12-04-picture-10.jpg | Action Emote: Good Buddy | not yet |
 | public/images/events/penguin-shop.png | 2026-12-04-picture-11.jpg | Penguin Shop logo | not yet |
-| public/images/items/blue-octagon-badge.png | 2026-12-04-picture-12.jpg | Lost Loot's blue octagon badge (name not seen) | not yet |
+| public/images/items/snowflake-points.png | 2026-12-04-picture-12.jpg | Ice Bomb Frenzy's snowflake points (name not seen; was on Lost Loot's badge by mistake until 26 Dec) | not yet |
 | public/images/items/frost-stocking.png | 2026-12-04-picture-13.jpg | King of the Frost's day tabs (stocking) | not yet |
 | public/images/events/lost-loot.png | 2026-12-04-picture-14.jpg | Lost Loot logo (my guess) | not yet |
 | public/images/items/starlight-dreamer.png | 2026-12-04-picture-15.jpg | City Skin: Starlight Dreamer | not yet |
 | public/images/items/sea-shanty-choice.png | 2026-12-04-picture-16.jpg | Daybreak Island Decoration Choice: Sea Shanty (chest) | not yet |
 | public/images/items/dream-express-name-card.png | 2026-12-04-picture-17.jpg | Dream Express Name Card | not yet |
 | public/images/items/dream-express-avatar-frame.png | 2026-12-04-picture-18.jpg | Dream Express Avatar Frame | not yet |
+| public/images/items/shovel.png | 2026-12-26-shovel.png | Lost Loot's shovel (name not seen); came transparent, only the empty border trimmed | not yet |
+| public/images/items/aurora-express.png | 2026-12-26-aurora-express.png | Aurora Express, march skin; came transparent, only the empty border trimmed | not yet |
+| public/images/items/dream-express-nameplate.png | 2026-12-26-dream-express-nameplate.png | Dream Express Nameplate; came transparent, only the empty border trimmed | not yet |
 | public/images/events/king-of-the-frost.png | 2026-12-04-picture-21-reindeer.jpg | King of the Frost logo (reindeer) | not yet |
 | public/images/packs/winters-marvel.png | 2026-12-05-winters-marvel-logo.jpg (not on the screenshots branch yet) | Winter's Marvel pack logo, the candy boot house (her, 5 Dec) | not yet |
 | public/images/packs/dream-workshop.png | 2026-12-05-dream-workshop-logo.jpg (not on the screenshots branch yet) | Dream Workshop pack logo, the tree with gifts (her, 5 Dec) | not yet |
