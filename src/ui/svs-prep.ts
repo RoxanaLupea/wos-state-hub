@@ -572,7 +572,10 @@ class ConstructionBuff extends UpgradeKind {
     // The cards' grid sits in a box that scrolls, so the grid itself is as tall as its cards need and every row of it
     // is as tall as the tallest card (in a grid that scrolls itself the rows came out different heights; her, 25 Dec
     // 20:21: "i said same size in both cases and yet i have different sizes in the same case").
-    return `<div class="sp-calc-tools">${this.speedBox(amounts)}</div><div class="sp-bscroll"><div class="sp-bgrid">${widgets}</div></div>`;
+    // The buildings' Edit (her, 26 Dec 14:58: "do the construction too"): the same button as a research tab's, at the right
+    // end of the line that heads the tab.
+    const edit = `<button type="button" class="edit-button sp-tab-edit" data-prep="pop|tabedit|construction" title="Levels and plan of the buildings">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
+    return `<div class="sp-calc-tools has-edit">${this.speedBox(amounts)}${edit}</div><div class="sp-bscroll"><div class="sp-bgrid">${widgets}</div></div>`;
   }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const refined = Math.max(0, Math.round((outcome.points - a.fireCrystals * POINTS.crystals) / POINTS.refined));
@@ -1146,11 +1149,11 @@ function popMarkup(outcomesNow: Outcomes): string {
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
   if (pop.kind === 'tabedit') {
-    const rows = prep.mine.plans.research.rows, mine = UPGRADES.research.map((thing, at) => ({ thing, row: rows.find(one => one.what === at) })).filter(one => one.thing.group === pop.group);
-    const can = { max: mine.some(one => (one.row?.from ?? 0) < one.thing.levels.length - 1), reset: mine.some(one => (one.row?.from ?? 0) > 0),
+    const { rows, list } = tabThings(pop.group), mine = list.map(one => ({ top: one.top, row: rows.find(row => row.what === one.at) }));
+    const can = { max: mine.some(one => (one.row?.from ?? 0) < one.top), reset: mine.some(one => (one.row?.from ?? 0) > 0),
       clear: mine.some(one => !!one.row && (one.row.to < 0 || one.row.to > one.row.from)) };
     const act = (on: boolean, verb: string, words: string) => on ? `<button type="button" class="sp-btn" data-prep="${verb}|${pop.group}">${words}</button>` : '';
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-tabedit" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><b>${escapeForPage(pop.group.replace(', ', ' · '))}</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-tabedit" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><b>${pop.group === 'construction' ? 'Buildings' : escapeForPage(pop.group.replace(', ', ' · '))}</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
       `<div class="sp-tabedit-acts">${act(can.max, 'allmax', 'Max levels')}${act(can.reset, 'tabreset', 'Reset levels')}${act(can.clear, 'tabclear', 'Clear plan')}</div></div></div>`;
   }
   if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
@@ -1767,6 +1770,11 @@ function holderOf(id: string): Holder | null {
 // A click on the page; true when it was the page's, so the caller draws again.
 // One thing is open over the page at a time (her, 25 Dec 20:17: "when I'm clicking on something else, the open pop-ups are
 // gonna go away"): what a press opens closes the others, and a press anywhere outside New appointment closes it.
+// What a tab's Edit works on: the researches of one research tab ("Helios, Infantry"), or every building ("construction").
+function tabThings(group: string): { rows: UpgradeRow[]; list: { at: number; top: number }[] } {
+  const buff = group === 'construction' ? 'construction' : 'research';
+  return { rows: prep.mine.plans[buff].rows, list: UPGRADES[buff].map((thing, at) => ({ at, top: thing.levels.length - 1, in: buff === 'construction' || thing.group === group })).filter(one => one.in) };
+}
 // What is open over the page, for the phone's back button (her, 26 Dec 00:28: "it should close the open calculator ...
 // it should remember our steps"): the calculator over the screen on a phone, the settings, New appointment, a pop-up,
 // a question. Back closes the top one.
@@ -1889,13 +1897,13 @@ export function prepClick(target: HTMLElement): boolean {
   // A whole tab at once, from its Edit: its levels to their last, its levels back to nothing (its plan with them), or
   // its plan cleared and its levels kept. Undo puts back what was there.
   else if (what === 'allmax' || what === 'tabreset' || what === 'tabclear') {
-    const group = rest.join('|'), was = JSON.stringify(prep.mine.plans.research.rows), rows = prep.mine.plans.research.rows;
-    UPGRADES.research.forEach((thing, at) => { if (thing.group !== group) return; const top = thing.levels.length - 1, row = rows.find(one => one.what === at);
-      if (what === 'allmax') { if (row) { row.from = top; row.to = top; } else rows.push({ what: at, from: top, to: top }); }
-      else if (row) { if (what === 'tabreset') row.from = 0; row.to = row.from; } });
+    const group = rest.join('|'), buff = group === 'construction' ? 'construction' : 'research', { rows, list } = tabThings(group), was = JSON.stringify(rows);
+    for (const one of list) { const row = rows.find(found => found.what === one.at);
+      if (what === 'allmax') { if (row) { row.from = one.top; row.to = one.top; } else rows.push({ what: one.at, from: one.top, to: one.top }); }
+      else if (row) { if (what === 'tabreset') row.from = 0; row.to = row.from; } }
     saveMineSoon();
     prep.pop = null;
-    prep.toast = { words: `${escapeForPage(group.replace(', ', ' '))}: ${what === 'allmax' ? 'levels set to max' : what === 'tabreset' ? 'levels reset' : 'plan cleared'}`, undo: () => { prep.mine.plans.research.rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
+    prep.toast = { words: `${group === 'construction' ? 'Buildings' : escapeForPage(group.replace(', ', ' '))}: ${what === 'allmax' ? 'levels set to max' : what === 'tabreset' ? 'levels reset' : 'plan cleared'}`, undo: () => { prep.mine.plans[buff].rows = JSON.parse(was) as UpgradeRow[]; saveMineSoon(); } }; }
   else if (what === 'xstep') prep.exaltedShows[rest[1]] = rest[0];
   else if (what === 'note') prep.notes = prep.notes.includes(rest[0] as Buff) ? prep.notes.filter(one => one !== rest[0]) : [...prep.notes, rest[0] as Buff];
   else if (what === 'as') {

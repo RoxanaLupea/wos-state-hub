@@ -2138,3 +2138,8 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-pop-card.sp-pop-tabedit { width: auto; min-width: 13rem; max-width: calc(100vw - 2.5rem); }
 .sp-tabedit-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .sp-tabedit-acts > .sp-btn { flex: 1 1 auto; min-width: 0; padding: 0 0.75rem; white-space: nowrap; }
+/* The buildings' Edit: at the right end of the line that heads Construction's tools, after the line's own fold mark. */
+.sp-calculator:not(.sp-details) .sp-calc-tools.has-edit { position: relative; }
+.sp-calculator:not(.sp-details) .sp-calc-tools.has-edit > .sp-speed-note { padding-right: 3.75rem; }
+.sp-calc-tools.has-edit > .sp-tab-edit { position: absolute; right: 0; top: 0; gap: 0.25rem; font-size: 0.75rem; }
+.sp-calc-tools.has-edit > .sp-tab-edit .edit-icon { width: 0.9375rem; height: 0.9375rem; }
