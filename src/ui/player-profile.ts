@@ -20,6 +20,7 @@ const ADD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">
 import './player-profile.css';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { escapeForPage } from './escape.ts';
+import { connectLogin } from './connect-login.ts';
 import { linkRequest } from './login-help.ts';
 import { imageUrl } from './event-icon.ts';
 import type { Alliance } from '../data/alliances.ts';
@@ -376,8 +377,8 @@ function starsOf(steps: number): string {
 
 // When the game was last read, and Refresh: lit once it can be used, otherwise the time
 // it can be used again. While a fresh read is on its way, it says so.
-function freshLine(game: GameRead | null, id: string, now: number, where: 'top' | 'end'): string {
-  if (!game) return `<p class="fresh ${where}">Reading from the game</p>`;
+function freshLine(game: GameRead | null, id: string, now: number, where: 'top' | 'end', after = ''): string {
+  if (!game) return `<p class="fresh ${where}">Reading from the game${after}</p>`;
   const when = `Updated ${escapeForPage(readAgo(game.shownAt ?? game.readAt, now))}`;
   let button: string;
   if (game.asked) button = `<button type="button" class="refresh waiting" disabled>${REFRESH_ICON}Updating</button>`;
@@ -386,7 +387,7 @@ function freshLine(game: GameRead | null, id: string, now: number, where: 'top' 
     const at = game.readAt ? clockText(Math.floor((Date.parse(game.readAt) + 3600000) / 60000)) : '';
     button = `<button type="button" class="refresh" disabled>${REFRESH_ICON}Refresh${at ? ' at ' + at : ''}</button>`;
   }
-  return `<p class="fresh ${where}">${when}${button}</p>`;
+  return `<p class="fresh ${where}">${when}${button}${after}</p>`;
 }
 
 // The skill levels of Exalted troops are the one thing typed here.
@@ -812,7 +813,7 @@ export function playerProfile(options: ProfileOptions): string {
     `<span class="acc-name" title="${escapeForPage(one.player.name)}">${escapeForPage(one.player.name || one.player.playerId)}</span>` +
     `<span class="acc-kind">${escapeForPage(kindWords[one.kind] ?? one.kind)}</span></div>`).join('') + '</div></section>' : '';
   const bar = options.kindsEditing ? accountsEditor(options.kindsEditing) : linked ? linked :
-    options.ownAccount ? `<section class="characters"><div class="char-row">${photos}<div class="char-actions">${editCharacters}${addCharacter}</div></div></section>` :
+    options.ownAccount ? `<section class="characters"><div class="char-row">${photos}<div class="char-actions">${editCharacters}${addCharacter}${connectLogin()}</div></div></section>` :
     photos ? `<section class="characters">${photos}</section>` : '';
   const boards = { ...options.stateBoards, ...(game?.boards ?? {}) };
   // The body in two halves of the main columns on a computer, troops on the left, leaderboards and the Labyrinth's
@@ -846,7 +847,7 @@ export function playerProfile(options: ProfileOptions): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
       `<div class="half left">${personWithFoundry()}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
       `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
-      `</div>${freshLine(game, id, options.now, 'end')}</div>`;
+      `</div>${freshLine(game, id, options.now, 'end', options.ownAccount && !options.card ? connectLogin() : '')}</div>`;
   }
 }
 

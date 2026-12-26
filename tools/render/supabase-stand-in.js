@@ -122,6 +122,14 @@ const auth = {
     window.location.reload();
     return { data: {}, error: null };
   },
+  // Connecting Discord or Google: it "goes there" and comes back connected, or with the problem in standInConnect.
+  async linkIdentity({ provider, options }) {
+    const problem = localStorage.getItem('standInConnect');
+    if (problem === 'refused') return { error: { code: 'manual_linking_disabled' } };
+    if (!problem) { const kept = JSON.parse(localStorage.getItem('standInSession')); kept.user.app_metadata.providers.push(provider); localStorage.setItem('standInSession', JSON.stringify(kept)); }
+    window.location.assign(options.redirectTo + (problem ? `?error=server_error&error_code=${problem}#error=server_error&error_code=${problem}` : '#stand-in'));
+    return { error: null };
+  },
   async setSession() {
     localStorage.setItem('standInSession', JSON.stringify({ user: { id: '00000000-0000-0000-0000-00000000aaaa', user_metadata: { name: 'TestPlayer' } } }));
     return { error: null };

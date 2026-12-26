@@ -1,0 +1,31 @@
+/* Google's and Discord's logos on the person's own profile (connect-login.ts). Once each: after the characters' plus on a
+   computer, on Refresh's line on a phone. */
+.connect-login { display: inline-flex; align-items: center; gap: 0.75rem; }
+.connect-logo { position: relative; flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0;
+  border-radius: 0.5rem; cursor: pointer; }
+/* As easy to press as any button, though small. */
+.connect-logo::before { content: ""; position: absolute; inset: -0.4375rem -0.375rem; }
+.connect-logo > svg { width: 1rem; height: 1rem; }
+.connect-logo.google { background: #FFFFFF; }
+.connect-logo.discord { background: linear-gradient(120deg, #4450D6, #5865F2 45%, #7C87FF); }
+.connect-logo i { position: absolute; right: -0.3125rem; bottom: -0.3125rem; display: grid; place-items: center; width: 0.875rem; height: 0.875rem;
+  border-radius: 50%; box-shadow: 0 0 0 2px #14192B; }
+.connect-logo i svg { width: 0.625rem; height: 0.625rem; }
+.connect-logo .plus { background: #9DDCF0; color: #0B2240; }
+.connect-logo .tick { background: #5BCB8C; color: #06281A; }
+.connect-logo:disabled { cursor: default; }
+.connect-logo:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+@media (hover: hover) { .connect-logo:not(:disabled):hover { filter: brightness(1.1); } }
+.connect-message { font-size: 0.8125rem; font-weight: 700; line-height: 1.35; color: var(--danger); }
+.pp .char-actions .connect-login { display: none; }
+.pp .fresh.end:has(.connect-login) { display: flex; flex-wrap: wrap; align-items: center; row-gap: 1rem; }
+.pp .fresh .connect-login { margin-left: auto; padding-right: 0.375rem; flex-wrap: wrap; justify-content: flex-end; }
+.pp .fresh .connect-message { flex-basis: 100%; }
+@media (min-width: 900px) {
+  .pp:where(:not(.in-card)) .char-row .char-actions .connect-login { display: inline-flex; margin-left: 0.75rem; }
+  .pp .fresh .connect-login { display: none; }
+  .char-actions .connect-logo { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; }
+  .char-actions .connect-logo > svg { width: 1.25rem; height: 1.25rem; }
+  .char-actions .connect-logo i { width: 1rem; height: 1rem; }
+  .char-actions .connect-message { order: 3; max-width: 18rem; }
+}

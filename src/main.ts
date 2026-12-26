@@ -152,6 +152,7 @@ import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { startSignIn } from './ui/sign-in.ts';
+import { setSignInWays, startConnectLogin } from './ui/connect-login.ts';
 import { linkRequest, startLoginHelp } from './ui/login-help.ts';
 import { fitBarLabels, layoutBars, shortenDayNames, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
@@ -7548,6 +7549,7 @@ async function start(): Promise<void> {
     alliances = loadedAlliances;
     rememberAlliances(alliances);
     person = signedIn;
+    setSignInWays(person?.signInWays ?? []);
     keepReadsFor(person?.userId ?? null);
 
     schedules = loadedSchedules;
@@ -7750,6 +7752,7 @@ function startListening(): void {
     document.addEventListener('pointerdown', battlePointerDown);
     // An ID moved to this login changes what the person sees everywhere: the page starts again.
     startLoginHelp(() => draw(), () => window.location.reload());
+    startConnectLogin(() => draw());
     startSignIn(() => { if (!person && view.openPage === 'player') draw(); });
     document.addEventListener('submit', handleSubmits);
     document.addEventListener('input', filterPlayerTyping);
