@@ -273,3 +273,5 @@ Follows the standards; this file holds what is particular to Fortress.
   on it; the next season still opens on the drafts. Its Cancel does not put picks back.
 - Drafts' list on a phone: moved left until all of it is on the screen (it hung off the right edge; she could not reach
   + New draft).
+- A season's row in fort_plans is made with its first fort, marked draft (trigger fort_season_record,
+  supabase/fort-season-record.sql, 26 Dec); Publish turns it to published.

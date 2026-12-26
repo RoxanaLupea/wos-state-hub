@@ -45,6 +45,9 @@ We are partners. She describes; Claude builds, carefully, and helps her move for
 - Database: Supabase project "wos-state-hub", id tnfghlayeguyheoyrakq. Writing game facts she sends: at once, her as
   the source. Any other database change: say in a few lines what changes and wait for her yes. Calls to outside
   websites go through admin_tools.http (supabase/admin-tools.sql); the Whiteout Stats API key is never in the repo.
+- A change that saves something in a new way: the save is tried on the real database, as each kind of account that may do
+  it, and undone (a DO block ending in raise exception), before she is offered live. The render's copy accepts
+  anything (26 Dec: Edit on Phase went live and could not save).
 - Rendering: tools/render/README.md (npm cannot install here; the real build runs on GitHub). Her screens: phone
   384 x 832 at scale 2.8125, laptop window 1864 x 950 at 1, monitor 2560 x 1440 at 1. `python3 tools/render/panels.py /tmp/rb OUT` checks every event's tabs in
   text; tools/render/columns-overlay.js draws the grid on a picture.
