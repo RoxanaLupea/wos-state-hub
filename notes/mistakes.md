@@ -372,4 +372,6 @@ Mistakes: 50
   next row moved down. Check the opened state, not only the closed one, before a list change is released.
 - 25 Dec 23:56: Preparation was released without checking it as a player with the limited view; Mr Boom saw "Not
   built yet". Check a new page as each kind of account (admin, player, limited view) before saying it is live.
-
+- 26 Dec 10:29: Edit on Phase was released and could not save: season 17 had no row in fort_plans, which only Publish
+  made. Tested only on the render's copy, which has none of the database's rules, and she was told so only after it was
+  live. Her: "Unacceptable". Fixed in the database (supabase/fort-season-record.sql); the rule is in CLAUDE.md, Facts.
