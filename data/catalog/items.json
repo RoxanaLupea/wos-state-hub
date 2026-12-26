@@ -1613,14 +1613,16 @@
     "imageFile": "items/dream-express-name-card.png"
   },
   {
-    "id": "dream-express-nameplate"
+    "id": "dream-express-nameplate",
+    "imageFile": "items/dream-express-nameplate.png"
   },
   {
     "id": "good-buddy-emote",
     "imageFile": "items/good-buddy-emote.png"
   },
   {
-    "id": "aurora-express"
+    "id": "aurora-express",
+    "imageFile": "items/aurora-express.png"
   },
   {
     "id": "sea-shanty-inn"
@@ -1656,26 +1658,16 @@
     "imageFile": "items/winters-marvel.png"
   },
   {
-    "id": "blue-octagon-badge-unnamed",
-    "imageFile": "items/blue-octagon-badge.png"
+    "id": "starlight-dreamer",
+    "imageFile": "items/starlight-dreamer.png"
   },
   {
-    "id": "gold-chest-unnamed"
+    "id": "shovel-unnamed",
+    "imageFile": "items/shovel.png"
   },
   {
-    "id": "gold-lock-chest-unnamed"
-  },
-  {
-    "id": "snow-globe-unnamed"
-  },
-  {
-    "id": "speedup-1h-unnamed"
-  },
-  {
-    "id": "shovel-unnamed"
-  },
-  {
-    "id": "snowflake-points-unnamed"
+    "id": "snowflake-points-unnamed",
+    "imageFile": "items/snowflake-points.png"
   },
   {
     "id": "scaled-crystal",

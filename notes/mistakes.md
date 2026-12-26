@@ -379,3 +379,6 @@ Mistakes: 50
   did not want ("Why the fuck can't you fucking speak to me!?", "Just speak first! Short clear ideas"). Speak first, in
   short ideas, then work.
 
+- 26 Dec 10:39: the Christmas event showed 52 "?" tiles while most pictures were already on the site: her snowflake picture
+  sat on Lost Loot's badge, and known items (general speedup, Chief Gear Materials Chest, Skin Token) were left as "name not
+  seen". Look at the item pictures themselves, not only their names, before calling one missing.

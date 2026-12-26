@@ -117,11 +117,6 @@ The items she will name too are marked "name not seen"; renaming one is one line
 
 | Item | Where it shows | File the catalog expects |
 |---|---|---|
-| Gold chest (name not seen) | Christmas: Penguin Park | items/gold-chest.png |
-| Shovel (name not seen) | Christmas: Lost Loot | items/shovel.png |
-| 1h speedup, kind not seen | Christmas: Lost Loot | items/speedup-1h.png |
-| Blue snowflake points (name not seen) | Christmas: Ice Bomb Frenzy | items/snowflake-points.png |
-| Snow globe (name not seen) | Christmas: Penguin Shop | items/snow-globe.png |
-| Gold chest with a scroll and a lock (name not seen) | Christmas: Penguin Shop | items/gold-lock-chest.png |
-| Aurora Express (Permanent) | Christmas: Top-up Benefits | items/aurora-express.png |
+| Sea Shanty Inn (Lv. 1) | Christmas: Lost Loot, inside the Sea Shanty chest | not set yet |
+| Gold chest with something red, white and green (name not seen) | Christmas: Penguin Shop, the second 45,000 item (shows the pet materials chest, wrong) | not set yet |
 | Free and gold trees | Holiday Greetings, track heads (now written) | clubMedals in event-types.json |
