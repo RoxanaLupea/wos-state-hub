@@ -248,7 +248,7 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 
 | Picture on the site | Her original | What it is | Checked |
 |---|---|---|---|
-| public/images/items/penguin-coin.png | 2026-12-04-penguin-coin.jpg | Penguin Coin | not yet |
+| public/images/items/penguin-coin.png | 2026-12-26-penguin-coin.png | Penguin Coin; came transparent, only the empty border trimmed (replaces the 4 Dec cut, which had lost its rim) | not yet |
 | public/images/items/ice-bomb-frenzy-free.png | 2026-12-04-ice-bomb-frenzy-free.jpg | Ice Bomb Frenzy, free track (penguin, no clothes) | not yet |
 | public/images/items/ice-bomb-frenzy-dance-of-dreams.png | 2026-12-04-ice-bomb-frenzy-dance-of-dreams.jpg | Ice Bomb Frenzy, Dance of Dreams | not yet |
 | public/images/items/ice-bomb-frenzy-infinite-odyssey.png | 2026-12-04-ice-bomb-frenzy-infinite-odyssey.jpg | Ice Bomb Frenzy, Infinite Odyssey | not yet |
