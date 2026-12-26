@@ -333,7 +333,9 @@
     position: fixed; z-index: 15; top: 50%; bottom: auto; margin: 0; transform: translateY(-50%); transition: opacity .3s;
     /* One size on every page, as on a computer, not fitted to its words (Roxanne, 10 Dec: "i asked to have the same
        buttons everywhere, a fixed width, not that circle"). */
-    width: 4.5rem; padding: 0; justify-content: center; }
+    /* Wide enough for the longest ("Season 17" and its arrow) with room at both ends (her, 26 Dec: "too small since the
+       text barely fits, it has no padding"). */
+    width: 6.25rem; min-height: 2.125rem; padding: 0 0.75rem; justify-content: center; white-space: nowrap; }
   .predictions-page .next-transfer-tab.on-left:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-left,
   .fort-season > .next-transfer-tab[data-shown="phone"].on-left, .step-head .next-transfer-tab.step-way-back.on-left { left: 0.5rem; right: auto; }
   .predictions-page .next-transfer-tab.on-right:not(.to-group), .fort-phase-row > .next-transfer-tab[data-shown="phone"].on-right,

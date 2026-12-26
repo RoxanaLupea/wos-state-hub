@@ -1141,7 +1141,8 @@ function fortressBoardMarkup(): string {
   return `<div class="fort-phase-layout${leads ? ' with-leads' : ''}">` + side(-1, 'Phase before', ARROW_LEFT, 'left') +
     '<div class="fort-phase-row">' +
     card(pickedDay - 7, true, 'before') + card(pickedDay, false, 'picked') + card(pickedDay + 7, true, 'after') +
-    wayBack(0, 'phone') + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>' + fortProblemLine();
+    // Not while editing, as on Season: it would lie over a fort to be tapped.
+    (fortPhaseEdit.isOpen ? '' : wayBack(0, 'phone')) + '</div>' + leads + side(1, 'Phase after', ARROW_RIGHT, 'right') + '</div>' + fortProblemLine();
 }
 
 // The Fortress tabs carry the phase and season on screen, so no row is spent on them: they follow the arrows, and the
@@ -8061,16 +8062,32 @@ function startListening(): void {
     window.addEventListener('scroll', holdDayNames, { passive: true });
     window.addEventListener('resize', holdDayNames);
     // On a phone the ways back to the left or right float at the middle of the screen's edge (predictions.css): shown
-    // while the page is touched or anything in it moves and for 2 seconds after, then they fade (Roxanne, 9 Dec).
+    // while the page scrolls or is swiped and for 2 seconds after, then they fade (Roxanne, 9 Dec), and when one first
+    // comes up. A tap never wakes them, as a faded one woken by the press took the tap meant for the fort under it (her,
+    // 26 Dec: "we are only hiding the visual part, not the functionality").
     let waysBackSleepTimer = 0;
     function wakeWaysBack(): void {
       document.documentElement.classList.add('ways-awake');
       window.clearTimeout(waysBackSleepTimer);
       waysBackSleepTimer = window.setTimeout(() => document.documentElement.classList.remove('ways-awake'), 2000);
     }
+    const SWIPE_FROM = 12;
+    let touchFrom: { x: number; y: number } | null = null;
     window.addEventListener('scroll', wakeWaysBack, { passive: true, capture: true });
-    window.addEventListener('touchstart', wakeWaysBack, { passive: true });
-    window.addEventListener('pointerdown', wakeWaysBack, { passive: true });
+    window.addEventListener('touchstart', event => {
+      touchFrom = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+    window.addEventListener('touchmove', event => {
+      const touch = event.touches[0];
+      if (touchFrom && Math.hypot(touch.clientX - touchFrom.x, touch.clientY - touchFrom.y) > SWIPE_FROM) wakeWaysBack();
+    }, { passive: true });
+    let wayBackShown = '';
+    afterEachDraw.push(() => {
+      const wayBack = Array.from(document.querySelectorAll<HTMLElement>('.fort-phase-row > .next-transfer-tab, .fort-season > .next-transfer-tab, .step-way-back'))
+        .map(one => one.textContent + one.className).join('|');
+      if (wayBack && wayBack !== wayBackShown) wakeWaysBack();
+      wayBackShown = wayBack;
+    });
     afterEachDraw.push(holdDayNames);
     // Castle map names at one size on screen, shortened to their spots (battle-map.ts).
     // Maps keep where the person zoomed and dragged them, then their names are fitted to the tiles' size on screen.

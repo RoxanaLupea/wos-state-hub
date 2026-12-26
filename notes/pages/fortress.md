@@ -279,3 +279,6 @@ Follows the standards; this file holds what is particular to Fortress.
   fort"): the site's button under the tags, admins only as the database allows; pressed, the tag's box with Cancel and Add,
   as on Leads. Add makes the alliance and gives it the fort. Capitals count; the same tag in other capitals shows beside
   the box. First tried as a tile inside More's search: "That's not too clear, is it?".
+- The way back on a phone (predictions.css, main.ts wakeWaysBack; every page's): shown by a scroll or a swipe, never by a
+  tap, so a tap where it has faded goes to the fort under it; 6.25rem wide with room at both ends; not on Phase while
+  editing (her, 26 Dec 11:34).
