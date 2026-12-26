@@ -135,6 +135,9 @@ export interface InPlaceEditing {
   brush: string;
   // Chips: the card whose choices are open, as "<season>|<phase>|<fort>".
   openPlace: string;
+  // Admins: a tag no alliance has, typed in More's search, is offered as a new alliance (her, 26 Dec: "an alliance i
+  // haven't heard of is holding a fort").
+  mayAddAlliance?: boolean;
 }
 
 // One choice, drawn as the alliance's own label so the choices look like the result.
@@ -152,10 +155,12 @@ function choiceRows(editing: InPlaceEditing, attribute: string, isOn: (choice: s
   // and "—" (nobody). Every other alliance (linked ones, those that left) waits under More, with a search.
   const [states, mains, academies, others, extras] = allianceGroups(sorted, true);
   const picked = others.find(alliance => isOn('holder|' + alliance.id));
-  const more = others.length
+  const more = others.length || editing.mayAddAlliance
     ? `<details class="fort-more"${picked ? ' open' : ''}><summary class="fort-choice">More</summary>` +
-      `<div class="fort-more-list"><input type="search" class="fort-more-search" placeholder="Search" aria-label="Search alliances">` +
-      `<div class="fort-choices-row">${chips(others)}</div></div></details>` : '';
+      `<div class="fort-more-list"><input type="search" class="fort-more-search" placeholder="${editing.mayAddAlliance ? 'Search or new tag' : 'Search'}" aria-label="Search alliances" autocomplete="off" autocapitalize="off" spellcheck="false">` +
+      `<div class="fort-choices-row">${chips(others)}` +
+      (editing.mayAddAlliance ? '<button type="button" class="fort-choice fort-new-tag" data-fort-new-tag="" hidden></button>' : '') +
+      '</div></div></details>' : '';
   const holders = `<div class="fort-choices-row">${chips([...states, ...mains])}</div>` +
     `<div class="fort-choices-row">${chips(academies)}${choiceChip('holder|', '—', undefined, isOn('holder|'), attribute)}</div>` +
     (extras.length ? `<div class="fort-choices-row">${chips(extras)}</div>` : '') + more;

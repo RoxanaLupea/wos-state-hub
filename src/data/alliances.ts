@@ -141,8 +141,11 @@ export function allianceGroups(sorted: Alliance[], keepEmpty = false): Alliance[
 
 // An alliance added by its tag (admins, from the Hive map): approved at once, after the others; its id is the tag in
 // small letters, as the seeded ones ('dvl', 'gal').
-export async function addAllianceByTag(tag: string, sortOrder: number, userId: string | undefined): Promise<string> {
-  const id = tag.toLowerCase().replace(/[^a-z0-9]/g, '') || tag;
+// takenIds: the ids already used, as two tags can differ only in their capitals (TOP and top).
+export async function addAllianceByTag(tag: string, sortOrder: number, userId: string | undefined, takenIds: string[] = []): Promise<string> {
+  const plainId = tag.toLowerCase().replace(/[^a-z0-9]/g, '') || tag;
+  let id = plainId;
+  for (let number = 2; takenIds.includes(id); number += 1) id = plainId + '-' + number;
   const { error } = await database().from('alliances').insert({ id, name: tag, tag, status: 'approved', sort_order: sortOrder,
     requested_by: userId ?? null, approved_by: userId ?? null, approved_at: new Date().toISOString() });
   if (error) throw new Error(error.message);

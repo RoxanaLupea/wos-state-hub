@@ -74,6 +74,11 @@
 }
 .fort-choice.held { color: #FFFFFF; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.35); background: var(--banner-fill); box-shadow: inset 0 0 0 1px var(--banner-edge); }
 .fort-choices.credits .fort-choice { min-width: 0; padding: 0.125rem 0.5rem; font-size: 0.6875rem; }
+/* A tag no alliance has, offered as a new one (her, 26 Dec): bright, ringed in the section's colour. */
+.fort-choice.fort-new-tag { color: var(--text); background: color-mix(in srgb, var(--event-mark) 28%, transparent); box-shadow: inset 0 0 0 1px var(--event-mark); }
+.fort-choice[hidden] { display: none; }
+.fort-more-search:focus, .fort-more-search:focus-visible { outline: none; border-color: var(--event-mark); }
+.fort-more-search::-webkit-search-cancel-button { display: none; }
 .fort-choice.on { box-shadow: 0 0 0 0.125rem var(--event-mark), inset 0 0 0 1px var(--banner-edge, var(--glass-border)); color: var(--text); }
 /* Paint: the palette sits under the title, the choice picked in it then goes on every
    card tapped. */

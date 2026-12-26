@@ -1094,7 +1094,7 @@ function fortressBoardMarkup(): string {
     const place = fortPlaceOf(battleDay);
     const editing = !isSide && fortPhaseEdit.isOpen && plansForts(person)
       ? { season: place.season, seasonStart: place.seasonStart, style: 'chips' as const, alliances, brush: '',
-          openPlace: view.fortressOpenPlace } : null;
+          openPlace: view.fortressOpenPlace, mayAddAlliance: isAdmin(person) } : null;
     return fortressBoard({
       season: place.season, phase: place.phase, battleDay,
       assignments: fortAssignments.filter(one => one.season === place.season && one.phase === place.phase),
@@ -1877,7 +1877,8 @@ function fortressSeasonMarkup(): string {
         // Planning with no draft open edits the published season itself, every phase (her, 16 Dec 22:40: "why can't I
         // edit phase 1"): a pick saves straight to the season.
         : fortPlans.planning && plansForts(person)
-          ? { season: shown, seasonStart, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace }
+          ? { season: shown, seasonStart, style: 'chips', alliances, brush: '', openPlace: view.fortressOpenPlace,
+              mayAddAlliance: isAdmin(person) }
           : null,
       places: '',
       // While planning, the lines of what is planned, first (her, 16 Dec 23:49).
@@ -4403,6 +4404,8 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  const newTag = target.closest<HTMLElement>('[data-fort-new-tag]');
+  if (newTag && view.fortressOpenPlace) { void giveFortToNewAlliance(view.fortressOpenPlace, newTag.dataset.fortNewTag as string); return; }
   const chooseButton = target.closest<HTMLElement>('[data-fort-choose]');
   if (chooseButton && view.fortressOpenPlace) {
     const choice = chooseButton.dataset.fortChoose as string;
@@ -6742,6 +6745,25 @@ function savedResultOf(eventTypeId: string, date: string, allianceId: string | n
     (one.alliance_id ?? null) === allianceId && (one.legion ?? null) === legion);
 }
 
+// A tag no alliance had, typed under More: the alliance is added, approved, and holds the fort (her, 26 Dec). Capitals
+// count: TOP and top are two alliances.
+let addingFortAlliance = false;
+async function giveFortToNewAlliance(placeText: string, tag: string): Promise<void> {
+  if (addingFortAlliance || !tag) return;
+  addingFortAlliance = true;
+  try {
+    const id = alliances.find(one => one.tag === tag)?.id
+      ?? await addAllianceByTag(tag, Math.max(0, ...alliances.map(one => one.sortOrder)) + 1, person?.userId, alliances.map(one => one.id));
+    alliances = await loadAlliances().catch(() => alliances);
+    rememberAlliances(alliances);
+    view.fortressOpenPlace = '';
+    saveFortChoice(placeText, 'holder|' + id);
+  } catch (problem) {
+    fortSaveProblem = 'Could not add ' + tag + ': ' + (problem instanceof Error ? problem.message : String(problem));
+    draw();
+  } finally { addingFortAlliance = false; }
+}
+
 // What a working page's form saves, and the tables to read again after it.
 async function saveWorkingForm(
   formName: string, key: string, text: (name: string) => string, values: FormData, userId: string
@@ -7744,6 +7766,14 @@ function startListening(): void {
       for (const chip of Array.from(box.closest('.fort-more')?.querySelectorAll<HTMLElement>('.fort-choice[data-fort-choose], .fort-choice[data-fort-brush]') ?? [])) {
         const alliance = alliances.find(one => (chip.dataset.fortChoose ?? chip.dataset.fortBrush) === 'holder|' + one.id);
         chip.hidden = Boolean(wanted) && !`${alliance?.tag ?? chip.textContent} ${alliance?.name ?? ''}`.toLowerCase().includes(wanted);
+      }
+      // A whole tag (three characters in the game) that no alliance has: it can be added.
+      const added = box.closest('.fort-more')?.querySelector<HTMLElement>('.fort-new-tag');
+      if (added) {
+        const tag = box.value.trim();
+        added.hidden = Array.from(tag).length !== 3 || alliances.some(one => one.tag === tag);
+        added.dataset.fortNewTag = added.hidden ? '' : tag;
+        added.textContent = added.hidden ? '' : '+ ' + tag;
       }
     });
     document.addEventListener('focusin', event => { if (event.target instanceof HTMLElement) battleFocus(event.target); });
