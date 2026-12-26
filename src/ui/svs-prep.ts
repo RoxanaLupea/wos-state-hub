@@ -928,7 +928,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'rule' } | { kind: 'tabedit'; group: string; near?: [number, number] } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'rule' } | { kind: 'tabedit'; group: string; near?: [number, number]; fromRight?: boolean } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -1153,7 +1153,7 @@ function popMarkup(outcomesNow: Outcomes): string {
     const can = { max: mine.some(one => (one.row?.from ?? 0) < one.top), reset: mine.some(one => (one.row?.from ?? 0) > 0),
       clear: mine.some(one => !!one.row && (one.row.to < 0 || one.row.to > one.row.from)) };
     const act = (on: boolean, verb: string, words: string) => on ? `<button type="button" class="sp-btn" data-prep="${verb}|${pop.group}">${words}</button>` : '';
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-tabedit" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><b>${pop.group === 'construction' ? 'Buildings' : escapeForPage(pop.group.replace(', ', ' · '))}</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-tabedit" data-prep="pop|stay"${pop.near ? ` style="${pop.fromRight ? 'left:auto;right' : 'left'}:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><b>${pop.group === 'construction' ? 'Buildings' : escapeForPage(pop.group.replace(', ', ' · '))}</b><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
       `<div class="sp-tabedit-acts">${act(can.max, 'allmax', 'Max levels')}${act(can.reset, 'tabreset', 'Reset levels')}${act(can.clear, 'tabclear', 'Clear plan')}</div></div></div>`;
   }
   if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
@@ -1859,8 +1859,12 @@ export function prepClick(target: HTMLElement): boolean {
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
     else if (rest[0] === 'rule') prep.pop = { kind: 'rule' };
-    else if (rest[0] === 'tabedit') { const box = button.getBoundingClientRect();
-      prep.pop = { kind: 'tabedit', group: rest.slice(1).join('|'), near: window.innerWidth >= 1000 ? [Math.max(12, Math.min(box.left - 40, window.innerWidth - 330)), Math.min(box.bottom + 8, window.innerHeight - 160)] : undefined }; }
+    // The options open under their Edit and stay inside the calculator: from the Edit's own side of it, so they never
+    // reach over the lists beside it (her, 26 Dec 15:34).
+    else if (rest[0] === 'tabedit') { const box = button.getBoundingClientRect(), home = (button.closest('.sp-calculator') ?? document.body).getBoundingClientRect();
+      const fromRight = box.left + box.width / 2 > home.left + home.width / 2, top = Math.min(box.bottom + 8, window.innerHeight - 160);
+      prep.pop = { kind: 'tabedit', group: rest.slice(1).join('|'), fromRight,
+        near: window.innerWidth < 1000 ? undefined : fromRight ? [Math.max(12, window.innerWidth - Math.min(box.right + 40, home.right - 12)), top] : [Math.max(home.left + 12, box.left - 40), top] }; }
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
