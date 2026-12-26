@@ -8,8 +8,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 With it: a result saved once and one per event, date, alliance and legion (supabase/one-result-per-event.sql); the fox while the
 page loads (index.html; public/icons/fox-loading.webp). What the login is: notes/what-this-is.md, "Signing in". The test login is
 deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as picture" on a phone.
-- She turns on "Allow manual linking" in Supabase (Authentication, Sign In / Providers); then "Connect Discord / Google" in the
-  profile for someone signed in with a password (she asked 26 Dec 04:53). Mockup first.
+- RELEASED 26 Dec 10:45 to both sites (her word: "Both"): Google and Discord connected to a password account, on the profile
+  (src/ui/connect-login.ts). Tried on the real server up to Discord's and Google's own page; the way back not yet by a person.
 - Known and accepted by her (26 Dec 09:57, "it is what it is"): signing up with a 1458 ID shows what the state's players see.
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
