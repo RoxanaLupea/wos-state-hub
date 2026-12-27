@@ -3,6 +3,11 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Records with everyone and their status, Details fixed, RELEASED to the live site 27 Dec (her word: "Live")
+
+Next: the site saves Transferred by itself when a listed player shows up in 1458 (her "Ok", 27 Dec), so the next record
+is not empty; until then the status is only shown on Invites, not saved.
+
 ## Now: editing the times on the alliance page, RELEASED to the live site 27 Dec (her word: "Yes, on the live, all the fixes")
 
 Tried on the real database and undone: owner, admin and DVL's R4 can change, add and remove; TOP's R4 cannot touch DVL's.

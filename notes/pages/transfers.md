@@ -452,3 +452,12 @@ So a special won on the last day of the transfer counts and can be added (Roxann
   group at once (editing stays on); saving puts a group's people together on their list, from
   where its first one is. The New group list keeps its scroll while people are ticked ("when
   I tap a new person it jumps at the top").
+
+## Records: everyone, with their status (her, 27 Dec)
+
+- "all the records, with the status": Records lists everyone who was on the transfer's list, not only who came, each with
+  the status saved for them; a row with none saved shows none (64 in older transfers). "Sent" no longer counts Not ready.
+- Details on a computer: two lines per player on the record's own 5 columns (picture 1, name 2-3, status 4, contact 5;
+  troops 1-2, Kills 3, Labyrinth 4, Score 5). It was broken since 10 Dec 14:53, when Records went from two transfers on a
+  line to three and the Details rows kept their old width. Mockup accepted 27 Dec 11:09.
+- 6 Dec 2026: 24 saved as Transferred because they are in 1458 now, with no arrival time (not known); westeros Expired.
