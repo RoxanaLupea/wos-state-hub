@@ -2138,18 +2138,36 @@ function boardsValueOf(state: number): unknown {
 // Admin > Compare's one pair, the same for everyone, kept until someone types other states (Roxanne, 29 Nov: "we're gonna
 // store it, but overwrite it when we type other states"): read when the page opens, every 15 seconds while the database
 // reads it, otherwise every five minutes (someone else may have typed other states).
+const COMPARISON_LOOKED_AGAIN_AFTER = 15 * 1000;
 let comparison: { row: Record<string, unknown> | null; readAt: number } | null = null;
 let comparisonBeingRead = false;
+let comparisonLook = 0;
 function comparisonNow(): Record<string, unknown> | null {
-  const wait = comparison?.row?.refresh_asked_at ? 15 * 1000 : 5 * 60 * 1000;
-  if ((!comparison || Date.now() - comparison.readAt > wait) && !comparisonBeingRead) {
+  const beingRead = stillUpdating(comparison?.row?.refresh_asked_at);
+  const wait = beingRead ? COMPARISON_LOOKED_AGAIN_AFTER : 5 * 60 * 1000;
+  if ((!comparison || Date.now() - comparison.readAt >= wait) && !comparisonBeingRead) {
     comparisonBeingRead = true;
     readComparison()
       .then(row => { comparison = { row, readAt: Date.now() }; })
       .catch(() => { comparison = { row: comparison?.row ?? null, readAt: Date.now() }; })
       .finally(() => { comparisonBeingRead = false; draw(); });
   }
+  // While the database reads the pair the page looks again by itself, every 15 seconds, until the boards are in or the
+  // wait is over: nothing else draws this page, so without it "Updating" stayed until the next tap (her, 27 Dec 23:30:
+  // "it's stuck on updating for no good reason").
+  if (beingRead && !comparisonLook) comparisonLook = window.setTimeout(lookAtComparisonAgain, COMPARISON_LOOKED_AGAIN_AFTER);
   return comparison?.row ?? null;
+}
+
+// Only while Compare is the page shown; a state being typed is not drawn over, the look waits for it.
+function lookAtComparisonAgain(): void {
+  comparisonLook = 0;
+  if (!document.querySelector('[data-compare-state]')) return;
+  if (document.activeElement?.matches('[data-compare-state]')) {
+    comparisonLook = window.setTimeout(lookAtComparisonAgain, COMPARISON_LOOKED_AGAIN_AFTER);
+    return;
+  }
+  draw();
 }
 
 // A pair asked for (other states, or the same again to refresh): shown as being read at once, then read back.
