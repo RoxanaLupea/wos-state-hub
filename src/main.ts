@@ -4017,13 +4017,13 @@ function prepSource(): PrepSource {
   };
 }
 
-// SvS's tabs by where its week is (her, 25 Dec 18:41): until the preparation starts, only Preparation; once it has
-// started, Battle and Rules too, and Side by side once the opponent state is set. Admins keep every tab (16 Dec: "Admins
-// can do everything on the site").
+// SvS's tabs for players (her, 27 Dec 02:03: "Only prep since the prep page is active and until the opponent is set,
+// once the opponent is set we get the side by side"): Side by side opens by itself once this SvS's opponent state is set,
+// whether its preparation has started or not. Battle and Rules are admins' only for now (shell.ts; 25 Dec 23:57: "for
+// right now it's just preparation"). Admins keep every tab (16 Dec: "Admins can do everything on the site").
 function svsHiddenTabs(): string[] {
   if (currentEventTypeId() !== 'svs' || !person || isAdmin(person)) return [];
   const start = prepStartDay(), now = nowMinute();
-  if (todayNumber() < start) return ['side-by-side', 'battle', 'battle-map'];
   const drawn = runsBetween(start - 1, start + 7).some(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now);
   const run = drawn ? lastSvsRun() : null;
   return run && svsOpponentOf(run).state ? [] : ['side-by-side'];
