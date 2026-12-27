@@ -382,3 +382,10 @@ Mistakes: 50
 - 26 Dec 10:39: the Christmas event showed 52 "?" tiles while most pictures were already on the site: her snowflake picture
   sat on Lost Loot's badge, and known items (general speedup, Chief Gear Materials Chest, Skin Token) were left as "name not
   seen". Look at the item pictures themselves, not only their names, before calling one missing.
+- 18 Dec 20:09 (found 27 Dec): the commit that noted the furnace fix was made with everything changed in a working copy
+  that still had the old file, and took the fix out again five minutes after it went in. The notes said fixed for nine
+  days. A commit names its files; a notes commit holds notes only; a fix is checked in the code after its note.
+- 27 Dec 02:14: watched her video one still per second and missed Boom tapping Admin; told her to reopen the app. Look
+  at a video frame by frame where the taps are before answering.
+- 27 Dec 01:50: said yes, the API gives a player's place, from the notes alone; three accounts off the map had none.
+
