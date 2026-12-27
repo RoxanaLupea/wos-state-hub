@@ -222,6 +222,9 @@ export function withRoster(game: GameRead | null, roster: RosterEntry | undefine
     avatar: member.avatar_url ? String(member.avatar_url) : game?.avatar ?? null,
     power: member.power ? Number(member.power) : game?.power ?? null,
     powerRank: game?.powerRank ?? null,
+    // The roster has no Furnace level: the player's own read keeps it. Left out, every account under a newer roster counted
+    // as a small account (27 Dec: Mr Boombastic was sent from Admin to the calendar).
+    furnace: game?.furnace ?? null,
     state: roster.state,
     allianceTag: roster.tag,
     allianceRank: member.alliance_rank_label ? String(member.alliance_rank_label) : game?.allianceRank ?? null,

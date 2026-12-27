@@ -5960,7 +5960,8 @@ function seesPlanning(): boolean {
   if (!person || isAdmin(person)) return true;
   const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
   const reads = mine.map(one => gameReads.get(String(one.in_game_id ?? '')));
-  if (!mine.length || reads.some(read => !read)) return true;
+  // An account known only from its alliance's roster has no Furnace level yet: not read, so nothing is hidden.
+  if (!mine.length || reads.some(read => !read || read.furnace == null)) return true;
   return reads.some(read => (read?.power ?? 0) >= PLANNING_MIN_POWER && (read?.furnace ?? 0) >= PLANNING_MIN_FURNACE);
 }
 
