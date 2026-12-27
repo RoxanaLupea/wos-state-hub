@@ -1328,11 +1328,13 @@ function exportShot(pop: { day: string; what: ExportKind }): Promise<Blob | null
 function exportPop(pop: { day: string; what: ExportKind; copied?: boolean }): string {
   const days = sections();
   const tab = (on: boolean, verb: string, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${on}" data-prep="export|${verb}">${words}</button>`;
-  const dayTabs = days.length > 1 ? `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="Day">${days.map(section => tab(section.key === pop.day, `day|${section.key}`, DAY_NAME[section.day])).join('')}</div>` : '';
-  const kindTabs = `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'IDs')}${tab(pop.what === 'free', 'what|free', 'Free slots')}</div>`;
+  // The two choices on one slim row, the day at the left and what to export at the right, with no title over them (her,
+  // 27 Dec 15:54: "I don't like the header with the 4 tabs, it takes too much space for what it is").
+  const dayTabs = days.length > 1 ? `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="Day">${days.map(section => tab(section.key === pop.day, `day|${section.key}`, DAY_NAME[section.day])).join('')}</div>` : '';
+  const kindTabs = `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'IDs')}${tab(pop.what === 'free', 'what|free', 'Free slots')}</div>`;
   const shot = exportShots.get(exportKey(pop));
-  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay"><div class="sp-pop-head"><b>Export</b></div>` +
-    `${dayTabs}${kindTabs}<div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.day), pop.what))}"></div>` +
+  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
+    `<div class="sp-export-pick">${dayTabs}${kindTabs}</div><div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.day), pop.what))}"></div>` +
     `<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div>`;
 }
 
