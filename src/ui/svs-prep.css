@@ -1507,8 +1507,8 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 .sp-controls .sp-add-panel, .sp-add-panel { padding: 1rem; border: none; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1.25rem 3rem rgba(0, 0, 0, 0.6); backdrop-filter: blur(18px); }
 .sp-add-title { font-size: 0.9375rem; line-height: 1.2; font-weight: 800; color: #fff; }
 .sp-add-panel .tr-pick { height: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.5rem; background: rgba(6, 10, 22, 0.4); font-weight: 800; color: #B9C2D9; }
-.sp-add-panel .tr-pick.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
-.sp-add-panel .tr-group { gap: 0.25rem; border: none; background: none; padding: 0; }
+.sp-add-panel .tr-pick.on.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
+.sp-add-panel .tr-group, .sp-pop-export .tr-group { gap: 0.25rem; border: none; background: none; padding: 0; }
 .sp-add-line { display: flex; align-items: center; justify-content: center; gap: 0.375rem; width: 100%; height: 2.25rem; padding: 0 0.625rem; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.625rem; background: rgba(6, 10, 22, 0.4); font: inherit; font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; cursor: pointer; }
 .sp-add-line { position: relative; }
 .sp-add-line span { flex: 1; text-align: center; }
@@ -2122,3 +2122,42 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-application > .sp-has { grid-column: 1 / -1; flex-wrap: nowrap; gap: 0.125rem 0.625rem; white-space: nowrap; }
   .sp-application > .sp-app-acts { grid-row: 3 / span 4; }
 }
+/* A confirmed spot's row (her, 27 Dec 15:19): the line holds the time and the player, the copy icon of Transfers follows
+   the name, the others who applied stand after it (pressing there opens the spot too), then the row's own button. */
+.sp-page .sp-spot.has-copy { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr) auto; }
+.sp-page .sp-spot.has-copy:not(:has(> .sp-btn, > .edit-button, > .sp-spot-acts)) { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); }
+.sp-page .sp-spot.has-copy > .sp-rest { display: flex; align-self: stretch; cursor: pointer; }
+.sp-page .sp-copy { position: relative; display: flex; align-self: center; flex: none; margin: 0; padding: 0; border: none; background: none; cursor: pointer; }
+.sp-page .sp-copy::before { content: ''; position: absolute; left: 50%; top: 50%; width: 2.25rem; height: 2.25rem; transform: translate(-50%, -50%); }
+.sp-page .sp-copy .cp { width: 1.0625rem; height: 1.0625rem; filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--section) 45%, transparent)); }
+.sp-page .sp-copy.copied .cp { filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 75%, transparent)); }
+.sp-page .sp-app-name > .sp-copy { margin-left: 0.25rem; }
+/* The picture itself, as it will be downloaded; a long list scrolls inside the pop-up. */
+.sp-pop-export .sp-export-view { max-height: calc(100vh - 18.75rem); overflow-y: auto; border-radius: 0.75rem; }
+.sp-pop-export .sp-export-shot { flex: none; display: block; width: 100%; height: auto; border-radius: 0.75rem; }
+.sp-pop-export .sp-pop-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
+.sp-pop-export .sp-pop-acts button svg { width: 0.9375rem; height: 0.9375rem; }
+/* Export's place: a computer has it in the page's controls; a phone, which has no such row, at the end of the days' tabs. */
+@media (max-width: 999px) {
+  .sp-controls > .sp-export-open { display: none !important; }
+  .sp-page > .sp-dayrow > .sp-export-open { flex: none; align-self: center; height: 1.75rem; min-height: 0; margin: 0 0.25rem 0 0.5rem; padding: 0 0.25rem; border: none; background: none; font-size: 0.8125rem; }
+  .sp-pop-card.sp-pop-export { gap: 0.5rem; }
+}
+@media (min-width: 1000px) { .sp-dayrow > .sp-export-open { display: none !important; } }
+/* Export's pop-up: the page's days as small tabs at the top, the preview in one column (the reserved slots'
+   picture, then the available slots'; never side by side), then the buttons, each named for what it takes. */
+.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(31rem, calc(100vw - 2rem)); }
+.sp-pop-export .sp-export-days { display: flex; width: 100%; margin: 0; padding: 0; }
+.sp-pop-export .sp-export-days .info-tab { flex: none; justify-content: center; height: 1.75rem; min-height: 0; padding: 0 0.75rem; font-size: 0.8125rem; letter-spacing: 0.08em; }
+.sp-pop-export .sp-export-days .info-tab[aria-selected="true"] { color: #fff; box-shadow: inset 0 -2px 0 var(--sp-blue); }
+.sp-pop-export .sp-export-view { display: flex; flex-direction: column; gap: 0.5rem; }
+.sp-pop .sp-pop-export .sp-export-take { display: flex; justify-content: flex-end; gap: 0.5rem; width: 100%; margin: 0; }
+.sp-pop-export .sp-export-act { position: relative; display: flex; }
+/* The two choices of a button open right under it (her, 27 Dec 17:01: "put it under the copy or download"), in the
+   button's own colour (17:05: "it shouldn't be a different colour from the button"): that colour made solid, since
+   they hang below the pop-up, over the page. The preview stops early enough to leave them room on the screen. */
+.sp-pop-export .sp-export-menu { top: calc(100% + 0.375rem); bottom: auto; right: 0; width: max-content; min-width: 100%; padding: 0.375rem;
+  background: #475368; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 0.5rem; backdrop-filter: none; }
+.sp-pop .sp-pop-export .sp-export-menu .account-menu-item { flex: none; width: 100%; height: auto; min-height: 2.25rem; padding: 0.375rem 0.625rem; border: 1px solid transparent; border-radius: 0.5rem; background: none; color: #fff; font-size: 0.875rem; text-align: left; justify-content: flex-start; white-space: nowrap; }
+@media (hover: hover) { .sp-pop .sp-pop-export .sp-export-menu .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
+@media (max-width: 999px) { .sp-pop-export .sp-export-act { flex: 1; } .sp-pop .sp-pop-export .sp-export-ask { width: 100%; } }

@@ -24,6 +24,9 @@ export function lineIcon(id: string, path: string): string {
 
 export const ADD_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">' + gradient('add-icon-colour', 'var(--edit-colour)') +
   '<path d="M12 4.5v15M4.5 12h15" fill="none" stroke="url(#add-icon-colour)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+// Export as a row's button: the drawing of the SvS Battle map's Export (battle-map.ts), in the edit icons' colour.
+export const EXPORT_ROW_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">' + gradient('export-icon-colour', 'var(--edit-colour)') +
+  '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14" fill="none" stroke="url(#export-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const DETAILS_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">' + gradient('details-icon-colour', 'var(--edit-colour)') +
   '<g fill="none" stroke="url(#details-icon-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
   '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12h8.5"/></g></svg>';
@@ -33,11 +36,11 @@ const OPEN_ICON = '<svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true"
 export const LINK_ICON = '<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"' +
   ' stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/>' +
   '<path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></g></svg>';
-const COPY_ICON = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true">' + gradient('copy-colour', 'var(--section)') +
+export const COPY_ICON = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true">' + gradient('copy-colour', 'var(--section)') +
   '<g fill="none" stroke="url(#copy-colour)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
   '<rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></g></svg>';
 // The last player copied keeps this look until another is copied (Roxanne, 26 Nov).
-const COPIED_ICON = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"' +
+export const COPIED_ICON = '<svg class="cp" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"' +
   ' fill="none" stroke="var(--section)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="7.5" y="7.5" width="14" height="14" rx="3" fill="var(--section)"/>' +
   '<path d="M11 14.6l2.4 2.4 4.4-4.8" fill="none" stroke="#0B1222" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 export const GRIP_ICON = '<svg class="grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
