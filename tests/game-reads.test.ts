@@ -15,7 +15,7 @@ const roster = (readAt: string, member: Record<string, unknown> = {}): RosterEnt
 
 test('a newer roster replaces only what a roster knows', () => {
   const laid = withRoster(own(), roster('2026-12-26T16:20:00+00:00'));
-  assert.ok(laid);
+  if (!laid) throw new Error('a roster laid over a read gave nothing');
   assert.equal(laid.power, 1_060_000_000);
   assert.equal(laid.allianceTag, 'DVL');
   assert.equal(laid.allianceRank, 'R4');
