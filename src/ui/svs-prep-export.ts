@@ -8,7 +8,7 @@
 export type ExportKind = 'ids' | 'free';
 export interface ExportHolder { spot: number; name: string; id: string; tag: string; avatar?: string | null }
 // What the picture shows of a list beyond its text: the title's emblem, its buffs, the day in two parts.
-export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; state: string }
+export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; logo: string; state: string }
 
 const SPOTS_A_DAY = 48;
 export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
@@ -97,12 +97,12 @@ function fitted(pen: CanvasRenderingContext2D, text: string, room: number): stri
 }
 
 // One list as a picture: the head as the list's card has it (the emblem, the title, its buffs; the weekday and the date),
-// then the confirmed players in rows, in the text's own order (the time, the ID, then the player's picture, name and
-// alliance), or the free time as tiles in three columns, and the site's logo at the foot. The pop-up shows this very
+// then the reserved slots in rows, in the text's own order (the time, the ID, then the player's picture, name and
+// alliance), or the free time as tiles in three columns, and the app's logo at the foot. The pop-up shows this very
 // picture (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image"), so it is
 // narrow enough to read on a phone. Drawn on a canvas with the page's own font, twice the size.
 export async function exportPicture(lists: ExportList[], kind: ExportKind): Promise<Blob | null> {
-  const scale = 2, width = 600, pad = 24, headHeight = 116, rowHeight = 50, tileHeight = 46, tileGap = 10, footHeight = 60, between = 18, columns = 3;
+  const scale = 2, width = 600, pad = 24, headHeight = 116, rowHeight = 50, tileHeight = 46, tileGap = 10, footHeight = 76, between = 18, columns = 3;
   const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
   const bodyHeight = (list: ExportList) => {
     const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
@@ -117,6 +117,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
   if (!pen) return null;
   await document.fonts?.ready;
   const emblems = await Promise.all(lists.map(list => loadPicture(list.look?.emblem)));
+  const logo = await loadPicture(lists[0]?.look?.logo);
   const faces = new Map<string, HTMLImageElement | null>();
   if (kind === 'ids') await Promise.all(lists.flatMap(list => list.confirmed).map(async one => { if (!faces.has(one.id)) faces.set(one.id, await loadPicture(one.avatar)); }));
   pen.scale(scale, scale);
@@ -225,28 +226,34 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     });
     top += bodyHeight(list) + (at < lists.length - 1 ? between : 0);
   });
-  // The foot: the site's logo, drawn as the page's own is (the state's number, STATE over HUB as wide as each other).
+  // The foot: the app's fox and then the site's mark, as the page's own is drawn: the state's number, STATE over HUB as
+  // wide as each other (her, 27 Dec 15:59: "Use the app logo"; 16:02: "Just the fox and then the logo").
   pen.fillStyle = INK.line;
   pen.fillRect(0, top, width, 1);
+  const foxHeight = 56;
+  const foxWidth = logo ? foxHeight * logo.width / logo.height : 0;
+  if (logo) pen.drawImage(logo, pad, top + (footHeight - foxHeight) / 2, foxWidth, foxHeight);
   const state = lists[0]?.look?.state ?? '';
-  const base = top + footHeight / 2 + 13;
-  pen.textBaseline = 'alphabetic';
-  pen.textAlign = 'left';
-  pen.fillStyle = INK.blue;
-  pen.font = `800 36px ${font}`;
-  pen.fillText(state, pad, base);
-  const numberWidth = state ? pen.measureText(state).width + 8 : 0;
-  pen.fillStyle = INK.white;
-  const stack = (word: string, size: number, baseline: number, target: number) => {
-    pen.font = `800 ${size}px ${font}`;
-    const wide = pen.measureText(word).width;
-    pen.save();
-    pen.translate(pad + numberWidth, baseline);
-    pen.scale(target / wide, 1);
-    pen.fillText(word, 0, 0);
-    pen.restore();
-  };
-  stack('STATE', 14, base - 15, 46);
-  stack('HUB', 17, base, 46);
+  if (state) {
+    const base = top + footHeight / 2 + 13, stackWidth = 46, left = pad + (logo ? foxWidth + 12 : 0);
+    pen.textBaseline = 'alphabetic';
+    pen.textAlign = 'left';
+    pen.font = `800 36px ${font}`;
+    const numberWidth = pen.measureText(state).width;
+    pen.fillStyle = INK.blue;
+    pen.fillText(state, left, base);
+    pen.fillStyle = INK.white;
+    const stack = (word: string, size: number, baseline: number) => {
+      pen.font = `800 ${size}px ${font}`;
+      const wide = pen.measureText(word).width;
+      pen.save();
+      pen.translate(left + numberWidth + 8, baseline);
+      pen.scale(stackWidth / wide, 1);
+      pen.fillText(word, 0, 0);
+      pen.restore();
+    };
+    stack('STATE', 14, base - 15);
+    stack('HUB', 17, base);
+  }
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }
