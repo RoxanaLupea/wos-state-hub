@@ -347,7 +347,7 @@ function arrivedIn(shown: Shown, list: InviteList): number {
 
 // Invites sent: every player on the invite lists the invite went to.
 function sentOf(lists: Record<InviteList, Invite[]>): number {
-  return [...lists.special, ...lists.ordinary].filter(invite => invite.setStatus !== null).length;
+  return [...lists.special, ...lists.ordinary].filter(invite => invite.setStatus !== null && invite.setStatus !== 'not_ready').length;
 }
 
 // The transfer manager, a part of its own before Available invites, its title in the
@@ -723,15 +723,16 @@ async function saveRecordManager(date: string): Promise<void> {
 
 function recordLists(shown: Shown, context: InvitesContext): string {
   return INVITE_LISTS.map(list => {
-    // Who came, as they were then, list by list.
-    const rows = shown.lists[list].filter(invite => invite.setStatus === 'transferred');
+    // Everyone on the list, as they were then, with how it ended for them (Roxanne, 27 Dec: "all the records, with the
+    // status"). A row whose status was never recorded shows none.
+    const rows = shown.lists[list];
     if (!rows.length) return '';
     const colours = groupColours(INVITE_LISTS.flatMap(one => shown.lists[one]));
     const compact = state.recordViews[list] === 'compact';
     const body = rows.map((invite, index) => {
       const group = invite.groupNumber;
       return inviteRow({
-        invite, status: null, cap: shown.cap, alliances: context.alliances,
+        invite, status: invite.setStatus, cap: shown.cap, alliances: context.alliances,
         groupColour: group !== null ? colours.get(group) ?? null : null,
         groupFirst: group !== (rows[index - 1]?.groupNumber ?? null), groupLast: group !== (rows[index + 1]?.groupNumber ?? null),
         copied: state.copiedId === invite.playerId, viewing: false, extra: false, compact,
@@ -740,7 +741,7 @@ function recordLists(shown: Shown, context: InvitesContext): string {
           ? { date: dateText(invite.gameReadAt.slice(0, 10)), open: state.receivedTipFor === invite.id } : null
       });
     }).join('');
-    return `<section class="il${compact ? ' cmp' : ''}" style="--lc: ${LIST_COLOURS[list]}"><h2><span>${LIST_TITLES[list]} · ${rows.length}/${shown.places[list]}</span>` +
+    return `<section class="il${compact ? ' cmp' : ''}" style="--lc: ${LIST_COLOURS[list]}"><h2><span>${LIST_TITLES[list]} · ${arrivedIn(shown, list)}/${shown.places[list]}</span>` +
       `<span class="hr">${viewIcons(list, state.recordViews[list], 'records')}</span></h2>${body}</section>`;
   }).join('');
 }
