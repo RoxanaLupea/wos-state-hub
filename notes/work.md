@@ -3,6 +3,21 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
+- Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
+  permission a browser needs to draw it into a downloadable image (checked: no Access-Control-Allow-Origin). So the
+  database fetches it: public.player_picture(address) returns a data address; only for manages_preparation(), only
+  that server's addresses (migration player_picture_for_export; tried as an R4: got it; another site: nothing; a
+  player with no role and not signed in: refused). The page asks through playerPictureForExport (src/data/svs-prep.ts),
+  one fetch per address a visit; exportPicture takes it as its photo fetcher. Where none comes within 8 s, the letter.
+- Her rule (19:20): "For anything that takes a bit, you put the loading fox." src/ui/loading-fox.ts (loadingFox(), look
+  in shell.css, movements from index.html). In Export it stands where the pictures will be until they are drawn.
+- Seen, not asked: 164 of the state's 676 players have the game's default picture, written as a path on the API's own
+  site (/assets/icons/hero_headpic_....png). The site asks its own address for it, which fails, so they show the
+  broken-picture stand-in everywhere.
+- Checked: the database function on the real database; the drawing with a made-up photo and with none (a small test
+  page); the fox's place in a local render. NOT checked: the real site with real photos, her phone.
+
 ## Now: Export fixes from her phone, RELEASED to the live site 27 Dec 19:07 (bugs she reported on live), 0498c7e3, preview has it too
 - Available slots: every free half hour is its own slot, four in a row in the picture and four to a line in the text;
   they are never joined into a stretch (a free day was one tile "00:00-24:00"; her: "why do I have open spots, only
