@@ -1506,9 +1506,9 @@ button.sp-bcard.building { border: none; font: inherit; color: inherit; cursor: 
 /* New appointment: the preparation's own pop-up look, in the event's colour; its picks lit as a planned level is. */
 .sp-controls .sp-add-panel, .sp-add-panel { padding: 1rem; border: none; border-radius: 1rem; background: var(--popup-glass); box-shadow: var(--popup-edge), 0 0 0 1px rgba(255, 255, 255, 0.16), 0 1.25rem 3rem rgba(0, 0, 0, 0.6); backdrop-filter: blur(18px); }
 .sp-add-title { font-size: 0.9375rem; line-height: 1.2; font-weight: 800; color: #fff; }
-.sp-add-panel .tr-pick { height: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.5rem; background: rgba(6, 10, 22, 0.4); font-weight: 800; color: #B9C2D9; }
-.sp-add-panel .tr-pick.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
-.sp-add-panel .tr-group { gap: 0.25rem; border: none; background: none; padding: 0; }
+.sp-add-panel .tr-pick, .sp-pop-export .tr-pick { height: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.5rem; background: rgba(6, 10, 22, 0.4); font-weight: 800; color: #B9C2D9; }
+.sp-add-panel .tr-pick.on, .sp-pop-export .tr-pick.on { border-color: color-mix(in srgb, var(--ours) 80%, #fff); background: color-mix(in srgb, var(--ours) 30%, transparent); color: #fff; }
+.sp-add-panel .tr-group, .sp-pop-export .tr-group { gap: 0.25rem; border: none; background: none; padding: 0; }
 .sp-add-line { display: flex; align-items: center; justify-content: center; gap: 0.375rem; width: 100%; height: 2.25rem; padding: 0 0.625rem; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.625rem; background: rgba(6, 10, 22, 0.4); font: inherit; font-size: 0.9375rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; cursor: pointer; }
 .sp-add-line { position: relative; }
 .sp-add-line span { flex: 1; text-align: center; }
@@ -2132,7 +2132,6 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-page .sp-copy .cp { width: 1.0625rem; height: 1.0625rem; filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--section) 45%, transparent)); }
 .sp-page .sp-copy.copied .cp { filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 75%, transparent)); }
 .sp-page .sp-app-name > .sp-copy { margin-left: 0.25rem; }
-/* Export: the row's button, and its pop-up: the site's tabs, the text as it is copied, the two ways to take it. */
 /* The picture itself, as it will be downloaded; a long list scrolls inside the pop-up. */
 .sp-pop-export .sp-export-view { max-height: min(26rem, 52vh); overflow-y: auto; border-radius: 0.75rem; }
 .sp-pop-export .sp-export-shot { display: block; width: 100%; height: auto; }
@@ -2145,20 +2144,9 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-pop-card.sp-pop-export { gap: 0.5rem; }
 }
 @media (min-width: 1000px) { .sp-dayrow > .sp-export-open { display: none !important; } }
-/* Export's two choices: one slim row, the day at the left, what to export at the right; the chosen one underlined. */
-.sp-pop-export .sp-export-tabs { display: inline-flex; flex: none; width: auto; margin: 0; padding: 0; gap: 0.125rem; border: none; background: none; box-shadow: none; }
-.sp-pop-export .sp-export-tabs .info-tab { flex: none; height: 1.75rem; min-height: 0; padding: 0 0.5rem; border: none; background: none; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.04em; color: #C9D2E6; white-space: nowrap; }
-.sp-pop-export .sp-export-tabs .info-tab[aria-selected="true"] { color: #fff; box-shadow: inset 0 -2px 0 var(--sp-blue); }
-@media (max-width: 999px) { .sp-pop-export .sp-export-tabs .info-tab { padding: 0 0.375rem; font-size: 0.75rem; } }
-.sp-pop-export .sp-export-tabs .info-tab { transition: none; }
-/* Export's pop-up: the one choice, then what the page shows: every buff day's picture side by side on a computer, the
-   day on the screen on a phone, each picture over its own two buttons. */
-.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(calc(var(--export-days, 1) * 29rem + 2rem), calc(100vw - 2rem)); }
-.sp-pop-export .sp-export-days { display: grid; grid-template-columns: repeat(var(--export-days, 1), minmax(0, 1fr)); gap: 1rem; align-items: start; }
-.sp-pop-export .sp-export-day { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
-.sp-pop-export .sp-export-day .sp-pop-acts { margin-top: 0; }
-@media (max-width: 999px) {
-  .sp-pop-card.sp-pop-export { width: calc(100vw - 2rem); }
-  .sp-pop-export .sp-export-days { grid-template-columns: minmax(0, 1fr); }
-  .sp-pop-export .sp-export-day:not(.shown) { display: none; }
-}
+/* Export's pop-up: the two choices as the site's choice pills (New appointment's), which list and what of it, each
+   group on its own line start; then the picture itself over the two ways to take it. */
+.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(31rem, calc(100vw - 2rem)); }
+.sp-pop-export .sp-export-picks { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
+.sp-pop-export .tr-group { flex-wrap: nowrap; justify-self: auto; }
+.sp-pop-export .tr-pick { padding: 0 0.625rem; font-size: 0.8125rem; white-space: nowrap; }

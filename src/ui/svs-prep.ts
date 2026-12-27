@@ -926,7 +926,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'rule' } | { kind: 'export'; what: ExportKind; copied?: string } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'rule' } | { kind: 'export'; which: string; what: ExportKind; copied?: boolean } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -945,6 +945,7 @@ const prep = {
   calculator: 'construction' as Buff,  // the buff the calculator shows
   notes: [] as Buff[],             // the buffs whose comment box is open
   prepStart: 0,                    // the day number of the preparation's Monday
+  today: 0,                        // today's day number, as the page was last drawn
   topTier: 0,                      // the person's highest troop tier, 0 until read
   // The player's application: what he has, his calculators, his comments, his spots per list.
   mine: { amounts: { ...BLANK_AMOUNTS }, plans: blankPlans(), comments: {} as Record<string, string>, spots: {} as Record<string, number[]> },
@@ -1290,9 +1291,12 @@ function person(one: Holder, held: boolean): string {
   return `<span class="sp-person${held ? ' held' : ''}${one.id === myId() ? ' me' : ''}">${face.picture}<b>${escapeForPage(face.name)}</b>${held ? TICK : ''}</span>`;
 }
 
-// What a buff day exports: each of its lists with who holds which half hour.
-function exportLists(dayKey: string): ExportList[] {
-  const section = sections().find(one => one.key === dayKey) ?? sections()[0];
+// What is exported: a buff day's lists, or every day's as one (her, 27 Dec 16:07: "I also need a merge list to get one
+// export for all days"). Each list with who holds which half hour.
+const EXPORT_ALL = 'all';
+function exportLists(which: string): ExportList[] {
+  if (which === EXPORT_ALL) return sections().flatMap(section => exportLists(section.key));
+  const section = sections().find(one => one.key === which) ?? sections()[0];
   const date = dateOf(section.dayNumber(prep.prepStart));
   const day = `${FULL_WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
   return section.titles.map(title => {
@@ -1304,41 +1308,40 @@ function exportLists(dayKey: string): ExportList[] {
   });
 }
 
-// A day's export picture, made once for what the pop-up shows: the pop-up shows it and Download image hands over the
-// very same one (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image").
+// The export's picture, made once for what the pop-up shows: the pop-up shows it and Download image hands over the very
+// same one (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image").
 const exportShots = new Map<string, { blob: Blob; address: string }>();
-const exportKey = (day: string, what: ExportKind) => `${day}|${what}|${exportText(exportLists(day), what)}`;
-function exportShot(day: string, what: ExportKind): Promise<Blob | null> {
-  const key = exportKey(day, what), made = exportShots.get(key);
+const exportKey = (pop: { which: string; what: ExportKind }) => `${pop.which}|${pop.what}|${exportText(exportLists(pop.which), pop.what)}`;
+function exportShot(pop: { which: string; what: ExportKind }): Promise<Blob | null> {
+  const key = exportKey(pop), made = exportShots.get(key);
   const place = () => {
-    const shown = document.querySelector<HTMLImageElement>(`.sp-export-shot[data-day="${day}"]`), shot = exportShots.get(key);
-    if (shown && shot && prep.pop?.kind === 'export' && prep.pop.what === what) shown.src = shot.address;
+    const shown = document.querySelector<HTMLImageElement>('.sp-export-shot'), shot = exportShots.get(key);
+    if (shown && shot && prep.pop?.kind === 'export' && exportKey(prep.pop) === key) shown.src = shot.address;
   };
   if (made) { place(); return Promise.resolve(made.blob); }
-  return exportPicture(exportLists(day), what).then(blob => {
+  return exportPicture(exportLists(pop.which), pop.what).then(blob => {
     if (blob && !exportShots.has(key)) exportShots.set(key, { blob, address: URL.createObjectURL(blob) });
     place();
     return blob;
   });
 }
-const exportShotsOfAll = (what: ExportKind) => window.setTimeout(() => sections().forEach(section => void exportShot(section.key, what)), 0);
 
 // Export (her, 27 Dec 15:19: "I would put these in a pop-up and give the option to copy it as text or download the
-// image"). One choice only, as the site's tabs: Reserved slots or Available slots (her, 15:59: "it's not ok to have 4 of
-// them that do 2 different things"). No day is chosen: the pop-up shows what the page shows, on a computer every buff
-// day's picture side by side, on a phone the day that is on the screen, each with its own two ways to take it. Copy
-// text copies the picture's lines in the same order as plain text.
-function exportPop(pop: { what: ExportKind; copied?: string }): string {
+// image"). Two things are chosen, each with the site's own choice pills, as New appointment's title and day are (her,
+// 15:59: "it's not ok to have 4 of them that do 2 different things"; 16:06: "find a way to select what we need"): which
+// list, a buff day's or all days as one, and what of it, its reserved slots or its available ones. Under them the
+// picture itself, and the two ways to take it. Copy text copies the picture's lines in the same order as plain text.
+function exportPop(pop: { which: string; what: ExportKind; copied?: boolean }): string {
   const days = sections();
-  const tab = (kind: ExportKind, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${pop.what === kind}" data-prep="export|what|${kind}">${words}</button>`;
-  const day = (section: Section) => { const shot = exportShots.get(exportKey(section.key, pop.what));
-    return `<div class="sp-export-day${section.key === prep.phoneCard ? ' shown' : ''}"><div class="sp-export-view">` +
-      `<img class="sp-export-shot" data-day="${section.key}"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(section.key), pop.what))}"></div>` +
-      `<div class="sp-pop-acts"><button type="button" data-prep="export|copy|${section.key}">${pop.copied === section.key ? `${TICK}Copied` : 'Copy text'}</button>` +
-      `<button type="button" data-prep="export|image|${section.key}">Download image</button></div></div>`; };
-  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export" style="--export-days:${days.length}">` +
-    `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab('ids', 'Reserved slots')}${tab('free', 'Available slots')}</div>` +
-    `<div class="sp-export-days">${days.map(day).join('')}</div></div></div>`;
+  const pick = (words: string, on: boolean, action: string) => `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-prep="export|${action}">${words}</button>`;
+  const which = days.length > 1 ? `<span class="tr-group" role="group" aria-label="Which list">${days.map(section => pick(DAY_NAME[section.day], pop.which === section.key, `which|${section.key}`)).join('')}` +
+    `${pick('All days', pop.which === EXPORT_ALL, `which|${EXPORT_ALL}`)}</span>` : '';
+  const what = `<span class="tr-group" role="group" aria-label="What to export">${pick('Reserved slots', pop.what === 'ids', 'what|ids')}${pick('Available slots', pop.what === 'free', 'what|free')}</span>`;
+  const shot = exportShots.get(exportKey(pop));
+  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
+    `<div class="sp-export-picks">${which}${what}</div>` +
+    `<div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.which), pop.what))}"></div>` +
+    `<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div>`;
 }
 
 // A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied
@@ -1677,6 +1680,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   if (prep.toast && prep.toast !== toastShown) { const shown = prep.toast; toastShown = shown; shown.until = Date.now() + 2600; window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => { if (prep.toast === shown) prep.toast = null; document.querySelector('.sp-toast')?.remove(); }, 2600); }
   prep.prepStart = prepStart;
+  prep.today = today;
   prep.topTier = topTier;
   const list = sections();
   // On a phone the day shown first is today's, when today is one of the days (her, 25 Dec 18:41: "the current table for today, visible too").
@@ -1915,10 +1919,13 @@ export function prepClick(target: HTMLElement): boolean {
     prep.copiedId = rest[0]; }
   else if (what === 'export' && prep.pop?.kind === 'export') {
     const pop = prep.pop;
-    if (rest[0] === 'what') { prep.pop = { kind: 'export', what: rest[1] as ExportKind }; exportShotsOfAll(rest[1] as ExportKind); }
-    else if (rest[0] === 'copy') { void navigator.clipboard?.writeText(exportText(exportLists(rest[1]), pop.what)).catch(() => undefined); prep.pop = { ...pop, copied: rest[1] }; }
-    else if (rest[0] === 'image') { const lists = exportLists(rest[1]);
-      void exportShot(rest[1], pop.what).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'reserved slots' : 'available slots'}.png`) : undefined)
+    if (rest[0] === 'which' || rest[0] === 'what') {
+      const next = rest[0] === 'which' ? { ...pop, which: rest[1], copied: false } : { ...pop, what: rest[1] as ExportKind, copied: false };
+      prep.pop = next;
+      window.setTimeout(() => void exportShot(next), 0); }
+    else if (rest[0] === 'copy') { void navigator.clipboard?.writeText(exportText(exportLists(pop.which), pop.what)).catch(() => undefined); prep.pop = { ...pop, copied: true }; }
+    else if (rest[0] === 'image') { const lists = exportLists(pop.which);
+      void exportShot(pop).then(blob => blob ? savePicture(blob, `SvS Preparation ${pop.which === EXPORT_ALL ? 'all days' : lists[0].day} ${pop.what === 'ids' ? 'reserved slots' : 'available slots'}.png`) : undefined)
         .catch(error => { prep.toast = { words: `The image was not made: ${escapeForPage(String((error as Error).message ?? error))}` }; source?.saved(); }); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
@@ -1929,8 +1936,12 @@ export function prepClick(target: HTMLElement): boolean {
     else if (rest[0] === 'export') {
       exportShots.forEach(shot => URL.revokeObjectURL(shot.address));
       exportShots.clear();
-      prep.pop = { kind: 'export', what: 'ids' };
-      exportShotsOfAll('ids'); }
+      // It opens on the list that matters now: on a phone the day on the screen; on a computer today's, or the next one.
+      const days = sections(), narrow = typeof matchMedia === 'function' && matchMedia('(max-width: 999px)').matches;
+      const now = narrow ? days.find(one => one.key === prep.phoneCard) : days.find(one => one.dayNumber(prep.prepStart) >= prep.today);
+      const pop = { kind: 'export' as const, which: (now ?? days[0]).key, what: 'ids' as ExportKind };
+      prep.pop = pop;
+      window.setTimeout(() => void exportShot(pop), 0); }
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
