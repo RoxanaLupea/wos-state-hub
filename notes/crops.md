@@ -266,6 +266,9 @@ Picture-19 (penguin with a sack) and picture-20 (the reindeer on blue) are not u
 | public/images/items/snowflake-points.png | 2026-12-04-picture-12.jpg | Ice Bomb Frenzy's snowflake points (name not seen; was on Lost Loot's badge by mistake until 26 Dec) | not yet |
 | public/images/items/frost-stocking.png | 2026-12-04-picture-13.jpg | King of the Frost's day tabs (stocking) | not yet |
 | public/images/events/lost-loot.png | 2026-12-04-picture-14.jpg | Lost Loot logo (my guess) | not yet |
+| public/images/items/sea-shanty-inn.png | 2026-12-27-sea-shanty-inn.png | Sea Shanty Inn (Lv. 1); came transparent, only the empty border trimmed | not yet |
+| public/images/items/christmas-city-skin-chest.png | 2026-12-27-christmas-city-skin-chest.png | Penguin Shop, second 45,000 item (name not seen); came transparent, only the empty border trimmed | not yet |
+| public/images/items/snow-globe-reindeer.png | 2026-12-27-snow-globe-reindeer.png | Penguin Shop, first 45,000 item (name not seen; not Starlight Dreamer, which has no reindeer); came transparent, only the empty border trimmed | not yet |
 | public/images/items/starlight-dreamer.png | 2026-12-04-picture-15.jpg | City Skin: Starlight Dreamer | not yet |
 | public/images/items/sea-shanty-choice.png | 2026-12-04-picture-16.jpg | Daybreak Island Decoration Choice: Sea Shanty (chest) | not yet |
 | public/images/items/dream-express-name-card.png | 2026-12-04-picture-17.jpg | Dream Express Name Card | not yet |

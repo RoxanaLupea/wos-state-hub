@@ -73,7 +73,7 @@ export const PAGES: Page[] = [
       // she says when each shows (her, 25 Dec 23:57: "for right now it's just preparation").
       { id: 'preparation', label: 'Preparation', onlyFor: 'svs', forLimited: true },
       // The two states' leaderboards side by side (Roxanne, 29 Nov: "I want a page under svs tab called side by side").
-      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs', adminOnly: true },
+      { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
       // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").

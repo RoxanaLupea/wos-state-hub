@@ -868,3 +868,31 @@ and Alliance requests as three cards on one page.
 - "More buildings": only ideas were given to her (one "Other buildings" card with a build time typed in, or every
   building as its own card, which needs guide times and her pictures). Nothing built; she decides.
 
+## SvS tabs for players: RELEASED to the live site 27 Dec 02:13 (her "Yes"), b40b6fe5, preview has it too
+
+- Side by side is no longer admins only: svsHiddenTabs (main.ts) hides it from players until this SvS's opponent state
+  is set (her, 27 Dec 02:03). Battle and Rules stay admins only (shell.ts). Small accounts still get only Preparation.
+- Checked on a local copy (not an admin: with the opponent Preparation + Side by side, without it Preparation only).
+  Not checked with a real player's account. Branch side-by-side-opens.
+
+## RELEASED to the live site 27 Dec 02:56 (her "Yes"), 49023aa0, preview has it too: four fixes
+
+- Game data (src/data/game-reads.ts, new): every account's read is stored in one place (GameReads), where the Furnace
+  level is at least the last level read (her: "they are at least the last level read"); an alliance's roster laid over
+  a read replaces only what a roster knows; the Furnace level is a required field of a read; missing data never counts
+  as a small account. Cause: the roster's overlay left the Furnace level out, so every account under a newer roster
+  counted as small (Mr Boombastic was sent from Admin to the calendar and would not get Side by side). It had been
+  fixed on 18 Dec 20:04 (35e2b628) and the next commit, a note, put the old file back (09d06764).
+- The build now runs tests/game-reads.test.ts and tests/plain-name.test.ts (package.json): a failure stops the release.
+  The older tests are not in the build; css-tokens still reports four names the code sets at run time.
+- Styles: var(--muted) never existed; ten rules (fortress.css, tyrant-roster.css, attendance-page.css) use
+  var(--text-muted). Shown to her: Fortress > Leads "No one yet." and the New appointment's TITLE label.
+- Leaderboards: Hero Power Without Equip and Hero Equip Power are on none of them (boardsFrom, state-leaderboards.ts).
+  The profile still ranks Hero Equip Power when there is no Hero Power rank; she said leaderboards only.
+- Name search (plain-name.ts): the letters found by going through the state's 676 names, drawing left out, a letter
+  listed in one case read in the other. "tif", "daddy" find Santa Daddy Tif.
+- Not checked on a real phone or with a real player's account. Not opened: a comparer who really is a small account is
+  still sent from Admin to the calendar (told her, she has not answered).
+- Still waiting on her, not live: the Edit per tab (prep-phone 99b8ee89): the arrow back at the end of its line with
+  Edit to its left (asked 26 Dec 15:42), then preview or live.
+

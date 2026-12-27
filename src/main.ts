@@ -103,7 +103,7 @@ import { RESULT_ALREADY_SAVED, deleteRow, loadRows, saveRow, setRosterLevelSix, 
 import { keepRead, keepReadsFor, keptRead } from './data/kept-reads.ts';
 import { IdTaken, removeGameAccount, saveGameAccount, setGameAccountKinds } from './data/player-profile.ts';
 import {
-  accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS, withRoster,
+  accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
@@ -135,6 +135,7 @@ import {
 import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
+import { GameReads, emptyGameRead, seesPlanningWith, withRoster } from './data/game-reads.ts';
 import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
@@ -334,7 +335,7 @@ let pendingAccountSave: { formName: string; key: string; values: FormData } | nu
 let stateBoards = new Map<string, Record<string, BoardEntry>>();
 // What the game says about the person's accounts, by in-game id, and the skill levels of
 // their Exalted troops; read once the accounts are known, and again after a refresh.
-const gameReads = new Map<string, GameRead>();
+const gameReads = new GameReads();
 // The alliances' rosters by in-game ID, read with the players' own data.
 let rosterEntries = new Map<string, RosterEntry>();
 let rostersRead = false;
@@ -2307,11 +2308,7 @@ function inviteProfileMarkup(invite: Invite): string {
       draw();
     }).catch(() => undefined);
   }
-  const game: GameRead = gameReads.get(id) ?? {
-    name: invite.name, avatar: invite.avatar, power: invite.power, powerRank: null, state: invite.state,
-    allianceTag: null, allianceRank: null, troops: invite.troops, heroes: [], boards: {},
-    readAt: null, shownAt: null, asked: false
-  };
+  const game: GameRead = gameReads.get(id) ?? { ...emptyGameRead(), name: invite.name, avatar: invite.avatar, power: invite.power, state: invite.state, troops: invite.troops };
   // The same person's other characters, main first, then alts, then farms; their game data read when missing.
   const accounts = rowsOf('game_accounts') ?? [];
   const ownerId = accounts.find(one => String(one.in_game_id) === id)?.owner_id;
@@ -4114,13 +4111,13 @@ function prepSource(): PrepSource {
   };
 }
 
-// SvS's tabs by where its week is (her, 25 Dec 18:41): until the preparation starts, only Preparation; once it has
-// started, Battle and Rules too, and Side by side once the opponent state is set. Admins keep every tab (16 Dec: "Admins
-// can do everything on the site").
+// SvS's tabs for players (her, 27 Dec 02:03: "Only prep since the prep page is active and until the opponent is set,
+// once the opponent is set we get the side by side"): Side by side opens by itself once this SvS's opponent state is set,
+// whether its preparation has started or not. Battle and Rules are admins' only for now (shell.ts; 25 Dec 23:57: "for
+// right now it's just preparation"). Admins keep every tab (16 Dec: "Admins can do everything on the site").
 function svsHiddenTabs(): string[] {
   if (currentEventTypeId() !== 'svs' || !person || isAdmin(person)) return [];
   const start = prepStartDay(), now = nowMinute();
-  if (todayNumber() < start) return ['side-by-side', 'battle', 'battle-map'];
   const drawn = runsBetween(start - 1, start + 7).some(one => one.eventTypeId === 'svs-matchmaking' && one.startMinute <= now);
   const run = drawn ? lastSvsRun() : null;
   return run && svsOpponentOf(run).state ? [] : ['side-by-side'];
@@ -6048,8 +6045,6 @@ function barAccountOf(row: Row): BarAccount {
 // The event planning is seen by admins and by a person with an account of at least 100M power and furnace level 30
 // (her, 13 Dec: "if they're not 100 million, then they cannot see any of the planning. And furnace 30"). Until their
 // accounts' game data has been read, nothing is hidden.
-const PLANNING_MIN_POWER = 100_000_000;
-const PLANNING_MIN_FURNACE = 30;
 // A player of the state who does not see the planning.
 function limitedView(): boolean {
   return !seesAsGuest(person) && !seesPlanning();
@@ -6057,9 +6052,7 @@ function limitedView(): boolean {
 function seesPlanning(): boolean {
   if (!person || isAdmin(person)) return true;
   const mine = (rowsOf('game_accounts') ?? []).filter(one => one.owner_id === person?.userId);
-  const reads = mine.map(one => gameReads.get(String(one.in_game_id ?? '')));
-  if (!mine.length || reads.some(read => !read)) return true;
-  return reads.some(read => (read?.power ?? 0) >= PLANNING_MIN_POWER && (read?.furnace ?? 0) >= PLANNING_MIN_FURNACE);
+  return seesPlanningWith(mine.map(one => gameReads.get(String(one.in_game_id ?? ''))));
 }
 
 // An alt has at least 500M power; under it an account is a farm, whatever was picked (her, 13 Dec: "under 500
@@ -6789,10 +6782,8 @@ function lookUpNow(id: string): void {
   void lookUpGameAccount(id).then(answer => {
     if (lookUpFor !== id) return;
     lookUp = answer ? {
-      kind: 'found', game: {
-        name: answer.name, avatar: answer.avatar, power: answer.power ?? null, powerRank: null, state: answer.state,
-        allianceTag: answer.alliance, allianceRank: null, troops: {}, heroes: [], boards: {}, readAt: null, shownAt: null, asked: true
-      }
+      kind: 'found', game: { ...emptyGameRead(), name: answer.name, avatar: answer.avatar, power: answer.power ?? null, furnace: answer.furnace ?? null,
+        state: answer.state, allianceTag: answer.alliance, asked: true }
     } : { kind: 'missing' };
     draw();
   }).catch(() => { if (lookUpFor === id) { lookUp = { kind: 'missing' }; draw(); } });

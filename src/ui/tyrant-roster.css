@@ -7,16 +7,16 @@
 .tr-attendance .inv.att .att-list { max-width: none; }
 .tr-title { display: flex; align-items: baseline; justify-content: space-between; margin: 0; font-family: var(--tag-font);
   font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
-.tr-title span, .tr-title b { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tr-title span, .tr-title b { font-size: 0.875rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .tr-title b { color: var(--text); font-weight: 800; }
 .tr-part { display: flex; justify-content: space-between; margin: 0.375rem 0 0; font-size: 0.6875rem; font-weight: 800;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
 .tr-part span { font-variant-numeric: tabular-nums; }
 .tr-group { display: inline-flex; align-items: center; gap: 0.25rem; justify-self: center; }
 .tr-pick:disabled { opacity: 0.35; cursor: default; }
 .tr-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 .tr-fact { display: inline-flex; align-items: baseline; gap: 0.4375rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--muted); }
+  text-transform: uppercase; color: var(--text-muted); }
 .tr-fact b { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; color: var(--text); font-variant-numeric: tabular-nums; }
 .tr-qualified { width: 6.5rem; }
 .tr-list { display: flex; flex-direction: column; }
@@ -26,16 +26,16 @@
 .tr-pic img { width: 100%; height: 100%; object-fit: cover; }
 .tr-who { display: flex; flex-direction: column; min-width: 0; }
 .tr-who b { font-size: 0.875rem; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.35; }
-.tr-who i { font-style: normal; font-size: 0.6875rem; color: var(--muted); }
+.tr-who i { font-style: normal; font-size: 0.6875rem; color: var(--text-muted); }
 .tr-power { font-size: 0.875rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-.tr-empty { margin: 0; font-size: 0.8125rem; color: var(--muted); }
+.tr-empty { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
 .tr-pick { all: unset; cursor: pointer; box-sizing: border-box; height: 1.625rem; padding: 0 0.5rem; display: inline-flex; align-items: center;
   justify-content: center; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 700; color: rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 /* The alliance a role would send the player to, before they are sent: outlined, not lit. */
 .tr-pick.chosen { color: #FFFFFF; background: transparent; box-shadow: inset 0 0 0 1.5px var(--event-mark, var(--section)); }
 .tr-pick.on { background: var(--event-mark, var(--section)); color: var(--event-ink, #10131c); box-shadow: none; }
-.tr-held { font-size: 0.6875rem; font-weight: 800; color: var(--muted); }
+.tr-held { font-size: 0.6875rem; font-weight: 800; color: var(--text-muted); }
 /* Attendance with the picks (Roxanne, 10 Dec): what the player gives (troops, Labyrinth, UTC) in columns of their own
    width, then a column per playing alliance, set apart from the times. The table keeps its width: room for two
    alliances. The room the card has beyond that is shared between the columns, so the spaces between them stay even. */
