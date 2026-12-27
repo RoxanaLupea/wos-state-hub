@@ -1024,3 +1024,9 @@ and Alliance requests as three cards on one page.
   15 seconds by itself, and once more when the 10 minutes are over. Tried locally with a copy that takes time to read:
   live code stays on Updating for good, the fix goes back to Refresh by itself (after the read, and after 10 minutes
   when the read never comes). Not tried on the real site.
+
+## Export's text for the game (28 Dec 00:30) - stopped, nothing built
+- Known from her: the game takes 512 characters and 11 new lines a message; two slots fit a row; the shape she picked
+  for the game is "· slot · slot ·" on each row; one choice that moves to the next message (1/2, 2/2); full text or
+  game text is a pick ("I think"). The third button: she said no ("No, it's fine", then "No"). Nothing is built; do
+  not build any of it until she says what she wants.
