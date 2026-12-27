@@ -3,6 +3,27 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: the site's own store of players' photos. Database part DONE 27 Dec 20:00; the pages are on the PREVIEW only (07cd2cfb, branch photo-store), NOT live: waits on her look
+Her, 19:52: "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves,
+and then only changing it when a new one shows up? Players also can store 4 different photos and swap between them very
+fast, so I think we should do the same"; 19:55: "Then add the player photos too."
+- Database (supabase/player-pictures.sql, migration player_pictures_store): player_pictures (address, the picture
+  itself), player_picture_seen (who has had which), player_picture_failures; admin_tools.keep_pictures() notes who has
+  which picture and fetches the ones not held (only the game's picture server and Whiteout Stats' default pictures);
+  the cron job player-pictures runs it every minute, 30 at most. Nothing is ever removed. First fill: all 663 pictures
+  of the 802 players, 20 MB, no failures.
+- public.photo(address) hands a picture over as a picture to anyone (GET .../rest/v1/rpc/photo?address=...&apikey=...,
+  the "*/*" type). Exact picture: kept by the browser for a year. A new address not held yet: the last picture held of
+  that player, kept five minutes. Checked from the database with a plain GET: 200, image/png, the same bytes, and the
+  permission a page needs to draw it.
+- Pages (preview only): pictureAddress() in src/ui/broken-picture.ts gives the store's address for every player photo;
+  should the store not have it, the watcher asks the picture's own address, then once more, then the stand-in. The
+  export draws straight from the store (the fetch function player_picture() of the same day is no longer called; it
+  is still in the database). Sign-in keeps the picture's own address.
+- Tried: the store's answer from the database; the page's loading on a small test page with a held photo, a new one
+  not held (falls back to the game server) and a default one. NOT tried: the real preview in a browser, her phone.
+- To release: merge photo-store into main on her word, then preview again.
+
 ## Now: two fixes released together 27 Dec 19:36 (her, 19:31: "let's make the fixes here and release them when we have more than one"), preview has them too
 From now in this work: fixes are gathered and released when there is more than one, not one by one.
 - All photos (her, 19:29: "I want all the photos correctly"): the game's default pictures come from Whiteout Stats as a
