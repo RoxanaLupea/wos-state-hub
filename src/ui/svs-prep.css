@@ -2122,3 +2122,30 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-application > .sp-has { grid-column: 1 / -1; flex-wrap: nowrap; gap: 0.125rem 0.625rem; white-space: nowrap; }
   .sp-application > .sp-app-acts { grid-row: 3 / span 4; }
 }
+/* A confirmed spot's row (her, 27 Dec 15:19): the line holds the time and the player, the copy icon of Transfers follows
+   the name, the others who applied stand after it (pressing there opens the spot too), then the row's own button. */
+.sp-page .sp-spot.has-copy { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr) auto; }
+.sp-page .sp-spot.has-copy:not(:has(> .sp-btn, > .edit-button, > .sp-spot-acts)) { grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); }
+.sp-page .sp-spot.has-copy > .sp-rest { display: flex; align-self: stretch; cursor: pointer; }
+.sp-page .sp-copy { position: relative; display: flex; align-self: center; flex: none; margin: 0; padding: 0; border: none; background: none; cursor: pointer; }
+.sp-page .sp-copy::before { content: ''; position: absolute; left: 50%; top: 50%; width: 2.25rem; height: 2.25rem; transform: translate(-50%, -50%); }
+.sp-page .sp-copy .cp { width: 1.0625rem; height: 1.0625rem; filter: drop-shadow(0 0 0.25rem color-mix(in srgb, var(--section) 45%, transparent)); }
+.sp-page .sp-copy.copied .cp { filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 75%, transparent)); }
+.sp-page .sp-app-name > .sp-copy { margin-left: 0.25rem; }
+/* Export: the row's button, and its pop-up: the site's tabs, the text as it is copied, the two ways to take it. */
+.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(24rem, calc(100vw - 2rem)); }
+.sp-pop-export .sp-export-tabs { margin: 0; }
+.sp-pop-export .sp-export-text { margin: 0; max-height: min(20rem, 46vh); overflow: auto; font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.55; color: #EEF1F8; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+.sp-pop-export .sp-pop-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
+.sp-pop-export .sp-pop-acts button svg { width: 0.9375rem; height: 0.9375rem; }
+/* Export's place: a computer has it in the page's controls; a phone, which has no such row, at the end of the days' tabs. */
+@media (max-width: 999px) {
+  .sp-controls > .sp-export-open { display: none !important; }
+  .sp-page > .sp-dayrow > .sp-export-open { flex: none; align-self: center; height: 1.75rem; min-height: 0; margin: 0 0.25rem 0 0.5rem; padding: 0 0.25rem; border: none; background: none; font-size: 0.8125rem; }
+  .sp-pop-card.sp-pop-export { gap: 0.5rem; }
+  .sp-pop-export .sp-export-tabs .info-tab { height: 2rem; min-height: 0; padding-top: 0; padding-bottom: 0; }
+}
+@media (min-width: 1000px) { .sp-dayrow > .sp-export-open { display: none !important; } }
+/* The pop-up's tabs say which is chosen, as the days' tabs do. */
+.sp-pop-export .sp-export-tabs .info-tab { flex: 1; justify-content: center; color: #C9D2E6; }
+.sp-pop-export .sp-export-tabs .info-tab[aria-selected="true"] { color: #fff; box-shadow: inset 0 -2px 0 var(--sp-blue); }

@@ -14,7 +14,9 @@ import { HELIOS_ASKS, HELIOS_TREES, type HeliosRole } from '../data/prep-costs.t
 import { RESEARCH_CENTER } from '../data/prep-research-center.ts';
 import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
-import { ADD_ICON } from './invite-row.ts';
+import { ADD_ICON, COPIED_ICON, COPY_ICON, EXPORT_ROW_ICON } from './invite-row.ts';
+import { savePicture } from './battle-map.ts';
+import { ExportList, exportPicture, exportText, type ExportKind } from './svs-prep-export.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
@@ -924,7 +926,7 @@ function othersApplications(): Applicant[] {
 const prep = {
   calcOpen: false,                 // on a phone: the calculator is open over the page
   annOpen: false,                  // on a phone: the schedule shows its names, not only its pictures
-  pop: null as null | { kind: 'rule' } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
+  pop: null as null | { kind: 'rule' } | { kind: 'export'; day: string; what: ExportKind; copied?: boolean } | { kind: 'details'; player: string; buff: Buff; buffs: Buff[]; size?: [number, number] } | { kind: 'amount'; key: string; icon: string; name: string; unit: boolean; was: number } | { kind: 'accounts' } | { kind: 'reject'; key: string; player: string } | { kind: 'level'; key: string; field: 'from' | 'to'; was: number; near?: [number, number] } | { kind: 'comment'; key: string; was: string } | { kind: 'tier'; path: string; words: string; list: number[]; was: number; near?: [number, number] } | { kind: 'skill'; key: PlainAmount; picture: string; name: string; values: number[]; was: number; near?: [number, number] } | { kind: 'rlevel'; what: number; field: 'from' | 'to'; picture: string; box: number; was: { from: number; to: number } | null; near?: [number, number] },   // on a phone: what is open over the page to set an amount or swap the account
   researchGroup: '' as string,     // the research group whose cards show: "Helios, Infantry"
   fold: { stock: false, buffs: false },   // the stockpile and the calculator's settings folded away, for more room under them
   treeAt: 0,                       // on a phone: which of the trees side by side is on the screen (Infantry, Lancer, Marksman)
@@ -950,6 +952,7 @@ const prep = {
   asking: null as null | { what: 'withdraw' | 'giveup'; key: string },
   // Add appointment (R4s): open, the title and the list picked, a word when something is missing.
   adding: { open: false, title: '' as '' | Title, list: '', missing: '', spot: -1, time: -1, times: false },
+  copiedId: '' as string,          // the player whose ID was copied last: his icon keeps the Copied look, as on Transfers
   toast: null as null | { words: string; undo?: () => void; comment?: string; until?: number }
 };
 const ADD_SEARCH = 'sp-add-appointment';
@@ -1144,6 +1147,7 @@ function popMarkup(outcomesNow: Outcomes): string {
   const pop = prep.pop;
   if (!pop) return '';
   if (pop.kind === 'details') return detailsPop(pop);
+  if (pop.kind === 'export') return exportPop(pop);
   if (pop.kind === 'rule') return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-rule" data-prep="pop|stay"><div class="sp-rule-head">${WARN_MARK}<span><em>Warning</em><b>Cancelling an upgrade takes its points back</b></span><button type="button" class="sp-pop-x" data-prep="pop|ok" aria-label="Close">${CLOSE_MARK}</button></div>` +
     `<p class="sp-pop-line sp-rule-lead">${CANCEL_RULE.lead}</p><p class="sp-rule-acts">${CANCEL_RULE.acts.map(act => `<span>${act}</span>`).join('')}</p>` +
     `<p class="sp-pop-line sp-rule-result">${CANCEL_RULE.result}</p><p class="sp-pop-from">Game update of 21 Dec 2026</p></div></div>`;
@@ -1286,6 +1290,38 @@ function person(one: Holder, held: boolean): string {
   return `<span class="sp-person${held ? ' held' : ''}${one.id === myId() ? ' me' : ''}">${face.picture}<b>${escapeForPage(face.name)}</b>${held ? TICK : ''}</span>`;
 }
 
+// What a buff day exports: each of its lists with who holds which half hour.
+function exportLists(dayKey: string): ExportList[] {
+  const section = sections().find(one => one.key === dayKey) ?? sections()[0];
+  const date = dateOf(section.dayNumber(prep.prepStart));
+  const day = `${FULL_WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+  return section.titles.map(title => {
+    const listKey = section.listKey(title);
+    const holders = Object.entries(prep.confirmed).filter(([spotKey]) => spotKey.startsWith(listKey + '|'))
+      .map(([spotKey, one]) => ({ spot: Number(spotKey.split('|')[2]), name: faceOf(one).name, id: one.id }));
+    return new ExportList(TITLE_NAME[title], day, holders);
+  });
+}
+
+// Export (her, 27 Dec 15:19: "I would put these in a pop-up and give the option to copy it as text or download the
+// image"): the day and what to export as the site's tabs, the text as it will be copied, and the two ways to take it.
+function exportPop(pop: { day: string; what: ExportKind; copied?: boolean }): string {
+  const days = sections();
+  const tab = (on: boolean, verb: string, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${on}" data-prep="export|${verb}">${words}</button>`;
+  const dayTabs = days.length > 1 ? `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="Day">${days.map(section => tab(section.key === pop.day, `day|${section.key}`, DAY_NAME[section.day])).join('')}</div>` : '';
+  const kindTabs = `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'IDs')}${tab(pop.what === 'free', 'what|free', 'Free slots')}</div>`;
+  return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay"><div class="sp-pop-head"><b>Export</b></div>` +
+    `${dayTabs}${kindTabs}<pre class="sp-export-text">${escapeForPage(exportText(exportLists(pop.day), pop.what))}</pre>` +
+    `<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div>`;
+}
+
+// A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied
+// (her, 27 Dec 15:19: "once a spot is confirmed it gets the copy icon and tapping the icon will copy the id and say copied").
+function copyId(id: string): string {
+  const copied = prep.copiedId === id;
+  return `<button type="button" class="copy-p sp-copy${copied ? ' copied' : ''}" data-prep="copy|${escapeForPage(id)}" aria-label="${copied ? 'Copied' : "Copy the player's ID"}" title="Copy the ID">${copied ? COPIED_ICON : COPY_ICON}</button>`;
+}
+
 // One application under an opened spot: the name and alliance (Best on the first of several), the estimate, Confirm for
 // R4s; under them what he has and his comments for the day's buffs.
 function applicationLine(section: Section, one: Applicant | Holder, estimate: string, extra: { listKey: string; best?: boolean; confirmKey?: string; confirmed?: boolean; rejected?: boolean; why?: string }): string {
@@ -1302,7 +1338,7 @@ function applicationLine(section: Section, one: Applicant | Holder, estimate: st
   const planned = extra.confirmKey !== undefined && 'plans' in one ? (all => section.buffs.filter(buff => all[buff.id].calculated))(outcomes(one.amounts, tidied(one.plans))) : [];
   const details = planned.length ? `<button type="button" class="sp-btn sp-details-open" data-prep="pop|details|${one.id}|${planned[0].id}|${section.buffs.map(buff => buff.id).join(',')}">Details</button>` : '';
   return `<div class="sp-application${extra.confirmed ? ' confirmed' : ''}${extra.rejected ? ' rejected' : ''}${one.id === myId() ? ' me' : ''}">` +
-    `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
+    `<span class="sp-app-name">${face.picture}<b>${escapeForPage(face.name)}</b><small>${escapeForPage(face.tag)}</small>${extra.confirmed && extra.confirmKey !== undefined ? copyId(one.id) : ''}${extra.best ? '<em class="sp-best">Best</em>' : ''}</span>` +
     `<span class="sp-points"><b${one.id === myId() ? ` data-live="list-${extra.listKey}"` : ''}>${estimate || '—'}</b><small>${estimate && !estimate.startsWith('≈') ? 'points' : 'estimate'}</small></span>${confirm}` +
     `<span class="sp-has">${'amounts' in one ? hasLine(section, one.amounts) : ''}</span>` +
     // The player's own comment is pressed to change it, or to add one (her, 25 Dec 21:06: "tapping or clicking on the
@@ -1343,7 +1379,7 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
     const isMine = mine.includes(spot);
     const open = prep.opened === key;
     const others = applications.filter(one => one.id !== confirmed?.id);
-    let used = confirmed ? letters(confirmed) : 0;
+    let used = confirmed ? letters(confirmed) + (admin ? 2 : 0) : 0;
     const fit: Applicant[] = [];
     for (const one of others) {
       const rest = others.length - fit.length - 1;
@@ -1351,8 +1387,11 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
       fit.push(one);
       used += letters(one);
     }
-    const who = (confirmed ? person(confirmed, true) : '') + fit.map(one => person(one, false)).join('') +
-      (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}</span>` : '');
+    const rest = fit.map(one => person(one, false)).join('') + (others.length > fit.length ? `<span class="sp-more">+${others.length - fit.length}</span>` : '');
+    // R4s have the copy icon after a confirmed player's name (her, 27 Dec 15:25: "The export and copy is for r4s"); for
+    // everyone else the row is as it was, the others who applied beside him on the line.
+    const copies = admin && !!confirmed && !open;
+    const who = (confirmed ? person(confirmed, true) : '') + (copies ? '' : rest);
     const button = confirmed?.id === myId() ? `<button type="button" class="sp-btn on" data-prep="ask|giveup|${key}">${TICK}Confirmed</button>`
       : isMine && prep.rejected.has(`${key}|${myId()}`) ? `<span class="sp-btn sp-rejected">Rejected</span>`
       : isMine ? `<button type="button" class="sp-btn on" data-prep="ask|withdraw|${key}">${TICK}Applied</button>`
@@ -1364,9 +1403,12 @@ function listCard(section: Section, title: Title, admin: boolean, index: number,
         `<button type="button" class="edit-button sp-apply" data-prep="apply|${listKey}|${spot}">${SPOT_PLUS}<span><span class="words">Apply</span></span></button></span>`
       : `<button type="button" class="edit-button sp-apply" data-prep="apply|${listKey}|${spot}">${SPOT_PLUS}<span><span class="words">Apply</span></span></button>`;
     const state = (confirmed ? ' taken' : '') + (confirmed?.id === myId() || isMine ? ' mine' : '');
-    rows += `<div class="sp-spot${state}${open ? ' open' : ''}">` +
+    // A confirmed spot's row: the time and the player are the line, the copy icon follows the name, and the others who
+    // applied stand after it; pressing there opens the spot as the line does (a button cannot hold another button).
+    const copyAndRest = copies && confirmed ? `${copyId(confirmed.id)}<span class="sp-who sp-rest" data-prep="open|${key}">${rest}</span>` : '';
+    rows += `<div class="sp-spot${state}${open ? ' open' : ''}${copyAndRest ? ' has-copy' : ''}">` +
       `<button type="button" class="sp-spot-line" data-prep="open|${key}" aria-expanded="${open}"${applications.length || confirmed || admin || all.some(one => section.spotsOf(one, title).includes(spot)) ? '' : ' disabled'}>` +
-      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${open ? '' : who}</span></button>${button}`;
+      `<span class="sp-time">${spotText(spot)}</span><span class="sp-who">${open ? '' : who}</span></button>${copyAndRest}${button}`;
     if (open) {
       const holder = confirmed && !applications.some(one => one.id === confirmed.id) ? [everyone.get(confirmed.id) ?? confirmed] : [];
       // Those turned down stay on show under the others, marked, with a way back (her, 25 Dec 18:26: "We need to see them
@@ -1467,6 +1509,12 @@ function settingsPopup(): string {
 // On a phone a buff day at a time: its application, its lists (her: the computer first, the phone follows).
 const phoneShown = (section: Section) => prep.phoneCard === section.key ? ' shown' : '';
 
+// Export (R4s): the site's Export, as on the SvS Battle map, written as the row's other button. On a computer it is in
+// the page's controls; a phone has no such row, so there it ends the row of the days' tabs, over the lists it exports.
+// Each of the two has its own colour definition: the one of a hidden button would not draw the other's icon.
+const exportButton = (admin: boolean, place: 'row' | 'days') => admin ? `<button type="button" class="edit-button sp-export-open" data-prep="pop|export">` +
+  `${EXPORT_ROW_ICON.split('export-icon-colour').join(`export-icon-colour-${place}`)}<span><span class="words">Export</span></span></button>` : '';
+
 // The page's controls: on a phone the buff days' tabs, as SvS Battle's (her, 10 Dec); for R4s Add appointment and the gear.
 export function prepControls(admin: boolean): string {
   const tabs = `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-phone-tabs" role="tablist">` + sections().map(section =>
@@ -1474,7 +1522,7 @@ export function prepControls(admin: boolean): string {
   const add = admin ? `<span class="sp-adds"><button type="button" class="edit-button" data-prep="add" aria-expanded="${prep.adding.open}">${ADD_ICON}` +
     `<span><span class="words">Add appointment</span></span></button>${addPanel()}</span>` : '';
   const gear = admin ? `<button type="button" class="sp-gear" data-prep="settings" aria-label="Settings" title="Settings">${GEAR}</button>` : '';
-  return `<div class="sp-controls">${tabs}${add}${gear}</div>`;
+  return `<div class="sp-controls">${tabs}${exportButton(admin, 'row')}${add}${gear}</div>`;
 }
 
 // Saving. A save runs in the background; while any is on its way the page keeps its own copy of the confirmed spots, then
@@ -1616,7 +1664,7 @@ export function prepPage(admin: boolean, prepStart: number, today: number, topTi
   COST.under = wide;
   const drawn = `<div class="sp-page ${lists.length === 3 ? 'lists-three' : `lists-${lists.length}`}${byDay ? ' by-day' : ''}">${PLUS_COLOURS}${settingsPopup()}${askPopup()}${announcement(prepStart, today, admin)}` +
     `<div class="sp-forms">${formsMarkup()}</div>` +
-    `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}</div>` +
+    `<div class="info-tabs rank-tabs sub-tabs ts-phone-tabs battle-switch on-phone sp-dayrow" role="tablist">${sections().map(section => `<button type="button" class="info-tab" role="tab" aria-selected="${prep.phoneCard === section.key}" data-prep="card|${section.key}">${DAY_NAME[section.day]}</button>`).join('')}${exportButton(admin, 'days')}</div>` +
     lists.map(({ section, title, index }) => listCard(section, title, admin, index, prepStart, section.dayNumber(prepStart) === today)).join('') +
     (prep.toast ? `<div class="sp-toast${prep.toast === toastDrawn ? '' : ' fresh'}" role="status">${TICK}<span>${prep.toast.words}</span>${prep.toast.undo ? `<button type="button" class="sp-toast-act" data-prep="undo">Undo</button>` : ''}${prep.toast.comment ? `<button type="button" class="sp-toast-act" data-prep="pop|comment|${prep.toast.comment}">Add comment</button>` : ''}</div>` : '') + addPop(prepStart) + `</div>`;
   toastDrawn = prep.toast;
@@ -1835,12 +1883,25 @@ export function prepClick(target: HTMLElement): boolean {
   else if (what === 'lvl') { if (prep.pop?.kind === 'level') { const row = prep.mine.plans.construction.rows[Number(prep.pop.key.split('|')[1])];
     const again = prep.pop.field === 'to' && !!row && row.to > row.from && row.to === Number(rest[0]);
     setPlan(`${prep.pop.key}|${prep.pop.field}`, again ? String(row.from) : rest[0]); saveMineSoon(); } }
+  else if (what === 'copy') {
+    void navigator.clipboard?.writeText(rest[0]).catch(() => undefined);
+    prep.copiedId = rest[0];
+    prep.toast = { words: 'ID copied' }; }
+  else if (what === 'export' && prep.pop?.kind === 'export') {
+    const pop = prep.pop;
+    if (rest[0] === 'day') prep.pop = { ...pop, day: rest[1], copied: false };
+    else if (rest[0] === 'what') prep.pop = { ...pop, what: rest[1] as ExportKind, copied: false };
+    else if (rest[0] === 'copy') { void navigator.clipboard?.writeText(exportText(exportLists(pop.day), pop.what)).catch(() => undefined); prep.pop = { ...pop, copied: true }; }
+    else if (rest[0] === 'image') { const lists = exportLists(pop.day);
+      void exportPicture(lists, pop.what).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'IDs' : 'free slots'}.png`) : undefined)
+        .catch(error => { prep.toast = { words: `The image was not made: ${escapeForPage(String((error as Error).message ?? error))}` }; source?.saved(); }); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
     if (rest[0] === 'amount') { prep.pop = { kind: 'amount', key: rest[1], icon: rest[2], name: rest[3], unit: rest[4] === '1', was: Number(prep.mine.amounts[rest[1] as PlainAmount]) || 0 };
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
     else if (rest[0] === 'rule') prep.pop = { kind: 'rule' };
+    else if (rest[0] === 'export') prep.pop = { kind: 'export', day: sections().some(one => one.key === prep.phoneCard) ? prep.phoneCard : sections()[0].key, what: 'ids' };
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
