@@ -86,8 +86,9 @@ export interface GameRead {
   avatar: string | null;
   power: number | null;
   powerRank: number | null;
-  // The furnace level (30 before the Fire Crystal levels).
-  furnace?: number | null;
+  // The furnace level (30 before the Fire Crystal levels). Required: whatever builds a read says what it knows of it,
+  // so the build refuses a read made without it (27 Dec: the roster's overlay left it out and accounts counted as small).
+  furnace: number | null;
   state: number | null;
   allianceTag: string | null;
   // The rank in the alliance, as the game writes it ("R4").
@@ -208,33 +209,6 @@ export function rosterEntriesOf(rows: Row[]): Map<string, RosterEntry> {
     }
   }
   return byChief;
-}
-
-// The player as shown: troops, heroes and boards from their own read; name, picture,
-// power, alliance and rank from whichever is newer, their own read or their alliance's
-// roster (read every hour for the main alliances).
-export function withRoster(game: GameRead | null, roster: RosterEntry | undefined): GameRead | null {
-  if (!roster) return game;
-  const member = roster.member;
-  if (game?.readAt && Date.parse(game.readAt) >= Date.parse(roster.readAt)) return game;
-  return {
-    name: member.nick_name ? String(member.nick_name) : game?.name ?? '',
-    avatar: member.avatar_url ? String(member.avatar_url) : game?.avatar ?? null,
-    power: member.power ? Number(member.power) : game?.power ?? null,
-    powerRank: game?.powerRank ?? null,
-    // The roster has no Furnace level: the player's own read keeps it. Left out, every account under a newer roster counted
-    // as a small account (27 Dec: Mr Boombastic was sent from Admin to the calendar).
-    furnace: game?.furnace ?? null,
-    state: roster.state,
-    allianceTag: roster.tag,
-    allianceRank: member.alliance_rank_label ? String(member.alliance_rank_label) : game?.allianceRank ?? null,
-    troops: game?.troops ?? {},
-    heroes: game?.heroes ?? [],
-    boards: game?.boards ?? {},
-    readAt: game?.readAt ?? null,
-    shownAt: roster.readAt,
-    asked: game?.asked ?? false
-  };
 }
 
 // The state's top-100 boards, by chief: for each in-game ID, the boards they are on.
