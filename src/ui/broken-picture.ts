@@ -24,8 +24,17 @@ export function brokenPicture(): string {
     `<span class="pic-veil">${TORN_PICTURE}</span></span>`;
 }
 
+// Where a player's picture is. A player who never chose one has the game's default, which Whiteout Stats gives as a path
+// on its own site ("/assets/icons/hero_headpic_50000.png"); written whole it loads, left as a path it was asked of this
+// site and failed, for 164 of the state's 676 players (Roxanne, 27 Dec 19:29: "I want all the photos correctly").
+const STATS_SITE = 'https://api.whiteoutstats.com';
+export function pictureAddress(address: string): string {
+  return address.startsWith('/assets/') ? STATS_SITE + address : address;
+}
+
 // A player's picture from the game, or the logo while that picture has just failed.
-export function playerPictureMarkup(address: string): string {
+export function playerPictureMarkup(given: string): string {
+  const address = pictureAddress(given);
   const failed = failedAt.get(address);
   if (failed !== undefined && Date.now() - failed < DRAWN_AGAIN_AFTER) return brokenPicture();
   failedAt.delete(address);
