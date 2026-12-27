@@ -862,3 +862,10 @@ and Alliance requests as three cards on one page.
 - "More buildings": only ideas were given to her (one "Other buildings" card with a build time typed in, or every
   building as its own card, which needs guide times and her pictures). Nothing built; she decides.
 
+## SvS tabs for players: RELEASED to the live site 27 Dec 02:13 (her "Yes"), b40b6fe5, preview has it too
+
+- Side by side is no longer admins only: svsHiddenTabs (main.ts) hides it from players until this SvS's opponent state
+  is set (her, 27 Dec 02:03). Battle and Rules stay admins only (shell.ts). Small accounts still get only Preparation.
+- Checked on a local copy (not an admin: with the opponent Preparation + Side by side, without it Preparation only).
+  Not checked with a real player's account. Branch side-by-side-opens.
+
