@@ -1016,3 +1016,11 @@ and Alliance requests as three cards on one page.
 - Still waiting on her, not live: the Edit per tab (prep-phone 99b8ee89): the arrow back at the end of its line with
   Edit to its left (asked 26 Dec 15:42), then preview or live.
 
+## Compare stuck on Updating (her, 27 Dec 23:30) - fix made, NOT released
+- Cause: after Refresh the page read the pair once and nothing drew it again, so "Updating" stayed until the next tap,
+  though the database had finished (read_at 21:14 UTC, refresh_asked_at empty). The render's copy "read at once", so
+  renders never showed it.
+- Fix: branch compare-looks-again (from main), src/main.ts: while the pair is being read the page looks again every
+  15 seconds by itself, and once more when the 10 minutes are over. Tried locally with a copy that takes time to read:
+  live code stays on Updating for good, the fix goes back to Refresh by itself (after the read, and after 10 minutes
+  when the read never comes). Waits on her word to release.
