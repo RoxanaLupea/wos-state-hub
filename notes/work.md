@@ -3,6 +3,27 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: the site's own store of players' photos. Database part DONE 27 Dec 20:00; the pages are on the PREVIEW only (07cd2cfb, branch photo-store), NOT live: waits on her look
+Her, 19:52: "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves,
+and then only changing it when a new one shows up? Players also can store 4 different photos and swap between them very
+fast, so I think we should do the same"; 19:55: "Then add the player photos too."
+- Database (supabase/player-pictures.sql, migration player_pictures_store): player_pictures (address, the picture
+  itself), player_picture_seen (who has had which), player_picture_failures; admin_tools.keep_pictures() notes who has
+  which picture and fetches the ones not held (only the game's picture server and Whiteout Stats' default pictures);
+  the cron job player-pictures runs it every minute, 30 at most. Nothing is ever removed. First fill: all 663 pictures
+  of the 802 players, 20 MB, no failures.
+- public.photo(address) hands a picture over as a picture to anyone (GET .../rest/v1/rpc/photo?address=...&apikey=...,
+  the "*/*" type). Exact picture: kept by the browser for a year. A new address not held yet: the last picture held of
+  that player, kept five minutes. Checked from the database with a plain GET: 200, image/png, the same bytes, and the
+  permission a page needs to draw it.
+- Pages (preview only): pictureAddress() in src/ui/broken-picture.ts gives the store's address for every player photo;
+  should the store not have it, the watcher asks the picture's own address, then once more, then the stand-in. The
+  export draws straight from the store (the fetch function player_picture() of the same day is no longer called; it
+  is still in the database). Sign-in keeps the picture's own address.
+- Tried: the store's answer from the database; the page's loading on a small test page with a held photo, a new one
+  not held (falls back to the game server) and a default one. NOT tried: the real preview in a browser, her phone.
+- To release: merge photo-store into main on her word, then preview again.
+
 ## Now: two fixes released together 27 Dec 19:36 (her, 19:31: "let's make the fixes here and release them when we have more than one"), preview has them too
 From now in this work: fixes are gathered and released when there is more than one, not one by one.
 - All photos (her, 19:29: "I want all the photos correctly"): the game's default pictures come from Whiteout Stats as a
@@ -18,6 +39,15 @@ From now in this work: fixes are gathered and released when there is more than o
   not decided and is testing how many characters and new lines a message in the game takes. Her rule for every text
   exported for the game: it fits one message or two, and where it is split, it is split in the right place. Change
   nothing in the text until she gives the limits.
+  The limits, from her (27 Dec 20:04, counted on her own paste; 19:50 for the lines): a message in the game takes 512
+  characters and 11 new lines. (My 494 was a miscount.) Still open: how many characters fit on one row of the game's
+  chat before it wraps, and which of the two shapes she picks.
+  Her photo of the 512 letters in the game's chat (27 Dec 20:07): 36 letters to a row (14 full rows and 8), the game
+  wraps by itself. The font is not fixed-width and digits are wider than letters; the photo has no time slots, so how
+  many slots fit a row is not known yet (three looks at the edge, two fit). Asked her for one message of slots.
+  Her photo of six slots with a dot between, sent as one line (27 Dec 20:10): the game wraps at a space and never cuts
+  a slot; two slots fit a row, the dot stays at the end of the row. So the live text (four to a line) wraps in the
+  game. Waiting on her choice of shape; nothing changed.
 
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
@@ -986,3 +1016,11 @@ and Alliance requests as three cards on one page.
 - Still waiting on her, not live: the Edit per tab (prep-phone 99b8ee89): the arrow back at the end of its line with
   Edit to its left (asked 26 Dec 15:42), then preview or live.
 
+## Compare stuck on Updating (her, 27 Dec 23:30) - fix made, NOT released
+- Cause: after Refresh the page read the pair once and nothing drew it again, so "Updating" stayed until the next tap,
+  though the database had finished (read_at 21:14 UTC, refresh_asked_at empty). The render's copy "read at once", so
+  renders never showed it.
+- Fix: branch compare-looks-again (from main), src/main.ts: while the pair is being read the page looks again every
+  15 seconds by itself, and once more when the 10 minutes are over. Tried locally with a copy that takes time to read:
+  live code stays on Updating for good, the fix goes back to Refresh by itself (after the read, and after 10 minutes
+  when the read never comes). Waits on her word to release.

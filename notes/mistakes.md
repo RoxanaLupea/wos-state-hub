@@ -394,3 +394,9 @@ Mistakes: 50
   what is copied or downloaded is picked with the actions. Understand what each choice is before placing it.
   The 11th and 12th were made by joining pieces she had already refused (a switch moved to the bottom; then two
   pictures side by side over four buttons, the 16:06 one with the axes swapped). Her: "Stop refining mistakes."
+- 27 Dec 19:51: told her the game's message limit was 494 characters, counted from my own retyped copy of her long
+  repeated text; three copies gave 494, 503 and 512. Her: "You put the whole text and get the number of characters.
+  How the fuck is that easy to miscount?" A number is only as good as the copy it was counted on: for her text, count
+  her paste itself (a counter she pastes into, or a file), never a retyped copy.
+- 27 Dec 23:30: Compare stayed on "Updating" until a tap. The code's own note promised a look every 15 seconds and
+  nothing did it; the render's copy answered at once, so I never saw the wait. She found it.
