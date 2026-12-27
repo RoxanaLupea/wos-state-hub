@@ -45,6 +45,9 @@ From now in this work: fixes are gathered and released when there is more than o
   Her photo of the 512 letters in the game's chat (27 Dec 20:07): 36 letters to a row (14 full rows and 8), the game
   wraps by itself. The font is not fixed-width and digits are wider than letters; the photo has no time slots, so how
   many slots fit a row is not known yet (three looks at the edge, two fit). Asked her for one message of slots.
+  Her photo of six slots with a dot between, sent as one line (27 Dec 20:10): the game wraps at a space and never cuts
+  a slot; two slots fit a row, the dot stays at the end of the row. So the live text (four to a line) wraps in the
+  game. Waiting on her choice of shape; nothing changed.
 
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
