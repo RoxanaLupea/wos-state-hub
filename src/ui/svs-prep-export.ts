@@ -11,6 +11,8 @@ export interface ExportHolder { spot: number; name: string; id: string; tag: str
 export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; logo: string; state: string }
 
 const SPOTS_A_DAY = 48;
+// How many available slots stand in a row, in the picture and in the text.
+const SLOTS_A_ROW = 4;
 export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 // A time is written as its slot, from its start to its end, as the list writes it: "00:30-01:00".
 export const exportSlot = (from: number, until: number = from + 1) => `${exportClock(from)}-${exportClock(until)}`;
@@ -28,22 +30,20 @@ export class ExportList {
   get heading(): string { return `${this.title}, ${this.day} (UTC)`; }
   // The confirmed players in the order of their time.
   get confirmed(): ExportHolder[] { return [...this.holders].sort((left, right) => left.spot - right.spot); }
-  // The free time, each stretch of half hours in a row as one: [from, until), in half hours.
-  get freeRanges(): [number, number][] {
+  // The free half hours, each one on its own, never joined into a stretch (her, 27 Dec 19:00, of a free day drawn as one
+  // "00:00-24:00": "why do I have open spots, only one?"; 15:55: "the times are time slots").
+  get freeSlots(): number[] {
     const taken = new Set(this.holders.map(one => one.spot));
-    const ranges: [number, number][] = [];
-    for (let spot = 0; spot < SPOTS_A_DAY; spot++) {
-      if (taken.has(spot)) continue;
-      const last = ranges[ranges.length - 1];
-      if (last && last[1] === spot) last[1] = spot + 1; else ranges.push([spot, spot + 1]);
-    }
-    return ranges;
+    return Array.from({ length: SPOTS_A_DAY }, (_, spot) => spot).filter(spot => !taken.has(spot));
   }
   // The text's lines under the heading. Confirmed: the time, the ID, the name and the alliance (her, 27 Dec 15:38:
   // "for the confirmed list it will be time, id, name alliance").
   lines(kind: ExportKind): string[] {
     if (kind === 'ids') return this.confirmed.map(one => [exportSlot(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
-    return this.freeRanges.map(([from, until]) => exportSlot(from, until));
+    // Available: the slots, as many to a line as the picture has in a row.
+    const slots = this.freeSlots.map(spot => exportSlot(spot)), lines: string[] = [];
+    for (let at = 0; at < slots.length; at += SLOTS_A_ROW) lines.push(slots.slice(at, at + SLOTS_A_ROW).join('  '));
+    return lines;
   }
   // What stands in place of the lines when there are none.
   empty(kind: ExportKind): string { return kind === 'ids' ? 'No reserved slots.' : 'No available slots.'; }
@@ -99,20 +99,31 @@ function fitted(pen: CanvasRenderingContext2D, text: string, room: number): stri
 // The fox's colours, measured on its picture (public/images/site/fox.png): where along the number each one sits.
 const FOX_COLOURS: [number, string][] = [[0, '#9FDAFE'], [0.5, '#D4EFFE'], [1, '#B1A0FE']];
 
+// The picture's measures, in its own units; it is drawn at twice that.
+const SHEET = { scale: 2, width: 600, pad: 24, headHeight: 116, rowHeight: 50, tileHeight: 46, tileGap: 10, footHeight: 76, between: 18 };
+function sheetBody(list: ExportList, kind: ExportKind): number {
+  const count = kind === 'ids' ? list.confirmed.length : list.freeSlots.length;
+  if (!count) return SHEET.rowHeight + 16;
+  return kind === 'ids' ? count * SHEET.rowHeight + 12 : Math.ceil(count / SLOTS_A_ROW) * (SHEET.tileHeight + SHEET.tileGap) + 22;
+}
+function sheetHeight(lists: ExportList[], kind: ExportKind): number {
+  return lists.reduce((sum, list) => sum + SHEET.headHeight + sheetBody(list, kind), 0) + SHEET.between * (lists.length - 1) + SHEET.footHeight;
+}
+// The size the picture will have, known before it is drawn, so its place is kept and nothing jumps when it arrives.
+export function exportPictureSize(lists: ExportList[], kind: ExportKind): [number, number] {
+  return [SHEET.width * SHEET.scale, sheetHeight(lists, kind) * SHEET.scale];
+}
+
 // One list as a picture: the head as the list's card has it (the emblem, the title, its buffs; the weekday and the date),
 // then the reserved slots in rows, in the text's own order (the time, the ID, then the player's picture, name and
-// alliance), or the free time as tiles in three columns, and the app's logo at the foot. The pop-up shows this very
+// alliance), or the free half hours as tiles, four in a row, and the app's logo at the foot. The pop-up shows this very
 // picture (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image"), so it is
 // narrow enough to read on a phone. Drawn on a canvas with the page's own font, twice the size.
 export async function exportPicture(lists: ExportList[], kind: ExportKind): Promise<Blob | null> {
-  const scale = 2, width = 600, pad = 24, headHeight = 116, rowHeight = 50, tileHeight = 46, tileGap = 10, footHeight = 76, between = 18, columns = 3;
+  const { scale, width, pad, headHeight, rowHeight, tileHeight, tileGap, footHeight, between } = SHEET, columns = SLOTS_A_ROW;
   const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
-  const bodyHeight = (list: ExportList) => {
-    const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
-    if (!count) return rowHeight + 16;
-    return kind === 'ids' ? count * rowHeight + 12 : Math.ceil(count / columns) * (tileHeight + tileGap) + 22;
-  };
-  const height = lists.reduce((sum, list) => sum + headHeight + bodyHeight(list), 0) + between * (lists.length - 1) + footHeight;
+  const bodyHeight = (list: ExportList) => sheetBody(list, kind);
+  const height = sheetHeight(lists, kind);
   const canvas = document.createElement('canvas');
   canvas.width = width * scale;
   canvas.height = height * scale;
@@ -166,8 +177,8 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     top += headHeight;
     // The body.
     const rows = kind === 'ids' ? list.confirmed : [];
-    const ranges = kind === 'free' ? list.freeRanges : [];
-    if (!rows.length && !ranges.length) {
+    const slots = kind === 'free' ? list.freeSlots : [];
+    if (!rows.length && !slots.length) {
       pen.textAlign = 'left';
       pen.fillStyle = INK.soft;
       pen.font = `700 20px ${font}`;
@@ -213,7 +224,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       const nameWidth = pen.measureText(name).width;
       if (one.tag) { pen.fillStyle = INK.soft; pen.font = `700 15px ${font}`; pen.fillText(one.tag, nameLeft + nameWidth + 9, middle + 2); }
     });
-    ranges.forEach(([from, until], tile) => {
+    slots.forEach((spot, tile) => {
       const tileWidth = (width - pad * 2 - tileGap * (columns - 1)) / columns;
       const left = pad + (tile % columns) * (tileWidth + tileGap), tileTop = top + 14 + Math.floor(tile / columns) * (tileHeight + tileGap);
       roundedBox(pen, left, tileTop, tileWidth, tileHeight, 10);
@@ -224,8 +235,8 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       pen.stroke();
       pen.textAlign = 'center';
       pen.fillStyle = INK.white;
-      pen.font = `800 19px ${font}`;
-      pen.fillText(exportSlot(from, until), left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
+      pen.font = `800 17px ${font}`;
+      pen.fillText(exportSlot(spot), left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
     });
     top += bodyHeight(list) + (at < lists.length - 1 ? between : 0);
   });
