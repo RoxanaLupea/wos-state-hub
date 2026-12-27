@@ -1333,15 +1333,17 @@ function exportShot(pop: { which: string; what: ExportKind }): Promise<Blob | nu
 // picture itself, and the two ways to take it. Copy text copies the picture's lines in the same order as plain text.
 function exportPop(pop: { which: string; what: ExportKind; copied?: boolean }): string {
   const days = sections();
-  const pick = (words: string, on: boolean, action: string) => `<button type="button" class="tr-pick${on ? ' on' : ''}" aria-pressed="${on}" data-prep="export|${action}">${words}</button>`;
-  const which = days.length > 1 ? `<span class="tr-group" role="group" aria-label="Which list">${days.map(section => pick(DAY_NAME[section.day], pop.which === section.key, `which|${section.key}`)).join('')}` +
-    `${pick('All days', pop.which === EXPORT_ALL, `which|${EXPORT_ALL}`)}</span>` : '';
-  const what = `<span class="tr-group" role="group" aria-label="What to export">${pick('Reserved slots', pop.what === 'ids', 'what|ids')}${pick('Available slots', pop.what === 'free', 'what|free')}</span>`;
+  // The top is the page's own structure: its days, as the page's tabs, and all of them as one list.
+  const day = (words: string, key: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${pop.which === key}" data-prep="export|which|${key}">${words}</button>`;
+  const which = days.length > 1 ? `<div class="info-tabs rank-tabs sub-tabs sp-export-days" role="tablist">${days.map(section => day(DAY_NAME[section.day], section.key)).join('')}${day('All days', EXPORT_ALL)}</div>` : '';
+  // What is taken is picked with the actions that take it.
+  const pick = (words: string, kind: ExportKind) => `<button type="button" class="tr-pick${pop.what === kind ? ' on' : ''}" aria-pressed="${pop.what === kind}" data-prep="export|what|${kind}">${words}</button>`;
+  const what = `<span class="tr-group" role="group" aria-label="What to export">${pick('Reserved slots', 'ids')}${pick('Available slots', 'free')}</span>`;
   const shot = exportShots.get(exportKey(pop));
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
-    `<div class="sp-export-picks">${which}${what}</div>` +
+    which +
     `<div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.which), pop.what))}"></div>` +
-    `<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div>`;
+    `<div class="sp-export-take">${what}<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div></div>`;
 }
 
 // A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied
