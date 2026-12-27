@@ -3,6 +3,17 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: two fixes released together 27 Dec 19:36 (her, 19:31: "let's make the fixes here and release them when we have more than one"), preview has them too
+From now in this work: fixes are gathered and released when there is more than one, not one by one.
+- All photos (her, 19:29: "I want all the photos correctly"): the game's default pictures come from Whiteout Stats as a
+  path on its own site (/assets/icons/hero_headpic_N.png, lord_man_pic_N.png, lord_woman_pic_N.png; 164 of the state's
+  676 players). pictureAddress() in src/ui/broken-picture.ts writes them whole (https://api.whiteoutstats.com + path;
+  checked: answers 200) for every photo the site draws and at sign-in; player_picture() lets that site's
+  /assets/icons/ pictures through for the export (migration player_picture_default_pictures; tried as an R4).
+- The Export preview keeps its place when Copy, Download or a choice is tapped (her: "the pop-up jumps at the top"):
+  .sp-export-view is one of main.ts's KEPT_BOXES, named by its day so another day starts at its top. Tried locally.
+- Not checked on the real site or her phone.
+
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
   permission a browser needs to draw it into a downloadable image (checked: no Access-Control-Allow-Origin). So the
