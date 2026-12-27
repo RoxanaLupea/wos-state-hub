@@ -1331,7 +1331,7 @@ function exportPop(pop: { day: string; what: ExportKind; copied?: boolean }): st
   // The two choices on one slim row, the day at the left and what to export at the right, with no title over them (her,
   // 27 Dec 15:54: "I don't like the header with the 4 tabs, it takes too much space for what it is").
   const dayTabs = days.length > 1 ? `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="Day">${days.map(section => tab(section.key === pop.day, `day|${section.key}`, DAY_NAME[section.day])).join('')}</div>` : '';
-  const kindTabs = `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'IDs')}${tab(pop.what === 'free', 'what|free', 'Free slots')}</div>`;
+  const kindTabs = `<div class="info-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'Reserved slots')}${tab(pop.what === 'free', 'what|free', 'Available slots')}</div>`;
   const shot = exportShots.get(exportKey(pop));
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
     `<div class="sp-export-pick">${dayTabs}${kindTabs}</div><div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.day), pop.what))}"></div>` +
@@ -1918,7 +1918,7 @@ export function prepClick(target: HTMLElement): boolean {
       window.setTimeout(() => void exportShot(next), 0); }
     else if (rest[0] === 'copy') { void navigator.clipboard?.writeText(exportText(exportLists(pop.day), pop.what)).catch(() => undefined); prep.pop = { ...pop, copied: true }; }
     else if (rest[0] === 'image') { const lists = exportLists(pop.day);
-      void exportShot(pop).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'IDs' : 'free slots'}.png`) : undefined)
+      void exportShot(pop).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'reserved slots' : 'available slots'}.png`) : undefined)
         .catch(error => { prep.toast = { words: `The image was not made: ${escapeForPage(String((error as Error).message ?? error))}` }; source?.saved(); }); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;

@@ -1,6 +1,7 @@
 // What SvS > Preparation exports for a buff day (her, 27 Dec 15:19: "a way to export the list of ids and a way of
-// exporting the available slots for each day ... copy it as text or download the image"): the confirmed players with
-// their IDs, or the slots still free, of each of the day's lists. One class holds a list's export, so the plain text
+// exporting the available slots for each day ... copy it as text or download the image"): the reserved slots with
+// their players' IDs, or the slots still available, of each of the day's lists (her words for the two, 15:55: "it's
+// reserved slots and available slots and the times are time slots"). One class holds a list's export, so the plain text
 // and the picture are made from the same list. The text is plain; the picture is designed to be read at a glance, with
 // the title's emblem and the site's logo (her, 15:38: "the text is the plain one ... the image will have the logos").
 
@@ -11,6 +12,9 @@ export interface ExportLook { emblem: string; buffs: [string, string][]; weekday
 
 const SPOTS_A_DAY = 48;
 export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
+// A time is written as its slot, from its start to its end, as the list writes it: "00:30-01:00".
+export const exportSlot = (from: number, until: number = from + 1) => `${exportClock(from)}-${exportClock(until)}`;
+const KIND_NAME: Record<ExportKind, string> = { ids: 'Reserved slots', free: 'Available slots' };
 
 // One list of one day: a title, its day as it is written on the page, and who holds which half hour.
 export class ExportList {
@@ -38,14 +42,16 @@ export class ExportList {
   // The text's lines under the heading. Confirmed: the time, the ID, the name and the alliance (her, 27 Dec 15:38:
   // "for the confirmed list it will be time, id, name alliance").
   lines(kind: ExportKind): string[] {
-    if (kind === 'ids') return this.confirmed.map(one => [exportClock(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
-    return this.freeRanges.map(([from, until]) => `${exportClock(from)} - ${exportClock(until)}`);
+    if (kind === 'ids') return this.confirmed.map(one => [exportSlot(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
+    return this.freeRanges.map(([from, until]) => exportSlot(from, until));
   }
   // What stands in place of the lines when there are none.
-  empty(kind: ExportKind): string { return kind === 'ids' ? 'No one confirmed yet.' : 'No free slots.'; }
+  empty(kind: ExportKind): string { return kind === 'ids' ? 'No reserved slots.' : 'No available slots.'; }
+  // How many half-hour slots the export is about.
+  count(kind: ExportKind): number { return kind === 'ids' ? this.holders.length : SPOTS_A_DAY - new Set(this.holders.map(one => one.spot)).size; }
   text(kind: ExportKind): string {
     const lines = this.lines(kind);
-    return [this.heading, ...(kind === 'free' && lines.length ? ['Free slots:'] : []), ...(lines.length ? lines : [this.empty(kind)])].join('\n');
+    return [this.heading, ...(lines.length ? [`${KIND_NAME[kind]}:`, ...lines] : [this.empty(kind)])].join('\n');
   }
 }
 
@@ -134,7 +140,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     pen.textAlign = 'left';
     pen.fillStyle = INK.white;
     pen.font = `800 27px ${font}`;
-    pen.fillText(fitted(pen, list.title, width - pad - 150 - textLeft), textLeft, firstLine);
+    pen.fillText(fitted(pen, list.title, width - pad - 190 - textLeft), textLeft, firstLine);
     buffs.slice(0, 2).forEach(([name, value], line) => {
       pen.font = `700 17px ${font}`;
       pen.fillStyle = INK.soft;
@@ -152,8 +158,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     pen.fillText(list.look?.date ?? '', right, top + headHeight / 2 - 3);
     pen.fillStyle = INK.soft;
     pen.font = `700 15px ${font}`;
-    const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
-    pen.fillText(kind === 'ids' ? `${count} confirmed · UTC` : 'Free slots · UTC', right, top + headHeight / 2 + 28);
+    pen.fillText(`${list.count(kind)} ${KIND_NAME[kind].toLowerCase()} · UTC`, right, top + headHeight / 2 + 28);
     top += headHeight;
     // The body.
     const rows = kind === 'ids' ? list.confirmed : [];
@@ -165,19 +170,20 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       pen.fillText(list.empty(kind), pad, top + 8 + rowHeight / 2);
     }
     // The IDs are a column as wide as the longest of them, so the names start under each other.
-    pen.font = `800 21px ${font}`;
+    pen.font = `800 20px ${font}`;
     const idColumn = rows.reduce((widest, one) => Math.max(widest, pen.measureText(one.id).width), 0);
+    const idLeft = pad + pen.measureText(exportSlot(0)).width + 14;
     rows.forEach((one, row) => {
       const rowTop = top + 6 + row * rowHeight, middle = rowTop + rowHeight / 2;
       if (row % 2 === 0) { pen.fillStyle = INK.stripe; pen.fillRect(0, rowTop, width, rowHeight); }
       pen.textAlign = 'left';
       pen.fillStyle = INK.white;
-      pen.font = `800 21px ${font}`;
-      pen.fillText(exportClock(one.spot), pad, middle);
+      pen.font = `800 20px ${font}`;
+      pen.fillText(exportSlot(one.spot), pad, middle);
       pen.fillStyle = INK.blue;
-      pen.fillText(one.id, pad + 76, middle);
+      pen.fillText(one.id, idLeft, middle);
       // The player's picture, or the first letter on the name's own colour, as on the list.
-      const faceLeft = pad + 76 + idColumn + 16, faceSize = 32, face = faces.get(one.id) ?? null;
+      const faceLeft = idLeft + idColumn + 14, faceSize = 30, face = faces.get(one.id) ?? null;
       pen.save();
       roundedBox(pen, faceLeft, middle - faceSize / 2, faceSize, faceSize, 8);
       pen.clip();
@@ -197,7 +203,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       const nameLeft = faceLeft + faceSize + 10;
       pen.textAlign = 'left';
       pen.fillStyle = INK.white;
-      pen.font = `800 21px ${font}`;
+      pen.font = `800 20px ${font}`;
       const name = fitted(pen, one.name, right - nameLeft - tagWidth);
       pen.fillText(name, nameLeft, middle);
       const nameWidth = pen.measureText(name).width;
@@ -215,7 +221,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       pen.textAlign = 'center';
       pen.fillStyle = INK.white;
       pen.font = `800 19px ${font}`;
-      pen.fillText(`${exportClock(from)} – ${exportClock(until)}`, left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
+      pen.fillText(exportSlot(from, until), left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
     });
     top += bodyHeight(list) + (at < lists.length - 1 ? between : 0);
   });
