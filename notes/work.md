@@ -42,6 +42,9 @@ From now in this work: fixes are gathered and released when there is more than o
   The limits, from her (27 Dec 20:04, counted on her own paste; 19:50 for the lines): a message in the game takes 512
   characters and 11 new lines. (My 494 was a miscount.) Still open: how many characters fit on one row of the game's
   chat before it wraps, and which of the two shapes she picks.
+  Her photo of the 512 letters in the game's chat (27 Dec 20:07): 36 letters to a row (14 full rows and 8), the game
+  wraps by itself. The font is not fixed-width and digits are wider than letters; the photo has no time slots, so how
+  many slots fit a row is not known yet (three looks at the edge, two fit). Asked her for one message of slots.
 
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
