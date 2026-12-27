@@ -19,7 +19,7 @@ import { savePicture } from './battle-map.ts';
 import { ExportList, exportPicture, exportText, type ExportKind, exportPictureSize } from './svs-prep-export.ts';
 import { imageUrl } from './event-icon.ts';
 import { loadingFox } from './loading-fox.ts';
-import { playerPictureMarkup } from './broken-picture.ts';
+import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { helpNotice } from './login-help.ts';
 import { markNoticesRead, playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
@@ -1322,7 +1322,7 @@ function exportShot(which: string, what: ExportKind): Promise<Blob | null> {
     if (shown && shot && prep.pop?.kind === 'export' && prep.pop.which === which) shown.src = shot.address;
   };
   if (made) { place(); return Promise.resolve(made.blob); }
-  return exportPicture(exportLists(which), what, playerPictureForExport).then(blob => {
+  return exportPicture(exportLists(which), what, address => playerPictureForExport(pictureAddress(address))).then(blob => {
     if (blob && !exportShots.has(key)) exportShots.set(key, { blob, address: URL.createObjectURL(blob) });
     place();
     return blob;
@@ -1350,7 +1350,10 @@ function exportPop(pop: { which: string; menu?: 'copy' | 'image'; copied?: boole
     `<button type="button" class="sp-export-ask" aria-haspopup="menu" aria-expanded="${pop.menu === action}" data-prep="export|menu|${action}">${words}</button>` +
     `<span class="account-menu glass sp-export-menu" role="menu">${EXPORT_KINDS.map(what => `<button type="button" class="account-menu-item" role="menuitem" data-prep="export|${action}|${what}">${EXPORT_NAME[what]}</button>`).join('')}</span></span>`;
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
-    which + `<div class="sp-export-view">${shots}${loadingFox()}</div><div class="sp-pop-acts sp-export-take">${take('copy', pop.copied ? `${TICK}Copied` : 'Copy')}${take('image', 'Download')}</div></div></div>`;
+    // The preview is one of the boxes the site keeps in place when it redraws (KEPT_BOXES in main.ts), so tapping Copy or
+    // Download does not send it back to its top (her, 27 Dec 19:31: "the pop-up jumps at the top, which shouldn't happen");
+    // it is named by its day, so another day's preview starts at its own top.
+    which + `<div class="sp-export-view of-${pop.which.replace(/[^a-z0-9]/gi, '-')}">${shots}${loadingFox()}</div><div class="sp-pop-acts sp-export-take">${take('copy', pop.copied ? `${TICK}Copied` : 'Copy')}${take('image', 'Download')}</div></div></div>`;
 }
 
 // A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied

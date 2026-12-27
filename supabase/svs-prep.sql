@@ -185,7 +185,9 @@ begin
   if not public.manages_preparation() then
     raise exception 'Only those who run the Preparation lists may fetch a picture';
   end if;
-  if address is null or address !~ '^https://gof-formal-avatar\.akamaized\.net/avatar/[0-9]{4}/[0-9]{2}/[0-9]{2}/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp)$' then
+  -- The players' own pictures, and the game's default ones, which Whiteout Stats keeps on its own site.
+  if address is null or (address !~ '^https://gof-formal-avatar\.akamaized\.net/avatar/[0-9]{4}/[0-9]{2}/[0-9]{2}/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp)$'
+      and address !~ '^https://api\.whiteoutstats\.com/assets/icons/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp)$') then
     return null;
   end if;
   answer := admin_tools.http_get(address);
