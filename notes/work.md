@@ -3,6 +3,22 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Export fixes from her phone, RELEASED to the live site 27 Dec 19:07 (bugs she reported on live), 0498c7e3, preview has it too
+- Available slots: every free half hour is its own slot, four in a row in the picture and four to a line in the text;
+  they are never joined into a stretch (a free day was one tile "00:00-24:00"; her: "why do I have open spots, only
+  one?", "the data is not correct"). ExportList.freeSlots; tests updated.
+- The page holds still behind a Preparation pop-up (touchmove on .sp-pop, in svs-prep.ts; what scrolls inside still
+  scrolls). For every .sp-pop, not only Export.
+- No flash of the picture's text with a broken-picture mark when Export opens: the picture's place is kept
+  (exportPictureSize) and it stays hidden until drawn; every tab's pictures are made at opening.
+- The preview keeps both lists, reserved then available (her, 19:02: "It's fine as long as you don't merge them when
+  you export them"). Each export is its own text and its own picture.
+- OPEN: "why is Mr. Boombastic's photo broken?" Not found: his picture address comes from the game data read 27 Dec;
+  if it no longer loads the site shows its stand-in (broken-picture.ts). Not checked from here (she does not want
+  other sites fetched for this); a fresh read of his account may bring a new address.
+- Checked on local renders only (phone size): the opening moment, the slots, the copied text, a made-up touch on the
+  pop-up and on the scrolling preview. Not on her phone.
+
 ## Now: Preparation is run by the R4s too, RELEASED to the live site 27 Dec 18:24 (her: "All our R4s should be able to see that from all alliances. Fix that right now"; "all are for the R4s"), 25cb1420, preview has it too
 Everything admins had on Preparation (Confirm, Remove, Reject, Add appointment, the gear, the copy icon, Export) is now
 for managesPreparation(person) (src/data/auth.ts): admins, state managers, battle managers and alliance managers of any
