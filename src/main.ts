@@ -87,7 +87,7 @@ import { COMBATANT_PLACES, FILLER_PLACES, pickButtons, PICK_HEADS, qualifyingFac
 import { SVS_WINDOW, TYRANT_WINDOW, answerOf, castleClock, readAttendance, readUnanswered, saveBattleAnswer, type AttendanceLine, type BattleWindowLook } from './data/battle-availability.ts';
 import { preferencesFrom, readPreferences, savePreferencesWithLogin, writePreferences, type Preferences } from './data/preferences.ts';
 import {
-  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isMapKeeper, isOwner, leadsAlliance, managesBattles, managesState, plansForts, switchesEvents, signOut,
+  answersForPlayerOf, answersForPlayers, comparesStates, isAdmin, isMapKeeper, isOwner, leadsAlliance, managesBattles, managesPreparation, managesState, plansForts, switchesEvents, signOut,
   isStateMemberNow, seesAsGuest, signedInPerson, type SignedInPerson
 } from './data/auth.ts';
 import {
@@ -2936,7 +2936,7 @@ function usePreviewSample(): void {
 function pageControls(openPage: string, subPage: string): string {
   if (openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs') return battleSwitch();
   // Preparation: the phone's card tabs and the R4s' gear.
-  if (openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs') return prepControls(isAdmin(person));
+  if (openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs') return prepControls(managesPreparation(person));
   if (openPage === 'event' && subPage === 'roster' && currentEventTypeId() === 'tyrant') return tyrantRosterControls();
   // Frostdragon Tyrant's test switch for admins, a small box by the tabs (her, 12 Dec: "just put a checkbox ... It's just for
   // debugging"): on, the Overview shows the test slider to step through the event.
@@ -3949,7 +3949,7 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'transfers' && subPage === 'invites' ? invitesPage(invitesContext()) :
       view.openPage === 'transfers' && subPage === 'records' ? recordsPage(invitesContext()) :
       view.openPage === 'event' && subPage === 'preparation' && currentEventTypeId() === 'svs'
-        ? prepPage(isAdmin(person), prepStartDay(), todayNumber(), myTopTroopTier(), prepSource()) :
+        ? prepPage(managesPreparation(person), prepStartDay(), todayNumber(), myTopTroopTier(), prepSource()) :
       view.openPage === 'event' && subPage === 'battle' && currentEventTypeId() === 'svs' ? svsBattleMarkup() :
       view.openPage === 'event' && subPage === 'battle-map' && currentEventTypeId() === 'svs' ? battlePageMarkup('map') :
       workingPageMarkup(view.openPage, subPage);

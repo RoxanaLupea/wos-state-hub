@@ -134,6 +134,14 @@ export function plansForts(person: SignedInPerson | null): boolean {
   return managesState(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager'));
 }
 
+// Who runs the SvS Preparation lists, all of it: Confirm and Reject, Add appointment, the buff settings, copying an ID
+// and Export. Admins and every R4 of the state, whatever the alliance, with the state and battle managers (Roxanne,
+// 27 Dec 18:00: "All our R4s should be able to see that from all alliances"; 18:01: "all are for the R4s"). The same
+// people who plan the forts. The database checks the same with manages_preparation().
+export function managesPreparation(person: SignedInPerson | null): boolean {
+  return plansForts(person);
+}
+
 // The Admin tab's Compare page: admins, and those given the right to it alone (Tif, 29 Nov: "let Tif see it", "Just this").
 export function comparesStates(person: SignedInPerson | null): boolean {
   return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_comparer'));

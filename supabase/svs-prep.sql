@@ -135,3 +135,38 @@ end $$;
 drop trigger if exists svs_prep_confirmed_cancelled on public.svs_prep_confirmed;
 create trigger svs_prep_confirmed_cancelled after delete on public.svs_prep_confirmed
   for each row execute function public.tell_admins_spot_cancelled();
+
+-- 27 Dec: Preparation is run by the R4s too, not only admins. This replaces the "admins ..." rules above.
+-- Who runs the SvS Preparation lists: confirm, reject, add an appointment, the buff settings and the notices that go
+-- with them. Admins and every R4 of the state, whatever the alliance, with the state and battle managers (Roxanne,
+-- 27 Dec 18:00: "All our R4s should be able to see that from all alliances"; 18:01: "all are for the R4s"). The same
+-- people who plan the forts; the page checks it with managesPreparation().
+create or replace function public.manages_preparation() returns boolean language sql stable as $$
+  select public.plans_forts();
+$$;
+
+drop policy if exists "admins write" on svs_prep_settings;
+drop policy if exists "preparation managers write" on svs_prep_settings;
+create policy "preparation managers write" on svs_prep_settings for all to authenticated using (public.manages_preparation()) with check (public.manages_preparation());
+
+drop policy if exists "players apply for their accounts" on svs_prep_applications;
+create policy "players apply for their accounts" on svs_prep_applications for insert to authenticated
+  with check (public.manages_preparation() or public.owns_game_account(player_id));
+drop policy if exists "players change their applications" on svs_prep_applications;
+create policy "players change their applications" on svs_prep_applications for update to authenticated
+  using (public.manages_preparation() or public.owns_game_account(player_id)) with check (public.manages_preparation() or public.owns_game_account(player_id));
+drop policy if exists "players take back their applications" on svs_prep_applications;
+create policy "players take back their applications" on svs_prep_applications for delete to authenticated
+  using (public.manages_preparation() or public.owns_game_account(player_id));
+
+drop policy if exists "admins confirm" on svs_prep_confirmed;
+drop policy if exists "preparation managers confirm" on svs_prep_confirmed;
+create policy "preparation managers confirm" on svs_prep_confirmed for all to authenticated using (public.manages_preparation()) with check (public.manages_preparation());
+
+drop policy if exists "admins reject" on svs_prep_rejected;
+drop policy if exists "preparation managers reject" on svs_prep_rejected;
+create policy "preparation managers reject" on svs_prep_rejected for all to authenticated using (public.manages_preparation()) with check (public.manages_preparation());
+
+drop policy if exists "admins write notices" on player_inbox;
+drop policy if exists "preparation managers write notices" on player_inbox;
+create policy "preparation managers write notices" on player_inbox for insert to authenticated with check (public.manages_preparation());
