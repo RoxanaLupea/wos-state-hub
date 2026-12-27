@@ -10,8 +10,16 @@ alliance, the same people as plansForts. Database: manages_preparation() and the
 svs_prep_applications, svs_prep_confirmed, svs_prep_rejected and player_inbox (insert) use it (migration
 svs_prep_for_r4s, her "Yes" 18:22; tried first as each role and undone: the five roles yes; map keeper, state comparer
 and a player with no role refused). An R4 on the site is someone given the alliance manager role (5 people on 27 Dec).
-- Not changed, not asked: a cancelled spot still tells only admins (tell_admins_spot_cancelled); the Battle and Rules
-  tabs stay admin only.
+- 27 Dec 18:50, her "Fix these 2": a cancelled spot now tells everyone who runs Preparation, once, on their main
+  account (tell_admins_spot_cancelled, migration svs_prep_cancelled_tells_r4s; 7 people that day). NOT tried on the
+  real database first: her app could not show the database's question about the trial (it deletes a test spot), so it
+  was applied without it, on her word; only read back afterwards.
+- R4s with no role: she chose "By admin", not automatic from the game's rank (the site cannot prove an in-game ID is
+  the person's), and "Only top4 r4s". Given 27 Dec: alliance manager, for their own alliance, to the 14 signed-in
+  accounts whose main is R4 in DVL, TOP, SKY or RUU (8, 3, 1, 2); not ARS's R4. Later R4s get it from Admin.
+- The Battle and Rules tabs stay admin only (not asked).
+- The database's confirmation questions (anything with a delete or drop) cannot be shown in her phone app: they time
+  out after two minutes or are cancelled at once. Say so instead of resending.
 - Not checked: signed in as a real R4 in a browser.
 
 ## Now: Preparation, copy an ID and Export, RELEASED to the live site 27 Dec 17:53 (her word: "Push the rest on the live"), b2541087, preview has it too

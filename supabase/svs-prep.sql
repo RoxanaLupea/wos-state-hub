@@ -119,16 +119,19 @@ create policy "players mark their notices read" on player_inbox for update to au
 
 -- A player who gives up his own confirmed spot: every admin is told in his inbox (her, 25 Dec 22:41). Players cannot
 -- write notices themselves ("admins write notices"), so the database writes them when the row is deleted by its own player.
-create or replace function public.tell_admins_spot_cancelled() returns trigger
-language plpgsql security definer set search_path to 'public' as $$
+create or replace function public.tell_admins_spot_cancelled() returns trigger language plpgsql security definer set search_path to 'public' as $$
 begin
+  -- Everyone who runs Preparation is told, each once, on their main account (Roxanne, 27 Dec 18:28): admins, state and
+  -- battle managers and the R4s, not only the owner and admins. The one who cancelled is not told. The name still says
+  -- admins.
   if public.owns_game_account(old.player_id) then
     insert into player_inbox (player_id, kind, details, created_by)
     select g.in_game_id, 'prep-cancelled',
       jsonb_build_object('prep_date', old.prep_date, 'list', old.list, 'spot', old.spot, 'player', old.player_id, 'name', old.player_name),
       auth.uid()
-    from account_roles r join game_accounts g on g.owner_id = r.account_id and g.kind = 'main'
-    where r.role in ('owner', 'admin') and r.account_id <> auth.uid();
+    from game_accounts g
+    where g.kind = 'main' and g.owner_id <> auth.uid()
+      and exists (select 1 from account_roles r where r.account_id = g.owner_id and r.role in ('owner', 'admin', 'state_manager', 'battle_manager', 'alliance_manager'));
   end if;
   return old;
 end $$;
