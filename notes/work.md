@@ -3,6 +3,17 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Preparation is run by the R4s too, RELEASED to the live site 27 Dec 18:24 (her: "All our R4s should be able to see that from all alliances. Fix that right now"; "all are for the R4s"), 25cb1420, preview has it too
+Everything admins had on Preparation (Confirm, Remove, Reject, Add appointment, the gear, the copy icon, Export) is now
+for managesPreparation(person) (src/data/auth.ts): admins, state managers, battle managers and alliance managers of any
+alliance, the same people as plansForts. Database: manages_preparation() and the rules on svs_prep_settings,
+svs_prep_applications, svs_prep_confirmed, svs_prep_rejected and player_inbox (insert) use it (migration
+svs_prep_for_r4s, her "Yes" 18:22; tried first as each role and undone: the five roles yes; map keeper, state comparer
+and a player with no role refused). An R4 on the site is someone given the alliance manager role (5 people on 27 Dec).
+- Not changed, not asked: a cancelled spot still tells only admins (tell_admins_spot_cancelled); the Battle and Rules
+  tabs stay admin only.
+- Not checked: signed in as a real R4 in a browser.
+
 ## Now: Preparation, copy an ID and Export, RELEASED to the live site 27 Dec 17:53 (her word: "Push the rest on the live"), b2541087, preview has it too
 For admins only. A confirmed spot has Transfers' copy icon (copies the ID, no toast). Export (controls row on a
 computer, end of the day tabs on a phone) opens a pop-up: the page's days as tabs plus All days (the merged list), the

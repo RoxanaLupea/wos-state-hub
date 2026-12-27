@@ -56,6 +56,8 @@ decisions made over the design sessions, so none of it has to be said twice.
   alliance used as the state alliance is a state result, entered by admins.
 - State managers do the state's planning, except battles: the forts and the rest.
 - Battle managers plan the battles. They are a separate group of people.
+- SvS Preparation (confirm, reject, add an appointment, the buff settings, copy and export) is run by admins and
+  every R4 of the state, with the state and battle managers (27 Dec).
 
 ## Identity and player data
 
