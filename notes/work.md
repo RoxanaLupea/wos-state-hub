@@ -3,6 +3,22 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Preparation, copy an ID and Export, RELEASED to the live site 27 Dec 17:53 (her word: "Push the rest on the live"), b2541087, preview has it too
+For admins only. A confirmed spot has Transfers' copy icon (copies the ID, no toast). Export (controls row on a
+computer, end of the day tabs on a phone) opens a pop-up: the page's days as tabs plus All days (the merged list), the
+preview (the reserved slots' picture, then the available slots'; each is the very picture that is downloaded), then
+Copy and Download, each opening Reserved slots / Available slots right under it and acting at once. Code:
+src/ui/svs-prep-export.ts (ExportList, exportText, exportPicture), exportPop in svs-prep.ts; tests/svs-prep-export.test.ts
+runs in the build. Checked on local renders at phone and laptop sizes only: not on a real phone (share sheet), not with
+real players' pictures in the image.
+- WAITS ON HER: the logo. She wants one logo: 1458 DRAWN in the fox's brush strokes (thick and thin, flowing, never a
+  font), as tall as the fox, then the fox logo that already has STATE HUB in it (public/icons/logo-colour-light.svg;
+  not STATE HUB typed beside it). My brushed digits were refused ("two different worlds"); she said stop, "we'll figure
+  out the logo later". She has the logo as a 3000 px transparent PNG. The export foot keeps the fox, 1458 in the fox's
+  colours (her "Yes, do that", 17:10) and STATE HUB until then.
+- Not asked, seen: the list head says "6 of 5 confirmed" when one player holds two spots.
+- The pop-up's choices took 14 wrong versions (notes/mistakes.md, 27 Dec): what is taken is part of the action.
+
 ## Now: Records with everyone and their status, Details fixed, RELEASED to the live site 27 Dec (her word: "Live")
 
 The site now saves Transferred by itself when a player on the current transfer's list is read in 1458
