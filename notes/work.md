@@ -13,6 +13,11 @@ From now in this work: fixes are gathered and released when there is more than o
 - The Export preview keeps its place when Copy, Download or a choice is tapped (her: "the pop-up jumps at the top"):
   .sp-export-view is one of main.ts's KEPT_BOXES, named by its day so another day starts at its top. Tried locally.
 - Not checked on the real site or her phone.
+- WAITS ON HER: the text of the available slots. Four to a line with spaces is "not good enough for the text" (19:33).
+  Either a dot between them, grouped so a group fits one row in the game, or one to a row with a dot in front; she has
+  not decided and is testing how many characters and new lines a message in the game takes. Her rule for every text
+  exported for the game: it fits one message or two, and where it is split, it is split in the right place. Change
+  nothing in the text until she gives the limits.
 
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
