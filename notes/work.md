@@ -13,9 +13,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   (exportPictureSize) and it stays hidden until drawn; every tab's pictures are made at opening.
 - The preview keeps both lists, reserved then available (her, 19:02: "It's fine as long as you don't merge them when
   you export them"). Each export is its own text and its own picture.
-- OPEN: "why is Mr. Boombastic's photo broken?" Not found: his picture address comes from the game data read 27 Dec;
-  if it no longer loads the site shows its stand-in (broken-picture.ts). Not checked from here (she does not want
-  other sites fetched for this); a fresh read of his account may bring a new address.
+- Mr Boombastic's photo (her, 19:00 and 19:13: "If whatever we get is broken, we use the last thing that we had that
+  wasn't broken"): his address had not changed since 21 Dec and the game's picture server answered 200 for it
+  (admin_tools.http_head), so the data was fine. The site's own rule was the bug: one failed load marked the address
+  broken until the app was reloaded. Fixed 27 Dec 19:20, live: a failed photo is tried once more after 1.5 s, and after
+  two failures again on a drawing 30 s later (src/ui/broken-picture.ts). Tried locally with photos that fail once,
+  twice and always. Not done: keeping the old address when the game gives a new one that does not load (the old
+  addresses are in game_daily_copies).
 - Checked on local renders only (phone size): the opening moment, the slots, the copied text, a made-up touch on the
   pop-up and on the scrolling preview. Not on her phone.
 
