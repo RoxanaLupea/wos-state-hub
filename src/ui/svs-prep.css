@@ -2133,9 +2133,11 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-page .sp-copy.copied .cp { filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 75%, transparent)); }
 .sp-page .sp-app-name > .sp-copy { margin-left: 0.25rem; }
 /* Export: the row's button, and its pop-up: the site's tabs, the text as it is copied, the two ways to take it. */
-.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(24rem, calc(100vw - 2rem)); }
+.sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(30rem, calc(100vw - 2rem)); }
 .sp-pop-export .sp-export-tabs { margin: 0; }
-.sp-pop-export .sp-export-text { margin: 0; max-height: min(20rem, 46vh); overflow: auto; font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.55; color: #EEF1F8; white-space: pre-wrap; font-variant-numeric: tabular-nums; }
+/* The picture itself, as it will be downloaded; a long list scrolls inside the pop-up. */
+.sp-pop-export .sp-export-view { max-height: min(26rem, 52vh); overflow-y: auto; border-radius: 0.75rem; }
+.sp-pop-export .sp-export-shot { display: block; width: 100%; height: auto; }
 .sp-pop-export .sp-pop-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
 .sp-pop-export .sp-pop-acts button svg { width: 0.9375rem; height: 0.9375rem; }
 /* Export's place: a computer has it in the page's controls; a phone, which has no such row, at the end of the days' tabs. */

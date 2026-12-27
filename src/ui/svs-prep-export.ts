@@ -91,10 +91,12 @@ function fitted(pen: CanvasRenderingContext2D, text: string, room: number): stri
 }
 
 // One list as a picture: the head as the list's card has it (the emblem, the title, its buffs; the weekday and the date),
-// then the confirmed players in rows (the time, the player's picture, the name and alliance, the ID) or the free time as
-// tiles in three columns, and the site's logo at the foot. Drawn on a canvas with the page's own font, twice the size.
+// then the confirmed players in rows, in the text's own order (the time, the ID, then the player's picture, name and
+// alliance), or the free time as tiles in three columns, and the site's logo at the foot. The pop-up shows this very
+// picture (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image"), so it is
+// narrow enough to read on a phone. Drawn on a canvas with the page's own font, twice the size.
 export async function exportPicture(lists: ExportList[], kind: ExportKind): Promise<Blob | null> {
-  const scale = 2, width = 760, pad = 28, headHeight = 124, rowHeight = 52, tileHeight = 46, tileGap = 10, footHeight = 64, between = 20, columns = 3;
+  const scale = 2, width = 600, pad = 24, headHeight = 116, rowHeight = 50, tileHeight = 46, tileGap = 10, footHeight = 60, between = 18, columns = 3;
   const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
   const bodyHeight = (list: ExportList) => {
     const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
@@ -124,32 +126,32 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     pen.fillStyle = head;
     pen.fillRect(0, top, width, headHeight);
     const emblem = emblems[at];
-    const emblemSize = 84;
+    const emblemSize = 76;
     if (emblem) pen.drawImage(emblem, pad, top + (headHeight - emblemSize) / 2, emblemSize * emblem.width / emblem.height, emblemSize);
-    const textLeft = pad + (emblem ? emblemSize * emblem.width / emblem.height + 18 : 0);
+    const textLeft = pad + (emblem ? emblemSize * emblem.width / emblem.height + 14 : 0);
     const buffs = list.look?.buffs ?? [];
     const firstLine = top + headHeight / 2 - (buffs.length ? 26 : 12);
     pen.textAlign = 'left';
     pen.fillStyle = INK.white;
-    pen.font = `800 30px ${font}`;
-    pen.fillText(list.title, textLeft, firstLine);
+    pen.font = `800 27px ${font}`;
+    pen.fillText(fitted(pen, list.title, width - pad - 150 - textLeft), textLeft, firstLine);
     buffs.slice(0, 2).forEach(([name, value], line) => {
-      pen.font = `700 18px ${font}`;
+      pen.font = `700 17px ${font}`;
       pen.fillStyle = INK.soft;
-      pen.fillText(name, textLeft, firstLine + 32 + line * 24);
+      pen.fillText(name, textLeft, firstLine + 30 + line * 23);
       pen.fillStyle = INK.green;
-      pen.fillText(value, textLeft + pen.measureText(name + ' ').width, firstLine + 32 + line * 24);
+      pen.fillText(value, textLeft + pen.measureText(name + ' ').width, firstLine + 30 + line * 23);
     });
     pen.textAlign = 'right';
     const right = width - pad;
     pen.fillStyle = INK.blue;
-    pen.font = `800 17px ${font}`;
+    pen.font = `800 15px ${font}`;
     pen.fillText((list.look?.weekday ?? list.day).toUpperCase().split('').join('\u200A'), right, top + headHeight / 2 - 30);
     pen.fillStyle = INK.white;
-    pen.font = `800 26px ${font}`;
-    pen.fillText(list.look?.date ?? '', right, top + headHeight / 2 - 2);
+    pen.font = `800 24px ${font}`;
+    pen.fillText(list.look?.date ?? '', right, top + headHeight / 2 - 3);
     pen.fillStyle = INK.soft;
-    pen.font = `700 16px ${font}`;
+    pen.font = `700 15px ${font}`;
     const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
     pen.fillText(kind === 'ids' ? `${count} confirmed · UTC` : 'Free slots · UTC', right, top + headHeight / 2 + 28);
     top += headHeight;
@@ -162,15 +164,20 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       pen.font = `700 20px ${font}`;
       pen.fillText(list.empty(kind), pad, top + 8 + rowHeight / 2);
     }
+    // The IDs are a column as wide as the longest of them, so the names start under each other.
+    pen.font = `800 21px ${font}`;
+    const idColumn = rows.reduce((widest, one) => Math.max(widest, pen.measureText(one.id).width), 0);
     rows.forEach((one, row) => {
       const rowTop = top + 6 + row * rowHeight, middle = rowTop + rowHeight / 2;
       if (row % 2 === 0) { pen.fillStyle = INK.stripe; pen.fillRect(0, rowTop, width, rowHeight); }
       pen.textAlign = 'left';
       pen.fillStyle = INK.white;
-      pen.font = `800 22px ${font}`;
+      pen.font = `800 21px ${font}`;
       pen.fillText(exportClock(one.spot), pad, middle);
+      pen.fillStyle = INK.blue;
+      pen.fillText(one.id, pad + 76, middle);
       // The player's picture, or the first letter on the name's own colour, as on the list.
-      const faceLeft = pad + 86, faceSize = 34, face = faces.get(one.id) ?? null;
+      const faceLeft = pad + 76 + idColumn + 16, faceSize = 32, face = faces.get(one.id) ?? null;
       pen.save();
       roundedBox(pen, faceLeft, middle - faceSize / 2, faceSize, faceSize, 8);
       pen.clip();
@@ -181,25 +188,20 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
         pen.fillRect(faceLeft, middle - faceSize / 2, faceSize, faceSize);
         pen.fillStyle = INK.white;
         pen.textAlign = 'center';
-        pen.font = `800 18px ${font}`;
+        pen.font = `800 17px ${font}`;
         pen.fillText(one.name.trim().charAt(0).toUpperCase(), faceLeft + faceSize / 2, middle + 1);
       }
       pen.restore();
-      pen.textAlign = 'right';
-      pen.fillStyle = INK.blue;
-      pen.font = `800 22px ${font}`;
-      pen.fillText(one.id, right, middle);
-      const idWidth = pen.measureText(one.id).width;
-      pen.font = `700 16px ${font}`;
-      const tagWidth = one.tag ? pen.measureText(one.tag).width + 10 : 0;
-      const nameLeft = faceLeft + faceSize + 12, room = right - idWidth - 24 - nameLeft - tagWidth;
+      pen.font = `700 15px ${font}`;
+      const tagWidth = one.tag ? pen.measureText(one.tag).width + 9 : 0;
+      const nameLeft = faceLeft + faceSize + 10;
       pen.textAlign = 'left';
       pen.fillStyle = INK.white;
-      pen.font = `800 22px ${font}`;
-      const name = fitted(pen, one.name, room);
+      pen.font = `800 21px ${font}`;
+      const name = fitted(pen, one.name, right - nameLeft - tagWidth);
       pen.fillText(name, nameLeft, middle);
       const nameWidth = pen.measureText(name).width;
-      if (one.tag) { pen.fillStyle = INK.soft; pen.font = `700 16px ${font}`; pen.fillText(one.tag, nameLeft + nameWidth + 10, middle + 2); }
+      if (one.tag) { pen.fillStyle = INK.soft; pen.font = `700 15px ${font}`; pen.fillText(one.tag, nameLeft + nameWidth + 9, middle + 2); }
     });
     ranges.forEach(([from, until], tile) => {
       const tileWidth = (width - pad * 2 - tileGap * (columns - 1)) / columns;
@@ -212,7 +214,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
       pen.stroke();
       pen.textAlign = 'center';
       pen.fillStyle = INK.white;
-      pen.font = `800 21px ${font}`;
+      pen.font = `800 19px ${font}`;
       pen.fillText(`${exportClock(from)} – ${exportClock(until)}`, left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
     });
     top += bodyHeight(list) + (at < lists.length - 1 ? between : 0);
@@ -225,7 +227,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
   pen.textBaseline = 'alphabetic';
   pen.textAlign = 'left';
   pen.fillStyle = INK.blue;
-  pen.font = `800 40px ${font}`;
+  pen.font = `800 36px ${font}`;
   pen.fillText(state, pad, base);
   const numberWidth = state ? pen.measureText(state).width + 8 : 0;
   pen.fillStyle = INK.white;
@@ -238,7 +240,7 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     pen.fillText(word, 0, 0);
     pen.restore();
   };
-  stack('STATE', 15, base - 17, 50);
-  stack('HUB', 19, base, 50);
+  stack('STATE', 14, base - 15, 46);
+  stack('HUB', 17, base, 46);
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }

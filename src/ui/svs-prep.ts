@@ -1304,15 +1304,35 @@ function exportLists(dayKey: string): ExportList[] {
   });
 }
 
+// The export's picture, made once for what the pop-up shows: the pop-up shows it and Download image hands over the very
+// same one (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image").
+const exportShots = new Map<string, { blob: Blob; address: string }>();
+const exportKey = (pop: { day: string; what: ExportKind }) => `${pop.what}|${exportText(exportLists(pop.day), pop.what)}`;
+function exportShot(pop: { day: string; what: ExportKind }): Promise<Blob | null> {
+  const key = exportKey(pop), made = exportShots.get(key);
+  const place = () => {
+    const shown = document.querySelector<HTMLImageElement>('.sp-export-shot'), shot = exportShots.get(key);
+    if (shown && shot && prep.pop?.kind === 'export' && exportKey(prep.pop) === key) shown.src = shot.address;
+  };
+  if (made) { place(); return Promise.resolve(made.blob); }
+  return exportPicture(exportLists(pop.day), pop.what).then(blob => {
+    if (blob && !exportShots.has(key)) exportShots.set(key, { blob, address: URL.createObjectURL(blob) });
+    place();
+    return blob;
+  });
+}
+
 // Export (her, 27 Dec 15:19: "I would put these in a pop-up and give the option to copy it as text or download the
-// image"): the day and what to export as the site's tabs, the text as it will be copied, and the two ways to take it.
+// image"): the day and what to export as the site's tabs, the picture itself, and the two ways to take it. Copy text
+// copies the same lines in the same order as plain text.
 function exportPop(pop: { day: string; what: ExportKind; copied?: boolean }): string {
   const days = sections();
   const tab = (on: boolean, verb: string, words: string) => `<button type="button" class="info-tab" role="tab" aria-selected="${on}" data-prep="export|${verb}">${words}</button>`;
   const dayTabs = days.length > 1 ? `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="Day">${days.map(section => tab(section.key === pop.day, `day|${section.key}`, DAY_NAME[section.day])).join('')}</div>` : '';
   const kindTabs = `<div class="info-tabs rank-tabs sub-tabs sp-export-tabs" role="tablist" aria-label="What to export">${tab(pop.what === 'ids', 'what|ids', 'IDs')}${tab(pop.what === 'free', 'what|free', 'Free slots')}</div>`;
+  const shot = exportShots.get(exportKey(pop));
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay"><div class="sp-pop-head"><b>Export</b></div>` +
-    `${dayTabs}${kindTabs}<pre class="sp-export-text">${escapeForPage(exportText(exportLists(pop.day), pop.what))}</pre>` +
+    `${dayTabs}${kindTabs}<div class="sp-export-view"><img class="sp-export-shot"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(exportLists(pop.day), pop.what))}"></div>` +
     `<div class="sp-pop-acts"><button type="button" data-prep="export|copy">${pop.copied ? `${TICK}Copied` : 'Copy text'}</button><button type="button" data-prep="export|image">Download image</button></div></div></div>`;
 }
 
@@ -1890,11 +1910,13 @@ export function prepClick(target: HTMLElement): boolean {
     prep.copiedId = rest[0]; }
   else if (what === 'export' && prep.pop?.kind === 'export') {
     const pop = prep.pop;
-    if (rest[0] === 'day') prep.pop = { ...pop, day: rest[1], copied: false };
-    else if (rest[0] === 'what') prep.pop = { ...pop, what: rest[1] as ExportKind, copied: false };
+    if (rest[0] === 'day' || rest[0] === 'what') {
+      const next = rest[0] === 'day' ? { ...pop, day: rest[1], copied: false } : { ...pop, what: rest[1] as ExportKind, copied: false };
+      prep.pop = next;
+      window.setTimeout(() => void exportShot(next), 0); }
     else if (rest[0] === 'copy') { void navigator.clipboard?.writeText(exportText(exportLists(pop.day), pop.what)).catch(() => undefined); prep.pop = { ...pop, copied: true }; }
     else if (rest[0] === 'image') { const lists = exportLists(pop.day);
-      void exportPicture(lists, pop.what).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'IDs' : 'free slots'}.png`) : undefined)
+      void exportShot(pop).then(blob => blob ? savePicture(blob, `SvS Preparation ${lists[0].day} ${pop.what === 'ids' ? 'IDs' : 'free slots'}.png`) : undefined)
         .catch(error => { prep.toast = { words: `The image was not made: ${escapeForPage(String((error as Error).message ?? error))}` }; source?.saved(); }); } }
   else if (what === 'pop') {
     if (rest[0] === 'stay') return false;
@@ -1902,7 +1924,12 @@ export function prepClick(target: HTMLElement): boolean {
       window.setTimeout(() => { const box = document.querySelector<HTMLInputElement>('[data-pop-input]'); box?.focus(); box?.select(); }, 0); }
     else if (rest[0] === 'accounts') prep.pop = { kind: 'accounts' };
     else if (rest[0] === 'rule') prep.pop = { kind: 'rule' };
-    else if (rest[0] === 'export') prep.pop = { kind: 'export', day: sections().some(one => one.key === prep.phoneCard) ? prep.phoneCard : sections()[0].key, what: 'ids' };
+    else if (rest[0] === 'export') {
+      exportShots.forEach(shot => URL.revokeObjectURL(shot.address));
+      exportShots.clear();
+      const pop = { kind: 'export' as const, day: sections().some(one => one.key === prep.phoneCard) ? prep.phoneCard : sections()[0].key, what: 'ids' as ExportKind };
+      prep.pop = pop;
+      window.setTimeout(() => void exportShot(pop), 0); }
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
