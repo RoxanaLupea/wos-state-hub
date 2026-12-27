@@ -1029,5 +1029,5 @@ and Alliance requests as three cards on one page.
 - Known from her: the game takes 512 characters and 11 new lines a message; two slots fit a row; the shape she picked
   for the game is "· slot · slot ·" on each row; one choice that moves to the next message (1/2, 2/2); full text or
   game text is a pick ("I think"). To "shall I draw the third button?" she said "No, it's fine", then "No" when I
-  started building. What those two mean is NOT known (I guessed twice, both wrong); asked her. Nothing is built; build
-  nothing of it until she says what she wants.
+  started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
+  Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.
