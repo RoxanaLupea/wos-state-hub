@@ -114,6 +114,13 @@ begin
         -- An older record without data waits for one good read: a fresh one, not the game's
         -- stale copy (Roxanne, 26 Nov: "one good read and we're good").
         or (game_read_at is null and answer->>'fresh' is distinct from 'false'));
+  -- A listed player who is in our state now has transferred: saved, so the record keeps it (Roxanne, 27 Dec). Only when
+  -- the site reads the game by itself: someone adding a player may not set a status (invite_changing).
+  if auth.uid() is null then
+    update transfer_invites set status = 'transferred'
+      where player_id = player_number and window_id = admin_tools.current_transfer_window()
+        and status is distinct from 'transferred' and state_number = admin_tools.home_state();
+  end if;
 end $$;
 
 create or replace function admin_tools.invite_game_changed() returns trigger

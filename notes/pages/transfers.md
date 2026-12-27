@@ -461,3 +461,5 @@ So a special won on the last day of the transfer counts and can be added (Roxann
   troops 1-2, Kills 3, Labyrinth 4, Score 5). It was broken since 10 Dec 14:53, when Records went from two transfers on a
   line to three and the Details rows kept their old width. Mockup accepted 27 Dec 11:09.
 - 6 Dec 2026: 24 saved as Transferred because they are in 1458 now, with no arrival time (not known); westeros Expired.
+- Transferred is saved by itself when a player on the current list is read in 1458 (supabase/transfer-invites.sql,
+  copy_invite_game), whatever status was set by hand; before 27 Dec it was only shown on Invites and never saved.

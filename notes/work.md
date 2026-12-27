@@ -5,8 +5,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 
 ## Now: Records with everyone and their status, Details fixed, RELEASED to the live site 27 Dec (her word: "Live")
 
-Next: the site saves Transferred by itself when a listed player shows up in 1458 (her "Ok", 27 Dec), so the next record
-is not empty; until then the status is only shown on Invites, not saved.
+The site now saves Transferred by itself when a player on the current transfer's list is read in 1458
+(admin_tools.copy_invite_game, tried on the real database and undone, then on, 27 Dec).
 
 ## Now: editing the times on the alliance page, RELEASED to the live site 27 Dec (her word: "Yes, on the live, all the fixes")
 
