@@ -2145,8 +2145,8 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 }
 @media (min-width: 1000px) { .sp-dayrow > .sp-export-open { display: none !important; } }
 /* Export's pop-up: the two choices as the site's choice pills (New appointment's), which list and what of it, each
-   group on its own line start; then the picture itself over the two ways to take it. */
+   group on its own line so the two choices read as two; then the picture itself over the two ways to take it. */
 .sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(31rem, calc(100vw - 2rem)); }
-.sp-pop-export .sp-export-picks { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 0.75rem; }
+.sp-pop-export .sp-export-picks { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; }
 .sp-pop-export .tr-group { flex-wrap: nowrap; justify-self: auto; }
 .sp-pop-export .tr-pick { padding: 0 0.625rem; font-size: 0.8125rem; white-space: nowrap; }
