@@ -3,11 +3,10 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: editing the times on the alliance page (27 Dec), on branch alliance-times-edit, for the LIVE site on her word ("on the live, all the fixes")
+## Now: editing the times on the alliance page, RELEASED to the live site 27 Dec (her word: "Yes, on the live, all the fixes")
 
-Built and tried in the render (both directions, own time, adding, removing, no second time for a slot). Before it goes
-to main: the save tried on the real database as owner, admin, DVL's and TOP's R4 (a DO block that undoes itself); the
-Supabase tool asked her to confirm and the question timed out. Then merge to main and preview.
+Tried on the real database and undone: owner, admin and DVL's R4 can change, add and remove; TOP's R4 cannot touch DVL's.
+Open: whether Mercenaries come every 3 or 4 weeks in 1458; ask her on 16 Jan (data/captures/mercenary-prestige.md).
 
 ## Now: signing in with an in-game ID and a password, RELEASED to the live site 26 Dec 10:15 (her word: "I want it live")
 
