@@ -2135,8 +2135,12 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 /* The picture itself, as it will be downloaded; a long list scrolls inside the pop-up. */
 .sp-pop-export .sp-export-view { max-height: calc(100vh - 18.75rem); overflow-y: auto; border-radius: 0.75rem; }
 .sp-pop-export .sp-export-shot { flex: none; display: block; width: 100%; height: auto; border-radius: 0.75rem; }
-/* Until a picture is drawn its place is kept, empty: never its text with a broken-picture mark (her video, 27 Dec 18:58). */
+/* Until a picture is drawn its place is kept, never its text with a broken-picture mark (her video, 27 Dec 18:58), and
+   the loading fox stands in it (her, 19:20: "For anything that takes a bit, you put the loading fox"). */
 .sp-pop-export .sp-export-shot:not([src]) { visibility: hidden; }
+.sp-pop-export .sp-export-view { position: relative; }
+.sp-pop-export .sp-export-view > .fox-wait-here { position: absolute; left: 50%; top: 4.5rem; margin-left: -2.5rem; }
+.sp-pop-export .sp-export-view:not(:has(.sp-export-shot:not([src]))) > .fox-wait-here { display: none; }
 /* What scrolls inside a pop-up does not hand the scroll on to the page behind it. */
 .sp-pop, .sp-pop * { overscroll-behavior: contain; }
 .sp-pop-export .sp-pop-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }

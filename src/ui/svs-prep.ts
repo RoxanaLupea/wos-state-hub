@@ -18,10 +18,11 @@ import { ADD_ICON, COPIED_ICON, COPY_ICON, EXPORT_ROW_ICON } from './invite-row.
 import { savePicture } from './battle-map.ts';
 import { ExportList, exportPicture, exportText, type ExportKind, exportPictureSize } from './svs-prep-export.ts';
 import { imageUrl } from './event-icon.ts';
+import { loadingFox } from './loading-fox.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { helpNotice } from './login-help.ts';
-import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
+import { markNoticesRead, playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
@@ -1321,7 +1322,7 @@ function exportShot(which: string, what: ExportKind): Promise<Blob | null> {
     if (shown && shot && prep.pop?.kind === 'export' && prep.pop.which === which) shown.src = shot.address;
   };
   if (made) { place(); return Promise.resolve(made.blob); }
-  return exportPicture(exportLists(which), what).then(blob => {
+  return exportPicture(exportLists(which), what, playerPictureForExport).then(blob => {
     if (blob && !exportShots.has(key)) exportShots.set(key, { blob, address: URL.createObjectURL(blob) });
     place();
     return blob;
@@ -1349,7 +1350,7 @@ function exportPop(pop: { which: string; menu?: 'copy' | 'image'; copied?: boole
     `<button type="button" class="sp-export-ask" aria-haspopup="menu" aria-expanded="${pop.menu === action}" data-prep="export|menu|${action}">${words}</button>` +
     `<span class="account-menu glass sp-export-menu" role="menu">${EXPORT_KINDS.map(what => `<button type="button" class="account-menu-item" role="menuitem" data-prep="export|${action}|${what}">${EXPORT_NAME[what]}</button>`).join('')}</span></span>`;
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-pop-card sp-pop-export" data-prep="pop|stay" role="dialog" aria-label="Export">` +
-    which + `<div class="sp-export-view">${shots}</div><div class="sp-pop-acts sp-export-take">${take('copy', pop.copied ? `${TICK}Copied` : 'Copy')}${take('image', 'Download')}</div></div></div>`;
+    which + `<div class="sp-export-view">${shots}${loadingFox()}</div><div class="sp-pop-acts sp-export-take">${take('copy', pop.copied ? `${TICK}Copied` : 'Copy')}${take('image', 'Download')}</div></div></div>`;
 }
 
 // A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied

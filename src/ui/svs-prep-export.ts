@@ -62,6 +62,14 @@ export function exportText(lists: ExportList[], kind: ExportKind): string {
 
 // ---- The picture ----
 
+// What fetches a player's picture in a form the picture may be drawn from (the game's own address may not be: its server
+// does not let a page copy its pictures); null when it cannot be had.
+export type PhotoFetcher = (address: string) => Promise<string | null>;
+// A fetch is waited for this long, then the letter stands in, so one slow picture does not hold the export.
+const PHOTO_WAIT = 8000;
+const soon = <Kind>(asked: Promise<Kind | null>, wait: number): Promise<Kind | null> =>
+  Promise.race([asked.catch(() => null), new Promise<null>(resolve => { window.setTimeout(() => resolve(null), wait); })]);
+
 // A picture loaded for drawing; null when it cannot be had (a player's picture from another site may refuse).
 function loadPicture(address: string | null | undefined): Promise<HTMLImageElement | null> {
   if (!address) return Promise.resolve(null);
@@ -119,7 +127,7 @@ export function exportPictureSize(lists: ExportList[], kind: ExportKind): [numbe
 // alliance), or the free half hours as tiles, four in a row, and the app's logo at the foot. The pop-up shows this very
 // picture (her, 27 Dec 15:49: "the popup needs to look like the image, we are not getting a surprise image"), so it is
 // narrow enough to read on a phone. Drawn on a canvas with the page's own font, twice the size.
-export async function exportPicture(lists: ExportList[], kind: ExportKind): Promise<Blob | null> {
+export async function exportPicture(lists: ExportList[], kind: ExportKind, photo?: PhotoFetcher): Promise<Blob | null> {
   const { scale, width, pad, headHeight, rowHeight, tileHeight, tileGap, footHeight, between } = SHEET, columns = SLOTS_A_ROW;
   const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
   const bodyHeight = (list: ExportList) => sheetBody(list, kind);
@@ -133,7 +141,12 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
   const emblems = await Promise.all(lists.map(list => loadPicture(list.look?.emblem)));
   const logo = await loadPicture(lists[0]?.look?.logo);
   const faces = new Map<string, HTMLImageElement | null>();
-  if (kind === 'ids') await Promise.all(lists.flatMap(list => list.confirmed).map(async one => { if (!faces.has(one.id)) faces.set(one.id, await loadPicture(one.avatar)); }));
+  // The players' own pictures, each fetched for drawing; where one cannot be had, the first letter of the name stands in.
+  if (kind === 'ids') await Promise.all(lists.flatMap(list => list.confirmed).map(async one => {
+    if (faces.has(one.id)) return;
+    faces.set(one.id, null);
+    faces.set(one.id, await loadPicture(one.avatar && photo ? await soon(photo(one.avatar), PHOTO_WAIT) : null));
+  }));
   pen.scale(scale, scale);
   pen.fillStyle = INK.back;
   pen.fillRect(0, 0, width, height);
