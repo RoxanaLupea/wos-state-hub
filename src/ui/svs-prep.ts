@@ -16,7 +16,7 @@ import { escapeForPage } from './escape.ts';
 import { GEAR } from './shell.ts';
 import { ADD_ICON, COPIED_ICON, COPY_ICON, EXPORT_ROW_ICON } from './invite-row.ts';
 import { savePicture } from './battle-map.ts';
-import { ExportList, exportPicture, exportText, type ExportKind } from './svs-prep-export.ts';
+import { ExportList, exportPicture, exportText, type ExportKind, exportPictureSize } from './svs-prep-export.ts';
 import { imageUrl } from './event-icon.ts';
 import { playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
@@ -1343,7 +1343,8 @@ function exportPop(pop: { which: string; menu?: 'copy' | 'image'; copied?: boole
   const which = days.length > 1 ? `<div class="info-tabs rank-tabs sub-tabs sp-export-days" role="tablist">${days.map(section => day(DAY_NAME[section.day], section.key)).join('')}${day('All days', EXPORT_ALL)}</div>` : '';
   const lists = exportLists(pop.which);
   const shots = EXPORT_KINDS.map(what => { const shot = exportShots.get(exportKey(pop.which, what));
-    return `<img class="sp-export-shot" data-what="${what}"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(lists, what))}">`; }).join('');
+    const [wide, high] = exportPictureSize(lists, what);
+    return `<img class="sp-export-shot" data-what="${what}" width="${wide}" height="${high}"${shot ? ` src="${shot.address}"` : ''} alt="${escapeForPage(exportText(lists, what))}">`; }).join('');
   const take = (action: 'copy' | 'image', words: string) => `<span class="account-menu-wrap sp-export-act${pop.menu === action ? ' open' : ''}">` +
     `<button type="button" class="sp-export-ask" aria-haspopup="menu" aria-expanded="${pop.menu === action}" data-prep="export|menu|${action}">${words}</button>` +
     `<span class="account-menu glass sp-export-menu" role="menu">${EXPORT_KINDS.map(what => `<button type="button" class="account-menu-item" role="menuitem" data-prep="export|${action}|${what}">${EXPORT_NAME[what]}</button>`).join('')}</span></span>`;
@@ -1806,6 +1807,15 @@ if (typeof document !== 'undefined') {
     if (Math.abs(across) < 48 || Math.abs(across) < Math.abs(down) * 1.5) return;
     const count = document.querySelectorAll('.sp-tree-slot').length, next = Math.max(0, Math.min(count - 1, prep.treeAt + (across < 0 ? 1 : -1)));
     if (next !== prep.treeAt) { prep.treeAt = next; redrawMine(); } }, { passive: true });
+  // A pop-up holds the page still (her, 27 Dec 18:59: "I can scroll the page behind, which is kind of shit"): a finger
+  // moving on it moves only what scrolls inside it.
+  document.addEventListener('touchmove', event => {
+    const target = event.target as HTMLElement | null, pop = target?.closest?.('.sp-pop') ?? null;
+    if (!pop) return;
+    for (let one: HTMLElement | null = target; one && one !== pop; one = one.parentElement)
+      if (one.scrollHeight > one.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(one).overflowY)) return;
+    if (event.cancelable) event.preventDefault();
+  }, { passive: false });
   document.addEventListener('pointerdown', () => { pressing = true; }, true);
   document.addEventListener('pointerup', () => { pressing = false; }, true);
   document.addEventListener('pointercancel', () => { pressing = false; }, true);
@@ -1948,7 +1958,9 @@ export function prepClick(target: HTMLElement): boolean {
       const now = narrow ? days.find(one => one.key === prep.phoneCard) : days.find(one => one.dayNumber(prep.prepStart) >= prep.today);
       const which = (now ?? days[0]).key;
       prep.pop = { kind: 'export', which };
-      window.setTimeout(() => EXPORT_KINDS.forEach(one => void exportShot(which, one)), 0); }
+      // The shown day's pictures first, then the other tabs', so a tab shows its pictures the moment it is tapped.
+      window.setTimeout(() => [which, ...days.map(one => one.key), EXPORT_ALL].filter((key, at, all) => all.indexOf(key) === at)
+        .reduce((before, key) => before.then(() => Promise.all(EXPORT_KINDS.map(one => exportShot(key, one))).then(() => undefined)), Promise.resolve()), 0); }
     else if (rest[0] === 'details') { const box = document.querySelector('.sp-calculator')?.getBoundingClientRect();
       prep.pop = { kind: 'details', player: rest[1], buff: rest[2] as Buff, buffs: rest[3].split(',') as Buff[],
         size: box && window.innerWidth >= 1000 ? [Math.round(box.width), Math.round(box.height)] : undefined }; }
