@@ -2133,7 +2133,7 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-page .sp-copy.copied .cp { filter: drop-shadow(0 0 0.375rem color-mix(in srgb, var(--section) 75%, transparent)); }
 .sp-page .sp-app-name > .sp-copy { margin-left: 0.25rem; }
 /* The picture itself, as it will be downloaded; a long list scrolls inside the pop-up. */
-.sp-pop-export .sp-export-view { max-height: min(26rem, 52vh); overflow-y: auto; border-radius: 0.75rem; }
+.sp-pop-export .sp-export-view { max-height: calc(100vh - 15rem); overflow-y: auto; border-radius: 0.75rem; }
 .sp-pop-export .sp-export-shot { flex: none; display: block; width: 100%; height: auto; border-radius: 0.75rem; }
 .sp-pop-export .sp-pop-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; }
 .sp-pop-export .sp-pop-acts button svg { width: 0.9375rem; height: 0.9375rem; }
@@ -2144,19 +2144,17 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
   .sp-pop-card.sp-pop-export { gap: 0.5rem; }
 }
 @media (min-width: 1000px) { .sp-dayrow > .sp-export-open { display: none !important; } }
-/* Export's pop-up: the page's days as its tabs at the top, the preview (the reserved slots' picture, then the
-   available slots'), then the buttons, each named for what it takes. */
+/* Export's pop-up: the page's days as small tabs at the top, the preview in one column (the reserved slots'
+   picture, then the available slots'; never side by side), then the buttons, each named for what it takes. */
 .sp-pop-card.sp-pop-export { display: flex; flex-direction: column; gap: 0.625rem; width: min(31rem, calc(100vw - 2rem)); }
 .sp-pop-export .sp-export-days { display: flex; width: 100%; margin: 0; padding: 0; }
-.sp-pop-export .sp-export-days .info-tab { flex: 1; justify-content: center; height: 2rem; min-height: 0; padding: 0 0.75rem; font-size: 0.8125rem; letter-spacing: 0.08em; }
+.sp-pop-export .sp-export-days .info-tab { flex: none; justify-content: center; height: 1.75rem; min-height: 0; padding: 0 0.75rem; font-size: 0.8125rem; letter-spacing: 0.08em; }
 .sp-pop-export .sp-export-days .info-tab[aria-selected="true"] { color: #fff; box-shadow: inset 0 -2px 0 var(--sp-blue); }
 .sp-pop-export .sp-export-view { display: flex; flex-direction: column; gap: 0.5rem; }
-.sp-pop .sp-pop-export .sp-export-take { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; width: 100%; margin: 0; }
-.sp-pop .sp-pop-export .sp-export-take button { width: 100%; min-width: 0; padding: 0; }
-/* A computer has the room to show the two side by side, each over its own two buttons, so a day's preview needs no scrolling. */
-@media (min-width: 1000px) {
-  .sp-pop-card.sp-pop-export { width: min(58rem, calc(100vw - 2rem)); }
-  .sp-pop-export .sp-export-view { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-}
-/* A phone has no room for two of these names in a row. */
-@media (max-width: 999px) { .sp-pop .sp-pop-export .sp-export-take { grid-template-columns: minmax(0, 1fr); gap: 0.375rem; } }
+.sp-pop .sp-pop-export .sp-export-take { display: flex; justify-content: flex-end; gap: 0.5rem; width: 100%; margin: 0; }
+.sp-pop-export .sp-export-act { position: relative; display: flex; }
+/* The two choices of a button open over it, in the profile menu's own look. */
+.sp-pop-export .sp-export-menu { top: auto; bottom: calc(100% + 0.375rem); right: 0; width: max-content; min-width: 100%; padding: 0.375rem; }
+.sp-pop .sp-pop-export .sp-export-menu .account-menu-item { flex: none; width: 100%; height: auto; min-height: 2.25rem; padding: 0.375rem 0.625rem; border: 1px solid transparent; border-radius: 0.5rem; background: none; font-size: 0.875rem; text-align: left; justify-content: flex-start; white-space: nowrap; }
+@media (hover: hover) { .sp-pop .sp-pop-export .sp-export-menu .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
+@media (max-width: 999px) { .sp-pop-export .sp-export-act { flex: 1; } .sp-pop .sp-pop-export .sp-export-ask { width: 100%; } }
