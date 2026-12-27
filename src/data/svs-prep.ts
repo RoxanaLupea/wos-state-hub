@@ -49,3 +49,21 @@ export async function markNoticesRead(ids: number[]): Promise<void> {
   const { error } = await database().from('player_inbox').update({ read_at: new Date().toISOString() }).in('id', ids);
   if (error) throw new Error(error.message);
 }
+
+// A player's picture as the export can draw it (her, 27 Dec 19:19: "Why are the pictures from the export not the actual
+// pictures, only stand-ins?"). The game's picture server sends a picture without the permission a browser needs to copy
+// it into a downloadable image, so the database fetches it (player_picture) and hands it over as a data address. One
+// fetch for each address in a visit; one that fails is asked again the next time.
+const fetchedPictures = new Map<string, Promise<string | null>>();
+export function playerPictureForExport(address: string): Promise<string | null> {
+  const kept = fetchedPictures.get(address);
+  if (kept) return kept;
+  const asked: Promise<string | null> = (async () => {
+    try {
+      const { data, error } = await database().rpc('player_picture', { address });
+      return !error && typeof data === 'string' && data.startsWith('data:image/') ? data : null;
+    } catch { return null; }
+  })().then(picture => { if (!picture) fetchedPictures.delete(address); return picture; });
+  fetchedPictures.set(address, asked);
+  return asked;
+}

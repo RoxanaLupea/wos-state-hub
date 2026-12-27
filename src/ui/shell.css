@@ -593,3 +593,13 @@
   .top-bar .bug-button { width: 2rem; min-height: 2rem; }
   .top-bar .bug-button img { width: 1.5rem; height: 1.5rem; }
 }
+
+
+/* The loading fox where something is on its way (loading-fox.ts): the site's own waiting fox (index.html), smaller. */
+.fox-wait-here { position: relative; display: block; width: 5rem; height: 5rem; animation: fox-breathe 2.4s ease-in-out infinite; }
+.fox-wait-here img { display: block; width: 100%; height: 100%; opacity: 0.42; }
+.fox-wait-here::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--fox) center / 100% 100% no-repeat;
+  mask: var(--fox) center / 100% 100% no-repeat; animation: fox-light 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  background: linear-gradient(115deg, transparent 30%, #6FA8F5 40%, #9DDCF0 46%, #FFFFFF 50%, #C9A9F5 56%, #A78BFA 61%, transparent 71%)
+    100% 0 / 320% 100% no-repeat; }
+@media (prefers-reduced-motion: reduce) { .fox-wait-here, .fox-wait-here::after { animation: none; } .fox-wait-here img { opacity: 1; } }

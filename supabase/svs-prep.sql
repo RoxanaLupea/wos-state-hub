@@ -173,3 +173,24 @@ create policy "preparation managers reject" on svs_prep_rejected for all to auth
 drop policy if exists "admins write notices" on player_inbox;
 drop policy if exists "preparation managers write notices" on player_inbox;
 create policy "preparation managers write notices" on player_inbox for insert to authenticated with check (public.manages_preparation());
+
+-- A player's picture as the Preparation export can draw it (Roxanne, 27 Dec 19:19: "Why are the pictures from the export
+-- not the actual pictures, only stand-ins?"). The game's picture server sends a picture without the permission a
+-- browser needs to copy it into a downloadable image, so the database fetches it and hands it over as a data address.
+-- Only for those who export (manages_preparation), and only addresses on the game's own picture server.
+create or replace function public.player_picture(address text) returns text
+language plpgsql security definer set search_path to 'public' as $$
+declare answer admin_tools.http_response;
+begin
+  if not public.manages_preparation() then
+    raise exception 'Only those who run the Preparation lists may fetch a picture';
+  end if;
+  if address is null or address !~ '^https://gof-formal-avatar\.akamaized\.net/avatar/[0-9]{4}/[0-9]{2}/[0-9]{2}/[A-Za-z0-9_-]+\.(png|jpg|jpeg|webp)$' then
+    return null;
+  end if;
+  answer := admin_tools.http_get(address);
+  if answer.status <> 200 or answer.content_type not like 'image/%' then
+    return null;
+  end if;
+  return 'data:' || split_part(answer.content_type, ';', 1) || ';base64,' || translate(encode(admin_tools.text_to_bytea(answer.content), 'base64'), E'\n', '');
+end $$;
