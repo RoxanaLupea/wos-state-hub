@@ -908,7 +908,7 @@ const byEstimate = (x: Estimate, y: Estimate) => y.points - x.points || y.days -
 // that applies (null when he has none), the rows saved, what to do after a save, a player's name, picture and alliance
 // by his in-game ID (null while they are not read or he is not known), and all the person's accounts that can answer here
 // (main, alts, farms), for the swap on the page.
-export interface PrepSource { prepDate: string; ready: boolean; me: Holder | null; accounts: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
+export interface PrepSource { prepDate: string; state: string; ready: boolean; me: Holder | null; accounts: (Holder & { kind: string })[]; settings: PrepSettingsRow | null; applications: PrepApplicationRow[];
   confirmed: PrepConfirmedRow[]; rejected: PrepRejectedRow[]; saved(): void; known(id: string): { name: string; avatar: string | null; tag: string } | null;
   tier?(id: string): number }
 let source: PrepSource | null = null;
@@ -1298,8 +1298,9 @@ function exportLists(dayKey: string): ExportList[] {
   return section.titles.map(title => {
     const listKey = section.listKey(title);
     const holders = Object.entries(prep.confirmed).filter(([spotKey]) => spotKey.startsWith(listKey + '|'))
-      .map(([spotKey, one]) => ({ spot: Number(spotKey.split('|')[2]), name: faceOf(one).name, id: one.id }));
-    return new ExportList(TITLE_NAME[title], day, holders);
+      .map(([spotKey, one]) => ({ spot: Number(spotKey.split('|')[2]), name: faceOf(one).name, id: one.id, tag: faceOf(one).tag, avatar: source?.known(one.id)?.avatar ?? null }));
+    return new ExportList(TITLE_NAME[title], day, holders, { emblem: ITEM(TITLE_PICTURE[title]), buffs: titleBuffs(title, section).slice(0, 2).map(([name, value]) => [String(name), String(value)] as [string, string]),
+      weekday: FULL_WEEKDAYS[date.getUTCDay()], date: `${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`, state: source?.state ?? '' });
   });
 }
 
@@ -1316,7 +1317,8 @@ function exportPop(pop: { day: string; what: ExportKind; copied?: boolean }): st
 }
 
 // A confirmed player's ID, copied with a tap, for R4s: the icon of Transfers, which keeps its Copied look on the last one copied
-// (her, 27 Dec 15:19: "once a spot is confirmed it gets the copy icon and tapping the icon will copy the id and say copied").
+// (her, 27 Dec 15:19: "once a spot is confirmed it gets the copy icon and tapping the icon will copy the id and say
+// copied"; 15:38: "Id copied should be as the transfers, not at the bottom": the icon says it, nothing else).
 function copyId(id: string): string {
   const copied = prep.copiedId === id;
   return `<button type="button" class="copy-p sp-copy${copied ? ' copied' : ''}" data-prep="copy|${escapeForPage(id)}" aria-label="${copied ? 'Copied' : "Copy the player's ID"}" title="Copy the ID">${copied ? COPIED_ICON : COPY_ICON}</button>`;
@@ -1885,8 +1887,7 @@ export function prepClick(target: HTMLElement): boolean {
     setPlan(`${prep.pop.key}|${prep.pop.field}`, again ? String(row.from) : rest[0]); saveMineSoon(); } }
   else if (what === 'copy') {
     void navigator.clipboard?.writeText(rest[0]).catch(() => undefined);
-    prep.copiedId = rest[0];
-    prep.toast = { words: 'ID copied' }; }
+    prep.copiedId = rest[0]; }
   else if (what === 'export' && prep.pop?.kind === 'export') {
     const pop = prep.pop;
     if (rest[0] === 'day') prep.pop = { ...pop, day: rest[1], copied: false };

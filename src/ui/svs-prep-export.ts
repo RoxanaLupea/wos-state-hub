@@ -1,20 +1,26 @@
 // What SvS > Preparation exports for a buff day (her, 27 Dec 15:19: "a way to export the list of ids and a way of
 // exporting the available slots for each day ... copy it as text or download the image"): the confirmed players with
-// their IDs, or the slots still free, of each of the day's lists. One class holds a list's export, so the text and the
-// picture are written from the same lines.
+// their IDs, or the slots still free, of each of the day's lists. One class holds a list's export, so the plain text
+// and the picture are made from the same list. The text is plain; the picture is designed to be read at a glance, with
+// the title's emblem and the site's logo (her, 15:38: "the text is the plain one ... the image will have the logos").
 
 export type ExportKind = 'ids' | 'free';
-export interface ExportHolder { spot: number; name: string; id: string }
+export interface ExportHolder { spot: number; name: string; id: string; tag: string; avatar?: string | null }
+// What the picture shows of a list beyond its text: the title's emblem, its buffs, the day in two parts.
+export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; state: string }
 
 const SPOTS_A_DAY = 48;
-const clock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
+export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 
 // One list of one day: a title, its day as it is written on the page, and who holds which half hour.
 export class ExportList {
   readonly title: string;
   readonly day: string;
   readonly holders: ExportHolder[];
-  constructor(title: string, day: string, holders: ExportHolder[]) { this.title = title; this.day = day; this.holders = holders; }
+  readonly look: ExportLook | null;
+  constructor(title: string, day: string, holders: ExportHolder[], look: ExportLook | null = null) {
+    this.title = title; this.day = day; this.holders = holders; this.look = look;
+  }
   get heading(): string { return `${this.title}, ${this.day} (UTC)`; }
   // The confirmed players in the order of their time.
   get confirmed(): ExportHolder[] { return [...this.holders].sort((left, right) => left.spot - right.spot); }
@@ -29,16 +35,17 @@ export class ExportList {
     }
     return ranges;
   }
-  // The rows of an export: each row's parts, which the text joins with spaces and the picture sets in columns.
-  rows(kind: ExportKind): string[][] {
-    if (kind === 'ids') return this.confirmed.map(one => [clock(one.spot), one.name, one.id]);
-    return this.freeRanges.map(([from, until]) => [`${clock(from)} - ${clock(until)}`]);
+  // The text's lines under the heading. Confirmed: the time, the ID, the name and the alliance (her, 27 Dec 15:38:
+  // "for the confirmed list it will be time, id, name alliance").
+  lines(kind: ExportKind): string[] {
+    if (kind === 'ids') return this.confirmed.map(one => [exportClock(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
+    return this.freeRanges.map(([from, until]) => `${exportClock(from)} - ${exportClock(until)}`);
   }
-  // What stands in place of the rows when there are none.
+  // What stands in place of the lines when there are none.
   empty(kind: ExportKind): string { return kind === 'ids' ? 'No one confirmed yet.' : 'No free slots.'; }
   text(kind: ExportKind): string {
-    const rows = this.rows(kind);
-    return [this.heading, ...(kind === 'free' && rows.length ? ['Free slots:'] : []), ...(rows.length ? rows.map(row => row.join('  ')) : [this.empty(kind)])].join('\n');
+    const lines = this.lines(kind);
+    return [this.heading, ...(kind === 'free' && lines.length ? ['Free slots:'] : []), ...(lines.length ? lines : [this.empty(kind)])].join('\n');
   }
 }
 
@@ -47,76 +54,191 @@ export function exportText(lists: ExportList[], kind: ExportKind): string {
   return lists.map(list => list.text(kind)).join('\n\n');
 }
 
-// The same as a picture, in the site's colours: each list's title and day, then its rows in columns. Drawn straight on
-// a canvas with the page's own font, twice the size for a sharp picture.
+// ---- The picture ----
+
+// A picture loaded for drawing; null when it cannot be had (a player's picture from another site may refuse).
+function loadPicture(address: string | null | undefined): Promise<HTMLImageElement | null> {
+  if (!address) return Promise.resolve(null);
+  return new Promise(resolve => {
+    const picture = new Image();
+    picture.crossOrigin = 'anonymous';
+    const timer = window.setTimeout(() => resolve(null), 3000);
+    picture.onload = () => { window.clearTimeout(timer); resolve(picture); };
+    picture.onerror = () => { window.clearTimeout(timer); resolve(null); };
+    picture.src = address;
+  });
+}
+
+const INK = { back: '#0E1730', head: ['#2B4079', '#1D2C59'], line: 'rgba(255, 255, 255, 0.10)', stripe: 'rgba(255, 255, 255, 0.045)', white: '#FFFFFF',
+  soft: '#C9D2E6', green: '#5FD38D', blue: '#8FB5F4', pill: 'rgba(143, 181, 244, 0.14)', pillEdge: 'rgba(143, 181, 244, 0.45)' };
+
+function roundedBox(pen: CanvasRenderingContext2D, left: number, top: number, width: number, height: number, radius: number): void {
+  pen.beginPath();
+  pen.moveTo(left + radius, top);
+  pen.arcTo(left + width, top, left + width, top + height, radius);
+  pen.arcTo(left + width, top + height, left, top + height, radius);
+  pen.arcTo(left, top + height, left, top, radius);
+  pen.arcTo(left, top, left + width, top, radius);
+  pen.closePath();
+}
+
+// A text cut with a mark where its room ends.
+function fitted(pen: CanvasRenderingContext2D, text: string, room: number): string {
+  if (pen.measureText(text).width <= room) return text;
+  let letters = Array.from(text);
+  while (letters.length > 1 && pen.measureText(letters.join('') + '…').width > room) letters = letters.slice(0, -1);
+  return letters.join('') + '…';
+}
+
+// One list as a picture: the head as the list's card has it (the emblem, the title, its buffs; the weekday and the date),
+// then the confirmed players in rows (the time, the player's picture, the name and alliance, the ID) or the free time as
+// tiles in three columns, and the site's logo at the foot. Drawn on a canvas with the page's own font, twice the size.
 export async function exportPicture(lists: ExportList[], kind: ExportKind): Promise<Blob | null> {
-  const scale = 2, width = 720, pad = 36, rowHeight = 40, headHeight = 92, gapBetween = 28;
+  const scale = 2, width = 760, pad = 28, headHeight = 124, rowHeight = 52, tileHeight = 46, tileGap = 10, footHeight = 64, between = 20, columns = 3;
   const font = getComputedStyle(document.body).fontFamily || 'sans-serif';
-  const columns = kind === 'free' ? 3 : 1;
-  const heightOf = (list: ExportList) => headHeight + Math.max(1, Math.ceil(list.rows(kind).length / columns)) * rowHeight;
-  const height = pad * 2 + lists.reduce((sum, list) => sum + heightOf(list), 0) + gapBetween * (lists.length - 1);
+  const bodyHeight = (list: ExportList) => {
+    const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
+    if (!count) return rowHeight + 16;
+    return kind === 'ids' ? count * rowHeight + 12 : Math.ceil(count / columns) * (tileHeight + tileGap) + 22;
+  };
+  const height = lists.reduce((sum, list) => sum + headHeight + bodyHeight(list), 0) + between * (lists.length - 1) + footHeight;
   const canvas = document.createElement('canvas');
   canvas.width = width * scale;
   canvas.height = height * scale;
   const pen = canvas.getContext('2d');
   if (!pen) return null;
   await document.fonts?.ready;
+  const emblems = await Promise.all(lists.map(list => loadPicture(list.look?.emblem)));
+  const faces = new Map<string, HTMLImageElement | null>();
+  if (kind === 'ids') await Promise.all(lists.flatMap(list => list.confirmed).map(async one => { if (!faces.has(one.id)) faces.set(one.id, await loadPicture(one.avatar)); }));
   pen.scale(scale, scale);
-  const back = pen.createLinearGradient(0, 0, 0, height);
-  back.addColorStop(0, '#16233F');
-  back.addColorStop(1, '#0B1222');
-  pen.fillStyle = back;
+  pen.fillStyle = INK.back;
   pen.fillRect(0, 0, width, height);
   pen.textBaseline = 'middle';
-  let top = pad;
-  for (const list of lists) {
+  let top = 0;
+  lists.forEach((list, at) => {
+    // The head.
+    const head = pen.createLinearGradient(0, top, 0, top + headHeight);
+    head.addColorStop(0, INK.head[0]);
+    head.addColorStop(1, INK.head[1]);
+    pen.fillStyle = head;
+    pen.fillRect(0, top, width, headHeight);
+    const emblem = emblems[at];
+    const emblemSize = 84;
+    if (emblem) pen.drawImage(emblem, pad, top + (headHeight - emblemSize) / 2, emblemSize * emblem.width / emblem.height, emblemSize);
+    const textLeft = pad + (emblem ? emblemSize * emblem.width / emblem.height + 18 : 0);
+    const buffs = list.look?.buffs ?? [];
+    const firstLine = top + headHeight / 2 - (buffs.length ? 26 : 12);
     pen.textAlign = 'left';
-    pen.fillStyle = '#FFFFFF';
+    pen.fillStyle = INK.white;
     pen.font = `800 30px ${font}`;
-    pen.fillText(list.title, pad, top + 22);
-    pen.fillStyle = '#B9C2D9';
-    pen.font = `700 18px ${font}`;
-    pen.fillText(`${list.day} · UTC · ${kind === 'ids' ? 'Confirmed' : 'Free slots'}`, pad, top + 58);
-    pen.fillStyle = 'rgba(255, 255, 255, 0.18)';
-    pen.fillRect(pad, top + headHeight - 12, width - pad * 2, 1);
-    top += headHeight;
-    const rows = list.rows(kind);
-    if (!rows.length) {
-      pen.fillStyle = '#EEF1F8';
-      pen.font = `600 20px ${font}`;
-      pen.fillText(list.empty(kind), pad, top + rowHeight / 2);
-    }
-    rows.forEach((row, at) => {
-      const middle = top + Math.floor(at / columns) * rowHeight + rowHeight / 2;
-      if (kind === 'free') {
-        const cell = (width - pad * 2) / columns;
-        pen.textAlign = 'left';
-        pen.fillStyle = '#FFFFFF';
-        pen.font = `700 22px ${font}`;
-        pen.fillText(row[0], pad + (at % columns) * cell, middle);
-        return;
-      }
-      const [time, name, id] = row;
-      pen.textAlign = 'left';
-      pen.fillStyle = '#B9C2D9';
-      pen.font = `700 20px ${font}`;
-      pen.fillText(time, pad, middle);
-      pen.fillStyle = '#FFFFFF';
-      pen.font = `800 22px ${font}`;
-      // A long name gives way to the ID: it is cut with a mark where the ID begins.
-      pen.font = `700 20px ${font}`;
-      const idWidth = pen.measureText(id).width;
-      pen.font = `800 22px ${font}`;
-      const room = width - pad * 2 - 96 - idWidth - 20;
-      let shown = name;
-      while (shown.length > 1 && pen.measureText(shown).width > room) shown = Array.from(shown).slice(0, -2).join('') + '…';
-      pen.fillText(shown, pad + 96, middle);
-      pen.textAlign = 'right';
-      pen.fillStyle = '#8FD0FF';
-      pen.font = `700 20px ${font}`;
-      pen.fillText(id, width - pad, middle);
+    pen.fillText(list.title, textLeft, firstLine);
+    buffs.slice(0, 2).forEach(([name, value], line) => {
+      pen.font = `700 18px ${font}`;
+      pen.fillStyle = INK.soft;
+      pen.fillText(name, textLeft, firstLine + 32 + line * 24);
+      pen.fillStyle = INK.green;
+      pen.fillText(value, textLeft + pen.measureText(name + ' ').width, firstLine + 32 + line * 24);
     });
-    top += Math.max(1, Math.ceil(rows.length / columns)) * rowHeight + gapBetween;
-  }
+    pen.textAlign = 'right';
+    const right = width - pad;
+    pen.fillStyle = INK.blue;
+    pen.font = `800 17px ${font}`;
+    pen.fillText((list.look?.weekday ?? list.day).toUpperCase().split('').join('\u200A'), right, top + headHeight / 2 - 30);
+    pen.fillStyle = INK.white;
+    pen.font = `800 26px ${font}`;
+    pen.fillText(list.look?.date ?? '', right, top + headHeight / 2 - 2);
+    pen.fillStyle = INK.soft;
+    pen.font = `700 16px ${font}`;
+    const count = kind === 'ids' ? list.confirmed.length : list.freeRanges.length;
+    pen.fillText(kind === 'ids' ? `${count} confirmed · UTC` : 'Free slots · UTC', right, top + headHeight / 2 + 28);
+    top += headHeight;
+    // The body.
+    const rows = kind === 'ids' ? list.confirmed : [];
+    const ranges = kind === 'free' ? list.freeRanges : [];
+    if (!rows.length && !ranges.length) {
+      pen.textAlign = 'left';
+      pen.fillStyle = INK.soft;
+      pen.font = `700 20px ${font}`;
+      pen.fillText(list.empty(kind), pad, top + 8 + rowHeight / 2);
+    }
+    rows.forEach((one, row) => {
+      const rowTop = top + 6 + row * rowHeight, middle = rowTop + rowHeight / 2;
+      if (row % 2 === 0) { pen.fillStyle = INK.stripe; pen.fillRect(0, rowTop, width, rowHeight); }
+      pen.textAlign = 'left';
+      pen.fillStyle = INK.white;
+      pen.font = `800 22px ${font}`;
+      pen.fillText(exportClock(one.spot), pad, middle);
+      // The player's picture, or the first letter on the name's own colour, as on the list.
+      const faceLeft = pad + 86, faceSize = 34, face = faces.get(one.id) ?? null;
+      pen.save();
+      roundedBox(pen, faceLeft, middle - faceSize / 2, faceSize, faceSize, 8);
+      pen.clip();
+      if (face) pen.drawImage(face, faceLeft, middle - faceSize / 2, faceSize, faceSize);
+      else {
+        const hue = Array.from(one.name).reduce((sum, letter) => sum + letter.charCodeAt(0) * 7, 0) % 360;
+        pen.fillStyle = `hsl(${hue} 45% 42%)`;
+        pen.fillRect(faceLeft, middle - faceSize / 2, faceSize, faceSize);
+        pen.fillStyle = INK.white;
+        pen.textAlign = 'center';
+        pen.font = `800 18px ${font}`;
+        pen.fillText(one.name.trim().charAt(0).toUpperCase(), faceLeft + faceSize / 2, middle + 1);
+      }
+      pen.restore();
+      pen.textAlign = 'right';
+      pen.fillStyle = INK.blue;
+      pen.font = `800 22px ${font}`;
+      pen.fillText(one.id, right, middle);
+      const idWidth = pen.measureText(one.id).width;
+      pen.font = `700 16px ${font}`;
+      const tagWidth = one.tag ? pen.measureText(one.tag).width + 10 : 0;
+      const nameLeft = faceLeft + faceSize + 12, room = right - idWidth - 24 - nameLeft - tagWidth;
+      pen.textAlign = 'left';
+      pen.fillStyle = INK.white;
+      pen.font = `800 22px ${font}`;
+      const name = fitted(pen, one.name, room);
+      pen.fillText(name, nameLeft, middle);
+      const nameWidth = pen.measureText(name).width;
+      if (one.tag) { pen.fillStyle = INK.soft; pen.font = `700 16px ${font}`; pen.fillText(one.tag, nameLeft + nameWidth + 10, middle + 2); }
+    });
+    ranges.forEach(([from, until], tile) => {
+      const tileWidth = (width - pad * 2 - tileGap * (columns - 1)) / columns;
+      const left = pad + (tile % columns) * (tileWidth + tileGap), tileTop = top + 14 + Math.floor(tile / columns) * (tileHeight + tileGap);
+      roundedBox(pen, left, tileTop, tileWidth, tileHeight, 10);
+      pen.fillStyle = INK.pill;
+      pen.fill();
+      pen.strokeStyle = INK.pillEdge;
+      pen.lineWidth = 1;
+      pen.stroke();
+      pen.textAlign = 'center';
+      pen.fillStyle = INK.white;
+      pen.font = `800 21px ${font}`;
+      pen.fillText(`${exportClock(from)} – ${exportClock(until)}`, left + tileWidth / 2, tileTop + tileHeight / 2 + 1);
+    });
+    top += bodyHeight(list) + (at < lists.length - 1 ? between : 0);
+  });
+  // The foot: the site's logo, drawn as the page's own is (the state's number, STATE over HUB as wide as each other).
+  pen.fillStyle = INK.line;
+  pen.fillRect(0, top, width, 1);
+  const state = lists[0]?.look?.state ?? '';
+  const base = top + footHeight / 2 + 13;
+  pen.textBaseline = 'alphabetic';
+  pen.textAlign = 'left';
+  pen.fillStyle = INK.blue;
+  pen.font = `800 40px ${font}`;
+  pen.fillText(state, pad, base);
+  const numberWidth = state ? pen.measureText(state).width + 8 : 0;
+  pen.fillStyle = INK.white;
+  const stack = (word: string, size: number, baseline: number, target: number) => {
+    pen.font = `800 ${size}px ${font}`;
+    const wide = pen.measureText(word).width;
+    pen.save();
+    pen.translate(pad + numberWidth, baseline);
+    pen.scale(target / wide, 1);
+    pen.fillText(word, 0, 0);
+    pen.restore();
+  };
+  stack('STATE', 15, base - 17, 50);
+  stack('HUB', 19, base, 50);
   return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 }

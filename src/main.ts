@@ -4095,7 +4095,7 @@ function prepSource(): PrepSource {
   }).filter(one => one.state === null || one.state === Number(STATE_NUMBER));
   const ofWeek = (table: string) => (rowsOf(table) ?? []).filter(row => String(row.prep_date) === prepDate);
   return {
-    prepDate, me, known, accounts, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
+    prepDate, me, known, accounts, state: STATE_NUMBER, ready: rowsOf('svs_prep_applications') !== null && rowsOf('game_accounts') !== null,
     settings: (ofWeek('svs_prep_settings')[0] ?? null) as unknown as PrepSettingsRow | null,
     applications: ofWeek('svs_prep_applications') as unknown as PrepApplicationRow[],
     confirmed: ofWeek('svs_prep_confirmed') as unknown as PrepConfirmedRow[],
