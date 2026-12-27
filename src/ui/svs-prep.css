@@ -2153,12 +2153,11 @@ button.sp-notice.bug-note { width: 100%; border: none; font: inherit; color: inh
 .sp-pop-export .sp-export-view { display: flex; flex-direction: column; gap: 0.5rem; }
 .sp-pop .sp-pop-export .sp-export-take { display: flex; justify-content: flex-end; gap: 0.5rem; width: 100%; margin: 0; }
 .sp-pop-export .sp-export-act { position: relative; display: flex; }
-/* The two choices of a button open right under it, as wide as the button, in the profile menu's own look (her, 27 Dec
-   17:01: "put it under the copy or download"). The preview stops early enough to leave them room on the screen. */
-.sp-pop .sp-pop-export .sp-export-ask { width: 9rem; min-width: 0; padding: 0; }
-.sp-pop-export .sp-export-menu { top: calc(100% + 0.25rem); bottom: auto; left: 0; right: 0; width: auto; max-width: none; padding: 0.25rem;
-  /* Solid: it hangs below the pop-up, over the page, and a glass inside a glass shows the page through. */
-  background: #18213A; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.625rem; box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.55); backdrop-filter: none; }
-.sp-pop .sp-pop-export .sp-export-menu .account-menu-item { flex: none; width: 100%; height: auto; min-height: 2rem; padding: 0.25rem 0.5rem; border: 1px solid transparent; border-radius: 0.5rem; background: none; font-size: 0.8125rem; justify-content: center; white-space: nowrap; }
+/* The two choices of a button open right under it (her, 27 Dec 17:01: "put it under the copy or download"), in the
+   button's own colour (17:05: "it shouldn't be a different colour from the button"): that colour made solid, since
+   they hang below the pop-up, over the page. The preview stops early enough to leave them room on the screen. */
+.sp-pop-export .sp-export-menu { top: calc(100% + 0.375rem); bottom: auto; right: 0; width: max-content; min-width: 100%; padding: 0.375rem;
+  background: #475368; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 0.5rem; backdrop-filter: none; }
+.sp-pop .sp-pop-export .sp-export-menu .account-menu-item { flex: none; width: 100%; height: auto; min-height: 2.25rem; padding: 0.375rem 0.625rem; border: 1px solid transparent; border-radius: 0.5rem; background: none; color: #fff; font-size: 0.875rem; text-align: left; justify-content: flex-start; white-space: nowrap; }
 @media (hover: hover) { .sp-pop .sp-pop-export .sp-export-menu .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
 @media (max-width: 999px) { .sp-pop-export .sp-export-act { flex: 1; } .sp-pop .sp-pop-export .sp-export-ask { width: 100%; } }
