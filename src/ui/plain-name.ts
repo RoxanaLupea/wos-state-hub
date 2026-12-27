@@ -39,7 +39,19 @@ const LOOKALIKES: Record<string, string> = {
   'ꎇ': 'f', 'ꁅ': 'g', 'ꀍ': 'h', 'ꀤ': 'i', 'ꀭ': 'k', 'ꎭ': 'l', 'ꂵ': 'm', 'ꈤ': 'n', 'ꂦ': 'o', 'ꉣ': 'p', 'ꆰ': 'q', 'ꋪ': 'r',
   'ꌗ': 's', '꓄': 't', 'ꀎ': 'u', 'ꃴ': 'w', 'ꉧ': 'x', 'ꌩ': 'y', 'ꁴ': 'z', 'Ꮧ': 'a', 'ፈ': 'c', 'ጀ': 'x', 'ፚ': 'z',
   'Ꮴ': 'u', 'Ꮄ': 'l', 'Ꮭ': 'l', 'Ᏸ': 'b', 'Ꭾ': 'p', 'Ꮒ': 'h', 'Ꮥ': 's', 'Ꮦ': 't', 'Ꭹ': 'y',
+  // Found by going through every name of the state (27 Dec, her: "santa daddy tif will not be found if I am looking for
+  // tif or daddy?"): Śαηṭα ÐαԀԀყ Tıғ, Ҟ Ⱥ ꓅, ɢєтнѕємαηє, OĐΞNGłɆ, ꌚᎮꀤꎇ ꓄ꀤꎇ.
+  'ғ': 'f', 'Ғ': 'f', 'є': 'e', 'Є': 'e', 'Ԁ': 'd', 'ҟ': 'k', 'Ҟ': 'k', 'ⱥ': 'a', 'Ⱥ': 'a', 'ყ': 'y', 'ꌚ': 's', 'ξ': 'e',
+  'Ξ': 'e', '꓅': 't', 'Ꭶ': 's',
+  // Chinese-looking characters used as Latin letters (Ꭶ乇ㄒ卄, 匚卂ㄒ 卂丂ㄒ尺ㄖ卩卄乇): only the ones seen in names, so
+  // the characters of real Chinese names stay themselves.
+  '乇': 'e', 'ㄒ': 't', '卄': 'h', '匚': 'c', '卂': 'a', '丂': 's', '尺': 'r', 'ㄖ': 'o', '卩': 'p',
 };
+
+// Letters and digits of other scripts that names use only as drawing: the wings around a name (ʚ Sams ɞ), a bear's or a
+// cat's face (ʕ·ᴥ·ʔ, ᓚᘏᗢ), ribbons and hearts (୨୧, ღ, ෆ), an apostrophe inside a word (Gʻoat). Left out, like the hearts
+// and stars that are not letters.
+const DRAWING = new Set(['ʚ', 'ɞ', 'ʕ', 'ʔ', 'ᴥ', 'ᴗ', 'ʻ', 'ʼ', 'ᓚ', 'ᘏ', 'ᗢ', '୨', '୧', '໒', 'ෆ', 'ღ', 'ꈊ', 'ꇤ', 'ᰔ']);
 
 const TO_LATIN = new Map<string, string>(Object.entries(LOOKALIKES));
 
@@ -48,8 +60,10 @@ const TO_LATIN = new Map<string, string>(Object.entries(LOOKALIKES));
 export function plainName(name: string): string {
   let plain = '';
   for (const character of Array.from(name.normalize('NFKD'))) {
-    const looksLike = TO_LATIN.get(character);
+    // A letter listed in one case only is found by its other case too (Ԁ by ԁ), so a capital can never be missed.
+    const looksLike = TO_LATIN.get(character) ?? TO_LATIN.get(character.toLowerCase()) ?? TO_LATIN.get(character.toUpperCase());
     if (looksLike) { plain += looksLike; continue; }
+    if (DRAWING.has(character)) continue;
     // Marks laid over a letter (the ҉ around Ace's letters, accents) are drawing, not letters.
     if (/\p{M}/u.test(character)) continue;
     if (/[\p{L}\p{N}]/u.test(character)) plain += character.toLowerCase();
