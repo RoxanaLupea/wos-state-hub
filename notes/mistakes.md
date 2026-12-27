@@ -388,7 +388,9 @@ Mistakes: 50
 - 27 Dec 02:14: watched her video one still per second and missed Boom tapping Admin; told her to reopen the app. Look
   at a video frame by frame where the taps are before answering.
 - 27 Dec 01:50: said yes, the API gives a player's place, from the notes alone; three accounts off the map had none.
-- 27 Dec 15:54-16:23: the Export pop-up's choices, wrong 10 times (12 with two repeated): 4 built (two rows of tabs,
+- 27 Dec 15:54-16:51: the Export pop-up's choices, wrong 12 times (14 with two repeated), 57 minutes of hers: 6 built (two rows of tabs,
   four tabs in a row, days side by side with four buttons, pills at the top), 6 in words. Every one kept Reserved /
   Available as a view to switch and only moved the controls. Her answer: the top is the page's structure (the days);
   what is copied or downloaded is picked with the actions. Understand what each choice is before placing it.
+  The 11th and 12th were made by joining pieces she had already refused (a switch moved to the bottom; then two
+  pictures side by side over four buttons, the 16:06 one with the axes swapped). Her: "Stop refining mistakes."
