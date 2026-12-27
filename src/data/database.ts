@@ -17,6 +17,12 @@ const STATE_HUB_PUBLIC_KEY =
 const projectUrl: string = import.meta.env.VITE_SUPABASE_URL || STATE_HUB_PROJECT_URL;
 const publicKey: string = import.meta.env.VITE_SUPABASE_ANON_KEY || STATE_HUB_PUBLIC_KEY;
 
+// A player's picture from the site's own store (supabase/player-pictures.sql): the database hands it over as a picture
+// to whoever asks, with the public key in the address, since a page asks for a picture without signing in.
+export function storedPictureAddress(address: string): string {
+  return `${projectUrl}/rest/v1/rpc/photo?address=${encodeURIComponent(address)}&apikey=${encodeURIComponent(publicKey)}`;
+}
+
 let openConnection: SupabaseClient | null = null;
 // The trial admin's: the same connection, its writes kept in the browser (trial-sandbox.ts).
 let sandboxConnection: SupabaseClient | null = null;

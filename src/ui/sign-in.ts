@@ -5,7 +5,7 @@ import './sign-in.css';
 import { escapeForPage } from './escape.ts';
 import { imageUrl } from './event-icon.ts';
 import { signInWith, type SignInProvider } from '../data/auth.ts';
-import { pictureAddress } from './broken-picture.ts';
+import { wholePictureAddress } from './broken-picture.ts';
 import { askAdmin, keepSession, lookUpPlayer, setPassword, signInWithPassword, signUp, type FoundPlayer, type LoginSession } from '../data/password-login.ts';
 
 const mark = (drawing: string) => `<svg class="login-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"` +
@@ -63,7 +63,7 @@ const step = (icon: string, title: string, words: string, done = false) =>
 // The player an ID belongs to, as the game shows him.
 function playerFound(under: string): string {
   if (!found || foundFor !== typed.id) return '';
-  const picture = found.avatar ? `<img src="${escapeForPage(pictureAddress(found.avatar))}" alt="">` : `<span>${escapeForPage(found.name.slice(0, 1))}</span>`;
+  const picture = found.avatar ? `<img src="${escapeForPage(wholePictureAddress(found.avatar))}" alt="">` : `<span>${escapeForPage(found.name.slice(0, 1))}</span>`;
   return `<div class="login-player">${picture}<p><b>${escapeForPage(found.name)}</b>${under}</p></div>`;
 }
 

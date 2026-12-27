@@ -22,7 +22,7 @@ import { loadingFox } from './loading-fox.ts';
 import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { helpNotice } from './login-help.ts';
-import { markNoticesRead, playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
+import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
@@ -1322,7 +1322,8 @@ function exportShot(which: string, what: ExportKind): Promise<Blob | null> {
     if (shown && shot && prep.pop?.kind === 'export' && prep.pop.which === which) shown.src = shot.address;
   };
   if (made) { place(); return Promise.resolve(made.blob); }
-  return exportPicture(exportLists(which), what, address => playerPictureForExport(pictureAddress(address))).then(blob => {
+  // The players' pictures come from the site's own store, which lets a page draw them into a picture.
+  return exportPicture(exportLists(which), what, async address => pictureAddress(address)).then(blob => {
     if (blob && !exportShots.has(key)) exportShots.set(key, { blob, address: URL.createObjectURL(blob) });
     place();
     return blob;

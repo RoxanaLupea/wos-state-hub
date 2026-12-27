@@ -2,6 +2,7 @@
 // torn-picture sign, so it is clear the picture did not load (Roxanne, 27 Nov). A player
 // with no picture yet keeps the first letter of their name (pictureOf).
 import { escapeForPage } from './escape.ts';
+import { storedPictureAddress } from '../data/database.ts';
 
 const LOGO = (import.meta.env?.BASE_URL ?? './') + 'images/wos-logo.webp';
 const TORN_PICTURE = '<svg viewBox="0 0 24 24" class="pic-torn" fill="none" stroke="currentColor" stroke-width="1.7"' +
@@ -24,35 +25,56 @@ export function brokenPicture(): string {
     `<span class="pic-veil">${TORN_PICTURE}</span></span>`;
 }
 
-// Where a player's picture is. A player who never chose one has the game's default, which Whiteout Stats gives as a path
-// on its own site ("/assets/icons/hero_headpic_50000.png"); written whole it loads, left as a path it was asked of this
-// site and failed, for 164 of the state's 676 players (Roxanne, 27 Dec 19:29: "I want all the photos correctly").
+// A player's picture as the game data gives it, written whole. A player who never chose one has the game's default,
+// which Whiteout Stats gives as a path on its own site ("/assets/icons/hero_headpic_50000.png"); left as a path it was
+// asked of this site and failed, for 164 of the state's 676 players (Roxanne, 27 Dec 19:29: "I want all the photos
+// correctly").
 const STATS_SITE = 'https://api.whiteoutstats.com';
-export function pictureAddress(address: string): string {
-  return address.startsWith('/assets/') ? STATS_SITE + address : address;
+export function wholePictureAddress(given: string): string {
+  return given.startsWith('/assets/') ? STATS_SITE + given : given;
 }
 
-// A player's picture from the game, or the logo while that picture has just failed.
+// Where the site loads a player's picture from: its own store, which fetched it once and keeps it (her, 27 Dec 19:52:
+// "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves, and then
+// only changing it when a new one shows up?"). The store holds the pictures of the game's picture server and the default
+// ones; any other address is asked as it is.
+const HELD = [/^https:\/\/gof-formal-avatar\.akamaized\.net\/avatar\//, /^https:\/\/api\.whiteoutstats\.com\/assets\/icons\//];
+export function pictureAddress(given: string): string {
+  const whole = wholePictureAddress(given);
+  return HELD.some(shape => shape.test(whole)) ? storedPictureAddress(whole) : whole;
+}
+
+// A player's picture, or the logo while that picture has just failed. From the store it is asked in a way the export may
+// also draw it; should the store not have it, the picture's own address is asked next (the watcher below).
 export function playerPictureMarkup(given: string): string {
-  const address = pictureAddress(given);
+  const whole = wholePictureAddress(given), address = pictureAddress(given);
   const failed = failedAt.get(address);
   if (failed !== undefined && Date.now() - failed < DRAWN_AGAIN_AFTER) return brokenPicture();
   failedAt.delete(address);
-  return `<img src="${escapeForPage(address)}" alt="" data-player-picture>`;
+  const fromStore = address !== whole;
+  return `<img src="${escapeForPage(address)}" alt="" data-player-picture${fromStore ? ` crossorigin="anonymous" data-own="${escapeForPage(whole)}"` : ''}>`;
 }
 
-// Once, when the site starts: a player's picture that fails is tried again, and swapped for the logo when it fails twice.
+// Once, when the site starts: a player's picture that fails is asked again, and swapped for the logo only when every way
+// has failed: the store, then the picture's own address, then that address once more a moment later.
 export function watchBrokenPictures(): void {
   document.addEventListener('error', event => {
     const picture = event.target;
     if (!(picture instanceof HTMLImageElement) || !picture.hasAttribute('data-player-picture')) return;
-    const address = picture.getAttribute('src') ?? '';
-    if (!picture.hasAttribute('data-tried-again')) {
-      picture.setAttribute('data-tried-again', '');
-      window.setTimeout(() => { if (picture.isConnected) picture.src = address; }, TRIED_AGAIN_AFTER);
+    const asked = picture.getAttribute('src') ?? '';
+    const first = picture.getAttribute('data-first') ?? asked, own = picture.getAttribute('data-own');
+    if (!picture.hasAttribute('data-first')) picture.setAttribute('data-first', first);
+    if (own && asked !== own) {
+      picture.removeAttribute('crossorigin');
+      picture.src = own;
       return;
     }
-    failedAt.set(address, Date.now());
+    if (!picture.hasAttribute('data-tried-again')) {
+      picture.setAttribute('data-tried-again', '');
+      window.setTimeout(() => { if (picture.isConnected) picture.src = asked; }, TRIED_AGAIN_AFTER);
+      return;
+    }
+    failedAt.set(first, Date.now());
     const holder = document.createElement('template');
     holder.innerHTML = brokenPicture();
     picture.replaceWith(holder.content);
