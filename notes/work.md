@@ -39,6 +39,9 @@ From now in this work: fixes are gathered and released when there is more than o
   not decided and is testing how many characters and new lines a message in the game takes. Her rule for every text
   exported for the game: it fits one message or two, and where it is split, it is split in the right place. Change
   nothing in the text until she gives the limits.
+  The limits, from her (27 Dec 20:04, counted on her own paste; 19:50 for the lines): a message in the game takes 512
+  characters and 11 new lines. (My 494 was a miscount.) Still open: how many characters fit on one row of the game's
+  chat before it wraps, and which of the two shapes she picks.
 
 ## Now: Export draws the players' own photos; the loading fox. RELEASED to the live site 27 Dec 19:26 (her "Yes"), 0c25512e, preview has it too
 - Why it showed letters: the game's picture server (gof-formal-avatar.akamaized.net) sends a picture without the
