@@ -282,9 +282,14 @@ export function endBoardDrag(): string[] | null {
 }
 
 // The boards as the database keeps them (game_states' data->boards), our alliances' logos put where their badges go.
+// The game's boards the site shows on no leaderboard: State, SvS > Side by side and Admin > Compare all read their
+// boards here (her, 27 Dec 02:43: "Hero power without equipment and hero equipment power make no sense in leaderboards
+// and i want them removed from all of them").
+const BOARDS_NOT_SHOWN = new Set(['hero_no_equip', 'hero_equip']);
+
 export function boardsFrom(value: unknown, logoOf: (tag: string) => string): Board[] {
   if (!Array.isArray(value)) return [];
-  return value.map(item => {
+  return value.filter(item => !BOARDS_NOT_SHOWN.has(String((item as Record<string, unknown>)?.key ?? ''))).map(item => {
     const board = item as Record<string, unknown>;
     const isAlliance = board.kind === 'alliance';
     const rows = (Array.isArray(board.rows) ? board.rows : []).map(one => {
