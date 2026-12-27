@@ -96,6 +96,9 @@ function fitted(pen: CanvasRenderingContext2D, text: string, room: number): stri
   return letters.join('') + '…';
 }
 
+// The fox's colours, measured on its picture (public/images/site/fox.png): where along the number each one sits.
+const FOX_COLOURS: [number, string][] = [[0, '#9FDAFE'], [0.5, '#D4EFFE'], [1, '#B1A0FE']];
+
 // One list as a picture: the head as the list's card has it (the emblem, the title, its buffs; the weekday and the date),
 // then the reserved slots in rows, in the text's own order (the time, the ID, then the player's picture, name and
 // alliance), or the free time as tiles in three columns, and the app's logo at the foot. The pop-up shows this very
@@ -240,7 +243,11 @@ export async function exportPicture(lists: ExportList[], kind: ExportKind): Prom
     pen.textAlign = 'left';
     pen.font = `800 36px ${font}`;
     const numberWidth = pen.measureText(state).width;
-    pen.fillStyle = INK.blue;
+    // The number in the fox's own colours (her, 27 Dec 17:06: "can 1458 be drawn in the same way as the fox? Mainly
+    // the colours"): its ice blue at the left, its pale light in the middle, its violet at the right.
+    const fox = pen.createLinearGradient(left, base - 26, left + numberWidth, base);
+    FOX_COLOURS.forEach(([at, colour]) => fox.addColorStop(at, colour));
+    pen.fillStyle = fox;
     pen.fillText(state, left, base);
     pen.fillStyle = INK.white;
     const stack = (word: string, size: number, baseline: number) => {
