@@ -1061,16 +1061,13 @@ and Alliance requests as three cards on one page.
   started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
   Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.
 
-## Inbox, Submissions, account pages, publish question (28 Dec 21:00) - built on branch inbox-and-submissions
+## Inbox, Submissions, account pages, publish question (28 Dec 21:00) - live 28 Dec 23:30 (with edit-one-way)
 - On top of edit-one-way (goes out with it). Her mockups of 28 Dec 19:30-20:39, her go 20:40.
 - src/ui/inbox.ts (one class a kind of notice), src/ui/submissions.ts (cards; all five alliance events; Review in the
   page), shell.ts ACCOUNT_PAGES (name in the cutout, title, logo goes back), battle-planning.ts publishQuestion.
 - Only the R4s of the member's own alliance get a submission (and admins); members submit for their own alliance only.
-- Database, NOT run: supabase/inbox-notices.sql and the last part of supabase/result-submissions.sql. Tried undone 28 Dec
-  23:04, all as meant: a member submits for their own alliance only, only its R4s see and approve it; only the battle
-  editors can notify (53 players for the map of 2 Jan, not doubled when told again); unpublish takes the notices away.
-  Run them with the release: the live site before it cannot draw a "published" notice.
-- Ask her: preview or live. At live: share battle_drafts 17 and 23.
+- Database run 28 Dec 23:26 (supabase/inbox-notices.sql, end of result-submissions.sql), tried undone first.
+- battle_drafts 17 and 23 (2 Jan plan and map) shared at the release.
 - A member's Championship has no group ranking to submit (only R4s add it, after the rounds are saved): its card shows
   the event's logo where the place would be.
 
