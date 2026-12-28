@@ -8,6 +8,8 @@ export interface PrepApplicationRow { prep_date: string; player_id: string; play
 export interface PrepRejectedRow { prep_date: string; list: string; spot: number; player_id: string; reason?: string | null }
 // A notice in a player's inbox: what happened (kind) and what it is about (details).
 export interface NoticeRow { id: number; player_id: string; kind: string; details: { prep_date?: string; list?: string; spot?: number; from?: number; words?: string; page?: string; report?: number; player?: string; name?: string; request?: number; about?: string;
+  // A login request whose code was made (when), or that is over (supabase/login-help-state.sql).
+  made?: string; closed?: boolean;
   // Who did it, written by the database (supabase/inbox-notices.sql), and what was published.
   by?: { player?: string; name?: string; avatar?: string; president?: boolean }; battle_date?: string; together?: string; last?: string; parts?: string[] }; created_at: string; read_at: string | null }
 export interface PrepConfirmedRow { prep_date: string; list: string; spot: number; player_id: string; player_name: string; alliance_tag: string }

@@ -52,7 +52,9 @@ export const linkRequest = new LinkRequest();
 
 // A request in an admin's inbox: who asks, and the code once it is made. The code is known only here, until the page
 // is loaded again; making another replaces it.
-interface HelpDetails { request?: number; player?: string; name?: string; about?: string }
+interface HelpDetails { request?: number; player?: string; name?: string; about?: string; made?: string; closed?: boolean }
+// A code works for 3 days; until then nobody makes another, and none once the request is over (her, 28 Dec 23:34).
+const CODE_WORKS = 3 * 86400000;
 class HelpNotice extends HelpPart {
   private code = '';
   private copied = false;
@@ -60,6 +62,8 @@ class HelpNotice extends HelpPart {
   // The part of the notice's card that makes and copies the code (inbox.ts).
   html(details: HelpDetails): string {
     const name = escapeForPage(String(details.name ?? details.player ?? ''));
+    if (!this.code && details.closed) return '<p>This request is closed.</p>';
+    if (!this.code && details.made && Date.now() - Date.parse(details.made) < CODE_WORKS) return '';
     return '<div class="login login-notice-act">' + (this.code
       ? `<div class="login-code"><b>${this.code}</b></div><p class="login-say">Send this code to ${name} in the game. It works once, for 3 days.</p>` +
         this.button(this.copied ? 'Copied' : 'Copy the code', LOGIN_MARKS.tick, `copy|${this.request}`)

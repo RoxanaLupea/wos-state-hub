@@ -130,6 +130,7 @@ class LoginNotice extends Notice {
   protected title(): string { return escapeForPage(String(this.details.name ?? this.details.player ?? '')); }
   protected line(): string { return this.details.about === 'link' ? 'Wants this ID on another login' : 'Forgot the password'; }
   protected override extra(): string { return helpNotice(this.details); }
+  protected override done(): string { return this.details.made ? 'Code made by' : ''; }
 }
 
 function noticeOf(row: NoticeRow, context: InboxContext): Notice {
