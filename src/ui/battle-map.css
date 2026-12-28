@@ -1,7 +1,7 @@
 /* SvS > Rules (named so 3 Dec): the rules on the left as her Discord post has them, the map on the right taking
    more than half the space, its snapshots in the map's empty top right corner. */
 .work-page.bt-map-page { display: grid; gap: 1.875rem; align-items: start; }
-.bt-rules, .bt-map { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.bt-rules, .bt-rules-side, .bt-map { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
 
 .bt-rules-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; margin: 0 0 0.25rem; font-size: 1.5rem; font-weight: 900;
   color: var(--text); letter-spacing: 0.01em; }
@@ -117,19 +117,24 @@
    need a card on the rules"); its draft bar is its first row. */
 /* As tall as the map beside it; longer rules scroll inside the card (Roxanne, 11 Dec: "make the panel the same
    height"). */
+.bt-rules-side { gap: 0.5rem; align-self: stretch; }
 .bt-rules.glass { padding: 1rem 1.25rem 1.25rem; align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
-@media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-map-page > .bt-rules.glass { height: var(--map-height, auto); } }
+@media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-rules-side { height: var(--map-height, auto); }
+  .bt-rules-side > .bt-rules.glass { flex: 1; }
+  /* The edit bar inside the card, on the same line as the map's inside the map; the card still starts level with the map
+     (her, 28 Dec). */
+  .bt-rules.glass > .edit-bar { flex: none; height: 2rem; margin-bottom: -0.625rem; }  }
 /* The map's tools over the map's top edge, in its corners where there are no tiles. */
 /* The same inset as the rules' card padding, so both drafts rows sit at the same height (Roxanne, 11 Dec: "they're
    not aligned"). */
 .bt-map-frame > .bt-map-toolbar { position: absolute; z-index: 4; top: calc(1rem + 1px); left: calc(1.25rem + 1px); right: calc(1.25rem + 1px); margin: 0; min-height: 2rem;
   pointer-events: none; }
-.bt-rules.glass > .bt-drafts { min-height: 2rem; }
-.bt-map-frame > .bt-map-toolbar > *, .bt-map-frame > .bt-map-toolbar .bt-drafts > * { pointer-events: auto; }
+.bt-map-frame > .bt-map-toolbar > *, .bt-map-frame > .bt-map-toolbar .edit-bar > * { pointer-events: auto; }
 .bt-map-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.375rem; margin-bottom: 0.75rem; }
-.bt-map-toolbar .bt-drafts { display: contents; }
-.bt-map-toolbar .work-choices, .bt-map-toolbar .bt-draft-acts { display: flex; align-items: center; gap: 0.375rem 1.375rem; }
-.bt-map-toolbar .bt-draft-acts { order: 9; margin-left: auto; }
+.bt-map-toolbar .work-choices { display: flex; align-items: center; gap: 0.375rem 1.375rem; }
+/* At the right end, after the views where a map has them. */
+.bt-map-toolbar .edit-bar { order: 9; margin-left: auto; }
+.bt-view-tools + .edit-bar { margin-left: 0; }
 .bt-map-toolbar .bt-page-tabs { margin: 0; border: none; }
 .bt-spot-card { position: absolute; left: 0; top: 0; z-index: 5; display: flex; flex-direction: column; gap: 0.625rem;
   padding: 0.75rem 0.875rem 0.875rem; width: 17.5rem; border-radius: 0.75rem; background: var(--popup-glass); border: 1px solid var(--glass-border);
@@ -160,19 +165,21 @@
      above that row they opened off the screen. */
   .bt-map-frame > .bt-map-tools { order: -1; margin-bottom: 0.75rem; }
   .bt-map-frame::before { display: none; }
-  /* Two rows above the map: the drafts row as in the rules' card (the name, then Edit, Private, Publish, Delete on one
-     line), then the view switch and Export (Roxanne, 11 Dec, the phone's three ragged rows: "this is bs"). */
-  .bt-map-frame > .bt-map-toolbar { display: flex; flex-flow: row wrap; align-items: center; gap: 0.625rem 1.25rem; }
-  .bt-map-frame > .bt-map-toolbar .bt-drafts { flex: 1 1 100%; min-width: 0; max-width: 100%; display: flex; flex-wrap: nowrap; align-items: center; column-gap: 0.75rem; }
-  .bt-map-frame > .bt-map-toolbar .bt-draft-acts { margin-left: auto !important; }
-  .bt-map-frame > .bt-map-toolbar .bt-view-tools { flex: 1 1 100%; order: 10; margin: 0; justify-content: space-between; }
+  /* One line above the map: the views, then the edit bar at its right end (her, 28 Dec); the map's own tools go under
+     it while editing. */
+  .bt-map-frame > .bt-map-toolbar { display: flex; flex-flow: row wrap; align-items: center; gap: 0.375rem 0.5rem; min-height: 0; margin: 0.25rem 0 0.5rem; }
+  .bt-map-frame > .bt-map-toolbar > * { order: 3; }
+  .bt-map-frame > .bt-map-toolbar .bt-view-tools { order: 1; margin: 0; }
+  .bt-map-frame > .bt-map-toolbar .edit-bar { order: 2; margin-left: auto; gap: 0.5rem; }
+  /* The bar takes the room the page kept above its first card, and no more. */
+  .work-page.bt-page.bt-map-page:has(.edit-bar) { gap: 0.5rem; margin-top: -1.25rem; }
+  .bt-map-page:has(.edit-bar) .bt-rules.glass { padding-top: 0.875rem; padding-bottom: 0.875rem; }
   /* The spot's card under the map, not over it: the map is too small to hold it. */
   .bt-map-frame > .bt-spot-card { position: static; width: auto; margin-top: 0.75rem; }
 }
 
 /* The map's view switch and Export, at the toolbar's end before the draft's actions (battle-map.ts viewTools). */
 .bt-view-tools { display: flex; align-items: center; gap: 1rem; order: 8; margin-left: auto; pointer-events: auto; }
-.bt-map-toolbar .bt-draft-acts { margin-left: 0 !important; }
 .bt-export { display: inline-flex; align-items: center; gap: 0.3125rem; }
 .bt-export svg { width: 1rem; height: 1rem; }
 /* A note line in italics, without a bullet (the Tyrant instructions, from her Discord post, 12 Dec). */

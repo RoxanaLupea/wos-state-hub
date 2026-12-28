@@ -1,4 +1,5 @@
-import { closeInbox, inboxPop, prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import { closeInbox, inboxPage, inboxWindow, openInboxWindow, type InboxContext } from './ui/inbox.ts';
+import { prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import { bugReportClick, bugReportPop, bugReportsWaiting, type BugData } from './ui/bug-report.ts';
 import type { BugMessageRow, BugReportRow } from './data/bug-reports.ts';
 import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
@@ -113,7 +114,7 @@ import {
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
-  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS
+  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS, submittedResultCard, submittedVerdict
 } from './ui/results.ts';
 import { seasonPrepOrder, seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
@@ -123,7 +124,7 @@ import { handleTimeFieldBlur, handleTimeFieldFocus, handleTimeFieldInput, handle
 import { moveRankingRow, rankingFromForm, toggleChampionshipLane } from './ui/championship-results.ts';
 import { planFirstRow, planNoteEdit } from './ui/plan-note.ts';
 import { svsOpponentEdit, svsOpponentFirstRow } from './ui/svs-opponent.ts';
-import { SUBMITTED_EVENTS, fieldsOfForm, hasSubmissionsDot, submissionsPage } from './ui/submissions.ts';
+import { SUBMITTED_EVENTS, fieldsOfForm, formOfFields, hasSubmissionsDot, submissionsPage, type SubmissionStatus } from './ui/submissions.ts';
 import { markOwnSubmissionsSeen } from './data/submissions.ts';
 import { answerUnlockRequest, readUnlockRequests, unlockThingAt, type UnlockRequest } from './data/map-elements.ts';
 import { personalEntryForm, personalEntryOf } from './ui/personal-entry.ts';
@@ -136,7 +137,7 @@ import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
 import { GameReads, emptyGameRead, seesPlanningWith, withRoster } from './data/game-reads.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setAttendanceIsAsked, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ACCOUNT_PAGES, ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setAttendanceIsAsked, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { startKeyboardLift } from './ui/keyboard-lift.ts';
@@ -211,6 +212,8 @@ const view = {
   filtersOpen: false,
   // My alliance › Results: the event whose history is open, or empty for the latest results.
   resultHistory: '',
+  // The submission opened on Submissions, or ''.
+  openSubmission: '',
   // The leaderboards' filters, one for State > Leaderboards and one for SvS > Side by side (Roxanne, 29 Nov: "it should
   // be a filter for the svs and a separate one for state leaderboards"): the boards' order, those hidden (on the phone
   // and the computer alike), and how many ranks.
@@ -2595,6 +2598,7 @@ function workContext(): WorkContext {
     choiceOf: name => workChoices.get(name) ?? '',
     isAdmin: isAdmin(person), isOwner: isOwner(person), managesState: managesState(person), managesBattles: managesBattles(person),
     leads: allianceId => leadsAlliance(person, allianceId),
+    belongsTo: allianceId => Boolean(person) && myGameAccounts().some(one => allianceIdOfAccount(one) === allianceId),
     mayReadBlacklist: isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'alliance_manager')),
     troopsOf: troopsOfAccount,
     gameOf: gameOfAccount,
@@ -2655,8 +2659,8 @@ function troopsOfAccount(inGameId: string): Record<string, { tier: string; skill
 // The date a result is recorded under: the run's first day; for SvS, the day of its
 // battle, as the SvS history has always been kept; for a part of a bigger event, the
 // first day of the whole event.
-// The Submissions sections closed on a phone: Approved and Rejected start closed.
-const closedSubmissionSections = new Set<string>(['approved', 'rejected']);
+// The Submissions tab open on a phone.
+let openSubmissionTab: SubmissionStatus = 'open';
 
 // A red dot on the menu: a ticket waits for this R4, or one of this member's was resolved
 // and they have not opened Submissions since.
@@ -2700,32 +2704,17 @@ function markSubmissionsSeen(): void {
   void markOwnSubmissionsSeen().catch(() => undefined).finally(() => { markingSeen = false; });
 }
 
-// A ticket opened from Submissions: the event's Results on that date, with what was
-// submitted ready to fix, approve or reject for its R4s.
-function openSubmission(id: string): void {
+// A submission approved from its review: saved as the result, through the same way a result's form saves.
+async function approveSubmission(id: string): Promise<void> {
   const row = (rowsOf('result_submissions') ?? []).find(one => String(one.id) === id);
-  if (!row) return;
-  const day = dayFromText(String(row.event_date));
-  const nearby = runsBetween(day - 40, day + 40);
-  const occurrence = nearby.find(one => one.eventTypeId === row.event_type_id && resultRunDate(one, nearby) === String(row.event_date));
-  if (!occurrence) return;
-  view.openPage = 'calendar';
-  view.openSubPage = '';
-  view.focusDay = day;
-  view.chosenDay = day;
-  view.openEventKey = occurrence.key;
-  view.openEventDay = day;
-  view.pickedRowKey = null;
-  view.openedFromDay = null;
-  view.tappedKey = occurrence.key;
-  view.tappedMinute = NaN;
-  view.isPanelOpen = true;
-  view.openInfoTab = 'results';
-  view.editing = row.status === 'open' && leadsAlliance(person, String(row.alliance_id))
-    ? `championship-result|${String(row.event_date)}|review|${id}` : null;
-  // The page moves to the event: the review it opens is kept, not closed as a move would.
-  editingPlace = view.openPage + '|' + (view.openEventKey ?? '') + '|' + view.chosenDay;
-  startAtTop.panel = true;
+  if (!row || !person) return;
+  await rereadTables('results', 'result_details', 'result_opponents');
+  const values = formOfFields(row.fields as Record<string, string[]>);
+  values.set('submission_id', id);
+  const text = (name: string) => String(values.get(name) ?? '').trim();
+  const existing = savedResultOf(String(row.event_type_id), String(row.event_date), String(row.alliance_id), text('detail_legion') || null);
+  const key = [row.event_type_id, row.event_date, row.alliance_id, existing ? existing.id : ''].join('|');
+  await rereadTables(...await saveWorkingForm('result', key, text, values, person.userId));
 }
 
 // A person as the game shows them: the name and picture of their main account (or their
@@ -2886,9 +2875,10 @@ function workingPageMarkup(openPage: string, subPage: string): string {
   if (openPage === 'submissions' && person) {
     const signedIn = person;
     markSubmissionsSeen();
-    return submissionsPage({ rows: rowsOf('result_submissions'), userId: signedIn.userId, playerOf,
+    return submissionsPage({ rows: rowsOf('result_submissions'), playerOf,
       isReviewer: isAdmin(signedIn) || isMapKeeper(signedIn) || signedIn.roles.some(one => one.role === 'alliance_manager'),
-      closedSections: closedSubmissionSections,
+      openTab: openSubmissionTab, openId: view.openSubmission,
+      verdictOf: submittedVerdict, resultOf: row => submittedResultCard(workContext(), Number(STATE_NUMBER), row),
       leads: allianceId => leadsAlliance(signedIn, allianceId),
       unlocks: unlockRequests ?? [], isMapKeeper: isMapKeeper(signedIn) });
   }
@@ -2910,6 +2900,25 @@ let mapCitiesAsked = false;
 
 function viewedAllianceId(): string | null {
   return (isAdmin(person) ? workChoices.get('alliance-view') : '') || view.myAllianceId;
+}
+
+// The inbox: a page on a phone, a window on a computer. A published notice opens the page it is about.
+function inboxClick(target: HTMLElement): boolean {
+  const pressed = target.closest<HTMLElement>('[data-inbox]');
+  if (!pressed || target.closest('[data-login-help], [data-bug]')) return false;
+  const [what, part] = (pressed.dataset.inbox as string).split('|');
+  if (what === 'stay') return false;
+  closeInbox();
+  if (what === 'open') {
+    if (window.innerWidth < PHONE_WIDTH) { openSection('inbox'); view.filtersOpen = false; startAtTop.wholePage = true; } else openInboxWindow();
+  } else if (what === 'go') {
+    openSection('event');
+    showEvent(part.startsWith('tyrant') ? 'tyrant' : 'svs');
+    view.openSubPage = part.startsWith('tyrant') ? 'schedule' : part === 'plan' ? 'battle' : 'battle-map';
+    startAtTop.wholePage = true;
+  }
+  draw();
+  return true;
 }
 
 // The controls that belong to the open page, shown in the page head.
@@ -3689,7 +3698,8 @@ function drawTabBands(app: HTMLElement): void {
 const TOP_BAR_CUTOUT_TOP = 12; // the hole starts this far below the bar's top, at 16px to 1rem
 function drawTopBarCutout(): void {
   const bar = document.querySelector<HTMLElement>('.top-bar');
-  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]');
+  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]') ??
+    (window.matchMedia('(min-width: 1000px)').matches ? null : document.querySelector<HTMLElement>('.top-bar.account-open .me-button'));
   const onComputer = window.matchMedia('(min-width: 1000px)').matches;
   if (!bar || !openTab || !onComputer) {
     document.body.style.removeProperty('--top-bar-band');
@@ -3903,8 +3913,11 @@ function drawPage(app: HTMLElement): void {
   const mine = new Set(person ? allMyAccounts().filter(one => one.in_game_id).map(one => String(one.in_game_id)) : []);
   const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id))) : [];
   const inboxNew = notices.filter(row => !row.read_at).length;
+  const inbox: InboxContext = { rows: notices, opponentOf: battleDate => svsOpponentOf(battleDate).state,
+    nameOf: playerId => gameReads.get(playerId)?.name ?? '',
+    reread: () => { void rereadTables('player_inbox').then(() => draw()); } };
   const bugs = bugData();
-  const bar = bugReportPop(bugs) + inboxPop(notices, () => { void rereadTables('player_inbox').then(() => draw()); }) + topBar({
+  const bar = bugReportPop(bugs) + (view.openPage === 'inbox' ? '' : inboxWindow(inbox)) + topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
     eventLabel: currentEventLabel(),
@@ -3958,6 +3971,7 @@ function drawPage(app: HTMLElement): void {
   if (view.openPage !== 'calendar') {
     const subPage = openSubPageId();
     const built =
+      view.openPage === 'inbox' ? inboxPage(inbox) :
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
       view.openPage === 'fortress' && subPage === 'leads' ? fortressLeadsMarkup() :
@@ -4275,6 +4289,7 @@ function handleClicks(event: MouseEvent): void {
   if (target.closest('[data-bug^="thread"]')) closeInbox();
   if (bugReportClick(target, openPageWords, () => { const on = person ? myAccountRow() : null; return { name: (on ? barAccountOf(on).name : '') || 'Me', player: on?.in_game_id ? String(on.in_game_id) : '' }; },
     bugData, () => { void rereadTables('bug_reports', 'bug_report_messages').then(() => draw()); })) { draw(); return; }
+  if (inboxClick(target)) return;
   if (prepClick(target)) { draw(); return; }
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;
@@ -4445,9 +4460,8 @@ function handleClicks(event: MouseEvent): void {
 
   const submissionSection = target.closest<HTMLElement>('[data-sub-section]');
   if (submissionSection) {
-    const section = submissionSection.dataset.subSection as string;
-    if (closedSubmissionSections.has(section)) closedSubmissionSections.delete(section);
-    else closedSubmissionSections.add(section);
+    openSubmissionTab = submissionSection.dataset.subSection as SubmissionStatus;
+    view.openSubmission = '';
     draw();
     return;
   }
@@ -4458,15 +4472,37 @@ function handleClicks(event: MouseEvent): void {
     return;
   }
   const submissionButton = target.closest<HTMLElement>('[data-open-submission]');
-  if (submissionButton) { openSubmission(submissionButton.dataset.openSubmission as string); draw(); return; }
+  if (submissionButton) {
+    view.openSubmission = submissionButton.dataset.openSubmission as string;
+    startAtTop.wholePage = true;
+    draw();
+    return;
+  }
+  const approveSubmissionButton = target.closest<HTMLElement>('[data-approve-submission]');
+  if (approveSubmissionButton) {
+    approveSubmissionButton.setAttribute('disabled', '');
+    void approveSubmission(approveSubmissionButton.dataset.approveSubmission as string)
+      .then(() => { view.openSubmission = ''; draw(); })
+      .catch(error => {
+        approveSubmissionButton.removeAttribute('disabled');
+        const message = document.querySelector('[data-submission-message]');
+        if (message) message.textContent = `Not saved: ${(error as Error).message}`;
+      });
+    return;
+  }
   const rejectButton = target.closest<HTMLElement>('[data-reject-submission]');
   if (rejectButton && person) {
     const signedIn = person;
     rejectButton.setAttribute('disabled', '');
     void saveRow('result_submissions', { id: Number(rejectButton.dataset.rejectSubmission), status: 'rejected',
       resolved_by: signedIn.userId, resolved_at: new Date().toISOString() })
-      .then(async () => { view.editing = null; await rereadTables('result_submissions'); draw(); })
+      .then(async () => { view.openSubmission = ''; await rereadTables('result_submissions'); draw(); })
       .catch(() => rejectButton.removeAttribute('disabled'));
+    return;
+  }
+  // The State Hub logo on a page opened from the menu under the name: back to where the person was, as the phone's back.
+  if (target.closest('[data-go-back]')) {
+    if (placeIndex > 0) history.back(); else { openSection('calendar'); startAtTop.wholePage = true; draw(); }
     return;
   }
   const pageButton = target.closest<HTMLElement>('[data-page]');
@@ -4478,6 +4514,7 @@ function handleClicks(event: MouseEvent): void {
     if (pageButton.dataset.eventPick !== undefined) showEvent(pageButton.dataset.eventPick || null);
     view.filtersOpen = false;
     view.resultHistory = '';
+    view.openSubmission = '';
     // Opening Submissions clears the member's red dot at once.
     if (view.openPage === 'submissions') markSubmissionsSeen();
     startAtTop.wholePage = true;
@@ -7456,6 +7493,7 @@ function backLevel(): number {
   // The leaderboards' list is one step above the page.
   if (isOnLeaderboards()) return view.filtersOpen ? 1 : 0;
   if (view.openPage === 'alliance' && view.openSubPage === 'results') return (view.resultHistory ? 1 : 0) + (view.filtersOpen ? 1 : 0);
+  if (view.openPage === 'submissions') return view.openSubmission ? 1 : 0;
   // SvS Preparation: the calculator opened over the screen and each pop-up are steps (her, 26 Dec 00:28).
   if (isOnPreparation()) return prepOpenLayers();
   if (view.openPage !== 'calendar') return 0;
@@ -7495,7 +7533,8 @@ function placeSnapshot() {
     tappedMinute: Number.isNaN(view.tappedMinute) ? null : view.tappedMinute,
     pickedRowKey: view.pickedRowKey, pickedYearRun: view.pickedYearRun,
     // My alliance › Results: an event's history is a step, so the phone's own back returns from it (her, 15 Dec 05:03).
-    resultHistory: view.resultHistory
+    resultHistory: view.resultHistory,
+    openSubmission: view.openSubmission
   };
 }
 type PlaceSnapshot = ReturnType<typeof placeSnapshot>;
@@ -7530,7 +7569,7 @@ function openSharedAddress(): void {
   const parts = new URLSearchParams(window.location.search);
   const page = parts.get('page');
   // The profile is not one of the sections, but a reload keeps it open too.
-  if (page && (pageById(page) || page === 'player')) view.openPage = page;
+  if (page && (pageById(page) || page in ACCOUNT_PAGES)) view.openPage = page;
   const sub = parts.get('sub');
   if (sub) view.openSubPage = sub;
   // A reload on a phone opens the calendar itself, never the day or event that filled the
@@ -7638,6 +7677,8 @@ function returnToPlace(event: PopStateEvent): void {
         view.filtersOpen = false;
       } else if (view.resultHistory) {
         view.resultHistory = '';
+      } else if (view.openSubmission) {
+        view.openSubmission = '';
       } else if (view.openEventKey && view.openedFromDay !== null) {
         view.openEventKey = null;
         view.pickedRowKey = null;

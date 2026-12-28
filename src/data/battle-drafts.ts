@@ -1,8 +1,7 @@
 // Drafts and publishing for SvS Castle Battle planning (supabase/battle-drafts.sql).
 // Each battle has three parts, drafted and published on their own: the plan, the battle map
-// and the SvS rules. The battle roles work on drafts: private to the maker until they share
-// it, then seen and edited by every battle role, each seeing the others' changes as they happen; players see only what is published, and "work in
-// progress" until then. The Plan and Battle map pages read and write through this file only.
+// and the SvS rules. Each part has one version its editors work on together, each seeing the others' changes as they
+// happen; players see only what is published, and "work in progress" until then. The Plan and Battle map pages read and write through this file only.
 
 import { database } from './database.ts';
 
@@ -91,25 +90,21 @@ export async function setDraftEntry(draftId: number, key: string, value: unknown
   if (error) throw new Error(error.message);
 }
 
-export async function renameDraft(draftId: number, title: string): Promise<void> {
-  const { error } = await database().from('battle_drafts').update({ title }).eq('id', draftId);
-  if (error) throw new Error(error.message);
-}
-
-// The maker shares the draft with every battle role, or makes it private again.
-export async function shareDraft(draftId: number, isShared: boolean): Promise<void> {
-  const { error } = await database().from('battle_drafts').update({ is_shared: isShared }).eq('id', draftId);
-  if (error) throw new Error(error.message);
-}
-
-export async function deleteDraft(draftId: number): Promise<void> {
-  const { error } = await database().from('battle_drafts').delete().eq('id', draftId);
-  if (error) throw new Error(error.message);
-}
-
 // The draft picked becomes what everyone sees.
 export async function publishDraft(draftId: number): Promise<void> {
   const { error } = await database().rpc('publish_battle_draft', { draft: draftId });
+  if (error) throw new Error(error.message);
+}
+
+// The players' inboxes told that a part is published (supabase/inbox-notices.sql).
+export async function notifyPlayers(battleDate: string, part: BattlePart): Promise<void> {
+  const { error } = await database().rpc('tell_players_published', { battle: battleDate, which: part });
+  if (error) throw new Error(error.message);
+}
+
+// Taken from the players again; the version its editors work on stays.
+export async function unpublishPart(battleDate: string, part: BattlePart): Promise<void> {
+  const { error } = await database().from('battle_published').delete().eq('battle_date', battleDate).eq('part', part);
   if (error) throw new Error(error.message);
 }
 
@@ -118,6 +113,7 @@ export async function publishDraft(draftId: number): Promise<void> {
 export function watchBattle(battleDate: string, changes: {
   draft?: (draft: BattleDraft | null, removedId?: number) => void;
   published?: (part: PublishedPart) => void;
+  unpublished?: (part: BattlePart) => void;
 }): () => void {
   const channel = database().channel('battle-' + battleDate);
   if (changes.draft) {
@@ -132,6 +128,11 @@ export function watchBattle(battleDate: string, changes: {
   if (changes.published) {
     channel.on('postgres_changes', { event: '*', schema: 'public', table: 'battle_published', filter: `battle_date=eq.${battleDate}` },
       (payload: { new: Record<string, any> }) => { if (payload.new && 'part' in payload.new) changes.published?.(publishedOf(payload.new)); });
+  }
+  if (changes.unpublished) {
+    // Not filtered by battle either: the row's own date and part are all it carries.
+    channel.on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'battle_published' },
+      (payload: { old: Record<string, any> }) => { if (String(payload.old.battle_date) === battleDate) changes.unpublished?.(payload.old.part as BattlePart); });
   }
   channel.subscribe();
   return () => { void database().removeChannel(channel); };

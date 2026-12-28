@@ -3,6 +3,16 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: one way of editing for every plan page. BUILT on branch edit-one-way (28 Dec), waits on her: preview or live
+SvS Plan, Map, Rules; Tyrant instructions, setups, map: status and Edit, then Cancel, Save, Publish or Unpublish
+(notes/standards/editing.md). Tried on the real database, undone: admin and battle manager can start, publish and
+unpublish; an R4 without a battle role cannot, as before. AT RELEASE: share her private versions of 2 Jan
+(battle_drafts 17 plan and 23 map: is_shared = true), or the other planners do not see them. Fortress season keeps its
+own drafts until discussed.
+Next, her 13:55: think about the map's Players and Areas ("maybe we want to think about that one a little bit"); the
+view of the battle Plan and Formations has to be fixed, a bit later. Tyrant's "+ Setup"
+stays (her, 14:00: nothing she made before is removed unless she is sure), at the left under the cards.
+
 ## Now: the site's own store of players' photos. Database part DONE 27 Dec 20:00; the pages are on the PREVIEW only (07cd2cfb, branch photo-store), NOT live: waits on her look
 Her, 19:52: "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves,
 and then only changing it when a new one shows up? Players also can store 4 different photos and swap between them very
@@ -1050,6 +1060,16 @@ and Alliance requests as three cards on one page.
   game text is a pick ("I think"). To "shall I draw the third button?" she said "No, it's fine", then "No" when I
   started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
   Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.
+
+## Inbox, Submissions, account pages, publish question (28 Dec 21:00) - live 28 Dec 23:30 (with edit-one-way)
+- On top of edit-one-way (goes out with it). Her mockups of 28 Dec 19:30-20:39, her go 20:40.
+- src/ui/inbox.ts (one class a kind of notice), src/ui/submissions.ts (cards; all five alliance events; Review in the
+  page), shell.ts ACCOUNT_PAGES (name in the cutout, title, logo goes back), battle-planning.ts publishQuestion.
+- Only the R4s of the member's own alliance get a submission (and admins); members submit for their own alliance only.
+- Database run 28 Dec 23:26 (supabase/inbox-notices.sql, end of result-submissions.sql), tried undone first.
+- battle_drafts 17 and 23 (2 Jan plan and map) shared at the release.
+- A member's Championship has no group ranking to submit (only R4s add it, after the rounds are saved): its card shows
+  the event's logo where the place would be.
 
 ## Sign up (28 Dec 22:19-22:53) - live
 - A player making an account could not use backspace (box and phone unknown; not reproduced here). The likely cause taken

@@ -67,6 +67,7 @@
   --notice-orange: #F2A65A;
   /* The green of saving, leaning to the page's teal, as on Save. */
   --save-green: #5ED6A6;
+  --edit-waiting: #F2C46B; /* made, but not shown to the players yet (the edit bar) */
 
   /* The calendar week: five weekdays share the space evenly, the two weekend days
      are a little wider because that is where most events sit. */

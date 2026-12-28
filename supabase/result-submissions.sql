@@ -41,3 +41,19 @@ create or replace function public.mark_submissions_seen() returns void
 $$;
 revoke all on function public.mark_submissions_seen() from public;
 grant execute on function public.mark_submissions_seen() to authenticated;
+
+-- A member submits for their own alliance only (her, 28 Dec: "only the forces of that alliance are getting the
+-- submissions"): one of their game accounts plays in it, as the game was last read. All five alliance events.
+create or replace function public.plays_in_alliance(alliance text) returns boolean
+  language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from game_accounts mine
+      join game_player_alliances kept on kept.player_id::text = mine.in_game_id
+      join game_alliances game on game.state_number = kept.state_number and game.tag = kept.alliance_tag
+    where mine.owner_id = auth.uid() and game.alliance_id = alliance);
+$$;
+revoke all on function public.plays_in_alliance(text) from public, anon;
+grant execute on function public.plays_in_alliance(text) to authenticated;
+drop policy if exists "members submit their own" on result_submissions;
+create policy "members submit their own" on result_submissions for insert to authenticated
+  with check (submitted_by = auth.uid() and status = 'open' and plays_in_alliance(alliance_id));

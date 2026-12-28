@@ -20,6 +20,8 @@ export interface WorkContext {
   myAllianceId: string | null;
   // The signed-in person's account id, or null for a guest.
   userId: string | null;
+  // Whether one of the person's game accounts plays in this alliance.
+  belongsTo: (allianceId: string) => boolean;
   // The game account they are on (picked in the menu under their name), or null.
   activeAccount: Row | null;
   // The run the event section is about.

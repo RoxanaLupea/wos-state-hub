@@ -2,6 +2,7 @@
 // Frostdragon Tyrant's Schedule tab: the whole event on one timeline, Crystal Skills and the map beside it.
 // Facts: data/captures/frostdragon-tyrant.md; her decisions: notes/events/frostdragon-tyrant.md.
 import { exportCorner, DRAWN_STYLES, nameFontRules, savePicture, asDataAddress } from './battle-map.ts';
+import { ownColours } from './battle-common.ts';
 import { GEAR } from './shell.ts';
 import './tyrant-schedule.css';
 
@@ -531,7 +532,7 @@ export function tyrantSchedulePage(startMinute: number, nowMinute: number, part 
   // Battle setup.
   // The same draft's bar on Battle setup too (her, 12 Dec: "I don't even have an edit button"): Attack and Defence are
   // edited with the instructions, and on the phone the Setups tab shows no Instructions head.
-  const setups = `<div class="ts-colhead">Battle setup${map?.plan?.bar ?? ''}</div>` +
+  const setups = `<div class="ts-colhead">Battle setup${ownColours(map?.plan?.bar ?? '', 'setups')}</div>` +
     (map?.plan?.setups ? `<div class="bt-page ts-setups${map.plan.editing ? ' editing' : ''}">${map.plan.setups}</div>` : '');
   // Attack and Defence at the top of the map's column, above the map (her, 12 Dec 14:35).
   // Without the planning only the timeline (her, 13 Dec 04:01).

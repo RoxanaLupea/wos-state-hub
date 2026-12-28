@@ -1,4 +1,12 @@
-/* What the SvS Plan and Battle map pages share: the drafts bar and the editing controls. */
+/* What the SvS Plan and Battle map pages share: the edit bar and the editing controls. */
+/* The edit bar (battle-common.ts editBar): one tight line above the card or map, at its right end, as tall looking as
+   editing, so nothing moves (her, 28 Dec: "stop adding those fucking spaces"). */
+.edit-bar { display: flex; align-items: center; justify-content: flex-end; gap: 0.875rem; height: 1.5rem; margin-left: auto; white-space: nowrap;
+  font-size: 0.875rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.edit-bar > * { flex: none; }
+.edit-bar-state { font-size: 0.8125rem; color: var(--edit-waiting); }
+.edit-bar-state.published { color: var(--save-green); }
+.edit-bar .edit-bar-publish { font-size: 0.8125rem; color: var(--section); }
 .bt-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem 1.375rem; }
 /* The open draft's actions at the row's end, as on Fortress. */
 .bt-drafts .bt-draft-acts { display: flex; align-items: center; gap: 0.375rem 1rem; margin-left: auto; }
@@ -19,7 +27,7 @@
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
 .bt-icon-btn svg { width: 0.8125rem; height: 0.8125rem; }
 @media (hover: hover) { .bt-icon-btn:hover { color: var(--text); } }
-.bt-add { align-self: flex-start; padding: 0.1875rem 0; border: none; background: none; color: var(--section); font: inherit;
+.bt-add { align-self: flex-start; justify-self: start; padding: 0.1875rem 0; border: none; background: none; color: var(--section); font: inherit;
   font-size: 0.78125rem; font-weight: 700; cursor: pointer; }
 @media (hover: hover) { .bt-add:hover { color: var(--text); } }
 /* Editing in place (notes/standards/editing.md): the site's glass box (svs-field) in the page's own font and
@@ -68,3 +76,11 @@
 .bt-drafts .fp-draft-pick.naming .fp-draft-arrow { flex: none; width: 1.5rem; height: 100%; padding: 0; border: none; background: none; cursor: pointer; }
 .bt-drafts .fp-draft-pick-at { flex: 0 1 auto; min-width: 0; display: flex; }
 .bt-drafts button.fp-draft-pick { text-align: left; white-space: nowrap; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
+
+/* What publishing or unpublishing does, under its question, and whether the players are told (her, 28 Dec). */
+.bt-ask-more { margin: -0.25rem 0 0; text-align: center; font-size: 0.875rem; line-height: 1.4; color: #DCE3F2; }
+.bt-notify { display: inline-flex; align-items: center; align-self: center; gap: 0.5rem; padding: 0.25rem 0; border: none; background: none; font: inherit; font-size: 0.875rem; font-weight: 600; color: #fff; cursor: pointer; }
+.bt-notify i { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 0.375rem; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5); }
+.bt-notify svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: #0B1224; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.bt-notify[aria-checked="true"] i { background: var(--ours); box-shadow: none; }
+.bt-notify[aria-checked="true"] svg { visibility: visible; }

@@ -603,3 +603,18 @@
   background: linear-gradient(115deg, transparent 30%, #6FA8F5 40%, #9DDCF0 46%, #FFFFFF 50%, #C9A9F5 56%, #A78BFA 61%, transparent 71%)
     100% 0 / 320% 100% no-repeat; }
 @media (prefers-reduced-motion: reduce) { .fox-wait-here, .fox-wait-here::after { animation: none; } .fox-wait-here img { opacity: 1; } }
+
+/* A page opened from the menu under the name (shell.ts ACCOUNT_PAGES; her, 28 Dec): the name whole in the open tab's
+   cutout, no sections under it, the page's title in their place. */
+button.brand { padding: 0; border: none; background: none; font: inherit; color: inherit; cursor: pointer; }
+.account-title { display: none; }
+@media (max-width: 999px) {
+  .top-bar.account-open { margin-bottom: 0; padding-bottom: 0.375rem; }
+  .top-bar.account-open .main-nav { display: none; }
+  .account-title { display: flex; align-items: center; height: 2.25rem; margin: 0 0 0.5rem; padding: 0 1.125rem; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  .top-bar.account-open .me-button { border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* The name whole (her, 28 Dec): the clock gives up its room first. */
+  .top-bar > .account-menu-wrap { flex: none; max-width: 60%; }
+  .me-button { max-width: 100%; }
+  .top-bar > .clock { flex: 1 1 0; min-width: 0; padding-left: 0; text-align: center; }
+}

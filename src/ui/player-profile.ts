@@ -1019,7 +1019,7 @@ export function accountMenu(isAdmin: boolean, submissionsDot = false, installOff
     (availability ? item('data-svs-availability', CLOCK_ICON, '<span class="menu-two-lines">' + escapeForPage(availability.word) + ' availability' +
       `<small>${escapeForPage(availability.answer)}</small></span>` + (availability.dot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) : '') +
     // The inbox: notices for the person's accounts (Roxanne, 25 Dec: "each user will have like an inbox"; "My profile is at the top").
-    item('data-prep="inbox|open"', INBOX_ICON, 'Inbox' + (inboxNew ? '<i class="menu-dot" aria-label="New"></i>' : '')) +
+    item('data-inbox="open"', INBOX_ICON, 'Inbox' + (inboxNew ? '<i class="menu-dot" aria-label="New"></i>' : '')) +
     item('data-page="submissions"', SUBMISSIONS_ICON, 'Submissions' + (submissionsDot ? '<i class="menu-dot" aria-label="Waiting"></i>' : '')) +
     item('data-page="player"', PROFILE_ICON, 'Profile') +
     (installOffered ? item('data-install-app', INSTALL_ICON, 'Install app') : '') +

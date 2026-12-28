@@ -1,44 +1,71 @@
-/* The Submissions page: a plain list for now (Roxanne, 27 Nov: the design comes later). */
-.sub-item { display: grid; gap: 0.1875rem; padding: 0.625rem 0.75rem; border: none; border-radius: 0.625rem; background: rgba(255, 255, 255, 0.04);
-  font: inherit; color: var(--text); text-align: left; cursor: pointer; }
-.sub-item.open { background: rgba(255, 255, 255, 0.08); }
-.sub-event { display: flex; align-items: center; gap: 0.5rem; font-size: 0.90625rem; font-weight: 800; }
-.sub-who, .sub-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
-.sub-who { font-size: 0.78125rem; font-weight: 600; color: var(--text-muted); }
-.sub-status { font-size: 0.78125rem; font-weight: 700; color: var(--text-faint); }
-.sub-status.open { color: var(--ours); }
-.sub-status.approved { color: #7FD39A; }
-.sub-status.rejected { color: var(--theirs); }
-.sub-unlock { cursor: default; }
-.sub-answers { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
-.sub-answer { padding: 0.25rem 0.75rem; border: none; border-radius: 0.5rem; font: inherit; font-size: 0.78125rem; font-weight: 800; cursor: pointer; }
-.sub-answer.approve { background: rgba(127, 211, 154, 0.18); color: #7FD39A; }
-.sub-answer.reject { background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
-.sub-dot, .menu-dot { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--notice-red); }
+/* The Submissions page (her mockups, 28 Dec 20:39): small cards in each event's own colours, dark on the left into the
+   colour on the right; the result on the left, the event with its legion or date over who submitted it, and Review. */
+.menu-dot { display: inline-block; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--notice-red); }
 .me-button { position: relative; }
 .me-button .menu-dot { position: absolute; top: 0.125rem; right: 0.125rem; box-shadow: 0 0 0 0.125rem #121A2B; }
 .account-menu-item .menu-dot { margin-left: 0.5rem; }
 
-/* Three sections, each opened or closed by its title on a phone; three columns side by
-   side on a computer, like Jira, always open. */
-.sub-board { display: flex; flex-direction: column; gap: 0.875rem; }
-.sub-column { display: flex; flex-direction: column; gap: 0.625rem; }
-.sub-column-title { display: flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.25rem 0; border: none; background: none; cursor: pointer;
-  font: inherit; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); text-align: left; }
-.sub-column.open .sub-column-title { color: var(--ours); }
-.sub-column.approved .sub-column-title { color: #7FD39A; }
-.sub-column.rejected .sub-column-title { color: var(--theirs); }
-.sub-chevron { width: 0.5rem; height: 0.5rem; margin-top: 0.125rem; border-right: 0.125rem solid currentColor; border-bottom: 0.125rem solid currentColor; transform: rotate(-135deg); }
-.sub-column.closed .sub-chevron { margin-top: -3px; transform: rotate(45deg); }
-.sub-column.closed .sub-column-list { display: none; }
-.sub-column-list { display: flex; flex-direction: column; gap: 0.5rem; }
-.sub-empty { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--text-faint); }
+.submissions .sub-tabs-row { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 1rem; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12); }
+.sub-tabs-row button { padding: 0.375rem 0 0.5rem; border: none; background: none; font: inherit; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: #C9D2E6; cursor: pointer; }
+.sub-tabs-row button[aria-selected="true"] { color: #fff; box-shadow: inset 0 -2px 0 #fff; }
+.sub-column { display: none; }
+.sub-column.shown { display: grid; gap: 0.75rem; align-content: start; }
+.sub-column > .panel-title { display: none; }
+.sub-empty { margin: 0; font-size: 0.8125rem; font-weight: 500; color: var(--text-muted); }
+
+.sub-card { --from: #1B2338; --middle: #33415F; --to: #536590; position: relative; display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0.75rem;
+  align-items: center; width: 100%; padding: 0.5rem 0.75rem; border: none; border-radius: 1.125rem; font: inherit; color: #fff; text-align: left; cursor: pointer;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.12) 50%, transparent 60%), linear-gradient(100deg, var(--from), var(--middle) 50%, var(--to));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0.5rem 1.25rem rgba(0, 0, 0, 0.3); }
+.sub-card[data-event="alliance-championship"] { --from: rgba(62, 96, 168, 0.92); --middle: rgba(106, 88, 156, 0.86); --to: rgba(176, 62, 54, 0.88); }
+.sub-card[data-event="foundry"] { --from: rgba(38, 58, 44, 0.92); --middle: rgba(78, 108, 70, 0.8); --to: rgba(132, 168, 104, 0.72); }
+.sub-card[data-event="showdown"] { --from: rgba(20, 40, 68, 0.94); --middle: rgba(38, 82, 126, 0.82); --to: rgba(96, 154, 200, 0.72); }
+.sub-card[data-event="winter-siege"] { --from: rgba(28, 30, 74, 0.94); --middle: rgba(56, 62, 132, 0.84); --to: rgba(116, 122, 206, 0.74); }
+.sub-card[data-event="canyon"] { --from: rgba(66, 36, 28, 0.94); --middle: rgba(142, 82, 48, 0.82); --to: rgba(222, 150, 84, 0.74); }
+.sub-card.sub-unlock { grid-template-columns: minmax(0, 1fr); padding: 0.75rem; cursor: default; }
+/* Every result the same size: the shields and Victory or Defeat fit the same box. */
+.sub-verdict { position: relative; display: grid; place-items: center; height: 4.5rem; }
+.sub-verdict img { width: 4.75rem; height: 4.5rem; object-fit: contain; filter: drop-shadow(0 0.25rem 0.5rem rgba(0, 0, 0, 0.45)); }
+.sub-verdict b { position: absolute; inset: 22% 0 12%; display: grid; place-items: center; font-size: 0.9375rem; line-height: 1; font-weight: 800; text-shadow: 0 1px 2px rgba(20, 15, 40, 0.7); }
+.sub-verdict .event-badge img { width: 3rem; height: 3rem; }
+.sub-text { display: block; min-width: 0; }
+.sub-event { display: flex; align-items: center; gap: 0.4375rem; font-size: 0.9375rem; font-weight: 800; white-space: nowrap; }
+.sub-event .event-badge { flex: none; width: 1.75rem; height: 1.75rem; }
+.sub-event .event-badge > * { width: 100%; height: 100%; object-fit: contain; }
+.sub-event time { margin-left: auto; font-size: 0.75rem; font-weight: 500; color: #DCE3F2; }
+.sub-by { display: flex; align-items: center; gap: 0.4375rem; margin-top: 0.5rem; }
+.sub-by > i { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; overflow: hidden; display: grid; place-items: center; font-style: normal; background: rgba(255, 255, 255, 0.12); }
+.sub-by > i img { width: 100%; height: 100%; object-fit: cover; }
+.sub-by > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; font-size: 0.75rem; line-height: 1.2; font-weight: 500; overflow-wrap: anywhere; }
+.sub-by small { font-size: 0.6875rem; font-weight: 400; color: #DCE3F2; }
+.sub-review, .sub-answer { display: inline-flex; align-items: center; gap: 0.375rem; flex: none; height: 1.875rem; padding: 0 0.75rem; border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.5rem; background: rgba(255, 255, 255, 0.07); font: inherit; font-size: 0.8125rem; font-weight: 700; color: #fff; }
+.sub-review, .sub-answers { margin-left: auto; }
+.sub-answers { display: flex; flex: none; gap: 0.5rem; }
+.sub-answer { cursor: pointer; }
+.sub-answer:disabled { opacity: 0.55; cursor: default; }
+.sub-answer.approve { border-color: rgba(160, 230, 170, 0.5); background: linear-gradient(135deg, #4F9A5C, #6BB673); }
+.sub-answer svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The submission opened: her Results card as on the event, who submitted it and the two answers under it. */
+.sub-opened { max-width: 27rem; margin: 0 auto; }
+.sub-opened-head { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 0.25rem 0 0.75rem; font-size: 1rem; }
+.sub-opened-head .event-badge { width: 1.75rem; height: 1.75rem; }
+.sub-opened-head .event-badge > * { width: 100%; height: 100%; object-fit: contain; }
+.sub-opened-head time { font-size: 0.8125rem; font-weight: 500; color: #C9D2E6; }
+.sub-opened .sub-by { margin-top: 0.75rem; }
+.sub-opened .sub-by > i { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; }
+.sub-opened .sub-by > span:nth-child(2) { font-size: 0.8125rem; }
+.sub-opened .sub-by small { font-size: 0.75rem; }
+.sub-opened .sub-answer { height: 2.25rem; font-size: 0.875rem; border-radius: 0.625rem; }
+
+@media (max-width: 999px) { .work-page.submissions { gap: 0; margin-top: 0; padding-top: 0; } }
 @media (min-width: 1000px) {
-  /* The board takes the page's whole width: three wide columns (Roxanne, 27 Nov). */
+  /* Three lists side by side over the page's whole width (Roxanne, 27 Nov). */
   .work-page.submissions { max-width: none; }
+  .submissions .sub-tabs-row { display: none; }
   .sub-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
-  .sub-column { padding: 0.875rem; border-radius: 0.875rem; background: rgba(255, 255, 255, 0.03); }
-  .sub-column-title { cursor: default; pointer-events: none; }
-  .sub-chevron { display: none; }
-  .sub-column.closed .sub-column-list { display: flex; }
+  .sub-column, .sub-column.shown { display: grid; gap: 0.75rem; align-content: start; }
+  .sub-column > .panel-title { display: block; margin: 0; }
 }

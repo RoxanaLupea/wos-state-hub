@@ -21,12 +21,11 @@ import { imageUrl } from './event-icon.ts';
 import { loadingFox } from './loading-fox.ts';
 import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
-import { helpNotice } from './login-help.ts';
-import { markNoticesRead, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
+import { savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
-const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
+export const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
 
 type Buff = 'construction' | 'research' | 'training';
 type Day = 'mon' | 'tue' | 'thu';
@@ -34,9 +33,9 @@ type Title = 'vp' | 'moe';
 
 const DAY_NAME: Record<Day, string> = { mon: 'Monday', tue: 'Tuesday', thu: 'Thursday' };
 const DAY_OFFSET: Record<Day, number> = { mon: 0, tue: 1, thu: 3 };
-const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'Minister of Education' };
+export const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'Minister of Education' };
 // Her title pictures (23 Dec).
-const TITLE_PICTURE: Record<Title, string> = { vp: 'titles/vice-president', moe: 'titles/minister-of-education' };
+export const TITLE_PICTURE: Record<Title, string> = { vp: 'titles/vice-president', moe: 'titles/minister-of-education' };
 // The buffs are the President's skills, for all State Chiefs for 24 hours (her screenshot of President Skills, 23 Dec).
 const SKILL: Record<Buff, { name: string; value: string; speed: string; picture: string }> = {
   construction: { name: 'Mercantilism', value: '+10%', speed: 'Construction speed', picture: 'president-skills/mercantilism' },
@@ -976,7 +975,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const dateOf = (day: number) => new Date(day * 86400000);
 const shortPoints = (points: number) => !Number.isFinite(points) ? '—' : points <= 0 ? '0' : points >= 1e6 ? (points / 1e6).toFixed(points >= 1e8 ? 0 : 1) + 'M' : points >= 1000 ? Math.round(points / 1000) + 'K' : String(Math.round(points));
 const clock = (spot: number) => String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
-const spotText = (spot: number) => clock(spot) + '-' + (spot === 47 ? '24:00' : clock(spot + 1));
+export const spotText = (spot: number) => clock(spot) + '-' + (spot === 47 ? '24:00' : clock(spot + 1));
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 // The weekday and the date are two things, drawn apart (her, 24 Dec: "Monday and 28 December are two different things. One
 // will be one color, the other another. One will be bigger, one smaller"): the weekday small, in spaced capitals in the
@@ -1623,31 +1622,7 @@ function sendNotices(): void {
   document.querySelector('.sp-toast')?.remove();
   prep.toast = null;
 }
-const NOTICE_WORDS: Record<string, string> = { 'prep-confirmed': 'Confirmed', 'prep-removed': 'Removed', 'prep-rejected': 'Rejected', 'prep-moved': 'Time changed', 'prep-cancelled': 'Cancelled by the player' };
 const FOLD = '<svg class="sp-fold-mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
-// The inbox, opened from the profile's menu at the top of the site (her, 25 Dec 18:26: "My profile is at the top, not
-// there"): the notices of the person's own accounts, the newest first; opening it marks them read. What a notice is about
-// is read from the notice itself, so it shows on any page.
-let inboxOpen = false, inboxRows: NoticeRow[] = [], inboxRead: () => void = () => undefined;
-const DAY_AFTER: Record<string, number> = { mon: 0, tue: 1, thu: 3 };
-export function closeInbox(): void { inboxOpen = false; }
-export function inboxPop(rows: NoticeRow[], reread: () => void): string {
-  inboxRows = rows.slice().sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
-  inboxRead = reread;
-  if (!inboxOpen) return '';
-  // About a bug report of the person's own: an admin wrote in its thread, or it is fixed. Pressed, it opens the report.
-  const aboutReport = (one: NoticeRow) => `<button type="button" class="sp-notice bug-note${one.read_at ? '' : ' new'}" data-bug="thread|${Number(one.details.report) || 0}"><span class="sp-notice-bug${one.kind === 'bug-fixed' ? ' done' : ''}">${one.kind === 'bug-fixed' ? TICK : '!'}</span>` +
-    `<span><b>${one.kind === 'bug-fixed' ? 'Your bug report is fixed' : 'An answer on your bug report'}</b><i>${escapeForPage(String(one.details.page ?? ''))}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span>` +
-    `<span class="sp-notice-when">${dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000))}</span></button>`;
-  const card = (one: NoticeRow) => { if (one.kind === 'login-help') return helpNotice(one.details, !one.read_at, dateText(Math.floor(Date.parse(String(one.created_at)) / 86400000)));
-    if (one.kind === 'bug-fixed' || one.kind === 'bug-reply') return aboutReport(one); const [day, title] = String(one.details.list ?? '').split('|'), start = Date.parse(String(one.details.prep_date ?? '') + 'T00:00:00Z');
-    const known = title === 'vp' || title === 'moe', when = Number.isFinite(start) && day in DAY_AFTER ? dateText(Math.round(start / 86400000) + DAY_AFTER[day]) : '';
-    return `<div class="sp-notice ${one.kind}${one.read_at ? '' : ' new'}">${known ? `<img src="${ITEM(TITLE_PICTURE[title as Title])}" alt="">` : '<span></span>'}<span><b>${one.kind === 'prep-cancelled' && one.details.name ? escapeForPage(one.details.name) + ' cancelled' : NOTICE_WORDS[one.kind] ?? one.kind}</b>` +
-      `<i>${known ? TITLE_NAME[title as Title] : ''}</i>${one.details.words ? `<q>${escapeForPage(one.details.words)}</q>` : ''}</span><span class="sp-notice-when">${when}<em>${one.details.spot === undefined ? '' : spotText(one.details.spot)}</em>` +
-      `${one.details.from === undefined ? '' : `<small>was ${spotText(one.details.from)}</small>`}</span></div>`; };
-  return `<div class="sp-pop" data-prep="inbox|close"><div class="sp-pop-card" data-prep="pop|stay"><div class="sp-pop-head"><b>Inbox</b><button type="button" class="sp-pop-x" data-prep="inbox|close" aria-label="Close">${CLOSE_MARK}</button></div>` +
-    `<div class="sp-notices">${inboxRows.length ? inboxRows.map(card).join('') : '<p class="sp-notice-none">Nothing yet.</p>'}</div></div></div>`;
-}
 function saveSpot(key: string, holder: Holder | null): void {
   if (!source) return;
   const [day, title, spot] = key.split('|');
@@ -1874,18 +1849,15 @@ export function prepCloseLayer(): boolean {
   else return false;
   return true;
 }
-function closeOpened(keep: 'settings' | 'add' | 'inbox' | 'pop' | ''): boolean {
+function closeOpened(keep: 'settings' | 'add' | 'pop' | ''): boolean {
   let closed = false;
   if (keep !== 'settings' && prep.settingsOpen) { prep.settingsOpen = false; closed = true; }
   if (keep !== 'add' && prep.adding.open) { prep.adding.open = false; forgetPlayerSearch(ADD_SEARCH); closed = true; }
-  if (keep !== 'inbox' && inboxOpen) { inboxOpen = false; closed = true; }
   if (keep !== 'pop' && prep.pop) { prep.pop = null; closed = true; }
   return closed;
 }
 export function prepClick(target: HTMLElement): boolean {
   const button = target.closest<HTMLElement>('[data-prep]');
-  // In the inbox, a press on a notice or on its own button (login-help.ts) leaves the inbox open.
-  if (inboxOpen && (target.closest('[data-login-help]') || button?.dataset.prep === 'pop|stay')) return false;
   // A press on nothing of the page's own, outside whatever is open, closes New appointment.
   if (!button) return !target.closest('.sp-add-panel, .sp-settings, .sp-pop-card, .sp-inbox, .ps-list') && prep.adding.open && prep.adding.spot < 0 ? closeOpened('') : false;
   if (button.tagName === 'SELECT') return false;
@@ -1900,16 +1872,12 @@ export function prepClick(target: HTMLElement): boolean {
     else return false;
     return true;
   }
-  const opens = what === 'settings' ? 'settings' : what === 'add' || what === 'addhere' ? 'add' : what === 'inbox' ? 'inbox' : what === 'pop' ? 'pop' : '';
+  const opens = what === 'settings' ? 'settings' : what === 'add' || what === 'addhere' ? 'add' : what === 'pop' ? 'pop' : '';
   if (opens) closeOpened(opens);
   // Anything else pressed outside New appointment closes it too.
   else if (prep.adding.open && prep.adding.spot < 0 && !button.closest('.sp-add-panel')) closeOpened('');
   const undo = prep.toast?.undo;
   prep.toast = null;
-  if (what === 'inbox') { inboxOpen = rest[0] === 'open';
-    const unread = inboxRows.filter(one => !one.read_at).map(one => one.id);
-    if (inboxOpen && unread.length) void markNoticesRead(unread).then(() => inboxRead()).catch(() => undefined);
-    return true; }
   if (what === 'undo') { if (undo) { undo(); dropNotices(); prep.toast = { words: 'Undone' }; } return true; }
   if (what === 'settings') prep.settingsOpen = true;
   else if (what === 'close') prep.settingsOpen = false;

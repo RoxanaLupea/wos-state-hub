@@ -1,15 +1,15 @@
 // SvS Castle Battle planning, the Plan and Battle map pages together (Roxanne, 3 Dec): reads a
 // battle's published parts and drafts, follows the changes as they are made, and carries out
 // every edit. The pages draw from battle-plan.ts and battle-map.ts; this file holds the state.
-// Players see only what is published; the battle roles open a draft and edit it in place, each
+// Players see only what is published; the battle roles edit one shared version in place, each
 // element saved on its own (src/data/battle-drafts.ts).
 import { database } from '../data/database.ts';
 import {
-  readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry, shareDraft, deleteDraft, renameDraft,
-  publishDraft, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
+  readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry,
+  notifyPlayers, publishDraft, unpublishPart, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup, draftsBar, contentOf, newId, textField, addButton } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, type AskedQuestion, editBar, ownColours, publishButton, contentOf, newId, textField, addButton } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, firstTyrantPlanEntries, planPieces, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
@@ -44,10 +44,8 @@ interface BattleState {
   published: PublishedPart[] | null;
   started: Partial<Record<BattlePart, boolean>>;
   editsRules: boolean;
-  open: Partial<Record<BattlePart, number | null>>;
-  // The open draft is being edited in place (Edit, then Save).
+  // The part is being edited in place (Edit, then Save).
   editing: Partial<Record<BattlePart, boolean>>;
-  deleteAsked: number | null;
 }
 
 const PARTS: BattlePart[] = ['plan', 'map', 'rules', 'tyrant-map', 'tyrant-plan'];
@@ -66,9 +64,11 @@ let extraTimes: number[] = [];
 // The pop-up pick open (a wave's kind, a hero, a time, an area, a rule's icon).
 let openPick: string | null = null;
 // A delete waiting for its yes (her, 3 Dec: "Can we be more careful with those delete buttons?").
-let asking: { action: string; part: BattlePart; first: string; second: string; question: string; yes: string } | null = null;
+// Whether the question just answered with yes tells the players.
+let notifies = false;
+let asking: ({ action: string; part: BattlePart; first: string; second: string } & AskedQuestion) | null = null;
 // Each draft being edited: what it was when Edit was pressed and the elements changed since, for Cancel.
-const snapshots = new Map<number, { content: DraftContent; touched: Set<string>; title?: string }>();
+const snapshots = new Map<number, { content: DraftContent; touched: Set<string> }>();
 // A lead not added because they are already in a wave of that time block, with the words shown under it.
 let refused: { rally: string; words: string } | null = null;
 
@@ -94,7 +94,7 @@ function requestRedraw(): void {
 function stateOf(context: BattleContext): BattleState {
   let state = battles.get(context.battleDate);
   if (!state) {
-    state = { drafts: null, published: null, started: {}, editsRules: context.isAdmin, open: {}, editing: {}, deleteAsked: null };
+    state = { drafts: null, published: null, started: {}, editsRules: context.isAdmin, editing: {} };
     battles.set(context.battleDate, state);
     void load(context, state);
   }
@@ -134,20 +134,30 @@ async function load(context: BattleContext, state: BattleState): Promise<void> {
     published: part => {
       state.published = [...(state.published ?? []).filter(one => one.part !== part.part), part];
       requestRedraw();
+    },
+    unpublished: part => {
+      state.published = (state.published ?? []).filter(one => one.part !== part);
+      state.started[part] = true;
+      requestRedraw();
     }
   });
   redraw();
+}
+
+// The one version of a part its editors work on: the newest, where a battle still has more from before.
+function newestDraft(state: BattleState, part: BattlePart): BattleDraft | null {
+  return (state.drafts ?? []).filter(one => one.part === part)
+    .reduce<BattleDraft | null>((newest, one) => !newest || one.id > newest.id ? one : newest, null);
 }
 
 function partView(context: BattleContext, state: BattleState, part: BattlePart): PartView {
   const canEdit = part === 'rules' ? state.editsRules : context.isPlanner;
   const drafts = (state.drafts ?? []).filter(one => one.part === part);
   const published = state.published?.find(one => one.part === part) ?? null;
-  let open = state.open[part];
-  if (open === undefined || (open !== null && !drafts.some(one => one.id === open))) open = published ? null : drafts[0]?.id ?? null;
-  return { part, canEdit, drafts, published, openDraftId: canEdit ? open : null, workStarted: Boolean(state.started[part]),
+  const openDraftId = canEdit ? newestDraft(state, part)?.id ?? null : null;
+  return { part, canEdit, drafts, published, openDraftId, workStarted: Boolean(state.started[part]),
     userId: context.userId, loading: state.published === null || state.drafts === null,
-    deleteAsked: open !== null && state.deleteAsked === open, editing: canEdit && open !== null && Boolean(state.editing[part]), openPick };
+    editing: openDraftId !== null && Boolean(state.editing[part]) };
 }
 
 // Starts reading a battle's plan in the background, so its tab shows at once when opened.
@@ -159,16 +169,16 @@ export function svsPlanMarkup(context: BattleContext): string {
   planPart = 'plan';
   current = context;
   const state = stateOf(context);
-  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking ? askMarkup(asking) : '';
   return ask + battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
     generation: context.generation, alliances: context.alliances, refused });
 }
 
-// The Plan's drafts bar alone: on SvS's Battle it sits in the row under the top bar on a computer, so the three cards
+// The Plan's edit bar alone: on SvS's Battle it sits in the row under the top bar on a computer, so the three cards
 // start at the same height (Roxanne, 10 Dec: "I want to have all panels start at the same y").
 export function svsPlanBarMarkup(context: BattleContext): string {
   current = context;
-  return draftsBar(partView(context, stateOf(context), 'plan'), 'No plan yet.');
+  return ownColours(editBar(partView(context, stateOf(context), 'plan'), 'No plan yet.'), 'top');
 }
 
 function mapOptions(context: BattleContext) {
@@ -178,7 +188,7 @@ function mapOptions(context: BattleContext) {
 
 export function svsBattleMapMarkup(context: BattleContext): string {
   current = context;
-  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking ? askMarkup(asking) : '';
   return ask + battleMapPage(mapPageOptions(context));
 }
 
@@ -215,6 +225,7 @@ function setEntry(draft: BattleDraft, key: string, value: unknown): Promise<void
   if (value === null || value === undefined) delete content[key]; else content[key] = value;
   draft.content = content;
   snapshots.get(draft.id)?.touched.add(key);
+  offerPublish(draft.part);
   // Each draft's saves go out one after another, in the order made, so Cancel's putting back always lands last
   // (her, 12 Dec 15:33: a title typed then cancelled stayed saved, the two saves having crossed).
   const previous = savesInOrder.get(draft.id) ?? Promise.resolve();
@@ -223,10 +234,9 @@ function setEntry(draft: BattleDraft, key: string, value: unknown): Promise<void
   return saved;
 }
 const savesInOrder = new Map<number, Promise<void>>();
-// A draft's name, in the same line as its other saves.
-function renameInOrder(draftId: number, title: string): void {
-  const previous = savesInOrder.get(draftId) ?? Promise.resolve();
-  savesInOrder.set(draftId, previous.then(() => renameDraft(draftId, title)).catch(reread));
+// Something changed in what is published: Publish takes Unpublish's place at once, without drawing the page again.
+function offerPublish(part: BattlePart): void {
+  for (const button of Array.from(document.querySelectorAll(`[data-bt="unpublish|${part}|"]`))) button.outerHTML = publishButton(part);
 }
 
 function entry(draft: BattleDraft, key: string): Record<string, any> {
@@ -245,26 +255,35 @@ function setPath(target: Record<string, any>, path: string, value: unknown): voi
   place[steps[steps.length - 1]] = value;
 }
 
-async function newDraft(part: BattlePart): Promise<void> {
+// The part is opened for editing, remembering how it was for Cancel.
+function startEditing(state: BattleState, draft: BattleDraft): void {
+  snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set() });
+  state.editing[draft.part] = true;
+  redraw();
+}
+
+// Nothing to edit yet: the part's one version is started, shared by its editors, from what is published for this battle,
+// else from the last battle's, else from its usual sections. If someone else started it meanwhile, theirs opens.
+async function startPart(part: BattlePart): Promise<void> {
   if (!current) return;
   const context = current;
   const state = stateOf(context);
-  const title = nextDraftName((state.drafts ?? []).filter(one => one.part === part).map(one => one.title));
-  const id = await startBattleDraft(context.battleDate, part, title, false);
-  const drafts = await readBattleDrafts(context.battleDate);
-  state.drafts = drafts;
-  state.open[part] = id;
-  state.editing[part] = true;
-  const draft = drafts.find(one => one.id === id);
-  // Nothing published before: the plan starts with its usual sections, the rules with her post's.
-  if (draft && !Object.keys(draft.content).length) {
+  state.drafts = await readBattleDrafts(context.battleDate);
+  const begun = newestDraft(state, part);
+  if (begun) { startEditing(state, begun); return; }
+  const published = state.published?.find(one => one.part === part);
+  const id = await startBattleDraft(context.battleDate, part, nextDraftName([]), true);
+  state.drafts = await readBattleDrafts(context.battleDate);
+  const draft = state.drafts.find(one => one.id === id);
+  if (!draft) return;
+  if (published) {
+    const keys = Array.from(new Set([...Object.keys(draft.content), ...Object.keys(published.content)]));
+    for (const key of keys) await setEntry(draft, key, published.content[key] ?? null);
+  } else if (!Object.keys(draft.content).length) {
     const first = part === 'plan' ? firstPlanEntries() : part === 'tyrant-plan' ? firstTyrantPlanEntries() : part === 'rules' ? firstRulesEntries() : [];
-    redraw();
     for (const [key, value] of first) await setEntry(draft, key, value);
   }
-  // Cancel brings the new draft back to how it started (her, 12 Dec: "Even if I hit cancel, they are still saved").
-  if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set(), title: draft.title });
-  redraw();
+  startEditing(state, draft);
 }
 
 // The player on a spot at a time: the last change at or before it.
@@ -279,13 +298,22 @@ function spotAt(draft: BattleDraft, time: number, where: string): SpotPlayer | n
 }
 
 // The deletes that ask first; × on a single lead, joiner or swap does not (Cancel undoes it).
-const DELETES: Record<string, true> = { delete: true, unsection: true, unrally: true, unsetup: true, unformation: true, unarea: true };
+const DELETES: Record<string, true> = { unsection: true, unrally: true, unsetup: true, unformation: true, unarea: true };
+
+// Publishing and unpublishing say what they do and ask first (her, 28 Dec). The players are told on the first publish
+// unless it is unticked; on changes only when it is ticked, so an edit after another does not fill their inboxes.
+const PART_NAME: Record<BattlePart, string> = { rules: 'SvS rules', map: 'SvS map', plan: 'SvS plan', 'tyrant-map': 'Tyrant map', 'tyrant-plan': 'Tyrant plan' };
+function publishQuestion(action: string, part: BattlePart, isPublished: boolean, stateNumber: number): AskedQuestion {
+  const they = part === 'rules' ? 'They' : 'It', them = part === 'rules' ? 'them' : 'it';
+  if (action === 'unpublish') {
+    return { question: `Unpublish ${PART_NAME[part]}?`, more: `${they} will be hidden from players. You can publish ${them} again at any time.`, yes: 'Unpublish', isDanger: true };
+  }
+  return isPublished
+    ? { question: `Publish changes to ${PART_NAME[part]}?`, more: `Players in ${stateNumber} will see the new version.`, yes: 'Publish', isDanger: false, notify: false }
+    : { question: `Publish ${PART_NAME[part]}?`, more: `${they} will be visible to players in ${stateNumber}.`, yes: 'Publish', isDanger: false, notify: true };
+}
 
 function askedQuestion(action: string, part: BattlePart, first: string): string {
-  if (action === 'delete') {
-    const draft = current ? stateOf(current).drafts?.find(one => one.id === Number(first)) : undefined;
-    return `Delete ${draft?.title || 'this draft'}? It cannot be brought back.`;
-  }
   const draft = openDraft(part);
   const value = draft ? entry(draft, first) : {};
   if (action === 'unsection' && part === 'plan') {
@@ -300,17 +328,24 @@ function askedQuestion(action: string, part: BattlePart, first: string): string 
   return '';
 }
 
+// Back to looking: the picks and the spot open while editing close with it.
+function closeEditing(state: BattleState, part: BattlePart): void {
+  const draft = openDraft(part);
+  if (draft) snapshots.delete(draft.id);
+  state.editing[part] = false;
+  openPick = null;
+  selectedSpot = null;
+  redraw();
+}
+
 function act(action: string, part: BattlePart, first: string, second: string, confirmed = false): boolean {
   if (!current) return false;
   const state = stateOf(current);
-  if (action !== 'delete') state.deleteAsked = null;
   refused = null;
-  if (action === 'open') { state.open[part] = first ? Number(first) : null; state.editing[part] = false; selectedSpot = null; redraw(); return true; }
   if (action === 'edit') {
     const draft = openDraft(part);
-    if (draft) snapshots.set(draft.id, { content: JSON.parse(JSON.stringify(draft.content)), touched: new Set(), title: draft.title });
-    state.editing[part] = true;
-    redraw();
+    if (draft) startEditing(state, draft);
+    else void startPart(part).catch(error => { console.error(error); reread(); });
     return true;
   }
   if (action === 'cancel') {
@@ -319,59 +354,50 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     if (draft && snapshot) {
       snapshots.delete(draft.id);
       for (const key of Array.from(snapshot.touched)) void setEntry(draft, key, snapshot.content[key] ?? null);
-      // A name typed while editing goes back too.
-      if (snapshot.title !== undefined && draft.title !== snapshot.title) {
-        draft.title = snapshot.title;
-        renameInOrder(draft.id, snapshot.title);
-      }
     }
-    state.editing[part] = false;
-    openPick = null;
-    selectedSpot = null;
-    redraw();
+    closeEditing(state, part);
     return true;
   }
   if (action === 'askno') { asking = null; redraw(); return true; }
+  if (action === 'askstay') return true;
+  if (action === 'asknotify') { if (asking) asking.notify = !asking.notify; redraw(); return true; }
   if (action === 'askyes') {
     const asked = asking;
     asking = null;
+    notifies = Boolean(asked?.notify);
     return asked ? act(asked.action, asked.part, asked.first, asked.second, true) : true;
   }
   if (!confirmed && DELETES[action]) {
     const question = askedQuestion(action, part, first);
-    if (question) { asking = { action, part, first, second, question, yes: 'Delete' }; redraw(); return true; }
+    if (question) { asking = { action, part, first, second, question, yes: 'Delete', isDanger: true }; redraw(); return true; }
   }
   if (action === 'save') {
-    // What is being typed is saved as its box is left; then back to what everyone sees.
+    // What is being typed is saved as its box is left; then back to looking.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-    const open = openDraft(part);
-    if (open) snapshots.delete(open.id);
-    state.editing[part] = false;
-    openPick = null;
-    selectedSpot = null;
-    redraw();
+    closeEditing(state, part);
     return true;
   }
   if (action === 'pick') { openPick = openPick === first ? null : first; redraw(); return true; }
-  if (action === 'new') { void newDraft(part).catch(error => { console.error(error); reread(); }); return true; }
-  if (action === 'share') {
-    const draft = state.drafts?.find(one => one.id === Number(first));
-    if (draft) { draft.isShared = !draft.isShared; redraw(); void shareDraft(draft.id, draft.isShared).catch(reread); }
-    return true;
-  }
-  if (action === 'publish') {
-    void publishDraft(Number(first)).then(() => readPublishedParts(current?.battleDate ?? '')).then(published => { state.published = published; redraw(); })
+  if (action === 'publish' || action === 'unpublish') {
+    if (!confirmed) {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      asking = { action, part, first, second, ...publishQuestion(action, part, (state.published ?? []).some(one => one.part === part), current.ourState) };
+      redraw();
+      return true;
+    }
+    const tells = action === 'publish' && notifies;
+    // What is being typed goes in first; every save has landed before the players see it.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    const draft = openDraft(part);
+    if (!draft) return true;
+    const date = current.battleDate;
+    closeEditing(state, part);
+    void (savesInOrder.get(draft.id) ?? Promise.resolve())
+      .then(() => action === 'publish' ? publishDraft(draft.id) : unpublishPart(date, part))
+      .then(() => readPublishedParts(date))
+      .then(published => { state.published = published; redraw(); })
+      .then(() => tells ? notifyPlayers(date, part) : undefined)
       .catch(error => console.error(error));
-    return true;
-  }
-  if (action === 'delete') {
-    const id = Number(first);
-    snapshots.delete(id);
-    state.drafts = (state.drafts ?? []).filter(one => one.id !== id);
-    state.open[part] = undefined;
-    state.editing[part] = false;
-    redraw();
-    void deleteDraft(id).catch(reread);
     return true;
   }
   if (action === 'time') { mapTime = Number(first); selectedSpot = null; redraw(); return true; }
@@ -616,8 +642,8 @@ export function battleClick(target: HTMLElement): boolean {
   for (const list of Array.from(document.querySelectorAll<HTMLElement>('.bt-typed .bt-pick:not([hidden])'))) {
     if (!list.parentElement?.contains(target)) list.hidden = true;
   }
-  // The SvS plan's drafts bar sits in the page's head, outside its .bt-page (her, 12 Dec 15:21: its Edit did nothing).
-  if (!target.closest('.bt-page, .bt-ask, .bt-drafts')) return false;
+  // The SvS plan's edit bar sits in the page's head, outside its .bt-page (her, 12 Dec 15:21: its Edit did nothing).
+  if (!target.closest('.bt-page, .bt-ask, .edit-bar')) return false;
   if (Date.now() - dragEndedAt < 300) return true;
   const tile = target.closest<SVGElement>('[data-bt-tile]');
   if (tile && current) {
@@ -658,14 +684,6 @@ export function battleChange(target: HTMLElement): boolean {
       return true;
     }
     place();
-    return true;
-  }
-  // A draft's name typed in place is written as its box is left (an empty box keeps the name it had).
-  if (target instanceof HTMLInputElement && target.dataset.btDraftName) {
-    const draft = current ? (stateOf(current).drafts ?? []).find(one => one.id === Number(target.dataset.btDraftName)) : undefined;
-    const title = target.value.trim();
-    if (draft && title && title !== draft.title) { draft.title = title; renameInOrder(draft.id, title); }
-    else if (draft) target.value = draft.title || 'Draft';
     return true;
   }
   // A typed name emptied clears it; one not picked from the list goes back to what it was.
@@ -751,6 +769,7 @@ export function battleFocus(target: HTMLElement): void {
 // A section's time typed in the site's time box: its hidden field carries HH:MM.
 export function battleInput(target: HTMLElement): boolean {
   if (target instanceof HTMLInputElement && target.dataset.btSearch) { showTyped(target); return true; }
+  if (target.dataset.btField && target.closest('.bt-page')) offerPublish(target.dataset.btField.split('|')[0] as BattlePart);
   if (!(target instanceof HTMLInputElement) || target.type !== 'hidden' || !target.dataset.btField) return false;
   const [part, key, prop] = target.dataset.btField.split('|');
   const draft = openDraft(part as BattlePart);
@@ -1056,8 +1075,8 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   }
   // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
   const ourPlace = context.alliances.map(one => places.find(place => place.tag === one.tag && place.building)).find(Boolean);
-  const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking.question, asking.yes) : '';
-  return { bar: draftsBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null, ourSide: ourPlace?.side ?? null };
+  const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking) : '';
+  return { bar: editBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null, ourSide: ourPlace?.side ?? null };
 }
 
 // state: another state's number, typed with its tag; '' for one of ours.
@@ -1115,7 +1134,7 @@ export function tyrantPlanMarkup(context: BattleContext): { bar: string; section
   // The target written by the planners (her decisions, 13:30: "written and on the map"; 14:21: editable).
   const targetText = String((pieces.content as Record<string, unknown> | null)?.target ?? '');
   const target = pieces.editing ? textField('tyrant-plan', 'target', '', targetText, 'A Spire or the Capital, and the side', 'bt-grow') : targetText;
-  const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking) : '';
   const points = pieces.content ? ruleSectionsMarkup('tyrant-plan', pieces.content, pieces.editing, openPick) +
     (pieces.editing ? addButton('section|tyrant-plan|', 'Section') : '') : '';
   return { bar: pieces.bar, sections: points, setups: pieces.right, allies, target, editing: pieces.editing, ask };

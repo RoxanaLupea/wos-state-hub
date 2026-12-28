@@ -57,14 +57,13 @@ class HelpNotice extends HelpPart {
   private code = '';
   private copied = false;
   constructor(private request: number) { super(); }
-  html(details: HelpDetails, isNew: boolean, when: string): string {
+  // The part of the notice's card that makes and copies the code (inbox.ts).
+  html(details: HelpDetails): string {
     const name = escapeForPage(String(details.name ?? details.player ?? ''));
-    return `<div class="sp-notice login-notice${isNew ? ' new' : ''}"><span class="sp-notice-bug">${LOGIN_MARKS.key}</span>` +
-      `<span><b>${name}</b><i>${details.about === 'link' ? 'Wants this ID on another login' : 'Forgot the password'}</i><i>ID ${escapeForPage(String(details.player ?? ''))}</i></span>` +
-      `<span class="sp-notice-when">${when}</span><div class="login login-notice-act">` + (this.code
-        ? `<div class="login-code"><b>${this.code}</b></div><p class="login-say">Send this code to ${name} in the game. It works once, for 3 days.</p>` +
-          this.button(this.copied ? 'Copied' : 'Copy the code', LOGIN_MARKS.tick, `copy|${this.request}`)
-        : this.button('Make a code', LOGIN_MARKS.key, `make|${this.request}`)) + this.note() + '</div></div>';
+    return '<div class="login login-notice-act">' + (this.code
+      ? `<div class="login-code"><b>${this.code}</b></div><p class="login-say">Send this code to ${name} in the game. It works once, for 3 days.</p>` +
+        this.button(this.copied ? 'Copied' : 'Copy the code', LOGIN_MARKS.tick, `copy|${this.request}`)
+      : this.button('Make a code', LOGIN_MARKS.key, `make|${this.request}`)) + this.note() + '</div>';
   }
   readonly presses: Record<string, () => void> = {
     make: () => { void this.doing(async () => { this.code = (await makeHelpCode(this.request)).code; }); },
@@ -72,10 +71,10 @@ class HelpNotice extends HelpPart {
   };
 }
 const notices = new Map<number, HelpNotice>();
-export function helpNotice(details: HelpDetails, isNew: boolean, when: string): string {
+export function helpNotice(details: HelpDetails): string {
   const request = Number(details.request) || 0;
   if (!notices.has(request)) notices.set(request, new HelpNotice(request));
-  return notices.get(request)!.html(details, isNew, when);
+  return notices.get(request)!.html(details);
 }
 
 // whenLinked: the person's accounts are read again.

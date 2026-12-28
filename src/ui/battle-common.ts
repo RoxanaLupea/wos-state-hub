@@ -10,8 +10,8 @@ import { timeField } from './time-field.ts';
 import type { BattleDraft, BattlePart, DraftContent, PublishedPart } from '../data/battle-drafts.ts';
 import { LOCK_ICON } from './lock-icon.ts';
 
-// One part of a battle as a page shows it: what is published, the drafts the person sees,
-// and which one is open (null: what is published).
+// One part of a battle as a page shows it: what is published, and the version its editors work on (null: none started,
+// or the person only looks).
 export interface PartView {
   part: BattlePart;
   canEdit: boolean;
@@ -22,12 +22,8 @@ export interface PartView {
   userId: string;
   // Still being read from the database.
   loading: boolean;
-  // Delete was tapped once on the open draft: the next tap deletes it.
-  deleteAsked?: boolean;
   // The open draft is being edited in place (the site's Edit, then Save).
   editing: boolean;
-  // The pop-up pick open on the page (the drafts' list is "drafts-<part>").
-  openPick?: string | null;
 }
 
 export function openDraftOf(view: PartView): BattleDraft | null {
@@ -161,17 +157,25 @@ export function typedPick(search: string, value: string, placeholder: string, cl
 export const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
 export const CANCEL_ICON = lineIcon('bt-cancel-colour', 'M6 6l12 12M18 6L6 18');
 
-// The site's question before a delete (as main.ts removeAskMarkup): Cancel, or Delete.
-export function askMarkup(question: string, yes: string): string {
-  return `<div class="leave-prompt bt-ask" data-bt="askno|plan|"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">` +
-    `<p class="leave-prompt-text">${escapeForPage(question)}</p>` +
+// The site's question before something is done (as main.ts removeAskMarkup): Cancel, or the word for doing it.
+export interface AskedQuestion {
+  question: string; yes: string;
+  // What will happen, under the question.
+  more?: string;
+  // Takes something away: the button is red.
+  isDanger: boolean;
+  // Publishing: whether the players are told in their inbox; undefined where there is nothing to tell.
+  notify?: boolean;
+}
+export function askMarkup(asked: AskedQuestion): string {
+  return `<div class="leave-prompt bt-ask" data-bt="askno|plan|"><div class="leave-prompt-box glass" role="dialog" aria-modal="true" data-bt="askstay|plan|">` +
+    `<p class="leave-prompt-text">${escapeForPage(asked.question)}</p>${asked.more ? `<p class="bt-ask-more">${escapeForPage(asked.more)}</p>` : ''}` +
+    (asked.notify === undefined ? '' : `<button type="button" class="bt-notify" role="checkbox" aria-checked="${asked.notify}" data-bt="asknotify|plan|">` +
+      '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Notify players</button>') +
     '<div class="leave-prompt-actions"><button type="button" class="ghost-button" data-bt="askno|plan|">Cancel</button>' +
-    `<button type="button" class="danger-button" data-bt="askyes|plan|">${escapeForPage(yes)}</button></div></div></div>`;
+    `<button type="button" class="${asked.isDanger ? 'danger-button' : 'primary-button'}" data-bt="askyes|plan|">${escapeForPage(asked.yes)}</button></div></div></div>`;
 }
 
-// The drafts bar: for the battle roles, what is published and the drafts to pick from, a new
-// draft, and on an open draft sharing (its maker only), publishing and deleting. For everyone
-// else, nothing until something is published, then nothing at all: they only see the result.
 // Whether a draft is private, as a choice that is on or off with the lock, on every drafts row (SvS parts and Fortress
 // plans; Roxanne, 11 Dec: "find something else for make private"). attribute: what tapping it does.
 export function privateChoice(isShared: boolean, attribute: string): string {
@@ -179,12 +183,39 @@ export function privateChoice(isShared: boolean, attribute: string): string {
     `<span>${LOCK_ICON}Private</span></button>`;
 }
 
-// A part's drafts row, as Fortress's (Roxanne, 9 and 11 Dec): the open draft's name in a pick whose list holds the
-// published part, every draft and + New draft; while editing the name is typed in place ("I want to be able to name my
-// drafts, and I mean all of them"); the open draft's actions at the row's end, where the site puts them ("if we edit
-// or change something in one way throughout the site, then players know where to find it"). Private is a choice that
-// is on or off, with the lock (her: "find something else for make private").
-export function draftsBar(view: PartView, nothingWord: string): string {
+// Drawn icons share their colours by name, and a colour inside something hidden paints nothing: each bar's icons carry
+// names of their own, so a bar that is out of sight never empties another's icons (28 Dec).
+export function ownColours(markup: string, place: string): string {
+  return markup.replace(/( id="|url\(#)([\w-]+)/g, `$1$2-${place}`);
+}
+
+// The same values in both, whatever order their keys come in (the database keeps its own order).
+function isSame(left: unknown, right: unknown): boolean {
+  if (left === right) return true;
+  if (!left || !right || typeof left !== 'object' || typeof right !== 'object') return false;
+  if (Array.isArray(left) !== Array.isArray(right)) return false;
+  const one = left as Record<string, unknown>;
+  const other = right as Record<string, unknown>;
+  // A value left out and one written as undefined are the same: the database drops the second.
+  const keys = Array.from(new Set([...Object.keys(one), ...Object.keys(other)]));
+  return keys.every(key => isSame(one[key], other[key]));
+}
+
+// Where a part stands for the players: not published, published, or published with changes they do not see yet.
+export function hasUnpublishedChanges(view: PartView): boolean {
+  const draft = openDraftOf(view);
+  return Boolean(draft && view.published && !isSame(draft.content, view.published.content));
+}
+
+export function publishButton(part: BattlePart): string {
+  return `<button type="button" class="row-word edit-bar-publish" data-bt="publish|${part}|">Publish</button>`;
+}
+
+// The one way every plan page is edited (her, 28 Dec: "It should be easy to figure out for any R4 without having to like
+// guess what it is"): one line above the card or map, at its right end. Looking: where the part stands, then Edit.
+// Editing: Cancel, Save, Publish in the same place; what is published as it is shows Unpublish there instead. One
+// version of each part, shared by everyone who may edit it. Players see only what is published.
+export function editBar(view: PartView, nothingWord: string): string {
   if (view.loading) return '<p class="work-empty">Loading…</p>';
   if (!view.canEdit) {
     if (view.published) return '';
@@ -192,57 +223,21 @@ export function draftsBar(view: PartView, nothingWord: string): string {
     if (!view.workStarted && !nothingWord) return '';
     return `<p class="work-empty bt-wip">${view.workStarted ? 'Work in progress.' : escapeForPage(nothingWord)}</p>`;
   }
-  const part = view.part;
-  const drafts = view.drafts.filter(one => one.part === part);
-  const open = openDraftOf(view);
-  // No draft yet: Edit, which makes the first draft and opens it for editing (her, 12 Dec: "It should be an edit button,
-  // and an edit button creates the first draft").
-  const editNew = `<button type="button" class="edit-button" data-bt="new|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
-  if (!open && !view.published && drafts.length === 0) {
-    return `<div class="bt-drafts"><div class="bt-draft-acts">${editNew}</div></div>`;
+  const { part, published } = view;
+  const isChanged = hasUnpublishedChanges(view);
+  let words: string;
+  if (view.editing) {
+    // Cancel puts everything back as it was when Edit was pressed (her, 3 Dec: "I should be able to cancel all my changes").
+    words = `<button type="button" class="quiet-word cancel" data-bt="cancel|${part}|">${CANCEL_ICON}<span class="words">Cancel</span></button>` +
+      `<button type="button" class="quiet-word confirm" data-bt="save|${part}|">${SAVE_ICON}<span class="words">Save</span></button>` +
+      (published && !isChanged ? `<button type="button" class="row-word edit-bar-publish" data-bt="unpublish|${part}|">Unpublish</button>` : publishButton(part));
+  } else {
+    const isStarted = Boolean(published || openDraftOf(view));
+    const state = !published ? 'Not published' : isChanged ? 'Changes not published' : 'Published';
+    words = (isStarted ? `<span class="edit-bar-state${published && !isChanged ? ' published' : ''}">${state}</span>` : '') +
+      `<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
   }
-  const listKey = 'drafts-' + part;
-  const listOpen = view.openPick === listKey;
-  const lock = (isShared: boolean) => isShared ? '' : `<i class="bt-lock" title="Private">${LOCK_ICON}</i>`;
-  const name = open ? open.title || 'Draft' : 'Published';
-  const pick = open && view.editing
-    ? '<span class="text-input opens-list fp-draft-pick naming">' +
-      `<input class="fp-draft-name" type="text" value="${escapeForPage(name)}" size="${Math.max(3, name.length)}" maxlength="40"` +
-      ` data-bt-draft-name="${open.id}" autocomplete="off" spellcheck="false" aria-label="Draft name">` +
-      `<button type="button" class="fp-draft-arrow" data-bt="pick|${part}|${listKey}" aria-haspopup="menu" aria-expanded="${listOpen}" aria-label="Drafts"></button></span>`
-    : `<button type="button" class="text-input opens-list fp-draft-pick" data-bt="pick|${part}|${listKey}" aria-haspopup="menu"` +
-      ` aria-expanded="${listOpen}" aria-label="Draft">${escapeForPage(name)}${open ? lock(open.isShared) : ''}</button>`;
-  const choice = (action: string, words: string, picked: boolean, extra = '') =>
-    `<button type="button" class="bt-opt${picked ? ' on' : ''}" role="menuitemradio" aria-checked="${picked}" data-bt="${action}">` +
-    `<span class="bt-ow"><span>${escapeForPage(words)}</span>${extra}</span></button>`;
-  const list = listOpen ? '<div class="bt-pick" role="menu">' +
-    (view.published ? choice(`open|${part}|`, 'Published', view.openDraftId === null) : '') +
-    drafts.map(draft => choice(`open|${part}|${draft.id}`, draft.title || 'Draft', view.openDraftId === draft.id, lock(draft.isShared))).join('') +
-    choice(`new|${part}|`, '+ New draft', false) + '</div>' : '';
-  const actions: string[] = [];
-  if (open && view.editing) {
-    // Cancel puts the draft back as it was when Edit was pressed (her, 3 Dec: "I should be able to cancel all my changes").
-    actions.push(`<button type="button" class="quiet-word cancel" data-bt="cancel|${part}|">${CANCEL_ICON}<span class="words">Cancel</span></button>`);
-    actions.push(`<button type="button" class="quiet-word confirm" data-bt="save|${part}|">${SAVE_ICON}<span class="words">Save</span></button>`);
-  } else if (!open && drafts.length === 0) {
-    // Only what is published: Edit makes the first draft from it.
-    actions.push(editNew);
-  } else if (open) {
-    actions.push(`<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`);
-    if (open.createdBy === view.userId) {
-      actions.push(privateChoice(open.isShared, `data-bt="share|${part}|${open.id}"`));
-    }
-    actions.push(`<button type="button" class="row-word" data-bt="publish|${part}|${open.id}">Publish</button>`);
-    if (open.createdBy === view.userId) actions.push(`<button type="button" class="row-word" data-bt="delete|${part}|${open.id}">Delete</button>`);
-  }
-  // One draft and nothing published: no draft name shown (her, 12 Dec: "we don't display the draft unless we add it");
-  // New draft beside the actions adds a second one, and from then on the drafts' pick shows.
-  if (drafts.length === 1 && open && !view.published && !view.editing) {
-    actions.unshift(`<button type="button" class="row-word" data-bt="new|${part}|">New draft</button>`);
-    return `<div class="bt-drafts bt-one-draft"><div class="bt-draft-acts">${actions.join('')}</div></div>`;
-  }
-  return `<div class="bt-drafts"><span class="bt-pick-at fp-draft-pick-at">${pick}${list}</span>` +
-    (actions.length ? `<div class="bt-draft-acts">${actions.join('')}</div>` : '') + '</div>';
+  return ownColours(`<div class="edit-bar">${words}</div>`, part);
 }
 
 // A page's own tabs (Plan / Ratio & joiners, Players / Areas), drawn as the event panels' tabs in SvS's colour so they
