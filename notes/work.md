@@ -142,6 +142,9 @@ deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as 
   castle ends (withAttendance in shell.ts; accounts under 100M or furnace 30 get Rules only); tabs on any page come closer
   together when that makes all of them fit (fitTabs in main.ts), the letters never shrink. Nothing is published for the
   2 Jan SvS yet: players see "No rules yet." and "No plan yet."
+- RELEASED 28 Dec: SvS Battle > Plan on a phone, the lock by Private and the Edit icon drawn again (a bug she reported live;
+  the lock since lock C, Edit from before 13 Dec: their colours lay in the computer's hidden drafts bar).
+- Waiting on her: the Plan's smaller spaces and whole names on a phone (mockup sent 28 Dec).
 - Waiting on her, one by one: the inbox mockup (fuller messages, full page on the phone); joining two logins, branch
   join-logins, built and its database part run and tried (supabase/join-logins.sql), not on the preview or live.
 - Seen, not touched: Add character is a narrow strip on a computer for someone with no player yet.
