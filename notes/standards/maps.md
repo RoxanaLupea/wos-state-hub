@@ -60,10 +60,8 @@ The standard for every map on the site: the SvS castle map now, the alliance map
 
 ## Editing a map
 - Follow the site's conventions; never invent controls (her: "if we edit or change something in one way throughout the
-  site, then players know where to find it"). Drafts follow the Fortress drafts row: the name in a picker, typed in
-  place while editing, the open draft's actions at the row's end.
-- The drafts row stays one line: the name in its pick, then Edit, Private, Publish, Delete written out; a long name
-  ends in "..." first. Private is a choice with the lock, on every drafts row (Fortress too).
-- The map's tools sit over its top edge, on a darker band in the page's colour, level with the rules' drafts row.
+  site, then players know where to find it"). The edit bar is every plan page's (editing.md), at the
+  right end of the map's own row.
+- The map's tools sit over its top edge, on a darker band in the page's colour, at the top corners.
 - The spot's card says what each thing does: picture, name, nickname, Swap in, Lead (a tick box), Remove from spot
   (clears the name), a cross to close.

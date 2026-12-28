@@ -332,6 +332,13 @@ async function rpc(name, args) {
     if (draft) { draft.content = { ...draft.content }; if (args.entry_value === null) delete draft.content[args.entry]; else draft.content[args.entry] = args.entry_value; }
     return { data: null, error: null };
   }
+  if (name === 'publish_battle_draft') {
+    const draft = (tables.battle_drafts ?? []).find(one => one.id === args.draft);
+    if (draft) tables.battle_published = [...(tables.battle_published ?? []).filter(one => one.battle_date !== draft.battle_date || one.part !== draft.part),
+      { battle_date: draft.battle_date, part: draft.part, draft_id: draft.id, content: JSON.parse(JSON.stringify(draft.content)),
+        published_by: null, published_at: new Date().toISOString() }];
+    return { data: null, error: null };
+  }
   return { data: null, error: { message: 'The stand-in has no function ' + name } };
 }
 

@@ -3,6 +3,13 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: one way of editing for every plan page. BUILT on branch edit-one-way (28 Dec), waits on her: preview or live
+SvS Plan, Map, Rules; Tyrant instructions, setups, map: status and Edit, then Cancel, Save, Publish or Unpublish
+(notes/standards/editing.md). Tried on the real database, undone: admin and battle manager can start, publish and
+unpublish; an R4 without a battle role cannot, as before. AT RELEASE: share her private versions of 2 Jan
+(battle_drafts 17 plan and 23 map: is_shared = true), or the other planners do not see them. Fortress season keeps its
+own drafts until discussed.
+
 ## Now: the site's own store of players' photos. Database part DONE 27 Dec 20:00; the pages are on the PREVIEW only (07cd2cfb, branch photo-store), NOT live: waits on her look
 Her, 19:52: "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves,
 and then only changing it when a new one shows up? Players also can store 4 different photos and swap between them very

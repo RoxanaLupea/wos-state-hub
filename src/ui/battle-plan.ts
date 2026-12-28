@@ -18,7 +18,7 @@ import { pictureOf } from './player-profile.ts';
 import { heroById, leadHeroes, type HeroTroop } from '../data/hero-list.ts';
 import type { DraftContent, BattlePart } from '../data/battle-drafts.ts';
 import {
-  type PartView, type PickChoice, contentOf, openDraftOf, draftsBar, richText, clock, newId, iconButton, addButton, textField,
+  type PartView, type PickChoice, contentOf, openDraftOf, editBar, richText, clock, newId, iconButton, addButton, textField,
   textArea, timeBox, pickMenu, pageTabs, typedPick, sunfireLogo, PAW, ATTACK_ICON, ATTACK_PICTURE, DEFENCE_PICTURE, HANDOVER_DRAWN, REMOVE_ICON, UP_ICON, DOWN_ICON
 } from './battle-common.ts';
 
@@ -392,12 +392,12 @@ export interface PlanPageOptions {
   part?: BattlePart;
 }
 
-// The plan's pieces: its drafts bar, its sections (with their add button and the reserves) and its setups; the SvS page
+// The plan's pieces: its edit bar, its sections (with their add button and the reserves) and its setups; the SvS page
 // lays them out as plan and setups, the Tyrant Schedule puts the sections in the middle and the setups on the right.
 export function planPieces(options: PlanPageOptions): { bar: string; left: string; right: string; editing: boolean; content: DraftContent | null } {
   PART = options.part ?? 'plan';
   const { view } = options;
-  const bar = draftsBar(view, PART === 'plan' ? 'No plan yet.' : '');
+  const bar = editBar(view, PART === 'plan' ? 'No plan yet.' : '');
   const content = contentOf(view);
   const editing = view.editing && Boolean(openDraftOf(view));
   if (!content) return { bar, left: '', right: '', editing, content };

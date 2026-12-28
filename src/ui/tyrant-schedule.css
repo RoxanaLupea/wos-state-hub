@@ -618,8 +618,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
 .ts-cardhead { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.625rem; }
 .ts-cardhead h3 { margin: 0; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
   color: color-mix(in srgb, var(--section) 55%, var(--text-muted)); }
-.ts-cardhead .bt-drafts { margin: 0; flex: 0 1 auto; }
-.bt-drafts.bt-one-draft { justify-content: flex-end; }
 /* Champions' Eve (her review, 12 Dec): two short facts, then the levels drawn bigger. */
 .ts-facts { display: grid; gap: 0.5rem; margin: 0.625rem 0 0.75rem; }
 .ts-fact { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; column-gap: 0.625rem; font-size: 0.8125rem;
@@ -660,7 +658,6 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   .ts-timeline-head { display: none; }
   /* The Instructions card's title line wraps on a phone, its actions on a line of their own. */
   .ts-cardhead { flex-wrap: wrap; row-gap: 0.375rem; }
-  .ts-cardhead .bt-drafts { flex: 1 1 100%; }
   /* Battlefield: what each gives goes under its words. */
   .ts-field-row { grid-template-columns: 2.75rem minmax(0, 1fr); row-gap: 0.375rem; }
   .ts-field-gives { grid-column: 2; }
@@ -676,10 +673,9 @@ img.ts-mark { width: 1.25rem; height: 1.25rem; background: none; box-shadow: non
   background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); }
 .ts-page > .ts-guide, .ts-page > .ts-mapside, .ts-page > .ts-schedule { padding-top: 0.75rem; }
 .ts-page > .ts-col > .ts-colhead { min-height: 1.75rem; margin: 0 0 0.625rem; }
-.ts-colhead .bt-drafts { margin: 0; font-size: 0.8125rem; letter-spacing: 0; text-transform: none; font-weight: 700; }
-.ts-colhead .bt-drafts .bt-draft-acts { gap: 1rem; }
 .ts-timeline-head { margin-bottom: 0.625rem; }
-@media (max-width: 999px) { .ts-page > .ts-col > .ts-colhead { display: none; } .ts-page > .ts-guide > .ts-colhead:has(.bt-drafts), .ts-page > .ts-mapside > .ts-colhead:has(.bt-drafts) { display: flex; justify-content: flex-end; } .ts-page > .ts-guide > .ts-colhead:has(.bt-drafts), .ts-page > .ts-mapside > .ts-colhead:has(.bt-drafts) { font-size: 0; } }
+@media (max-width: 999px) { .ts-page > .ts-col > .ts-colhead { display: none; } .ts-page > .ts-guide > .ts-colhead:has(.edit-bar), .ts-page > .ts-mapside > .ts-colhead:has(.edit-bar) { display: flex; justify-content: flex-end; } .ts-page > .ts-guide > .ts-colhead:has(.edit-bar), .ts-page > .ts-mapside > .ts-colhead:has(.edit-bar) { font-size: 0; min-height: 0; margin-bottom: 0.5rem; }
+  .ts-page > .ts-guide:has(.edit-bar) { padding-top: 0; } }
 /* The small tabs are the phone's only. */
 @media (min-width: 1000px) { main .info-tabs.ts-phone-tabs { display: none !important; } }
 .ts-page.ts-info-page .ts-col .ts-phase.ts-info { background: color-mix(in srgb, var(--section) 6%, rgba(255,255,255,0.03)); border: none;

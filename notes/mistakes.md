@@ -407,3 +407,4 @@ Mistakes: 50
 - 28 Dec 03:41: deleted the five second accounts before checking whether their logins could be moved to the real ones; their Google and Discord ids are gone. Asked to join things, first look for a way that loses nothing.
 - 28 Dec 04:22: sent a picture without Side by side because the test copy had no opponent set. The test copy gets the real site's state first.
 - 28 Dec 04:41: made SvS's tabs smaller to fit ("So fuck our consistency?"). A size that is the same on every page stays; a fix for one page is one rule for all.
+- 28 Dec 13:46: the edit line above SvS Rules pushed its card 32px lower than the map on the computer; caught by her question, before any release. Anything put above a panel: measure that all panels still start at the same height.

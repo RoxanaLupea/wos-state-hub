@@ -18,13 +18,21 @@ Applies to every event and page. A page or event never draws this element anothe
   number only" (25 Nov). Built: a time held takes digits only and keeps its colons, each
   digit coming in from the right as on a timer (SvS Battle and Sunfire Castle).
 
-## Drafts (her, 12 Dec)
+## Editing a plan page (her, 28 Dec)
 
-Every draft anywhere on the site, now and later, follows one rule: "Whenever we have a draft, it has to be like that.
-Everywhere."
-- A new draft is named Draft 1, Draft 2, Draft 3: the first number not taken. No maker's name ("Doesn't have to have my
-  name ... It's much shorter too"). Code: src/ui/draft-names.ts, used by battle drafts (SvS, Tyrant map) and Fortress.
-- Every draft can be renamed: its name typed in place while editing, written by Save.
-- With one draft and nothing published, the draft's name is not shown; New draft sits with the actions, and once a
-  second draft exists the drafts' pick shows (her, 12 Dec: "we don't display the draft unless we add it").
-  Code: draftsBar() in battle-common.ts, for every battle part.
+SvS Plan, Map and Rules; Tyrant instructions, setups and map. "It should be easy to figure out for any R4 without having
+to like guess what it is." Code: editBar() in battle-common.ts, one bar for all of them.
+- One line above the card or map, at its right end. Looking: Not published (amber), Published (green) or Changes not
+  published (amber), then Edit. Editing: Cancel, Save, Publish in the same place; what is published as it is shows
+  Unpublish there instead.
+- Save keeps it for the planners, Publish saves it and shows it to the players, Unpublish takes it from them and keeps it.
+- One version of each part, shared by everyone who may edit it. No drafts list, names, New draft, Private or Delete.
+- The bar never pushes a panel lower than the one beside it (her: "All our panels start at the same height, don't they?"):
+  on a computer it sits in the room the page already has over its panels. On a phone, 8px over and under it.
+- Where else: a button for a whole page or section is above it at the right (Fortress season, Transfers invites); one card
+  among many has it in its own head (alliance cards, Fortress leads).
+
+## Fortress drafts (her, 12 Dec)
+
+Fortress season keeps its drafts until she decides on it: named Draft 1, Draft 2 (the first number not taken, no maker's
+name; src/ui/draft-names.ts), renamed in place while editing, written by Save.

@@ -19,7 +19,7 @@ import { nicknameMarkup } from './nickname-field.ts';
 import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent, BattlePart } from '../data/battle-drafts.ts';
 import {
-  type PartView, contentOf, openDraftOf, draftsBar, richText, clock, newId, addButton, textField,
+  type PartView, contentOf, openDraftOf, editBar, richText, clock, newId, addButton, textField,
   textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
 } from './battle-common.ts';
 
@@ -577,9 +577,11 @@ export function sideTiles(side: Side): string[] {
 }
 
 function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
-  const bar = draftsBar(view, 'No rules yet.');
+  const bar = editBar(view, 'No rules yet.');
   const content = contentOf(view);
-  if (!content) return `<section class="bt-rules glass">${bar}</section>`;
+  // An editor's bar sits above the card (her, 28 Dec: "let's put it above the card"); a player's word inside it.
+  const above = view.canEdit && !view.loading ? bar : '';
+  if (!content) return `<div class="bt-rules-side">${above || `<section class="bt-rules glass">${bar}</section>`}</div>`;
   const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
@@ -587,7 +589,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
     (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
   const sections = ruleSectionsMarkup('rules', content, editing, openPick);
-  return `<section class="bt-rules glass">${bar}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section>`;
+  return `<div class="bt-rules-side">${above}<section class="bt-rules glass">${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section></div>`;
 }
 
 // The rules' items (icon, title, one point per line), shared by the SvS rules and the Tyrant instructions (her, 12 Dec).
@@ -756,7 +758,7 @@ export async function exportMap(options: BattleMapOptions): Promise<void> {
 // on the left, the map on the right, always there, empty until one is published.
 export function battleMapPage(options: BattleMapOptions): string {
   const rules = rulesMarkup(options.rules, options.ourState, options.theirState, options.openPick);
-  const bar = draftsBar(options.map, '');
+  const bar = editBar(options.map, '');
   const content = contentOf(options.map) ?? {};
   const editing = options.map.editing && Boolean(openDraftOf(options.map));
   const data = mapOf(content, options.allianceColour, options.theirState, options.ourState);
@@ -777,7 +779,7 @@ export function battleMapPage(options: BattleMapOptions): string {
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
     `${onPhone ? '' : tools?.below ?? ''}<div class="bt-map-frame">` +
     `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${onPhone ? tools?.below ?? '' : ''}${tools?.card ?? ''}${exportCorner('map')}</div>` +
+    `<div class="bt-map-toolbar">${tools?.toolbar ?? ''}${snapshots}${viewTools()}${bar}</div>${onPhone ? tools?.below ?? '' : ''}${tools?.card ?? ''}${exportCorner('map')}</div>` +
     '</section></div>';
 }
 
