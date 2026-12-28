@@ -1,5 +1,6 @@
-// Google and Discord added to an account that signs in with a password (Roxanne, 26 Dec 2026: "they also need a way of
-// doing that"; "they should be just the logos"). On a computer after the characters' plus; on a phone on Refresh's line at
+// Google and Discord added to the account that is signed in, whichever way it signs in: a password (Roxanne, 26 Dec 2026:
+// "they also need a way of doing that"; "they should be just the logos"), or one of the two, so both open the same
+// account (her yes, 28 Dec). On a computer after the characters' plus; on a phone on Refresh's line at
 // the end of the profile. A plus: not connected yet; a green tick: connected. Only on the person's own profile.
 import './connect-login.css';
 import { connectWith, type SignInProvider } from '../data/auth.ts';
@@ -51,7 +52,7 @@ let message = '';
 let ways: string[] = [];
 export function setSignInWays(found: string[]): void { ways = found; }
 export function connectLogin(): string {
-  if (!ways.includes('email')) return '';
+  if (!ways.length) return '';
   return '<span class="connect-login">' + (message ? `<span class="connect-message" role="alert">${escapeForPage(message)}</span>` : '') +
     PROVIDERS.map(one => one.html(ways.includes(one.id))).join('') + '</span>';
 }

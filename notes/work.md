@@ -1016,11 +1016,18 @@ and Alliance requests as three cards on one page.
 - Still waiting on her, not live: the Edit per tab (prep-phone 99b8ee89): the arrow back at the end of its line with
   Edit to its left (asked 26 Dec 15:42), then preview or live.
 
-## Compare stuck on Updating (her, 27 Dec 23:30) - fix made, NOT released
+## Compare stuck on Updating (her, 27 Dec 23:30) - LIVE 23:38 (4c53e842, her "Yes"), preview 244212cf
 - Cause: after Refresh the page read the pair once and nothing drew it again, so "Updating" stayed until the next tap,
   though the database had finished (read_at 21:14 UTC, refresh_asked_at empty). The render's copy "read at once", so
   renders never showed it.
 - Fix: branch compare-looks-again (from main), src/main.ts: while the pair is being read the page looks again every
   15 seconds by itself, and once more when the 10 minutes are over. Tried locally with a copy that takes time to read:
   live code stays on Updating for good, the fix goes back to Refresh by itself (after the read, and after 10 minutes
-  when the read never comes). Waits on her word to release.
+  when the read never comes). Not tried on the real site.
+
+## Export's text for the game (28 Dec 00:30) - stopped, nothing built
+- Known from her: the game takes 512 characters and 11 new lines a message; two slots fit a row; the shape she picked
+  for the game is "· slot · slot ·" on each row; one choice that moves to the next message (1/2, 2/2); full text or
+  game text is a pick ("I think"). To "shall I draw the third button?" she said "No, it's fine", then "No" when I
+  started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
+  Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.

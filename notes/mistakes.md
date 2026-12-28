@@ -400,3 +400,7 @@ Mistakes: 50
   her paste itself (a counter she pastes into, or a file), never a retyped copy.
 - 27 Dec 23:30: Compare stayed on "Updating" until a tap. The code's own note promised a look every 15 seconds and
   nothing did it; the render's copy answered at once, so I never saw the wait. She found it.
+- 28 Dec 00:29: she answered "No, it's fine" to "shall I draw the third button?" and I took it as "build it". It was a
+  no. Stopped at her "No" before anything was changed. A no is a no; when her words can be read two ways, ask.
+- 28 Dec 00:31: after her "No" I concluded again by myself ("the Export stays as it is") and wrote it down as her
+  decision. Her: "You're doing it again, you act before you understand". When I do not know what she means, I ask.
