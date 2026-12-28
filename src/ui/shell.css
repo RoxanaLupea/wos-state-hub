@@ -603,10 +603,3 @@
   background: linear-gradient(115deg, transparent 30%, #6FA8F5 40%, #9DDCF0 46%, #FFFFFF 50%, #C9A9F5 56%, #A78BFA 61%, transparent 71%)
     100% 0 / 320% 100% no-repeat; }
 @media (prefers-reduced-motion: reduce) { .fox-wait-here, .fox-wait-here::after { animation: none; } .fox-wait-here img { opacity: 1; } }
-/* SvS's four tabs fit a phone whole (her, 28 Dec 04:24): the letters as on every page (04:41: "So fuck our consistency?"),
-   only the space between them gives way, and only as much as the screen lacks. */
-@media (max-width: 899px) {
-  :root[data-section="event"][data-event="svs"] .section-tabs:has(> .section-tab:nth-child(4)) { gap: clamp(0.5rem, calc((100vw - 22.625rem) / 3), 1.125rem); }
-  /* Side by side's tabs start where the other pages' do. */
-  :root[data-section="event"][data-event="svs"] main.page:has(> .lb-page) > .section-nav { padding-left: 0.75rem; padding-right: 0.75rem; }
-}

@@ -3437,10 +3437,25 @@ function centreOpenSection(row: HTMLElement, open: HTMLElement): void {
   }, { passive: true });
 }
 
+// A page's tabs that would be cut come closer together when that makes all of them fit, on any page (her, 28 Dec 04:43:
+// "this has to happen when tabs fit. No matter the page"); the letters keep their size. When even the closest is not
+// enough, they keep their own space and slide.
+const CLOSEST_TABS = 8;
+function fitTabs(row: HTMLElement): void {
+  row.style.gap = '';
+  const missing = row.scrollWidth - row.clientWidth, between = row.children.length - 1;
+  if (missing <= 0 || between < 1) return;
+  const closer = Math.floor((parseFloat(getComputedStyle(row).columnGap) - missing / between) * 4) / 4;
+  if (closer >= CLOSEST_TABS) row.style.gap = closer + 'px';
+}
+window.addEventListener('resize', () => document.querySelectorAll<HTMLElement>('.section-tabs').forEach(fitTabs));
+void document.fonts?.ready.then(() => document.querySelectorAll<HTMLElement>('.section-tabs').forEach(fitTabs));
+
 function showOpenTab(app: HTMLElement): void {
   for (const [rowSelector, openSelector] of SIDEWAYS_ROWS) {
     const row = app.querySelector<HTMLElement>(rowSelector);
     if (!row) continue;
+    if (rowSelector === '.section-tabs') fitTabs(row);
     const open = row.querySelector<HTMLElement>(openSelector);
     if (open && rowSelector === '.main-nav') centreOpenSection(row, open);
     else if (open) {
