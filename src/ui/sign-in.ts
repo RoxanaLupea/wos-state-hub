@@ -38,7 +38,7 @@ class Field {
   constructor(readonly name: FieldName, private icon: string, private words: string,
     private kind: { type?: string; complete?: string; digits?: boolean; optional?: boolean } = {}) {}
   html(): string {
-    return `<label class="login-field">${this.icon}<input type="${this.kind.type ?? 'text'}" name="${this.name}" data-login-field="${this.name}"` +
+    return `<label class="login-field">${this.icon}<input type="${this.kind.type ?? 'text'}" id="login-${this.name}" name="${this.name}" data-login-field="${this.name}"` +
       ` placeholder="${this.words}" aria-label="${this.words}" value="${escapeForPage(typed[this.name])}" autocomplete="${this.kind.complete ?? 'off'}"` +
       ` autocapitalize="none" spellcheck="false"${this.kind.digits ? ' inputmode="numeric"' : ''}${this.kind.optional ? '' : ' required'}></label>`;
   }
@@ -72,6 +72,8 @@ abstract class Screen {
   protected title = '';
   protected head(): string { return `<div class="login-head"><img src="${imageUrl('site/fox')}" alt=""><h2>${this.title}</h2></div>`; }
   protected abstract body(): string;
+  // The player the typed ID belongs to, on the screens that ask for one.
+  foundPlayer(): string { return ''; }
   // What its own button does; nothing on a screen that only tells.
   async submit(): Promise<void> { /* nothing to send */ }
   html(): string {
@@ -98,8 +100,9 @@ class FrontDoor extends Screen {
 
 class SignUp extends Screen {
   protected override title = 'Sign up';
+  override foundPlayer(): string { return playerFound(found ? escapeForPage(`${found.alliance ? `[${found.alliance}] ` : ''}${found.state ?? ''}`) : ''); }
   protected body(): string {
-    return ID.html() + playerFound(found ? escapeForPage(`${found.alliance ? `[${found.alliance}] ` : ''}${found.state ?? ''}`) : '') +
+    return ID.html() + this.foundPlayer() +
       CHOSEN_PASSWORD.html() + USERNAME.html() + this.note() + oursButton('Sign up', foxMark()) + wordButton('Back to sign in', 'go|frontDoor');
   }
   override async submit(): Promise<void> {
@@ -131,8 +134,9 @@ class NewPassword extends Screen {
 
 class AskAdmin extends Screen {
   protected override title = 'Ask an admin';
+  override foundPlayer(): string { return playerFound('We\u2019ll write to this account'); }
   protected body(): string {
-    return '<p class="login-say">An admin will write to you in the game.</p>' + ID.html() + playerFound('We\u2019ll write to this account') +
+    return '<p class="login-say">An admin will write to you in the game.</p>' + ID.html() + this.foundPlayer() +
       this.note() + oursButton('Ask an admin', LOGIN_MARKS.chat) + wordButton('Back to sign in', 'go|frontDoor');
   }
   override async submit(): Promise<void> {
@@ -226,14 +230,25 @@ const PRESSES: Record<string, (what: string) => void> = {
   saveCode: () => { void doing(() => saveCodePicture(made?.code ?? '', typed.id || typed.name)); }
 };
 
+// The player found and what went wrong, put on the form without drawing it again: a box replaced while it is typed in can
+// lose a phone's keyboard, and backspace then does nothing (a player signing up, 28 Dec 2026).
+function showFound(): void {
+  const form = document.querySelector<HTMLElement>('[data-login-form]');
+  if (!form) return;
+  form.querySelector('.login-player')?.remove();
+  form.querySelector('[data-login-field="id"]')?.closest('.login-field')?.insertAdjacentHTML('afterend', SCREENS[open].foundPlayer());
+  const note = form.querySelector('.login-message');
+  if (note) note.textContent = message;
+}
+
 let looking = 0;
 function lookUpTyped(): void {
   window.clearTimeout(looking);
   const id = typed.id;
   if (id.length < 8 || id === foundFor) return;
   looking = window.setTimeout(() => {
-    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; message = ''; redraw(); } })
-      .catch(problem => { if (typed.id === id) { found = null; message = (problem as Error).message; redraw(); } });
+    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; message = ''; showFound(); } })
+      .catch(problem => { if (typed.id === id) { found = null; message = (problem as Error).message; showFound(); } });
   }, 600);
 }
 
