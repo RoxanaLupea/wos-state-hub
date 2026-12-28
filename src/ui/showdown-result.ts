@@ -50,6 +50,19 @@ export function showdownWinner(ours: string, theirs: string): string {
   return us > them ? 'us' : them > us ? 'them' : 'tie';
 }
 
+// The two sides' Victory Points of a run: the days won, or the totals a Battle Record gives when no day is kept.
+export function showdownTotals(eventTypeId: string, details: Map<string, string>): { ours: number; theirs: number } {
+  const detail = (key: string) => details.get(key) ?? '';
+  let ours = 0, theirs = 0;
+  for (const { day, worth } of daysOf(eventTypeId)) {
+    const winner = showdownWinner(detail('our_points' + day), detail('their_points' + day)) || detail('winner' + day);
+    if (winner === 'us') ours += worth;
+    if (winner === 'them') theirs += worth;
+  }
+  if (!ours && !theirs) return { ours: Number(detail('total_ours')) || 0, theirs: Number(detail('total_theirs')) || 0 };
+  return { ours, theirs };
+}
+
 function horn(): string {
   const file = itemImageFile('showdown-win-horn');
   const url = file ? imageUrl(file.replace(/\.png$/, '')) : '';

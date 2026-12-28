@@ -12,7 +12,7 @@ import { SVS_FAMILY, dayNameOf, eventTypeById, eventTypeColor, eventTypeName, ev
 import { longDayText, shortDayText, shortDayYearText } from './day-names.ts';
 import { dayFromText } from '../calendar/days.ts';
 import type { WorkContext } from './working-pages.ts';
-import { SHOWDOWN_RESULT_FORM_ID, showdownResult } from './showdown-result.ts';
+import { SHOWDOWN_RESULT_FORM_ID, showdownResult, showdownTotals } from './showdown-result.ts';
 import { winterSiegeResult } from './winter-siege-result.ts';
 import { canyonResult } from './canyon-result.ts';
 import { SUNFIRE_EDIT_FORM_ID, sunfireResult, sunfireResultEditor, type SunfireRun } from './sunfire-results.ts';
@@ -23,10 +23,10 @@ import talHistory from '../../seed/tal-results.json';
 import { ADD_ICON } from './invite-row.ts';
 import { eventBadge, imageUrl } from './event-icon.ts';
 import { GEAR } from './shell.ts';
-import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, championshipViewOfFields } from './championship-results.ts';
-import { SUBMITTED_EVENTS } from './submissions.ts';
+import { CHAMPIONSHIP_EDIT_FORM_ID, addResultsButton, championshipResult, championshipViewOf, rankingFromForm } from './championship-results.ts';
+import { SUBMITTED_EVENTS, formOfFields } from './submissions.ts';
 import { personChip, type PersonShown } from './person-chip.ts';
-import { FOUNDRY_RESULT_FORM_ID, foundryResult } from './foundry-result.ts';
+import { FOUNDRY_RESULT_FORM_ID, foundryResult, verdictArt } from './foundry-result.ts';
 import { prepRankingMarkup } from './svs-prep-ranking.ts';
 
 // Every event with results follows one rule (Roxanne, 27 Nov: "if at the start, when we have
@@ -140,11 +140,17 @@ function mayRecord(options: ResultsOptions): boolean {
   if (by === 'alliance') {
     const allianceId = context.myAllianceId;
     if (!allianceId || options.isSwitchedOff(allianceId, eventTypeId)) return false;
-    return context.leads(allianceId) || (SUBMITTED_EVENTS.includes(eventTypeId) && Boolean(context.userId));
+    return context.leads(allianceId) || (SUBMITTED_EVENTS.includes(eventTypeId) && Boolean(context.userId) && context.belongsTo(allianceId));
   }
   if (by !== 'state') return false;
   if (eventTypeId === 'hellfire') return context.isAdmin || context.alliances.some(one => context.leads(one.id));
   return context.isAdmin;
+}
+
+// A result already kept is changed by the alliance's R4s only; members submit what is missing.
+function changesKept(options: ResultsOptions): boolean {
+  if (eventTypeById(resultsEventOf(options.eventTypeId))?.resultsBy !== 'alliance') return true;
+  return Boolean(options.context.myAllianceId) && options.context.leads(options.context.myAllianceId as string);
 }
 
 // Whether this run has results recorded: true, false, or null while they are loading.
@@ -193,7 +199,7 @@ export function addResultsHead(options: ResultsOptions): string {
     if (missing.length) return options.canRecord ? addResultsButton(resultsKey(options) + '|' + missing[0]) : '';
     // Once every legion has its results, Edit takes Add results' place in the head, for the legion shown, not on the
     // legions' line (her, 14 Dec 11:10: "If add results is at the top, that's where edit goes").
-    const shown = foundryLegionShown(options);
+    const shown = changesKept(options) ? foundryLegionShown(options) : '';
     return shown ? editResultsButton(resultsKey(options) + '|' + shown) : '';
   }
   if (!options.canRecord || isEditing(options)) return '';
@@ -202,10 +208,7 @@ export function addResultsHead(options: ResultsOptions): string {
   const has = runHasResults(options);
   // Every event the same, Championship too (her, 14 Dec 11:21: "that should be how all of them are done"); there only
   // its R4s edit, members submit.
-  if (has === true && resultsEventOf(options.eventTypeId) === 'alliance-championship') {
-    const allianceId = options.context.myAllianceId;
-    return allianceId && options.context.leads(allianceId) ? editResultsButton(championshipEdit(options.runDate)) : '';
-  }
+  if (has === true && !changesKept(options)) return '';
   if (has === true) return editResultsButton(resultsKey(options));
   return has === false ? addResultsButton(resultsKey(options)) : '';
 }
@@ -329,7 +332,7 @@ export function resultsTabActions(options: ResultsOptions): string {
   if (!isEditing(options)) return '';
   if (eventTypeId !== 'svs' && eventTypeId !== 'sunfire' && eventTypeId !== 'showdown') return '';
   const formId = eventTypeId === 'sunfire' ? SUNFIRE_EDIT_FORM_ID : eventTypeId === 'showdown' ? SHOWDOWN_RESULT_FORM_ID : SVS_EDIT_FORM_ID;
-  return cancelWord() + saveWord('Save').replace('type="submit"', `type="submit" form="${formId}"`);
+  return cancelWord() + saveWord(changesKept(options) ? 'Save' : 'Submit').replace('type="submit"', `type="submit" form="${formId}"`);
 }
 
 function outcomeOf(value: unknown): Outcome {
@@ -678,16 +681,18 @@ function allianceResults(options: ResultsOptions): string {
   const runTitle = `${allianceTag(allianceId)} · ${eventTypeName(eventTypeId)} of ${longDayText(dayFromText(options.runDate))}`;
 
   let forms = '';
-  if (context.leads(allianceId) && isEditing(options)) {
+  if (mayRecord(options) && isEditing(options)) {
     const legions = LEGION_EVENTS.includes(eventTypeId) ? ['1', '2'] : [''];
     forms = legions.map(legion => {
       const existing = ours.find(one => one.row.event_date === options.runDate &&
         (!legion || one.details.get('legion') === legion));
+      if (existing && !changesKept(options)) return '';
       const fields = allianceResultFields(eventTypeId, allianceId, existing);
       if (legion) fields.unshift({ name: 'detail_legion', label: 'Legion', kind: 'hidden', value: legion });
       return rowForm({
         form: 'result', key: formKey(eventTypeId, options.runDate, allianceId, existing),
-        title: legion ? `${runTitle} · Legion ${legion}` : runTitle, fields, canCancel: true
+        title: legion ? `${runTitle} · Legion ${legion}` : runTitle, fields, canCancel: true,
+        submitLabel: changesKept(options) ? 'Save' : 'Submit'
       });
     }).join('');
   }
@@ -706,7 +711,7 @@ function showdownTotalText(view: ResultView | undefined): string {
 // Showdown: the run's result as its own page (showdown-result.ts), edited in place.
 function showdownResults(options: ResultsOptions, allianceId: string, recorded: ResultView[]): string {
   const existing = recorded.find(one => one.row.event_date === options.runDate && one.row.alliance_id === allianceId);
-  const editing = isEditing(options) && options.context.leads(allianceId);
+  const editing = isEditing(options) && mayRecord(options) && (!existing || changesKept(options));
   if (!existing && !editing) return '';
   const opponent = existing?.opponents.find(one => Number(one.slot) === 1);
   const alliance = options.context.alliances.find(one => one.id === allianceId);
@@ -716,6 +721,99 @@ function showdownResults(options: ResultsOptions, allianceId: string, recorded: 
     details: existing?.details ?? new Map(),
     editing: editing ? { formKey: formKey('showdown', options.runDate, allianceId, existing), note: String(existing?.row.note ?? '') } : null
   });
+}
+
+function legionOfResult(one: ResultView): string {
+  return String(one.details.get('legion') || '1');
+}
+
+// One result as the event draws it, nothing to edit: on My alliance › Results and in a submission's review.
+function resultCard(context: WorkContext, stateNumber: number, allianceId: string, eventTypeId: string, one: ResultView): string {
+  const alliance = context.alliances.find(each => each.id === allianceId);
+  const opponent = one.opponents.find(other => Number(other.slot) === 1);
+  const sides = { ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
+    opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details };
+  if (eventTypeId === 'foundry') {
+    const members = (context.membersOf(allianceId) ?? []).map(entry => ({
+      name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null
+    })).filter(each => each.name);
+    return '<div class="latest-result">' + foundryResult({ ...sides, tabsHtml: '', actionsHtml: '', legion: legionOfResult(one),
+      outcome: String(one.row.outcome ?? ''), members, editing: null }) + '</div>';
+  }
+  if (eventTypeId === 'showdown') return showdownResult({ ...sides, eventTypeId: 'showdown', editing: null });
+  if (eventTypeId === 'alliance-championship') {
+    // Her Championship card as on the event's Results (approved 14 Dec 02:17), without its edit parts.
+    return championshipResult({
+      view: championshipViewOf(one.details, one.opponents.map(other => ({
+        slot: Number(other.slot), state: other.opponent_state ? String(other.opponent_state) : '',
+        alliance: other.opponent_alliance ? String(other.opponent_alliance) : '' })), one.row.rank ? Number(one.row.rank) : null),
+      ourState: stateNumber, ourAlliance: alliance ? `[${alliance.tag}]${alliance.name}` : allianceTag(allianceId),
+      roundsFought: 5, isEditing: false, withRanking: false, formKey: '', addRankingEdit: '',
+      addIcon: ADD_ICON, contributors: []
+    });
+  }
+  if (eventTypeId === 'canyon') {
+    return canyonResult({ ...sides, legion: legionOfResult(one), opponents: [1, 2].map(slot => {
+      const other = one.opponents.find(each => Number(each.slot) === slot);
+      return { state: String(other?.opponent_state ?? ''), tag: String(other?.opponent_alliance ?? '') };
+    }).filter(other => other.state || other.tag) });
+  }
+  const record = (context.rowsOf('alliance_records') ?? []).find(each => each.alliance_id === allianceId);
+  return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(resultsOf(context, 'winter-siege') ?? [], allianceId, String(one.row.event_date)),
+    tier: String(record?.winter_siege_tier ?? '') });
+}
+
+// ---------------------------------------------------------------------------
+// A member's submission (ui/submissions.ts): the result it would become, before an R4 approves it.
+// ---------------------------------------------------------------------------
+
+// What was typed, read as a saved result is, so every event's own drawing shows it.
+function resultOfSubmission(submission: Row): ResultView {
+  const fields = submission.fields as Record<string, string[]>;
+  const first = (name: string) => String(fields[name]?.[0] ?? '').trim();
+  const details = new Map(Object.keys(fields).filter(name => name.startsWith('detail_') && first(name))
+    .map(name => [name.slice(7), first(name)] as [string, string]));
+  let rank = first('rank');
+  if (submission.event_type_id === 'alliance-championship') {
+    // The ranking sorted as saving it sorts it.
+    const ranking = rankingFromForm(formOfFields(fields));
+    if (ranking) details.set('ranking', JSON.stringify(ranking.rows));
+    if (ranking?.rank) rank = String(ranking.rank);
+  }
+  const opponents = [1, 2, 3, 4, 5].map(slot => {
+    const suffix = slot === 1 ? '' : '_' + slot;
+    return { slot, opponent_state: first('opponent_state' + suffix), opponent_alliance: first('opponent_alliance' + suffix) };
+  }).filter(one => one.opponent_state || one.opponent_alliance);
+  return { row: { event_type_id: submission.event_type_id, event_date: submission.event_date, alliance_id: submission.alliance_id,
+    outcome: first('outcome') || first('detail_outcome'), rank, note: first('note') }, details, opponents };
+}
+
+export function submittedResultCard(context: WorkContext, stateNumber: number, submission: Row): string {
+  return resultCard(context, stateNumber, String(submission.alliance_id), String(submission.event_type_id), resultOfSubmission(submission));
+}
+
+// The result alone, for a submission's card: the place on the podium, or Victory and Defeat; nothing while neither is known.
+export interface SubmittedVerdict { art: string; place: number | null; legion: string }
+export function submittedVerdict(submission: Row): SubmittedVerdict {
+  const one = resultOfSubmission(submission);
+  const eventTypeId = String(submission.event_type_id);
+  const legion = LEGION_EVENTS.includes(eventTypeId) ? legionOfResult(one) : '';
+  if (eventTypeId === 'alliance-championship' || eventTypeId === 'canyon') {
+    let place = Number(one.row.rank) || 0;
+    if (!place && eventTypeId === 'canyon') {
+      const points = (key: string) => Number((one.details.get(key) ?? '').replace(/[^0-9.]/g, '')) || 0;
+      const ours = points('our_points');
+      if (ours) place = 1 + ['opponent_points', 'opponent_points_2'].filter(key => points(key) > ours).length;
+    }
+    return { art: '', place: place || null, legion };
+  }
+  let outcome = String(one.row.outcome ?? '');
+  if (eventTypeId === 'showdown') {
+    const totals = showdownTotals('showdown', one.details);
+    outcome = totals.ours > totals.theirs ? 'win' : totals.ours < totals.theirs ? 'loss' : '';
+  }
+  return { art: verdictArt(outcome === 'win', outcome === 'loss', eventTypeId === 'foundry' ? 'foundry' : eventTypeId === 'winter-siege' ? 'siege' : ''),
+    place: null, legion };
 }
 
 // ---------------------------------------------------------------------------
@@ -818,44 +916,11 @@ export function allianceResultsPage(context: WorkContext, stateNumber: number, s
   // a Foundry card would look like on this page at the same size it is on the timeline"). Tapping one opens that
   // event's history.
   type SavedResult = ResultView;
-  const alliance = context.alliances.find(one => one.id === allianceId);
-  const members = (context.membersOf(allianceId) ?? []).map(entry => ({
-    name: String(entry.member.nick_name ?? ''), avatar: entry.member.avatar_url ? String(entry.member.avatar_url) : null
-  })).filter(one => one.name);
-  const opponentOf = (one: SavedResult) => one.opponents.find(other => Number(other.slot) === 1);
-  const legionOf = (one: SavedResult) => String(one.details.get('legion') || '1');
+  const legionOf = legionOfResult;
   // The alliance's saved results of an event, newest first; Foundry's legions in order on the same day.
   const runsOf = (eventTypeId: string) => (resultsOf(context, eventTypeId) ?? []).filter(one => one.row.alliance_id === allianceId)
     .sort((left, right) => String(right.row.event_date).localeCompare(String(left.row.event_date)) || legionOf(left).localeCompare(legionOf(right)));
-  const cardOf = (eventTypeId: string, one: SavedResult): string => {
-    const opponent = opponentOf(one);
-    const sides = { ourState: stateNumber, ourTag: allianceTag(allianceId), ourName: alliance?.name ?? '',
-      opponentState: String(opponent?.opponent_state ?? ''), opponentTag: String(opponent?.opponent_alliance ?? ''), details: one.details };
-    if (eventTypeId === 'foundry') {
-      return '<div class="latest-result">' + foundryResult({ ...sides, tabsHtml: '', actionsHtml: '', legion: legionOf(one),
-        outcome: String(one.row.outcome ?? ''), members, editing: null }) + '</div>';
-    }
-    if (eventTypeId === 'showdown') return showdownResult({ ...sides, eventTypeId: 'showdown', editing: null });
-    if (eventTypeId === 'alliance-championship') {
-      // Her Championship card as on the event's Results (approved 14 Dec 02:17), without its edit parts.
-      return championshipResult({
-        view: championshipViewOf(one.details, one.opponents.map(other => ({
-          slot: Number(other.slot), state: other.opponent_state ? String(other.opponent_state) : '',
-          alliance: other.opponent_alliance ? String(other.opponent_alliance) : '' })), one.row.rank ? Number(one.row.rank) : null),
-        ourState: stateNumber, ourAlliance: alliance ? `[${alliance.tag}]${alliance.name}` : allianceTag(allianceId),
-        roundsFought: 5, isEditing: false, withRanking: false, submissionId: '', formKey: '', addRankingEdit: '',
-        addIcon: ADD_ICON, contributors: []
-      });
-    }
-    if (eventTypeId === 'canyon') {
-      return canyonResult({ ...sides, legion: legionOf(one), opponents: [1, 2].map(slot => {
-        const other = one.opponents.find(each => Number(each.slot) === slot);
-        return { state: String(other?.opponent_state ?? ''), tag: String(other?.opponent_alliance ?? '') };
-      }).filter(other => other.state || other.tag) });
-    }
-    return winterSiegeResult({ ...sides, previousOutcome: previousOutcomeOf(runsOf('winter-siege'), allianceId, String(one.row.event_date)),
-      tier: String(record?.winter_siege_tier ?? '') });
-  };
+  const cardOf = (eventTypeId: string, one: SavedResult): string => resultCard(context, stateNumber, allianceId, eventTypeId, one);
   // Every panel has a title, the legion at its right for Foundry, so every card starts at the same height (her, 13 Dec
   // 19:37: "something that I could put on the right of Foundry Battle ... Legion 1 or Legion 2").
   // A panel that opens its history has a go-to arrow after its name (her, 14 Dec 03:33).
@@ -990,15 +1055,10 @@ function championshipResults(options: ResultsOptions, allianceId: string, record
   const { context } = options;
   const existing = recorded.find(one => one.row.alliance_id === allianceId && one.row.event_date === options.runDate);
   const edit = championshipEdit(options.runDate);
-  const mayAdd = context.leads(allianceId) || Boolean(context.userId);
+  const mayAdd = mayRecord(options);
   const isEditing = Boolean(context.editing?.startsWith(edit)) && mayAdd;
-  // An R4 reviewing a member's submission: what was submitted, to fix, approve or reject.
-  const reviewId = context.leads(allianceId) ? /\|review\|(\d+)$/.exec(context.editing ?? '')?.[1] ?? '' : '';
-  const submission = reviewId ? (context.rowsOf('result_submissions') ?? []).find(one => String(one.id) === reviewId) : undefined;
   if (!existing && !isEditing) return '';
-  const view = submission
-    ? championshipViewOfFields(submission.fields as Record<string, string[]>)
-    : existing
+  const view = existing
     ? championshipViewOf(existing.details, existing.opponents.map(one => ({
         slot: Number(one.slot), state: one.opponent_state ? String(one.opponent_state) : '',
         alliance: one.opponent_alliance ? String(one.opponent_alliance) : '' })),
@@ -1009,7 +1069,6 @@ function championshipResults(options: ResultsOptions, allianceId: string, record
     view, ourState: options.stateNumber, ourAlliance: ours ? `[${ours.tag}]${ours.name}` : allianceTag(allianceId),
     roundsFought: options.roundsFought, isEditing,
     withRanking: isEditing && (context.editing === edit + '|ranking' || view.ranking.length > 0),
-    submissionId: submission ? String(submission.id) : '',
     formKey: formKey('alliance-championship', options.runDate, allianceId, existing),
     addRankingEdit: context.leads(allianceId) ? edit + '|ranking' : '', addIcon: ADD_ICON,
     contributors: existing ? (existing.details.get('submitted_by') || String(existing.row.updated_by ?? ''))
@@ -1026,12 +1085,7 @@ function championshipTabActions(options: ResultsOptions): string {
   const edit = championshipEdit(options.runDate);
   const submit = (word: string) => saveWord(word).replace('type="submit"', `type="submit" form="${CHAMPIONSHIP_EDIT_FORM_ID}"`);
   if (context.editing?.startsWith(edit)) {
-    // An R4 reviewing a submission rejects or approves it; an R4 saves; a member submits.
-    const reviewId = /\|review\|(\d+)$/.exec(context.editing)?.[1];
-    if (reviewId && context.leads(allianceId)) {
-      return `<button type="button" class="quiet-word cancel" data-reject-submission="${escapeForPage(reviewId)}">` +
-        '<span class="words">Reject</span></button>' + submit('Approve');
-    }
+    // An R4 saves; a member submits, and an R4 reviews it on Submissions.
     return cancelWord() + submit(context.leads(allianceId) ? 'Save' : 'Submit');
   }
   return '';
@@ -1072,7 +1126,8 @@ function foundryLegionShown(options: ResultsOptions): string {
 function foundryResults(options: ResultsOptions, allianceId: string, recorded: ResultView[]): string {
   const { context } = options;
   const results = foundryRunResults(options);
-  const edited = isEditing(options) && context.leads(allianceId) ? foundryLegionEdited(options) : '';
+  const beingEdited = isEditing(options) && mayRecord(options) ? foundryLegionEdited(options) : '';
+  const edited = beingEdited && results.has(beingEdited) && !changesKept(options) ? '' : beingEdited;
   const shown = edited || foundryLegionShown(options);
   if (!shown) return '';
   const tag = allianceTag(allianceId);
@@ -1092,8 +1147,8 @@ function foundryResults(options: ResultsOptions, allianceId: string, recorded: R
   // Edit is in the head once every legion has results (addResultsHead); on this line only while a legion still has
   // none, and Cancel and Save while editing.
   const actions = !mayRecord(options) ? ''
-    : edited ? cancelWord() + saveWord('Save').replace('type="submit"', `type="submit" form="${FOUNDRY_RESULT_FORM_ID}"`)
-      : foundryLegionsMissing(options).length ? editButton(resultsKey(options) + '|' + shown) : '';
+    : edited ? cancelWord() + saveWord(changesKept(options) ? 'Save' : 'Submit').replace('type="submit"', `type="submit" form="${FOUNDRY_RESULT_FORM_ID}"`)
+      : foundryLegionsMissing(options).length && changesKept(options) ? editButton(resultsKey(options) + '|' + shown) : '';
   return foundryResult({
     tabsHtml: tabs, actionsHtml: actions,
     legion: shown, ourState: options.stateNumber, ourTag: tag, ourName: alliance?.name ?? '',
