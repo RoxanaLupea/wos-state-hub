@@ -144,6 +144,9 @@ deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as 
   2 Jan SvS yet: players see "No rules yet." and "No plan yet."
 - RELEASED 28 Dec: SvS Battle > Plan on a phone, the lock by Private and the Edit icon drawn again (a bug she reported live;
   the lock since lock C, Edit from before 13 Dec: their colours lay in the computer's hidden drafts bar).
+- RELEASED 28 Dec ~06:20 (a bug she reported live: "I can't add an area. On the phone at least"): Rules > map on a phone, the
+  areas' tools open right above the map, under Players | Areas; before, above the draft's row. Her phone had sent no area at
+  all, so + Area was most likely not found; adding one worked in the test before and after. She has not confirmed it yet.
 - RELEASED 28 Dec 05:55 (her: "For now yes, but we'll be fixing it later"): the Plan on a phone closer together, names whole.
   She comes back to this page. Seen: on a computer four leads in one wave still have their names cut.
 - Waiting on her, one by one: the inbox mockup (fuller messages, full page on the phone); joining two logins, branch

@@ -769,13 +769,15 @@ export function battleMapPage(options: BattleMapOptions): string {
   }).join('') + '</div>' : '';
   const brushTiles = editing && options.mode === 'areas' ? new Set(data.areas.find(area => area.id === options.brush)?.tiles ?? []) : null;
   const tools = editing ? mapTools(data, options, shown) : null;
+  // On a phone the areas' tools go inside the frame, after the toolbar (battle-map.css).
+  const onPhone = window.matchMedia('(max-width: 999px)').matches;
   // One row above the map, as wide as the map: the draft, the edit tools, the times, and the draft's actions at its end.
   // The map's tools float inside the map, in its top corners where there are no tiles, as map apps do (Roxanne,
   // 11 Dec: the map has to fit, with no dead rows above it): the draft and the tools top-left, its actions top-right.
   return `<div class="work-page bt-page bt-map-page">${rules}<section class="bt-map">` +
-    `${tools?.below ?? ''}<div class="bt-map-frame">` +
+    `${onPhone ? '' : tools?.below ?? ''}<div class="bt-map-frame">` +
     `${mapSvg(data, shown, editing, editing && options.mode === 'players' ? options.selectedSpot : null, brushTiles)}` +
-    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${tools?.card ?? ''}${exportCorner('map')}</div>` +
+    `<div class="bt-map-toolbar">${bar}${tools?.toolbar ?? ''}${snapshots}${viewTools()}</div>${onPhone ? tools?.below ?? '' : ''}${tools?.card ?? ''}${exportCorner('map')}</div>` +
     '</section></div>';
 }
 

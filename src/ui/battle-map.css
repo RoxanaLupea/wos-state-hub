@@ -156,6 +156,9 @@
 @media (max-width: 999px) {
   .bt-map-frame { display: flex; flex-direction: column; }
   .bt-map-frame > .bt-map-toolbar { position: static; order: -1; margin: 0 0 0.75rem; }
+  /* The areas' tools right above the map, under the row that opens them (her, 28 Dec 06:03: "I can't add an area"):
+     above that row they opened off the screen. */
+  .bt-map-frame > .bt-map-tools { order: -1; margin-bottom: 0.75rem; }
   .bt-map-frame::before { display: none; }
   /* Two rows above the map: the drafts row as in the rules' card (the name, then Edit, Private, Publish, Delete on one
      line), then the view switch and Export (Roxanne, 11 Dec, the phone's three ragged rows: "this is bs"). */
