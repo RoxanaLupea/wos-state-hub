@@ -136,7 +136,7 @@ import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
 import { GameReads, emptyGameRead, seesPlanningWith, withRoster } from './data/game-reads.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setAttendanceIsAsked, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { startKeyboardLift } from './ui/keyboard-lift.ts';
@@ -4131,8 +4131,8 @@ function prepSource(): PrepSource {
 
 // SvS's tabs for players (her, 27 Dec 02:03: "Only prep since the prep page is active and until the opponent is set,
 // once the opponent is set we get the side by side"): Side by side opens by itself once this SvS's opponent state is set,
-// whether its preparation has started or not. Battle and Rules are admins' only for now (shell.ts; 25 Dec 23:57: "for
-// right now it's just preparation"). Admins keep every tab (16 Dec: "Admins can do everything on the site").
+// whether its preparation has started or not. Battle and Rules open while the attendance is asked (shell.ts; her, 28 Dec
+// 04:16). Admins keep every tab (16 Dec: "Admins can do everything on the site").
 function svsHiddenTabs(): string[] {
   if (currentEventTypeId() !== 'svs' || !person || isAdmin(person)) return [];
   const start = prepStartDay(), now = nowMinute();
@@ -7680,6 +7680,7 @@ async function start(): Promise<void> {
   if (!app) throw new Error('The page is missing its #app element.');
   app.className = 'app';
   installIconFallback();
+  setAttendanceIsAsked(() => svsCastle() !== null);
 
   // The page is drawn at once from the copy this device kept of the last start, then again from the fresh reads
   // (Roxanne, 10 Dec: an empty background for 3 seconds on a reload; "Load them in the background", 18:26).

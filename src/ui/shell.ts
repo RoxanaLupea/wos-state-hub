@@ -17,6 +17,9 @@ export interface SubPage {
   notFor?: string | string[];
   // A page only admins see (the Admin section's own pages, apart from Compare).
   adminOnly?: boolean;
+  // Admins see it always; players from when the SvS attendance question is sent until the castle ends (her, 28 Dec 04:16:
+  // "make the battle and rules visible when we send the pop-up for svs attendance").
+  withAttendance?: boolean;
   // Not released yet: on the preview only, never on the live site (25 Dec: Preparation was released; the Map, the Hive
   // and Skills were not, and stay on the preview until she releases them).
   previewOnly?: boolean;
@@ -69,15 +72,15 @@ export const PAGES: Page[] = [
     id: 'event', label: 'Event', forLimited: true, pages: [
       // The title appointments of the preparation days (her, 23 Dec: "a mock-up of that form turned into a page under SvS"),
       // SvS's first page (25 Dec 18:41: "preparation is gonna be the first tab").
-      // For now Preparation is SvS's only page players see, every signed-in one of them; the others are the admins' until
-      // she says when each shows (her, 25 Dec 23:57: "for right now it's just preparation").
+      // Every signed-in player sees Preparation; Side by side once the opponent is set, Battle and Rules while the
+      // attendance is asked (her, 27 and 28 Dec).
       { id: 'preparation', label: 'Preparation', onlyFor: 'svs', forLimited: true },
       // The two states' leaderboards side by side (Roxanne, 29 Nov: "I want a page under svs tab called side by side").
       { id: 'side-by-side', label: 'Side by side', onlyFor: 'svs' },
       // SvS's pages (Roxanne, 3 Dec): Side by side, Attendance, Plan, Battle map; its availability is the question
       // over every page, so Availability is not a page for it.
       // SvS's Battle: Attendance, the Plan and its formations in one sliding row (Roxanne, 10 Dec: "i don't want 4 pages").
-      { id: 'battle', label: 'Battle', onlyFor: 'svs', adminOnly: true },
+      { id: 'battle', label: 'Battle', onlyFor: 'svs', withAttendance: true },
       // Frostdragon Tyrant's Schedule, its first page (her, 11 Dec: the whole event on one timeline).
       { id: 'schedule', label: 'Overview', onlyFor: 'tyrant', forLimited: true },
       { id: 'availability', label: 'Availability', notFor: ['svs', 'tyrant'] },
@@ -89,7 +92,7 @@ export const PAGES: Page[] = [
       // The SvS rules and the castle map, named Rules (her, 3 Dec: "you moved rules away from the battle map when I
       // only said that should be named differently ... Let's make it at rules, and the location is there too for now").
       // Only SvS has a Rules page built; for the others it would be empty (her, 12 Dec: no pages without content).
-      { id: 'battle-map', label: 'Rules', onlyFor: 'svs', forLimited: true, adminOnly: true }
+      { id: 'battle-map', label: 'Rules', onlyFor: 'svs', forLimited: true, withAttendance: true }
     ]
   },
   // The state at a glance, and its leaderboards (Roxanne, 29 Nov).
@@ -146,6 +149,10 @@ export const isPreview = (import.meta.env?.BASE_URL ?? '/') !== '/';
 let viewerLeads = false;
 export function setViewerLeads(leads: boolean): void { viewerLeads = leads; }
 
+// Whether the SvS attendance is asked now: the page says how to tell, once, as it starts.
+let attendanceIsAsked: () => boolean = () => false;
+export function setAttendanceIsAsked(asked: () => boolean): void { attendanceIsAsked = asked; }
+
 // Pages kept out of the tabs for now, set by the page before it draws them (SvS's, by where its week is).
 let hiddenSubPages = new Set<string>();
 export function setHiddenSubPages(ids: Iterable<string>): void { hiddenSubPages = new Set(ids); }
@@ -154,7 +161,7 @@ export function isHiddenSubPage(id: string): boolean { return hiddenSubPages.has
 
 export function shownSubPages(page: Page, eventTypeId: string | null, isAdmin = true, isGuest = false, isLimited = false): SubPage[] {
   return page.pages.filter(sub => !hiddenSubPages.has(sub.id) && (!sub.previewOnly || isPreview) && (!sub.onlyFor || sub.onlyFor === eventTypeId) && (!sub.notFor || ![sub.notFor].flat().includes(eventTypeId ?? '')) &&
-    (!sub.adminOnly || isAdmin) && (!sub.leadersOnly || viewerLeads) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
+    (!sub.adminOnly || isAdmin) && (!sub.withAttendance || isAdmin || attendanceIsAsked()) && (!sub.leadersOnly || viewerLeads) && (!isGuest || Boolean(sub.forGuests)) && (!isLimited || Boolean(sub.forGuests || sub.forLimited)));
 }
 
 // The sections in the top bar: a guest gets only those marked forGuests.
