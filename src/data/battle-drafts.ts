@@ -96,6 +96,12 @@ export async function publishDraft(draftId: number): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
+// The players' inboxes told that a part is published (supabase/inbox-notices.sql).
+export async function notifyPlayers(battleDate: string, part: BattlePart): Promise<void> {
+  const { error } = await database().rpc('tell_players_published', { battle: battleDate, which: part });
+  if (error) throw new Error(error.message);
+}
+
 // Taken from the players again; the version its editors work on stays.
 export async function unpublishPart(battleDate: string, part: BattlePart): Promise<void> {
   const { error } = await database().from('battle_published').delete().eq('battle_date', battleDate).eq('part', part);

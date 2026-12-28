@@ -6,10 +6,10 @@
 import { database } from '../data/database.ts';
 import {
   readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry,
-  publishDraft, unpublishPart, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
+  notifyPlayers, publishDraft, unpublishPart, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
-import { type PartView, pickChoices, sunfireLogo, askMarkup, editBar, ownColours, publishButton, contentOf, newId, textField, addButton } from './battle-common.ts';
+import { type PartView, pickChoices, sunfireLogo, askMarkup, type AskedQuestion, editBar, ownColours, publishButton, contentOf, newId, textField, addButton } from './battle-common.ts';
 import { joinerHeroes } from '../data/hero-list.ts';
 import { imageUrl } from './event-icon.ts';
 import { battlePlanPage, leadSlots, withFormations, newFormation, type Formation, firstPlanEntries, firstTyrantPlanEntries, planPieces, rallyEntry, sectionEntry, setupEntry, ralliesOfSection, type Lead } from './battle-plan.ts';
@@ -64,7 +64,9 @@ let extraTimes: number[] = [];
 // The pop-up pick open (a wave's kind, a hero, a time, an area, a rule's icon).
 let openPick: string | null = null;
 // A delete waiting for its yes (her, 3 Dec: "Can we be more careful with those delete buttons?").
-let asking: { action: string; part: BattlePart; first: string; second: string; question: string; yes: string } | null = null;
+// Whether the question just answered with yes tells the players.
+let notifies = false;
+let asking: ({ action: string; part: BattlePart; first: string; second: string } & AskedQuestion) | null = null;
 // Each draft being edited: what it was when Edit was pressed and the elements changed since, for Cancel.
 const snapshots = new Map<number, { content: DraftContent; touched: Set<string> }>();
 // A lead not added because they are already in a wave of that time block, with the words shown under it.
@@ -167,7 +169,7 @@ export function svsPlanMarkup(context: BattleContext): string {
   planPart = 'plan';
   current = context;
   const state = stateOf(context);
-  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking ? askMarkup(asking) : '';
   return ask + battlePlanPage({ view: partView(context, state, 'plan'), tab: context.planTab, dayStart: context.dayStart, now: context.now, openPick,
     generation: context.generation, alliances: context.alliances, refused });
 }
@@ -186,7 +188,7 @@ function mapOptions(context: BattleContext) {
 
 export function svsBattleMapMarkup(context: BattleContext): string {
   current = context;
-  const ask = asking ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking ? askMarkup(asking) : '';
   return ask + battleMapPage(mapPageOptions(context));
 }
 
@@ -298,6 +300,19 @@ function spotAt(draft: BattleDraft, time: number, where: string): SpotPlayer | n
 // The deletes that ask first; × on a single lead, joiner or swap does not (Cancel undoes it).
 const DELETES: Record<string, true> = { unsection: true, unrally: true, unsetup: true, unformation: true, unarea: true };
 
+// Publishing and unpublishing say what they do and ask first (her, 28 Dec). The players are told on the first publish
+// unless it is unticked; on changes only when it is ticked, so an edit after another does not fill their inboxes.
+const PART_NAME: Record<BattlePart, string> = { rules: 'SvS rules', map: 'SvS map', plan: 'SvS plan', 'tyrant-map': 'Tyrant map', 'tyrant-plan': 'Tyrant plan' };
+function publishQuestion(action: string, part: BattlePart, isPublished: boolean, stateNumber: number): AskedQuestion {
+  const they = part === 'rules' ? 'They' : 'It', them = part === 'rules' ? 'them' : 'it';
+  if (action === 'unpublish') {
+    return { question: `Unpublish ${PART_NAME[part]}?`, more: `${they} will be hidden from players. You can publish ${them} again at any time.`, yes: 'Unpublish', isDanger: true };
+  }
+  return isPublished
+    ? { question: `Publish changes to ${PART_NAME[part]}?`, more: `Players in ${stateNumber} will see the new version.`, yes: 'Publish', isDanger: false, notify: false }
+    : { question: `Publish ${PART_NAME[part]}?`, more: `${they} will be visible to players in ${stateNumber}.`, yes: 'Publish', isDanger: false, notify: true };
+}
+
 function askedQuestion(action: string, part: BattlePart, first: string): string {
   const draft = openDraft(part);
   const value = draft ? entry(draft, first) : {};
@@ -344,14 +359,17 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     return true;
   }
   if (action === 'askno') { asking = null; redraw(); return true; }
+  if (action === 'askstay') return true;
+  if (action === 'asknotify') { if (asking) asking.notify = !asking.notify; redraw(); return true; }
   if (action === 'askyes') {
     const asked = asking;
     asking = null;
+    notifies = Boolean(asked?.notify);
     return asked ? act(asked.action, asked.part, asked.first, asked.second, true) : true;
   }
   if (!confirmed && DELETES[action]) {
     const question = askedQuestion(action, part, first);
-    if (question) { asking = { action, part, first, second, question, yes: 'Delete' }; redraw(); return true; }
+    if (question) { asking = { action, part, first, second, question, yes: 'Delete', isDanger: true }; redraw(); return true; }
   }
   if (action === 'save') {
     // What is being typed is saved as its box is left; then back to looking.
@@ -361,6 +379,13 @@ function act(action: string, part: BattlePart, first: string, second: string, co
   }
   if (action === 'pick') { openPick = openPick === first ? null : first; redraw(); return true; }
   if (action === 'publish' || action === 'unpublish') {
+    if (!confirmed) {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      asking = { action, part, first, second, ...publishQuestion(action, part, (state.published ?? []).some(one => one.part === part), current.ourState) };
+      redraw();
+      return true;
+    }
+    const tells = action === 'publish' && notifies;
     // What is being typed goes in first; every save has landed before the players see it.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const draft = openDraft(part);
@@ -371,6 +396,7 @@ function act(action: string, part: BattlePart, first: string, second: string, co
       .then(() => action === 'publish' ? publishDraft(draft.id) : unpublishPart(date, part))
       .then(() => readPublishedParts(date))
       .then(published => { state.published = published; redraw(); })
+      .then(() => tells ? notifyPlayers(date, part) : undefined)
       .catch(error => console.error(error));
     return true;
   }
@@ -1049,7 +1075,7 @@ export function tyrantMapMarkup(context: BattleContext): TyrantMapView {
   }
   // Our place decides the Spire the timeline shows: the first of our alliances, in the site's order, placed on a building.
   const ourPlace = context.alliances.map(one => places.find(place => place.tag === one.tag && place.building)).find(Boolean);
-  const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking && asking.part === 'tyrant-map' ? askMarkup(asking) : '';
   return { bar: editBar(view, ''), ask, places, editing: view.editing, pick, ourBuilding: ourPlace?.building ?? null, ourSide: ourPlace?.side ?? null };
 }
 
@@ -1108,7 +1134,7 @@ export function tyrantPlanMarkup(context: BattleContext): { bar: string; section
   // The target written by the planners (her decisions, 13:30: "written and on the map"; 14:21: editable).
   const targetText = String((pieces.content as Record<string, unknown> | null)?.target ?? '');
   const target = pieces.editing ? textField('tyrant-plan', 'target', '', targetText, 'A Spire or the Capital, and the side', 'bt-grow') : targetText;
-  const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking.question, asking.yes) : '';
+  const ask = asking && asking.part === 'tyrant-plan' ? askMarkup(asking) : '';
   const points = pieces.content ? ruleSectionsMarkup('tyrant-plan', pieces.content, pieces.editing, openPick) +
     (pieces.editing ? addButton('section|tyrant-plan|', 'Section') : '') : '';
   return { bar: pieces.bar, sections: points, setups: pieces.right, allies, target, editing: pieces.editing, ask };

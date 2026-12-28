@@ -1,4 +1,5 @@
-import { closeInbox, inboxPop, prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
+import { closeInbox, inboxPage, inboxWindow, openInboxWindow, type InboxContext } from './ui/inbox.ts';
+import { prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import { bugReportClick, bugReportPop, bugReportsWaiting, type BugData } from './ui/bug-report.ts';
 import type { BugMessageRow, BugReportRow } from './data/bug-reports.ts';
 import type { NoticeRow, PrepApplicationRow, PrepConfirmedRow, PrepRejectedRow, PrepSettingsRow } from './data/svs-prep.ts';
@@ -136,7 +137,7 @@ import { skillsPage } from './ui/skills-page.ts';
 import { yearRunSteps, yearViewRuns, type YearRun } from './calendar/year-runs.ts';
 import { evenColour } from './ui/even-colour.ts';
 import { GameReads, emptyGameRead, seesPlanningWith, withRoster } from './data/game-reads.ts';
-import { ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setAttendanceIsAsked, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
+import { ACCOUNT_PAGES, ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_SHOWN, calendarToolbar, guestMayOpen, limitedMayOpen, pageById, isPreview, sectionNav, setAttendanceIsAsked, setViewerLeads, setHiddenSubPages, isHiddenSubPage, shownSubPages, timeSwapButton, topBar, type CalendarView } from './ui/shell.ts';
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { startKeyboardLift } from './ui/keyboard-lift.ts';
@@ -2901,6 +2902,25 @@ function viewedAllianceId(): string | null {
   return (isAdmin(person) ? workChoices.get('alliance-view') : '') || view.myAllianceId;
 }
 
+// The inbox: a page on a phone, a window on a computer. A published notice opens the page it is about.
+function inboxClick(target: HTMLElement): boolean {
+  const pressed = target.closest<HTMLElement>('[data-inbox]');
+  if (!pressed || target.closest('[data-login-help], [data-bug]')) return false;
+  const [what, part] = (pressed.dataset.inbox as string).split('|');
+  if (what === 'stay') return false;
+  closeInbox();
+  if (what === 'open') {
+    if (window.innerWidth < PHONE_WIDTH) { openSection('inbox'); view.filtersOpen = false; startAtTop.wholePage = true; } else openInboxWindow();
+  } else if (what === 'go') {
+    openSection('event');
+    showEvent(part.startsWith('tyrant') ? 'tyrant' : 'svs');
+    view.openSubPage = part.startsWith('tyrant') ? 'schedule' : part === 'plan' ? 'battle' : 'battle-map';
+    startAtTop.wholePage = true;
+  }
+  draw();
+  return true;
+}
+
 // The controls that belong to the open page, shown in the page head.
 // On the preview, Fortress can show made-up alliances in place of the real ones, to see a page as it looks in use
 // (Roxanne, 8 Dec). They live only in this browser tab: nothing is saved (data/preview-sample.ts).
@@ -3678,7 +3698,8 @@ function drawTabBands(app: HTMLElement): void {
 const TOP_BAR_CUTOUT_TOP = 12; // the hole starts this far below the bar's top, at 16px to 1rem
 function drawTopBarCutout(): void {
   const bar = document.querySelector<HTMLElement>('.top-bar');
-  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]');
+  const openTab = document.querySelector<HTMLElement>('.main-nav .nav-tab[aria-current="page"]') ??
+    (window.matchMedia('(min-width: 1000px)').matches ? null : document.querySelector<HTMLElement>('.top-bar.account-open .me-button'));
   const onComputer = window.matchMedia('(min-width: 1000px)').matches;
   if (!bar || !openTab || !onComputer) {
     document.body.style.removeProperty('--top-bar-band');
@@ -3892,8 +3913,11 @@ function drawPage(app: HTMLElement): void {
   const mine = new Set(person ? allMyAccounts().filter(one => one.in_game_id).map(one => String(one.in_game_id)) : []);
   const notices = person ? ((rowsOf('player_inbox') ?? []) as unknown as NoticeRow[]).filter(row => mine.has(String(row.player_id))) : [];
   const inboxNew = notices.filter(row => !row.read_at).length;
+  const inbox: InboxContext = { rows: notices, opponentOf: battleDate => svsOpponentOf(battleDate).state,
+    nameOf: playerId => gameReads.get(playerId)?.name ?? '',
+    reread: () => { void rereadTables('player_inbox').then(() => draw()); } };
   const bugs = bugData();
-  const bar = bugReportPop(bugs) + inboxPop(notices, () => { void rereadTables('player_inbox').then(() => draw()); }) + topBar({
+  const bar = bugReportPop(bugs) + (view.openPage === 'inbox' ? '' : inboxWindow(inbox)) + topBar({
     stateNumber: STATE_NUMBER,
     openPage: view.openPage,
     eventLabel: currentEventLabel(),
@@ -3947,6 +3971,7 @@ function drawPage(app: HTMLElement): void {
   if (view.openPage !== 'calendar') {
     const subPage = openSubPageId();
     const built =
+      view.openPage === 'inbox' ? inboxPage(inbox) :
       view.openPage === 'fortress' && subPage === 'phase' ? fortressBoardMarkup() :
       view.openPage === 'fortress' && subPage === 'season' ? fortressSeasonMarkup() :
       view.openPage === 'fortress' && subPage === 'leads' ? fortressLeadsMarkup() :
@@ -4264,6 +4289,7 @@ function handleClicks(event: MouseEvent): void {
   if (target.closest('[data-bug^="thread"]')) closeInbox();
   if (bugReportClick(target, openPageWords, () => { const on = person ? myAccountRow() : null; return { name: (on ? barAccountOf(on).name : '') || 'Me', player: on?.in_game_id ? String(on.in_game_id) : '' }; },
     bugData, () => { void rereadTables('bug_reports', 'bug_report_messages').then(() => draw()); })) { draw(); return; }
+  if (inboxClick(target)) return;
   if (prepClick(target)) { draw(); return; }
   if (battleClick(target)) return;
   if (fortPlansClick(target)) return;
@@ -4472,6 +4498,11 @@ function handleClicks(event: MouseEvent): void {
       resolved_by: signedIn.userId, resolved_at: new Date().toISOString() })
       .then(async () => { view.openSubmission = ''; await rereadTables('result_submissions'); draw(); })
       .catch(() => rejectButton.removeAttribute('disabled'));
+    return;
+  }
+  // The State Hub logo on a page opened from the menu under the name: back to where the person was, as the phone's back.
+  if (target.closest('[data-go-back]')) {
+    if (placeIndex > 0) history.back(); else { openSection('calendar'); startAtTop.wholePage = true; draw(); }
     return;
   }
   const pageButton = target.closest<HTMLElement>('[data-page]');
@@ -7538,7 +7569,7 @@ function openSharedAddress(): void {
   const parts = new URLSearchParams(window.location.search);
   const page = parts.get('page');
   // The profile is not one of the sections, but a reload keeps it open too.
-  if (page && (pageById(page) || page === 'player')) view.openPage = page;
+  if (page && (pageById(page) || page in ACCOUNT_PAGES)) view.openPage = page;
   const sub = parts.get('sub');
   if (sub) view.openSubPage = sub;
   // A reload on a phone opens the calendar itself, never the day or event that filled the

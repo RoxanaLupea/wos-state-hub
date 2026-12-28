@@ -157,12 +157,23 @@ export function typedPick(search: string, value: string, placeholder: string, cl
 export const SAVE_ICON = lineIcon('bt-save-colour', 'M4.5 12.5l5 5L19.5 6.5');
 export const CANCEL_ICON = lineIcon('bt-cancel-colour', 'M6 6l12 12M18 6L6 18');
 
-// The site's question before a delete (as main.ts removeAskMarkup): Cancel, or Delete.
-export function askMarkup(question: string, yes: string): string {
-  return `<div class="leave-prompt bt-ask" data-bt="askno|plan|"><div class="leave-prompt-box glass" role="dialog" aria-modal="true">` +
-    `<p class="leave-prompt-text">${escapeForPage(question)}</p>` +
+// The site's question before something is done (as main.ts removeAskMarkup): Cancel, or the word for doing it.
+export interface AskedQuestion {
+  question: string; yes: string;
+  // What will happen, under the question.
+  more?: string;
+  // Takes something away: the button is red.
+  isDanger: boolean;
+  // Publishing: whether the players are told in their inbox; undefined where there is nothing to tell.
+  notify?: boolean;
+}
+export function askMarkup(asked: AskedQuestion): string {
+  return `<div class="leave-prompt bt-ask" data-bt="askno|plan|"><div class="leave-prompt-box glass" role="dialog" aria-modal="true" data-bt="askstay|plan|">` +
+    `<p class="leave-prompt-text">${escapeForPage(asked.question)}</p>${asked.more ? `<p class="bt-ask-more">${escapeForPage(asked.more)}</p>` : ''}` +
+    (asked.notify === undefined ? '' : `<button type="button" class="bt-notify" role="checkbox" aria-checked="${asked.notify}" data-bt="asknotify|plan|">` +
+      '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Notify players</button>') +
     '<div class="leave-prompt-actions"><button type="button" class="ghost-button" data-bt="askno|plan|">Cancel</button>' +
-    `<button type="button" class="danger-button" data-bt="askyes|plan|">${escapeForPage(yes)}</button></div></div></div>`;
+    `<button type="button" class="${asked.isDanger ? 'danger-button' : 'primary-button'}" data-bt="askyes|plan|">${escapeForPage(asked.yes)}</button></div></div></div>`;
 }
 
 // Whether a draft is private, as a choice that is on or off with the lock, on every drafts row (SvS parts and Fortress

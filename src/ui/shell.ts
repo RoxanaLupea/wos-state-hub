@@ -173,7 +173,7 @@ export function shownSections(isGuest: boolean, isLimited = false): Page[] {
 
 // Whether a guest may open this section and page (an empty page id is the section's first page).
 export function guestMayOpen(pageId: string, subPageId: string): boolean {
-  if (pageId === 'player') return true;
+  if (pageId === 'player' || pageId === 'inbox') return true;
   const page = PAGES.find(one => one.id === pageId);
   if (!page?.forGuests) return false;
   return !subPageId || page.pages.length === 0 || page.pages.some(sub => sub.id === subPageId && sub.forGuests);
@@ -181,11 +181,16 @@ export function guestMayOpen(pageId: string, subPageId: string): boolean {
 
 // The same for a player who does not see the planning.
 export function limitedMayOpen(pageId: string, subPageId: string): boolean {
-  if (pageId === 'player') return true;
+  if (pageId === 'player' || pageId === 'inbox') return true;
   const page = PAGES.find(one => one.id === pageId);
   if (!page?.forGuests && !page?.forLimited) return false;
   return !subPageId || page.pages.length === 0 || page.pages.some(sub => sub.id === subPageId && (sub.forGuests || sub.forLimited));
 }
+
+// The pages opened from the menu under the person's name (her, 28 Dec): no section is open, the name is. On a phone the
+// name takes the open tab's cutout, the sections make way for the page's title, and the State Hub logo goes back to
+// where the person was. The profile needs no title.
+export const ACCOUNT_PAGES: Record<string, string> = { inbox: 'Inbox', submissions: 'Submissions', player: '' };
 
 export function pageById(id: string): Page | undefined {
   return id === ADMIN_PAGE.id ? ADMIN_PAGE : PAGES.find(page => page.id === id);
@@ -304,8 +309,11 @@ export function topBar(options: TopBarOptions): string {
       `${isOpen ? ' aria-current="page"' : ''}>${isOpen ? openTab(page, options) : closedTab(page, label, options)}</button>`;
   }).join('');
 
-  return `<header class="top-bar">${isPreview ? '<span class="preview-mark">Preview</span>' : ''}
-    <div class="brand">${logoSvg(options.stateNumber, 34)}</div>
+  const onAccountPage = Boolean(options.playerName) && options.openPage in ACCOUNT_PAGES;
+  const accountTitle = onAccountPage ? ACCOUNT_PAGES[options.openPage] : '';
+  return `<header class="top-bar${onAccountPage ? ' account-open' : ''}">${isPreview ? '<span class="preview-mark">Preview</span>' : ''}
+    ${onAccountPage ? `<button type="button" class="brand" data-go-back aria-label="Back">${logoSvg(options.stateNumber, 34)}</button>`
+      : `<div class="brand">${logoSvg(options.stateNumber, 34)}</div>`}
     <nav class="main-nav" aria-label="Main">${tabs}</nav>
     <div class="clock" title="Game time">
       <span class="clock-zone">UTC</span>
@@ -326,7 +334,7 @@ export function topBar(options: TopBarOptions): string {
         (options.menuDot ? '<i class="menu-dot" aria-hidden="true"></i>' : '') +
         `</button>${options.accountMenu ?? ''}</div>`
       : '<button type="button" class="ghost-button" data-page="player">Sign in</button>'}
-  </header>`;
+  </header>${accountTitle ? `<h1 class="account-title">${accountTitle}</h1>` : ''}`;
 }
 
 // The row under the top bar: the pages inside the open section, and the page's own
