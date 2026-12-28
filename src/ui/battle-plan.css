@@ -85,6 +85,13 @@
 @media (max-width: 999px) {
   .bt-tabs { display: block; }
   .bt-plan.tab-plan .bt-plan-right, .bt-plan.tab-setup .bt-plan-left { display: none; }
+  /* Closer together, and the names whole (her, 28 Dec 05:13 and 05:52: "For now yes, but we'll be fixing it later"). */
+  .svs-battle.shows-plan { margin-top: -0.625rem; }
+  .svs-battle.shows-plan .work-page.bt-page.bt-plan { gap: 0.5rem; }
+  .svs-battle .bt-sec { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .svs-battle .bt-time { margin: 0; }
+  .svs-battle .bt-leads { grid-template-columns: repeat(var(--n), minmax(0, 8rem)); align-items: start; }
+  .svs-battle .bt-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; text-align: center; line-height: 1.2; }
 }
 
 @media (min-width: 1000px) {
