@@ -98,7 +98,7 @@ and a player with no role refused). An R4 on the site is someone given the allia
 - R4s with no role: she chose "By admin", not automatic from the game's rank (the site cannot prove an in-game ID is
   the person's), and "Only top4 r4s". Given 27 Dec: alliance manager, for their own alliance, to the 14 signed-in
   accounts whose main is R4 in DVL, TOP, SKY or RUU (8, 3, 1, 2); not ARS's R4. Later R4s get it from Admin.
-- The Battle and Rules tabs stay admin only (not asked).
+- The Battle and Rules tabs: opened to players 28 Dec (see above).
 - The database's confirmation questions (anything with a delete or drop) cannot be shown in her phone app: they time
   out after two minutes or are cancelled at once. Say so instead of resending.
 - Not checked: signed in as a real R4 in a browser.
@@ -136,6 +136,18 @@ page loads (index.html; public/icons/fox-loading.webp). What the login is: notes
 deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as picture" on a phone.
 - RELEASED 26 Dec 10:45 to both sites (her word: "Both"): Google and Discord connected to a password account, on the profile
   (src/ui/connect-login.ts). Tried on the real server up to Discord's and Google's own page; the way back not yet by a person.
+- RELEASED 28 Dec 03:27 (her word: "Live"): the two logos for every login, not only a password one. The five empty second
+  accounts are deleted (28 Dec, checked). Still to do by them: zCal, Tif, Boom and Zike add Google, Vivi adds Discord.
+- RELEASED 28 Dec 05:07 (her word: "Live"): Battle and Rules open for players from when the SvS attendance is asked until the
+  castle ends (withAttendance in shell.ts; accounts under 100M or furnace 30 get Rules only); tabs on any page come closer
+  together when that makes all of them fit (fitTabs in main.ts), the letters never shrink. Nothing is published for the
+  2 Jan SvS yet: players see "No rules yet." and "No plan yet."
+- Waiting on her, one by one: the inbox mockup (fuller messages, full page on the phone); joining two logins, branch
+  join-logins, built and its database part run and tried (supabase/join-logins.sql), not on the preview or live.
+- Seen, not touched: Add character is a narrow strip on a computer for someone with no player yet.
+- Birthdays by player ID, also for players without a login: table player_birthdays (supabase/player-birthdays.sql, 28 Dec, her yes),
+  131 from the "Birthdays" sheet. Left out: Titou_ (Boom has that account now) and 154532708 (two names, two dates; asked her).
+  Nothing on the site reads it yet: the birthday calendar will, with the profile's own birthday first.
 - Known and accepted by her (26 Dec 09:57, "it is what it is"): signing up with a 1458 ID shows what the state's players see.
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
@@ -991,7 +1003,7 @@ and Alliance requests as three cards on one page.
 ## SvS tabs for players: RELEASED to the live site 27 Dec 02:13 (her "Yes"), b40b6fe5, preview has it too
 
 - Side by side is no longer admins only: svsHiddenTabs (main.ts) hides it from players until this SvS's opponent state
-  is set (her, 27 Dec 02:03). Battle and Rules stay admins only (shell.ts). Small accounts still get only Preparation.
+  is set (her, 27 Dec 02:03). Battle and Rules: opened 28 Dec. Small accounts still get only Preparation.
 - Checked on a local copy (not an admin: with the opponent Preparation + Side by side, without it Preparation only).
   Not checked with a real player's account. Branch side-by-side-opens.
 

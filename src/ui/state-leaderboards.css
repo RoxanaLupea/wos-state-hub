@@ -46,7 +46,7 @@ main.page:has(> .lb-page) > .section-nav { margin-bottom: 0; padding-bottom: 0.2
 @media (max-width: 999px) {
   .app:has(> main.page > .lb-page) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
   .app > main.page:has(> .lb-page) { flex: 1 1 auto; min-height: 0; overflow: hidden; padding-bottom: 0; }
-  main.page:has(> .lb-page) > .section-nav { padding: 0 1rem 0.625rem; }
+  main.page:has(> .lb-page) > .section-nav { padding: 0 0.75rem 0.625rem; }
   /* This page never scrolls under the top bar (the table scrolls inside it), so its row of tabs is not pushed down by
      the bar's height as a held row is (Roxanne, 9 Dec: "The tabs are somewhere in a wrong position in the
      leaderboard"). */
