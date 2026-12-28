@@ -404,3 +404,6 @@ Mistakes: 50
   no. Stopped at her "No" before anything was changed. A no is a no; when her words can be read two ways, ask.
 - 28 Dec 00:31: after her "No" I concluded again by myself ("the Export stays as it is") and wrote it down as her
   decision. Her: "You're doing it again, you act before you understand". When I do not know what she means, I ask.
+- 28 Dec 03:41: deleted the five second accounts before checking whether their logins could be moved to the real ones; their Google and Discord ids are gone. Asked to join things, first look for a way that loses nothing.
+- 28 Dec 04:22: sent a picture without Side by side because the test copy had no opponent set. The test copy gets the real site's state first.
+- 28 Dec 04:41: made SvS's tabs smaller to fit ("So fuck our consistency?"). A size that is the same on every page stays; a fix for one page is one rule for all.
