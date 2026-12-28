@@ -119,11 +119,11 @@
    height"). */
 .bt-rules-side { gap: 0.5rem; align-self: stretch; }
 .bt-rules.glass { padding: 1rem 1.25rem 1.25rem; align-self: stretch; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
-@media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-rules-side { position: relative; height: var(--map-height, auto); }
+@media (min-width: 1000px) { .bt-map-page { align-items: start; } .bt-rules-side { height: var(--map-height, auto); }
   .bt-rules-side > .bt-rules.glass { flex: 1; }
-  /* The edit bar in the room the page already has over its panels: the card still starts level with the map (her, 28 Dec:
-     "All our panels start at the same height, don't they?"). */
-  .bt-rules-side > .edit-bar { position: absolute; right: 0; bottom: 100%; }  }
+  /* The edit bar inside the card, on the same line as the map's inside the map; the card still starts level with the map
+     (her, 28 Dec). */
+  .bt-rules.glass > .edit-bar { flex: none; height: 2rem; margin-bottom: -0.625rem; }  }
 /* The map's tools over the map's top edge, in its corners where there are no tiles. */
 /* The same inset as the rules' card padding, so both drafts rows sit at the same height (Roxanne, 11 Dec: "they're
    not aligned"). */

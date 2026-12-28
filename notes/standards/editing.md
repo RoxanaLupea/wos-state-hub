@@ -28,7 +28,8 @@ to like guess what it is." Code: editBar() in battle-common.ts, one bar for all 
 - Save keeps it for the planners, Publish saves it and shows it to the players, Unpublish takes it from them and keeps it.
 - One version of each part, shared by everyone who may edit it. No drafts list, names, New draft, Private or Delete.
 - The bar never pushes a panel lower than the one beside it (her: "All our panels start at the same height, don't they?"):
-  on a computer it sits in the room the page already has over its panels. On a phone, 8px over and under it.
+  on a computer SvS Rules has it inside the card, on the same line as the map's inside the map (her, 28 Dec 13:55), the
+  Plan in the tabs' row, Tyrant in the columns' titles. On a phone it is above the card, 8px over and under it.
 - Where else: a button for a whole page or section is above it at the right (Fortress season, Transfers invites); one card
   among many has it in its own head (alliance cards, Fortress leads).
 

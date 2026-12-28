@@ -579,9 +579,12 @@ export function sideTiles(side: Side): string[] {
 function rulesMarkup(view: PartView, ourState: number, theirState: number | null, openPick: string | null): string {
   const bar = editBar(view, 'No rules yet.');
   const content = contentOf(view);
-  // An editor's bar sits above the card (her, 28 Dec: "let's put it above the card"); a player's word inside it.
-  const above = view.canEdit && !view.loading ? bar : '';
-  if (!content) return `<div class="bt-rules-side">${above || `<section class="bt-rules glass">${bar}</section>`}</div>`;
+  // On a phone an editor's bar sits above the card; on a computer inside it, as the map's is inside the map (her, 28 Dec
+  // 13:55: "it should be inside the card like it is for the map"). A player's word is always inside.
+  const isAbove = view.canEdit && !view.loading && window.matchMedia('(max-width: 999px)').matches;
+  const above = isAbove ? bar : '';
+  const inside = isAbove ? '' : bar;
+  if (!content) return `<div class="bt-rules-side">${above}${inside ? `<section class="bt-rules glass">${inside}</section>` : ''}</div>`;
   const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
@@ -589,7 +592,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
     (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
   const sections = ruleSectionsMarkup('rules', content, editing, openPick);
-  return `<div class="bt-rules-side">${above}<section class="bt-rules glass">${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section></div>`;
+  return `<div class="bt-rules-side">${above}<section class="bt-rules glass">${inside}${heading}${sections}${editing ? addButton('section|rules|', 'Section') : ''}</section></div>`;
 }
 
 // The rules' items (icon, title, one point per line), shared by the SvS rules and the Tyrant instructions (her, 12 Dec).
