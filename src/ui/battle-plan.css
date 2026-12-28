@@ -183,7 +183,10 @@
    columns 1-5, the Plan's sections a card each on 6-11 (the one being played lit), the formations a card per setup on
    12-16 ("5, 6, 5"). The Plan's drafts bar sits in the row under the top bar (main.ts, battleSwitch). On a phone one
    part at a time, Attendance | Plan | Formations. */
-.battle-bar, .battle-switch.on-computer { display: none; }
+.battle-switch.on-computer { display: none; }
+/* The computer's drafts bar on a phone: out of sight, but still drawn, since the phone's icons (the lock, Edit) share its
+   colours, and a colour inside something not drawn paints nothing (her, 28 Dec 05:13: "Private is broken now"). */
+.battle-bar { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
 .svs-battle .bt-tabs { display: none; }
 @media (max-width: 999px) {
   .svs-battle.shows-plan .svs-battle-attendance, .svs-battle.shows-formations .svs-battle-attendance { display: none; }
@@ -191,7 +194,7 @@
 }
 @media (min-width: 1000px) {
   .battle-switch.on-phone { display: none; }
-  .battle-bar.on-computer { display: flex; align-items: center; margin-left: auto; }
+  .battle-bar.on-computer { position: static; width: auto; height: auto; overflow: visible; visibility: visible; display: flex; align-items: center; margin-left: auto; }
   .battle-bar .bt-drafts { margin: 0; width: auto; justify-content: flex-end; gap: 0.375rem 1rem; }
   .battle-bar .bt-drafts > * { margin-left: 0 !important; flex: none !important; }
   .svs-battle .bt-plan > .bt-drafts, .svs-battle .bt-plan > .bt-wip, .svs-battle .bt-plan > p.work-empty { display: none; }
