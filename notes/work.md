@@ -144,7 +144,8 @@ deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as 
   2 Jan SvS yet: players see "No rules yet." and "No plan yet."
 - RELEASED 28 Dec: SvS Battle > Plan on a phone, the lock by Private and the Edit icon drawn again (a bug she reported live;
   the lock since lock C, Edit from before 13 Dec: their colours lay in the computer's hidden drafts bar).
-- Waiting on her: the Plan's smaller spaces and whole names on a phone (mockup sent 28 Dec).
+- RELEASED 28 Dec 05:55 (her: "For now yes, but we'll be fixing it later"): the Plan on a phone closer together, names whole.
+  She comes back to this page. Seen: on a computer four leads in one wave still have their names cut.
 - Waiting on her, one by one: the inbox mockup (fuller messages, full page on the phone); joining two logins, branch
   join-logins, built and its database part run and tried (supabase/join-logins.sql), not on the preview or live.
 - Seen, not touched: Add character is a narrow strip on a computer for someone with no player yet.
