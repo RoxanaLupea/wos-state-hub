@@ -45,6 +45,8 @@ class Field {
 }
 const NAME = new Field('name', LOGIN_MARKS.person, 'In-game ID or username', { complete: 'username' });
 const ID = new Field('id', LOGIN_MARKS.card, 'In-game ID', { digits: true });
+// To sign up the ID is a must, and says so (her, 28 Dec 22:29).
+const REQUIRED_ID = new Field('id', LOGIN_MARKS.card, 'In-game ID (required)', { digits: true });
 const PASSWORD = new Field('password', LOGIN_MARKS.lock, 'Password', { type: 'password', complete: 'current-password' });
 const CHOSEN_PASSWORD = new Field('password', LOGIN_MARKS.lock, 'Password', { type: 'password', complete: 'new-password' });
 const NEW_PASSWORD = new Field('password', LOGIN_MARKS.lock, 'New password', { type: 'password', complete: 'new-password' });
@@ -79,6 +81,8 @@ abstract class Screen {
   html(): string {
     return `<form class="sign-in glass login" data-login-form novalidate>${this.head()}${this.body()}</form>`;
   }
+  // The box that must be filled before anything is sent, and what is said when it is empty.
+  mustHave: { field: FieldName; words: string } | null = null;
   protected note(): string { return `<p class="login-message" role="alert">${escapeForPage(message)}</p>`; }
 }
 
@@ -100,9 +104,10 @@ class FrontDoor extends Screen {
 
 class SignUp extends Screen {
   protected override title = 'Sign up';
+  override mustHave = { field: 'id' as FieldName, words: 'Type your in-game ID to make an account.' };
   override foundPlayer(): string { return playerFound(found ? escapeForPage(`${found.alliance ? `[${found.alliance}] ` : ''}${found.state ?? ''}`) : ''); }
   protected body(): string {
-    return ID.html() + this.foundPlayer() +
+    return REQUIRED_ID.html() + this.foundPlayer() +
       CHOSEN_PASSWORD.html() + USERNAME.html() + this.note() + oursButton('Sign up', foxMark()) + wordButton('Back to sign in', 'go|frontDoor');
   }
   override async submit(): Promise<void> {
@@ -183,10 +188,19 @@ async function doing(work: () => Promise<void>): Promise<void> {
   if (busy) return;
   busy = true;
   message = '';
-  redraw();
+  showState();
   try { await work(); } catch (problem) { message = problem instanceof Error ? problem.message : String(problem); }
   busy = false;
-  redraw();
+  showState();
+}
+
+// Being sent, and what went wrong, shown on the form as it stands: nothing typed is touched.
+function showState(): void {
+  const form = document.querySelector<HTMLElement>('[data-login-form]');
+  if (!form) return;
+  for (const button of Array.from(form.querySelectorAll<HTMLButtonElement>('.login-button'))) button.disabled = busy;
+  const note = form.querySelector('.login-message');
+  if (note) note.textContent = message;
 }
 
 // ---- The code as a picture ------------------------------------------------------------------------------------------
@@ -237,8 +251,7 @@ function showFound(): void {
   if (!form) return;
   form.querySelector('.login-player')?.remove();
   form.querySelector('[data-login-field="id"]')?.closest('.login-field')?.insertAdjacentHTML('afterend', SCREENS[open].foundPlayer());
-  const note = form.querySelector('.login-message');
-  if (note) note.textContent = message;
+  showState();
 }
 
 let looking = 0;
@@ -273,11 +286,23 @@ export function startSignIn(drawPage: () => void): void {
     const name = input.dataset.loginField as FieldName;
     if (name === 'id') { const digits = input.value.replace(/\D/g, '').slice(0, 15); if (digits !== input.value) input.value = digits; }
     typed[name] = input.value;
+    if (input.value && input.hasAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); message = ''; showState(); }
     if (name === 'id') lookUpTyped();
   });
   document.addEventListener('submit', event => {
     if (!(event.target instanceof HTMLFormElement) || !event.target.matches('[data-login-form]')) return;
     event.preventDefault();
+    // What a phone or a password manager filled in counts as typed.
+    for (const box of Array.from(event.target.querySelectorAll<HTMLInputElement>('[data-login-field]'))) typed[box.dataset.loginField as FieldName] = box.value;
+    const must = SCREENS[open].mustHave;
+    if (must && !typed[must.field].trim()) {
+      message = must.words;
+      showState();
+      const box = event.target.querySelector<HTMLInputElement>(`[data-login-field="${must.field}"]`);
+      box?.setAttribute('aria-invalid', 'true');
+      box?.focus();
+      return;
+    }
     void doing(() => SCREENS[open].submit());
   });
 }
