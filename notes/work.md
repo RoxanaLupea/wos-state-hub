@@ -1050,3 +1050,9 @@ and Alliance requests as three cards on one page.
   game text is a pick ("I think"). To "shall I draw the third button?" she said "No, it's fine", then "No" when I
   started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
   Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.
+
+## Sign up (28 Dec 22:19-22:53) - live
+- A player making an account could not use backspace (box and phone unknown; not reproduced here). The likely cause taken
+  away: the boxes are never drawn again while typed in or after an error (sign-in.ts showFound, showState). If it is
+  reported again: ask which box and which phone.
+- The box says In-game ID (required); without it Sign up says so and keeps the username and password.
