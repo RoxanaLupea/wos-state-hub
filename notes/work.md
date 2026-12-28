@@ -146,7 +146,7 @@ deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as 
   the lock since lock C, Edit from before 13 Dec: their colours lay in the computer's hidden drafts bar).
 - RELEASED 28 Dec ~06:20 (a bug she reported live: "I can't add an area. On the phone at least"): Rules > map on a phone, the
   areas' tools open right above the map, under Players | Areas; before, above the draft's row. Her phone had sent no area at
-  all, so + Area was most likely not found; adding one worked in the test before and after. She has not confirmed it yet.
+  all, so + Area was most likely not found; adding one worked in the test before and after. She confirmed it works (28 Dec 12:56).
 - RELEASED 28 Dec 05:55 (her: "For now yes, but we'll be fixing it later"): the Plan on a phone closer together, names whole.
   She comes back to this page. Seen: on a computer four leads in one wave still have their names cut.
 - Waiting on her, one by one: the inbox mockup (fuller messages, full page on the phone); joining two logins, branch
@@ -1050,3 +1050,9 @@ and Alliance requests as three cards on one page.
   game text is a pick ("I think"). To "shall I draw the third button?" she said "No, it's fine", then "No" when I
   started building. Her answer (28 Dec 00:32): no drawing and no building for now, the Export is left alone tonight.
   Nothing is built. It waits until she raises it again; where the full text / game text pick goes is still open.
+
+## Sign up (28 Dec 22:19-22:53) - live
+- A player making an account could not use backspace (box and phone unknown; not reproduced here). The likely cause taken
+  away: the boxes are never drawn again while typed in or after an error (sign-in.ts showFound, showState). If it is
+  reported again: ask which box and which phone.
+- The box says In-game ID (required); without it Sign up says so and keeps the username and password.

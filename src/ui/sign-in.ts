@@ -38,13 +38,15 @@ class Field {
   constructor(readonly name: FieldName, private icon: string, private words: string,
     private kind: { type?: string; complete?: string; digits?: boolean; optional?: boolean } = {}) {}
   html(): string {
-    return `<label class="login-field">${this.icon}<input type="${this.kind.type ?? 'text'}" name="${this.name}" data-login-field="${this.name}"` +
+    return `<label class="login-field">${this.icon}<input type="${this.kind.type ?? 'text'}" id="login-${this.name}" name="${this.name}" data-login-field="${this.name}"` +
       ` placeholder="${this.words}" aria-label="${this.words}" value="${escapeForPage(typed[this.name])}" autocomplete="${this.kind.complete ?? 'off'}"` +
       ` autocapitalize="none" spellcheck="false"${this.kind.digits ? ' inputmode="numeric"' : ''}${this.kind.optional ? '' : ' required'}></label>`;
   }
 }
 const NAME = new Field('name', LOGIN_MARKS.person, 'In-game ID or username', { complete: 'username' });
 const ID = new Field('id', LOGIN_MARKS.card, 'In-game ID', { digits: true });
+// To sign up the ID is a must, and says so (her, 28 Dec 22:29).
+const REQUIRED_ID = new Field('id', LOGIN_MARKS.card, 'In-game ID (required)', { digits: true });
 const PASSWORD = new Field('password', LOGIN_MARKS.lock, 'Password', { type: 'password', complete: 'current-password' });
 const CHOSEN_PASSWORD = new Field('password', LOGIN_MARKS.lock, 'Password', { type: 'password', complete: 'new-password' });
 const NEW_PASSWORD = new Field('password', LOGIN_MARKS.lock, 'New password', { type: 'password', complete: 'new-password' });
@@ -72,11 +74,15 @@ abstract class Screen {
   protected title = '';
   protected head(): string { return `<div class="login-head"><img src="${imageUrl('site/fox')}" alt=""><h2>${this.title}</h2></div>`; }
   protected abstract body(): string;
+  // The player the typed ID belongs to, on the screens that ask for one.
+  foundPlayer(): string { return ''; }
   // What its own button does; nothing on a screen that only tells.
   async submit(): Promise<void> { /* nothing to send */ }
   html(): string {
     return `<form class="sign-in glass login" data-login-form novalidate>${this.head()}${this.body()}</form>`;
   }
+  // The box that must be filled before anything is sent, and what is said when it is empty.
+  mustHave: { field: FieldName; words: string } | null = null;
   protected note(): string { return `<p class="login-message" role="alert">${escapeForPage(message)}</p>`; }
 }
 
@@ -98,8 +104,10 @@ class FrontDoor extends Screen {
 
 class SignUp extends Screen {
   protected override title = 'Sign up';
+  override mustHave = { field: 'id' as FieldName, words: 'Type your in-game ID to make an account.' };
+  override foundPlayer(): string { return playerFound(found ? escapeForPage(`${found.alliance ? `[${found.alliance}] ` : ''}${found.state ?? ''}`) : ''); }
   protected body(): string {
-    return ID.html() + playerFound(found ? escapeForPage(`${found.alliance ? `[${found.alliance}] ` : ''}${found.state ?? ''}`) : '') +
+    return REQUIRED_ID.html() + this.foundPlayer() +
       CHOSEN_PASSWORD.html() + USERNAME.html() + this.note() + oursButton('Sign up', foxMark()) + wordButton('Back to sign in', 'go|frontDoor');
   }
   override async submit(): Promise<void> {
@@ -131,8 +139,9 @@ class NewPassword extends Screen {
 
 class AskAdmin extends Screen {
   protected override title = 'Ask an admin';
+  override foundPlayer(): string { return playerFound('We\u2019ll write to this account'); }
   protected body(): string {
-    return '<p class="login-say">An admin will write to you in the game.</p>' + ID.html() + playerFound('We\u2019ll write to this account') +
+    return '<p class="login-say">An admin will write to you in the game.</p>' + ID.html() + this.foundPlayer() +
       this.note() + oursButton('Ask an admin', LOGIN_MARKS.chat) + wordButton('Back to sign in', 'go|frontDoor');
   }
   override async submit(): Promise<void> {
@@ -179,10 +188,19 @@ async function doing(work: () => Promise<void>): Promise<void> {
   if (busy) return;
   busy = true;
   message = '';
-  redraw();
+  showState();
   try { await work(); } catch (problem) { message = problem instanceof Error ? problem.message : String(problem); }
   busy = false;
-  redraw();
+  showState();
+}
+
+// Being sent, and what went wrong, shown on the form as it stands: nothing typed is touched.
+function showState(): void {
+  const form = document.querySelector<HTMLElement>('[data-login-form]');
+  if (!form) return;
+  for (const button of Array.from(form.querySelectorAll<HTMLButtonElement>('.login-button'))) button.disabled = busy;
+  const note = form.querySelector('.login-message');
+  if (note) note.textContent = message;
 }
 
 // ---- The code as a picture ------------------------------------------------------------------------------------------
@@ -226,14 +244,26 @@ const PRESSES: Record<string, (what: string) => void> = {
   saveCode: () => { void doing(() => saveCodePicture(made?.code ?? '', typed.id || typed.name)); }
 };
 
+// The player found and what went wrong, put on the form without drawing it again: a box replaced while it is typed in can
+// lose a phone's keyboard, and backspace then does nothing (a player signing up, 28 Dec 2026).
+function showFound(): void {
+  const form = document.querySelector<HTMLElement>('[data-login-form]');
+  if (!form) return;
+  form.querySelector('.login-player')?.remove();
+  form.querySelector('[data-login-field="id"]')?.closest('.login-field')?.insertAdjacentHTML('afterend', SCREENS[open].foundPlayer());
+  showState();
+}
+
 let looking = 0;
+// What the last look-up said was wrong: only that goes away when a player is found, never what Sign up answered.
+let notFound = '';
 function lookUpTyped(): void {
   window.clearTimeout(looking);
   const id = typed.id;
   if (id.length < 8 || id === foundFor) return;
   looking = window.setTimeout(() => {
-    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; message = ''; redraw(); } })
-      .catch(problem => { if (typed.id === id) { found = null; message = (problem as Error).message; redraw(); } });
+    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; if (message === notFound) message = ''; notFound = ''; showFound(); } })
+      .catch(problem => { if (typed.id === id) { found = null; message = notFound = (problem as Error).message; showFound(); } });
   }, 600);
 }
 
@@ -258,11 +288,23 @@ export function startSignIn(drawPage: () => void): void {
     const name = input.dataset.loginField as FieldName;
     if (name === 'id') { const digits = input.value.replace(/\D/g, '').slice(0, 15); if (digits !== input.value) input.value = digits; }
     typed[name] = input.value;
+    if (input.value && input.hasAttribute('aria-invalid')) { input.removeAttribute('aria-invalid'); message = ''; showState(); }
     if (name === 'id') lookUpTyped();
   });
   document.addEventListener('submit', event => {
     if (!(event.target instanceof HTMLFormElement) || !event.target.matches('[data-login-form]')) return;
     event.preventDefault();
+    // What a phone or a password manager filled in counts as typed.
+    for (const box of Array.from(event.target.querySelectorAll<HTMLInputElement>('[data-login-field]'))) typed[box.dataset.loginField as FieldName] = box.value;
+    const must = SCREENS[open].mustHave;
+    if (must && !typed[must.field].trim()) {
+      message = must.words;
+      showState();
+      const box = event.target.querySelector<HTMLInputElement>(`[data-login-field="${must.field}"]`);
+      box?.setAttribute('aria-invalid', 'true');
+      box?.focus();
+      return;
+    }
     void doing(() => SCREENS[open].submit());
   });
 }
