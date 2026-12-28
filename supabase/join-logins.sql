@@ -1,4 +1,4 @@
--- NOT RUN YET (28 Dec 2026): waits for Roxanne's yes on this database change.
+-- Run 28 Dec 2026 (her yes), tried on made-up accounts and undone.
 -- A person joins their second login (Google or Discord) to their account by themselves: the second login makes a secret
 -- (offer_login), the account with the player confirms it in the prompt (join_login). Only a second account with no player,
 -- no role and no password is joined; it is then deleted. A secret works once, for 30 minutes.

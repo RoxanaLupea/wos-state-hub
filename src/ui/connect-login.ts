@@ -3,7 +3,9 @@
 // account (her yes, 28 Dec). On a computer after the characters' plus; on a phone on Refresh's line at
 // the end of the profile. A plus: not connected yet; a green tick: connected. Only on the person's own profile.
 import './connect-login.css';
-import { connectWith, type SignInProvider } from '../data/auth.ts';
+import { connectWith, signInWith, type SignInProvider } from '../data/auth.ts';
+import { forgetJoining, rememberHome, settleJoining } from '../data/join-logins.ts';
+import { sayWhy } from './join-logins.ts';
 import { DISCORD, GOOGLE } from './sign-in.ts';
 import { escapeForPage } from './escape.ts';
 
@@ -25,6 +27,8 @@ const PROVIDERS = [new Provider('google', 'Google', GOOGLE), new Provider('disco
 // person pressed Cancel, or that Discord has its own account here) would otherwise sign them out.
 const CONNECTING = 'state-hub:connecting';
 let message = '';
+// The login pressed has its own account here: the person signs in with it once, then joins the two (join-logins.ts).
+let hasOwnAccount: SignInProvider | null = null;
 (function comeBack(): void {
   let provider: Provider | undefined;
   try {
@@ -39,7 +43,7 @@ let message = '';
   if (problem) {
     for (const name of ['error', 'error_code', 'error_description', 'sb']) address.searchParams.delete(name);
     address.hash = '';
-    if (problem === 'identity_already_exists') message = `This ${provider.name} already has an account here. Sign in with it and add your ID.`;
+    if (problem === 'identity_already_exists') hasOwnAccount = provider.id;
     else if (problem !== 'access_denied') message = 'It didn\u2019t work. Try again.';
   }
   // Back to the profile, where they started.
@@ -55,6 +59,28 @@ export function connectLogin(): string {
   if (!ways.length) return '';
   return '<span class="connect-login">' + (message ? `<span class="connect-message" role="alert">${escapeForPage(message)}</span>` : '') +
     PROVIDERS.map(one => one.html(ways.includes(one.id))).join('') + '</span>';
+}
+
+// Read as the page starts, before anything else is: goes on with a login that has its own account, or comes back from it.
+// Answers true when the browser is leaving for Google or Discord.
+export async function goOnConnecting(): Promise<boolean> {
+  if (hasOwnAccount) {
+    const provider = hasOwnAccount;
+    hasOwnAccount = null;
+    try {
+      await rememberHome(provider);
+      await goTo(provider);
+      return true;
+    } catch { forgetJoining(); message = 'It didn\u2019t work. Try again.'; return false; }
+  }
+  const why = await settleJoining().catch(() => 'failed' as const);
+  if (why) message = sayWhy(why);
+  return false;
+}
+// To Google or Discord to sign in, coming back to the profile whatever the answer.
+export async function goTo(provider: SignInProvider): Promise<void> {
+  try { sessionStorage.setItem(CONNECTING, provider); } catch { /* storage off: they come back to the calendar */ }
+  await signInWith(provider);
 }
 
 let busy = false;

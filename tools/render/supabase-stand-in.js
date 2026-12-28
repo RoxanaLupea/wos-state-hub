@@ -115,7 +115,15 @@ const auth = {
       return { data: { session: null }, error: null };
     }
   },
-  async signInWithOAuth() {
+  // standInLogins: who each login opens ({ google: user, discord: user }), for trying two logins of one person.
+  async signInWithOAuth({ provider, options } = {}) {
+    const logins = JSON.parse(localStorage.getItem('standInLogins') ?? 'null');
+    if (logins?.[provider]) {
+      localStorage.setItem('standInSession', JSON.stringify({ user: logins[provider], access_token: provider, refresh_token: provider }));
+      window.location.assign(options.redirectTo + '#stand-in' + Math.random());
+      window.location.reload();
+      return { data: {}, error: null };
+    }
     window.localStorage.setItem('standInSession', JSON.stringify({
       user: { id: 'stand-in-user', user_metadata: { full_name: 'Stand-in player' } }
     }));
@@ -130,7 +138,16 @@ const auth = {
     window.location.assign(options.redirectTo + (problem ? `?error=server_error&error_code=${problem}#error=server_error&error_code=${problem}` : '#stand-in'));
     return { error: null };
   },
-  async setSession() {
+  async getUser() { return { data: { user: (await auth.getSession()).data.session?.user ?? null }, error: null }; },
+  async refreshSession() {
+    const kept = (await auth.getSession()).data.session;
+    const joined = JSON.parse(localStorage.getItem('standInJoined') ?? 'null');
+    if (kept && joined) { kept.user = joined; localStorage.setItem('standInSession', JSON.stringify(kept)); }
+    return { error: null };
+  },
+  async setSession(session) {
+    const logins = JSON.parse(localStorage.getItem('standInLogins') ?? 'null');
+    if (logins?.[session?.access_token]) { localStorage.setItem('standInSession', JSON.stringify({ user: logins[session.access_token], ...session })); return { error: null }; }
     localStorage.setItem('standInSession', JSON.stringify({ user: { id: '00000000-0000-0000-0000-00000000aaaa', user_metadata: { name: 'TestPlayer' } } }));
     return { error: null };
   },
@@ -235,6 +252,17 @@ async function rpc(name, args) {
         credited_to: one.credited_to, reserved_for_leads: 0, battle_time_utc: null });
     }
     return { data: null, error: null };
+  }
+  // Two logins joined (supabase/join-logins.sql): standInJoin answers instead of 'joined'.
+  if (name === 'offer_login') return { data: 'secret-' + (await auth.getSession()).data.session.user.id, error: null };
+  if (name === 'login_ways_of') return { data: JSON.parse(localStorage.getItem('standInWays') ?? 'null'), error: null };
+  if (name === 'join_login') {
+    const answer = localStorage.getItem('standInJoin') ?? 'joined';
+    const user = (await auth.getSession()).data.session.user;
+    const second = Object.values(JSON.parse(localStorage.getItem('standInLogins') ?? '{}')).find(one => args.secret === 'secret-' + one.id);
+    if (answer === 'joined' && second) localStorage.setItem('standInJoined', JSON.stringify({ ...user, identities: [...user.identities, ...second.identities],
+      app_metadata: { providers: [...user.app_metadata.providers, ...second.app_metadata.providers] } }));
+    return { data: answer, error: null };
   }
   if (name === 'is_state_member') return { data: !window.localStorage.getItem('standInNotMember'), error: null };
   if (name === 'mark_submissions_seen') {

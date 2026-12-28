@@ -156,7 +156,9 @@ import { watchForNewVersion } from './ui/new-version.ts';
 import { problemPanel } from './ui/problem-panel.ts';
 import { imageUrl, installIconFallback } from './ui/event-icon.ts';
 import { startSignIn } from './ui/sign-in.ts';
-import { setSignInWays, startConnectLogin } from './ui/connect-login.ts';
+import { goOnConnecting, setSignInWays, startConnectLogin } from './ui/connect-login.ts';
+import { askToJoin } from './ui/join-logins.ts';
+import { keptJoining } from './data/join-logins.ts';
 import { linkRequest, startLoginHelp } from './ui/login-help.ts';
 import { fitBarLabels, layoutBars, shortenDayNames, sizeLanes } from './ui/layout-bars.ts';
 import { startAppWorker } from './app-worker.ts';
@@ -5171,7 +5173,8 @@ function maybeAskAvailability(): void {
     }
     return;
   }
-  if (availabilityAsked || !person) return;
+  // One question at a time: a second login waiting to be joined comes first.
+  if (availabilityAsked || !person || keptJoining()) return;
   const castle = battleWindow();
   if (!castle) return;
   const accounts = availabilityAccounts(castle.battleDate, castle.look.eventTypeId);
@@ -5905,12 +5908,22 @@ function partColumns(part: string): string[] {
 // are read with them, the first time.
 function readGameDataOfMyAccounts(): void {
   if (!rowsOf('game_accounts')) return;
+  confirmWaitingLogin();
   const ids = allMyAccounts().map(one => String(one.in_game_id ?? '')).filter(Boolean);
   const key = ids.join(',');
   if (key === gameReadFor) return;
   const first = gameReadFor === '';
   gameReadFor = key;
   void rereadGameData(ids, first);
+}
+
+// A second login waiting to be joined is confirmed by the person once their main is known (join-logins.ts).
+let gameReadOnce = false;
+function confirmWaitingLogin(): void {
+  const main = myGameAccounts().find(one => one.kind === 'main') ?? myGameAccounts()[0];
+  const id = String(main?.in_game_id ?? '');
+  const name = gameReads.get(id)?.name;
+  if (person && id && (name || gameReadOnce)) void askToJoin(person.userId, { name: name ?? '', id });
 }
 
 // Reads an account again every minute while its refresh is on its way, 15 times at most
@@ -5968,6 +5981,7 @@ async function rereadGameData(ids: string[], withState = false, withRosters = tr
   }
   useGameReads(ids, players, skills, kept, states);
   if (players.length) keepRead(keptKey, { players, skills, kept, states });
+  gameReadOnce = true;
   draw();
   for (const id of ids) if (gameReads.get(id)?.asked) watchRefresh(id);
 }
@@ -6455,7 +6469,7 @@ async function saveNewAccount(): Promise<boolean> {
       throw problem;
     }
   } catch (problem) {
-    if (problem instanceof IdTaken) { linkRequest.offer(String(listedDraft.in_game_id)); draw(); return false; }
+    if (problem instanceof IdTaken) { linkRequest.offer(String(listedDraft.in_game_id), person?.signInWays ?? [], allMyAccounts().length === 0); draw(); return false; }
     showPlayerNote('in_game_id', problem instanceof Error ? problem.message : String(problem));
     return false;
   }
@@ -7749,6 +7763,8 @@ async function start(): Promise<void> {
   } catch { drawnFromKept = false; }
 
   try {
+    // A second login being joined changes who is signed in, so it is settled before anything is read.
+    if (await goOnConnecting()) return;
     // Everything the site needs is read at once rather than one after another: each read
     // is a trip to the database, and in a row they made every reload slow.
     const first = await Promise.all([
