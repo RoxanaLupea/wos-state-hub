@@ -136,6 +136,10 @@ page loads (index.html; public/icons/fox-loading.webp). What the login is: notes
 deleted. Not tried by a person yet: the whole Sign up on a real phone, "Save as picture" on a phone.
 - RELEASED 26 Dec 10:45 to both sites (her word: "Both"): Google and Discord connected to a password account, on the profile
   (src/ui/connect-login.ts). Tried on the real server up to Discord's and Google's own page; the way back not yet by a person.
+- RELEASED 28 Dec 03:27 (her word: "Live"): the two logos for every login, not only a password one. Then the five empty second
+  accounts are deleted (approved, NOT CONFIRMED DONE: check them first), and zCal, Tif, Boom and Zike add Google, Vivi Discord.
+- Asked 28 Dec: the birthdays kept by player ID, also for players without a login (Lordy). The list is the "Birthdays" sheet in
+  xSK Alliance Records. Needs a new table; waits for her yes on it.
 - Known and accepted by her (26 Dec 09:57, "it is what it is"): signing up with a 1458 ID shows what the state's players see.
 
 ## Now: SvS Preparation, the calculator (25 Dec), on the PREVIEW (pushed 20:15 on her word; nothing live; git ls-remote origin preview for the commit)
