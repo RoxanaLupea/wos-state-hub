@@ -10,7 +10,8 @@ unpublish; an R4 without a battle role cannot, as before. AT RELEASE: share her 
 (battle_drafts 17 plan and 23 map: is_shared = true), or the other planners do not see them. Fortress season keeps its
 own drafts until discussed.
 Next, her 13:55: think about the map's Players and Areas ("maybe we want to think about that one a little bit"); the
-view of the battle Plan and Formations has to be fixed, a bit later. Asked: does Tyrant's "+ Setup" stay.
+view of the battle Plan and Formations has to be fixed, a bit later. Tyrant's "+ Setup"
+stays (her, 14:00: nothing she made before is removed unless she is sure), at the left under the cards.
 
 ## Now: the site's own store of players' photos. Database part DONE 27 Dec 20:00; the pages are on the PREVIEW only (07cd2cfb, branch photo-store), NOT live: waits on her look
 Her, 19:52: "Do we depend on what some other site is showing instead of requesting it, getting it, storing it ourselves,
