@@ -255,13 +255,15 @@ function showFound(): void {
 }
 
 let looking = 0;
+// What the last look-up said was wrong: only that goes away when a player is found, never what Sign up answered.
+let notFound = '';
 function lookUpTyped(): void {
   window.clearTimeout(looking);
   const id = typed.id;
   if (id.length < 8 || id === foundFor) return;
   looking = window.setTimeout(() => {
-    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; message = ''; showFound(); } })
-      .catch(problem => { if (typed.id === id) { found = null; message = (problem as Error).message; showFound(); } });
+    lookUpPlayer(id).then(player => { if (typed.id === id) { found = player; foundFor = id; if (message === notFound) message = ''; notFound = ''; showFound(); } })
+      .catch(problem => { if (typed.id === id) { found = null; message = notFound = (problem as Error).message; showFound(); } });
   }, 600);
 }
 
