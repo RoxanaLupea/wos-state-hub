@@ -612,6 +612,8 @@ button.brand { padding: 0; border: none; background: none; font: inherit; color:
   .top-bar.account-open { margin-bottom: 0; padding-bottom: 0.375rem; }
   .top-bar.account-open .main-nav { display: none; }
   .account-title { display: flex; align-items: center; height: 2.25rem; margin: 0 0 0.5rem; padding: 0 1.125rem; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  /* As much room before the picture as after the name (her, 28 Dec 23:34). */
+  .top-bar.account-open .me-button:has(.me-pic) { padding: 0 0.6875rem; }
   .top-bar.account-open .me-button { border-color: transparent; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   /* The name whole (her, 28 Dec): the clock gives up its room first. */
   .top-bar > .account-menu-wrap { flex: none; max-width: 60%; }

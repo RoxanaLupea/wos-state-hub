@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: one way of editing for every plan page. BUILT on branch edit-one-way (28 Dec), waits on her: preview or live
+## One way of editing for every plan page - live 28 Dec 23:30
 SvS Plan, Map, Rules; Tyrant instructions, setups, map: status and Edit, then Cancel, Save, Publish or Unpublish
 (notes/standards/editing.md). Tried on the real database, undone: admin and battle manager can start, publish and
 unpublish; an R4 without a battle role cannot, as before. AT RELEASE: share her private versions of 2 Jan
@@ -1076,3 +1076,8 @@ and Alliance requests as three cards on one page.
   away: the boxes are never drawn again while typed in or after an error (sign-in.ts showFound, showState). If it is
   reported again: ask which box and which phone.
 - The box says In-game ID (required); without it Sign up says so and keeps the username and password.
+
+## Login request cards (28 Dec 23:34) - branch login-code-state, waits on her yes for the database change
+- No "Make a code" once a code is made (works 3 days) or the request is over; the card says who made it.
+  supabase/login-help-state.sql, not run. Asked again after the code: the button is back.
+- Open: she thought a private version could stay private; the new editing has one shared version. Ask what she wants.
