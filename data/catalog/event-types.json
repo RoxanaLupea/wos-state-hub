@@ -859,7 +859,7 @@
     "color": "#9A5BD0",
     "colorEnd": "#5B2C8C",
     "icon": "gift",
-    "imageFile": "items/silver-shell",
+    "imageFile": "new-year",
     "partOf": "new-year",
     "alsoStandalone": true,
     "sortOrder": 2
@@ -976,6 +976,7 @@
     "color": "#9A5BD0",
     "colorEnd": "#5B2C8C",
     "icon": "star",
+    "imageFile": "new-year",
     "sortOrder": 62.5,
     "partsFrom": "2026-12-01",
     "calendarLines": []
@@ -988,6 +989,7 @@
     "color": "#9A5BD0",
     "colorEnd": "#5B2C8C",
     "icon": "flag",
+    "imageFile": "new-years-prelude",
     "partOf": "new-year",
     "sortOrder": 1,
     "clubMedals": ["items/new-year-harp-bronze", "items/new-year-harp-silver", "items/new-year-harp-gold"]

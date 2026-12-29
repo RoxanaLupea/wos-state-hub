@@ -1695,41 +1695,51 @@
     "imageFile": "items/silver-shell.png"
   },
   {
-    "id": "new-year-points"
+    "id": "new-year-points",
+    "imageFile": "items/new-year-points.png"
   },
   {
     "id": "harmony-points",
     "imageFile": "items/harmony-points.png"
   },
   {
-    "id": "silvershell-chest"
+    "id": "silvershell-chest",
+    "imageFile": "items/silvershell-chest.png"
   },
   {
-    "id": "zenithshell-chest"
+    "id": "zenithshell-chest",
+    "imageFile": "items/zenithshell-chest.png"
   },
   {
-    "id": "polar-hothouse"
+    "id": "polar-hothouse",
+    "imageFile": "items/polar-hothouse.png"
   },
   {
-    "id": "snowdrift-dreamland"
+    "id": "snowdrift-dreamland",
+    "imageFile": "items/snowdrift-dreamland.png"
   },
   {
-    "id": "nice-job-emote"
+    "id": "nice-job-emote",
+    "imageFile": "items/nice-job-emote.png"
   },
   {
-    "id": "memories-of-time-nameplate"
+    "id": "memories-of-time-nameplate",
+    "imageFile": "items/memories-of-time-nameplate.png"
   },
   {
-    "id": "memories-of-time-avatar-frame"
+    "id": "memories-of-time-avatar-frame",
+    "imageFile": "items/memories-of-time-avatar-frame.png"
   },
   {
     "id": "thundersnow-teleport-skin",
     "imageFile": "items/custom-teleport-skin.png"
   },
   {
-    "id": "flyaway-choice"
+    "id": "flyaway-choice",
+    "imageFile": "items/flyaway-choice.png"
   },
   {
-    "id": "general-master-fragment"
+    "id": "general-master-fragment",
+    "imageFile": "items/general-master-fragment.png"
   }
 ]
