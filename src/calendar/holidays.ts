@@ -8,7 +8,8 @@ const FIXED_HOLIDAYS: Record<string, [number, number]> = {
   valentines: [2, 14],
   anniversary: [3, 6],
   halloween: [10, 31],
-  christmas: [12, 25]
+  christmas: [12, 25],
+  'new-years-eve': [12, 31]
 };
 
 // Holidays that follow the moon, so they are listed. Lunar New Year: chinesenewyear.net and studycli.org;
@@ -90,5 +91,6 @@ export const YEARLY_RULES: [string, string][] = [
   ['tuesday-before:mid-autumn', 'Tuesday before the Mid-Autumn Festival'],
   ['tuesday-before:halloween', 'Tuesday before Halloween'],
   ['tuesday-before:thanksgiving', 'Tuesday before Thanksgiving'],
-  ['tuesday-before:christmas', 'Tuesday before Christmas']
+  ['tuesday-before:christmas', 'Tuesday before Christmas'],
+  ['on:new-years-eve', 'On 31 December (New Year)']
 ];

@@ -1689,5 +1689,44 @@
   {
     "id": "hervor-shards",
     "imageFile": "heroes/hervor-shard.png"
+  },
+  {
+    "id": "silver-shell"
+  },
+  {
+    "id": "new-year-points"
+  },
+  {
+    "id": "harmony-points"
+  },
+  {
+    "id": "silvershell-chest"
+  },
+  {
+    "id": "zenithshell-chest"
+  },
+  {
+    "id": "polar-hothouse"
+  },
+  {
+    "id": "snowdrift-dreamland"
+  },
+  {
+    "id": "nice-job-emote"
+  },
+  {
+    "id": "memories-of-time-nameplate"
+  },
+  {
+    "id": "memories-of-time-avatar-frame"
+  },
+  {
+    "id": "thundersnow-teleport-skin"
+  },
+  {
+    "id": "flyaway-choice"
+  },
+  {
+    "id": "general-master-fragment"
   }
 ]

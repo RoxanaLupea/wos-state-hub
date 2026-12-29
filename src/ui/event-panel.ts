@@ -421,6 +421,7 @@ const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
   svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark', 'penguin-shop': 'penguin-coin',
+  'silver-shell': 'silver-shell',
   'dragonborn-truck': 'scaled-crystal', 'tyrant-prediction': 'dragon-mark'
 };
 // Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
@@ -459,6 +460,14 @@ function ratesSheet(title: string, intro: string, body: string): string {
     `<div class="rates-scroll">${intro}${body}</div></dialog>`;
 }
 
+// Milestones on one line, each its reward over the count that unlocks it, with what is counted: Kasia's wishes, a
+// festival shop's points (the Silverfrost Shop's New Year Points).
+function milestoneLine(milestones: RewardRow[], countedItem: string): string {
+  return milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
+    `<div class="wish-milestone">${rewardTile(row)}<span class="wish-count">${itemPicture(countedItem, 'wish-count-icon')}${escapeForPage(Number(row.rowLabel.replace(/,/g, '')) ? rewardAmount(Number(row.rowLabel.replace(/,/g, ''))) : row.rowLabel)}</span></div>`).join('') +
+    '</div>' : '';
+}
+
 // Kasia's Wish House as the game lays it out (Roxanne, 30 Nov: "The Cassia page is still missing"): the wish milestones on
 // a line, the 12 rewards around the Sincere Wish in the middle, the four rare ones in the corners, and what a wish costs.
 function wishHousePage(eventTypeId: string): string {
@@ -483,9 +492,7 @@ function wishHousePage(eventTypeId: string): string {
       sincere.length ? ratesSections(sincere) : '');
   const grid = '<div class="wish-board">' + SHOP_CAP + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
     cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
-  const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
-    `<div class="wish-milestone">${rewardTile(row)}<span class="wish-count">${itemPicture('wish-voucher', 'wish-count-icon')}${escapeForPage(Number(row.rowLabel.replace(/,/g, '')) ? rewardAmount(Number(row.rowLabel.replace(/,/g, ''))) : row.rowLabel)}</span></div>`).join('') +
-    '</div>' : '';
+  const line = milestoneLine(milestones, 'wish-voucher');
   const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   return `<div class="wish-house" style="${escapeForPage(style)}">` +
     line + grid +
@@ -804,7 +811,8 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
       (picture ? `<img class="pack-version-crate" src="${escapeForPage(picture)}" alt="">` : `<span>${escapeForPage(version)}</span>`) +
       (item ? `<img class="pack-version-item" src="${escapeForPage(item)}" alt="">` : '') + '</label>';
   }).join('') + '</div>';
-  const allRated = bands.every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
+  // A free pack beside them has no grade and leaves theirs (the Silver Shell Packs).
+  const allRated = bands.filter(band => !band.startsWith('Free ')).every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
   const cards = bands.map(band => {
     const inPack = rows.filter(row => row.band === band);
     const price = inPack.find(row => row.section === 'price');
@@ -1733,8 +1741,12 @@ const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
 const TRACK_NOTES: Record<string, string[]> = {
   'harvest-gourmet-rally': ['After all the rewards have been claimed'],
   'ice-bomb-frenzy': ['After all the rewards have been claimed', 'Dance of Dreams'],
-  'holiday-greetings': ['Heartfelt Wish']
+  'holiday-greetings': ['Heartfelt Wish'],
+  'new-years-prelude': ['After all the rewards have been claimed', 'Dawn Rhythm', 'From 1,000 points on'],
+  'silver-shell': ['kept after the event']
 };
+// What a festival shop's milestones count, for the shops that have them.
+const SHOP_MILESTONE_POINTS: Record<string, string> = { 'silver-shell': 'new-year-points' };
 
 // The special-event base (Roxanne, 5 Dec; notes/standards/special-events.md): every festival is built from the same
 // kinds of part (catalog festivalPart), each drawn here once for every festival. A festival gives only its own values:
@@ -1865,6 +1877,17 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   }
 
   const defaults = partTabs(partId, options);
+  if (kind === 'shop' && SHOP_MILESTONE_POINTS[partId]) {
+    // A shop with milestones (the Silverfrost Shop): its milestones on a line over the cards, as the game shows them, then
+    // its notes; its packs in their own tab after it, as Kasia's Wish House.
+    const milestones = milestoneLine(rewardsOf(partId, 'wish-milestones'), SHOP_MILESTONE_POINTS[partId]);
+    const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
+    const shop = defaults.find(one => one.id === 'merchant');
+    return [
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house">${milestones}</div>` + shop.html + notes) }] : []),
+      ...defaults.filter(one => one.id === 'pack')
+    ];
+  }
   if (kind === 'mini-game' && game === 'wish') {
     // Wish House first: the milestones and the Make a Wish board, then only the two notes the page can't draw, no rules
     // (Roxanne, 1 Dec 20:54). Missions one on a line, as the points lists, each paying a small icon and its count: they

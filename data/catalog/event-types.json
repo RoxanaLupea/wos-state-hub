@@ -853,10 +853,15 @@
   },
   {
     "id": "silver-shell",
-    "category": "deals",
-    "color": "#A9B8C9",
-    "icon": "star",
-    "sortOrder": 44
+    "partDays": [1, 5],
+    "festivalPart": "shop",
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "gift",
+    "partOf": "new-year",
+    "alsoStandalone": true,
+    "sortOrder": 2
   },
   {
     "id": "transfer",
@@ -962,6 +967,29 @@
     "sortOrder": 62,
     "partsFrom": "2026-01-01",
     "calendarLines": ["lost-loot"]
+  },
+  {
+    "id": "new-year",
+    "tabBand": {"top": "#FFD98A", "bottom": "#E9A94A", "body": "#3A1436", "title": "#4A1638", "subtitle": "rgba(74,22,56,0.75)"},
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "star",
+    "sortOrder": 62.5,
+    "partsFrom": "2026-12-01",
+    "calendarLines": []
+  },
+  {
+    "id": "new-years-prelude",
+    "partDays": [1, 5],
+    "festivalPart": "pass",
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "flag",
+    "partOf": "new-year",
+    "sortOrder": 1,
+    "clubNames": ["Free", "Dawn Rhythm", "Dawn Symphony"]
   },
   {
     "id": "hero-ascension-training",
