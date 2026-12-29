@@ -203,3 +203,6 @@
 /* Export readable on any map (her, 18 Dec 13:39: "I cannot see it"): the site's dark glass under white words. */
 .bt-map-frame > .bt-export-corner { background: rgba(10, 14, 26, 0.72); border-color: rgba(255, 255, 255, 0.18); color: #fff;
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+/* Their state while editing: the number whole, without the browser's arrows beside it. */
+.bt-rules-heading .bt-state { -moz-appearance: textfield; appearance: textfield; }
+.bt-rules-heading .bt-state::-webkit-inner-spin-button, .bt-rules-heading .bt-state::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
