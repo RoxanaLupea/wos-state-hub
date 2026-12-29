@@ -70,6 +70,10 @@ Applies to every event and page. A page or event never draws this element anothe
   5&5"), the limit and the price on the right ("I think all of them can fit the remaining and cost on the right"):
   - up to 6: 3 to a line, twice the space between the tiles ("The 3x2, the space in between the items can be double and
     the text has no reason to be so much on the right");
+  - every odd pack with gems: as 9, the gems on the right above the limit and the rest in even lines: 5 is one line of 4, 7 is 3 and 3,
+    9 is 4 and 4 (her, 29 Dec: "if we have like 5, we build a card with 4 of them, just one line, and we put the gems outside",
+    then "The same for all uneven packs"); a pack of gems alone stays as it is. The gems' number is Montserrat 700, never heavier
+    ("that font is ridiculous, we've never used such a bold");
   - 7 and 8: 4 to a line ("the 4x2 is the perfect ratio between icons and text split");
   - 9: the gems written on the right, centred with the button, the other 8 as 4 and 4 ("can we redo the packs with 9 items
     as 4x2 and the gems written on the right"; "The gems will be centered with the button");

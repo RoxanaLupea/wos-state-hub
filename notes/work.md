@@ -3,6 +3,18 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (702310c8), mockup sent, NOT on preview, NOT live
+- On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
+  the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
+- Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,
+  Dawn Rhythm, Dawn Symphony). Base changed: a festival with no main game shows its whole-length parts on the timeline.
+- On the same branch: every odd pack with gems shows them above the limit (Kasia, Dawn Market, Exclusive Gear, Chief Stamina, Harvests
+  change with it), weight 700.
+- Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
+- All pictures are in (29 Dec 18:15), no "?" left. WAITS ON HER: preview or live.
+- Levels from 1,000 are estimated: check on 31 Dec. Two purple books: her pictures and WoSTools name them the other way round; the track
+  shows them as the game's picture does (swords at 600, flag at 800). Which name is right: to see in the game.
+
 ## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)
 - Coming back: the page is drawn again only when what was read changed (main.ts putPage, drawQuietly), and pictures already on
   the screen are kept when it is. The phone's band is drawn in the page (.bar-cutout), not a picture swapped on each swipe.

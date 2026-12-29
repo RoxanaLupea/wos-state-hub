@@ -30,3 +30,8 @@ shards. Her runs fit this, except that the Monday Armament did not run on 23 Nov
 - The Monday Armament as an estimate every 2 weeks (22 Dec, 23 Nov taken as a one-off): "Yeah, I think that's the best
   assumption. And just like next time we have it estimated, make sure you make me check if it is there or not."
   Her two-weekly reminder asks her to check each estimated run that week.
+
+## Where the confirmed December 2026 dates came from (moved here 29 Dec from the runs' notes, which players could see)
+
+- Her in-game calendar, 10 Dec: Armament from 11 Dec, Officer Project from 13 Dec.
+- Her in-game calendar, 21 Dec: Officer Project 23 Dec 00:00 to 24 Dec 24:00 UTC, Armament 25 Dec 00:00 to 26 Dec 24:00 UTC.

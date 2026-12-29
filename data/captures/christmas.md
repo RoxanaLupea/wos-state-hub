@@ -42,6 +42,9 @@ The video's run (King of the Frost "2026/10/20-2026/10/27", 210427) and its time
 - Converted onto our estimate (her rule, 4 Dec; the yearly rule "Tuesday before Christmas", 8 days; 2026: Tue 22 Dec,
   the same weekday, 9 weeks later): the seven parts Tue 22 Dec to Tue 29 Dec 00:00 UTC; Lost Loot 22 to Fri 25 Dec
   00:00; Penguin Shop 22 to Wed 30 Dec 00:00 (matches our 8 days); Winter Festivities from Wed 23 Dec 00:00.
+- The real 2026 run (Chief Concierge, whiteoutsurvival.wiki/sneak-peek/121935948en; her, 29 Dec: "Christmas started
+  correctly", and her Penguin Shop screenshot, 8:50:51 left on 29 Dec): 22 to 28 Dec; Lost Loot 23 to 25 Dec (not day 1);
+  Penguin Shop to 29 Dec. In the game the event is "Wintertide Celebration"; the concierge lists "Chiefs of Wintertide".
 
 ## Penguin Park
 Main screen (frame 205852): timer 6d 21:51:32 left; Ice Orbs 69,000 (with "+"); "!" info, Missions, Rewards buttons.
