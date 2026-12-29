@@ -11,7 +11,7 @@ export interface ExportHolder { spot: number; name: string; id: string; tag: str
 export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; logo: string; state: string }
 
 const SPOTS_A_DAY = 48;
-// How many available slots stand in a row, in the picture and in the text.
+// How many available slots stand in a row of the picture.
 const SLOTS_A_ROW = 4;
 export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 // A time is written as its slot, from its start to its end, as the list writes it: "00:30-01:00".
@@ -40,10 +40,10 @@ export class ExportList {
   // "for the confirmed list it will be time, id, name alliance").
   lines(kind: ExportKind): string[] {
     if (kind === 'ids') return this.confirmed.map(one => [exportSlot(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
-    // Available: the slots, as many to a line as the picture has in a row.
-    const slots = this.freeSlots.map(spot => exportSlot(spot)), lines: string[] = [];
-    for (let at = 0; at < slots.length; at += SLOTS_A_ROW) lines.push(slots.slice(at, at + SLOTS_A_ROW).join('  '));
-    return lines;
+    // Available: only the start times, a dot between them (her, 29 Dec 21:46: "I only want the start time with a dot in
+    // between"), all in one line: the game's chat wraps a message by itself, at a space, so every row holds as many as fit
+    // it, and a whole free day stays inside one message (512 characters, 11 new lines; her counts, 27 Dec).
+    return this.freeSlots.length ? [this.freeSlots.map(exportClock).join(' • ')] : [];
   }
   // What stands in place of the lines when there are none.
   empty(kind: ExportKind): string { return kind === 'ids' ? 'No reserved slots.' : 'No available slots.'; }
