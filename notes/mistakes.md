@@ -408,3 +408,4 @@ Mistakes: 50
 - 28 Dec 04:22: sent a picture without Side by side because the test copy had no opponent set. The test copy gets the real site's state first.
 - 28 Dec 04:41: made SvS's tabs smaller to fit ("So fuck our consistency?"). A size that is the same on every page stays; a fix for one page is one rule for all.
 - 28 Dec 13:46: the edit line above SvS Rules pushed its card 32px lower than the map on the computer; caught by her question, before any release. Anything put above a panel: measure that all panels still start at the same height.
+- 29 Dec 16:50: told her Christmas ends on 30 Dec and that the site has no event for the New Year shop, both unchecked: the site's Christmas is 22-29 Dec, and "Silver Shell Shop" was already in the catalog. Look an event up by its currency and its shop too, and read a date from its rule.
