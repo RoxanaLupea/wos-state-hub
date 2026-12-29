@@ -67,7 +67,13 @@
     background-position: var(--page-at, 0 0); }
   .top-bar::after { background: rgba(24, 30, 43, 0.94); }
   .top-bar:has(> .bar-cutout)::after { background: none; }
-  .bar-cutout { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 1px); z-index: -1; pointer-events: none; }
+  .top-bar:has(> .main-nav > .bar-cutout)::after { background: rgba(24, 30, 43, 0.94); bottom: auto; height: calc(var(--band-above) + 1px); }
+  .bar-cutout { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; z-index: -1; pointer-events: none; }
+  /* The row reaches from just over the open section's cutout down to the bar's lower line; it holds the cutout, and its
+     sections fade at its edges by themselves (main.ts drawCutoutInRow, fadeSections). The bar's own tone goes a hair
+     under it, so no line shows between the two. */
+  .top-bar .main-nav { position: relative; z-index: 0; padding: 4px 0 1px; margin-top: -4px; margin-bottom: -1px; }
+  .top-bar .main-nav.more-left, .top-bar .main-nav.more-right, .top-bar .main-nav.more-left.more-right { -webkit-mask-image: none; mask-image: none; }
   .bar-cutout path:first-child { fill: rgba(24, 30, 43, 0.94); }
   .bar-cutout path:last-child { fill: none; stroke: rgba(255, 255, 255, 0.10); }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }

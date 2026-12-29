@@ -6,6 +6,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 ## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)
 - Coming back: the page is drawn again only when what was read changed (main.ts putPage, drawQuietly), and pictures already on
   the screen are kept when it is. The phone's band is drawn in the page (.bar-cutout), not a picture swapped on each swipe.
+- The open section's cutout lies in the row of sections itself (drawCutoutInRow), so it moves with the name (her, 10:35); the
+  sections fade at the row's edges one by one (fadeSections). Live 29 Dec 16:45, her yes. Not checked on an iPhone.
 - The loading fox: from the first moment until the page is there, no fade (her 10:20). The other fox is taken to be the app's
   icon Android shows while opening the installed app; WAITS ON HER to say whether that is the one. Not checked on an iPhone.
 
