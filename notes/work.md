@@ -1092,3 +1092,8 @@ and Alliance requests as three cards on one page.
 - Everything else too (her, 29 Dec 08:44: "i want everything else fixed"): after a minute away, or 5 minutes on a computer when
   the window is picked again, the calendar, alliances, transfers and every list are read again (main.ts freshenPage).
 - Messages: the red dot only, no popup (her, 29 Dec 08:44). Phone notifications: later.
+
+## Private versions (29 Dec 10:15) - branch private-versions, waits on her: the look, then preview or live
+- Whoever made an unpublished part (rules, map, plan, Tyrant) has Private beside where it stands (battle-common.ts editBar);
+  her: "If I want it I should be able to do it myself". Publishing shares it. Someone else's private version is said once when
+  another editor presses Edit, never a block. The version shared last is the one all open.

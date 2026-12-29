@@ -236,7 +236,12 @@ export function editBar(view: PartView, nothingWord: string): string {
     const isStarted = Boolean(published || openDraftOf(view));
     const state = !published ? 'Not published' : isChanged ? 'Changes not published' : 'Published';
     const isSeen = Boolean(published && !isChanged);
-    words = (isStarted ? `<button type="button" class="edit-bar-state${isSeen ? ' published' : published ? ' changed' : ''}" data-bt="${isSeen ? 'unpublish' : 'publish'}|${part}|">${seenIcon(isSeen)}${state}</button>` : '') +
+    // Whoever made a version not published yet can keep it to themselves, and share it again (her, 29 Dec 10:15: "If I want
+    // it I should be able to do it myself").
+    const draft = openDraftOf(view);
+    const isTheirs = Boolean(draft && !published && draft.createdBy === view.userId);
+    words = (isTheirs ? privateChoice(draft!.isShared, `data-bt="private|${part}|"`) : '') +
+      (isStarted ? `<button type="button" class="edit-bar-state${isSeen ? ' published' : published ? ' changed' : ''}" data-bt="${isSeen ? 'unpublish' : 'publish'}|${part}|">${seenIcon(isSeen)}${state}</button>` : '') +
       `<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
   }
   return ownColours(`<div class="edit-bar">${words}</div>`, part);

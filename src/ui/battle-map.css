@@ -209,3 +209,5 @@
 /* A narrower phone: the longest word still fits on the map's one line, without its eye. */
 @media (max-width: 399px) { .bt-map-toolbar .edit-bar-state.changed { font-size: 0.75rem; } .bt-map-toolbar .edit-bar-state.changed svg { display: none; } }
 @media (min-width: 400px) and (max-width: 430px) { .bt-map-toolbar .edit-bar-state.changed { gap: 0.25rem; font-size: 0.78125rem; } }
+/* On a phone the map's one line has room for the lock alone. */
+@media (max-width: 999px) { .bt-map-toolbar .bt-private > span { gap: 0; font-size: 0; } .bt-map-toolbar .bt-private svg { width: 1rem; height: 1rem; } }

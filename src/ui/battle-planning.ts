@@ -6,7 +6,7 @@
 import { database } from '../data/database.ts';
 import {
   readBattleDrafts, readPublishedParts, battleWorkStarted, startBattleDraft, setDraftEntry,
-  notifyPlayers, publishDraft, unpublishPart, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
+  notifyPlayers, publishDraft, shareDraft, unpublishPart, watchBattle, type BattleDraft, type BattlePart, type PublishedPart, type DraftContent
 } from '../data/battle-drafts.ts';
 import { forgetPlayerSearch, playerSearchChoice } from './player-search.ts';
 import { type PartView, pickChoices, sunfireLogo, askMarkup, type AskedQuestion, editBar, ownColours, publishButton, contentOf, newId, textField, addButton } from './battle-common.ts';
@@ -145,9 +145,11 @@ async function load(context: BattleContext, state: BattleState): Promise<void> {
 }
 
 // The one version of a part its editors work on: the newest, where a battle still has more from before.
+// The version of a part the page opens: the person's own private one, else the shared one saved or shared last.
 function newestDraft(state: BattleState, part: BattlePart): BattleDraft | null {
   return (state.drafts ?? []).filter(one => one.part === part)
-    .reduce<BattleDraft | null>((newest, one) => !newest || one.id > newest.id ? one : newest, null);
+    .reduce<BattleDraft | null>((best, one) => !best || (best.isShared && !one.isShared) ||
+      (best.isShared === one.isShared && Date.parse(one.updatedAt) > Date.parse(best.updatedAt)) ? one : best, null);
 }
 
 function partView(context: BattleContext, state: BattleState, part: BattlePart): PartView {
@@ -278,7 +280,7 @@ function startEditing(state: BattleState, draft: BattleDraft): void {
 
 // Nothing to edit yet: the part's one version is started, shared by its editors, from what is published for this battle,
 // else from the last battle's, else from its usual sections. If someone else started it meanwhile, theirs opens.
-async function startPart(part: BattlePart): Promise<void> {
+async function startPart(part: BattlePart, confirmed: boolean): Promise<void> {
   if (!current) return;
   const context = current;
   const state = stateOf(context);
@@ -286,6 +288,13 @@ async function startPart(part: BattlePart): Promise<void> {
   const begun = newestDraft(state, part);
   if (begun) { startEditing(state, begun); return; }
   const published = state.published?.find(one => one.part === part);
+  // Begun, but nobody else can open it: someone keeps theirs private. Said once, never a block.
+  if (!confirmed && !published && await battleWorkStarted(context.battleDate, part)) {
+    asking = { action: 'edit', part, first: '', second: '', question: `Someone keeps a private version of ${PART_NAME[part]}.`,
+      more: 'You can start another one. The one shared last is the one everybody edits.', yes: 'Start another', isDanger: false };
+    redraw();
+    return;
+  }
   const id = await startBattleDraft(context.battleDate, part, nextDraftName([]), true);
   state.drafts = await readBattleDrafts(context.battleDate);
   const draft = state.drafts.find(one => one.id === id);
@@ -359,7 +368,23 @@ function act(action: string, part: BattlePart, first: string, second: string, co
   if (action === 'edit') {
     const draft = openDraft(part);
     if (draft) startEditing(state, draft);
-    else void startPart(part).catch(error => { console.error(error); reread(); });
+    else void startPart(part, confirmed).catch(error => { console.error(error); reread(); });
+    return true;
+  }
+  if (action === 'private') {
+    const draft = openDraft(part);
+    if (!draft || draft.createdBy !== current.userId) return true;
+    const other = !draft.isShared && state.drafts?.some(one => one.part === part && one.id !== draft.id);
+    if (other && !confirmed) {
+      asking = { action, part, first, second, question: `Share your version of ${PART_NAME[part]}?`,
+        more: 'There is already a shared one. Yours takes its place.', yes: 'Share', isDanger: false };
+      redraw();
+      return true;
+    }
+    draft.isShared = !draft.isShared;
+    draft.updatedAt = new Date().toISOString();
+    redraw();
+    void shareDraft(draft.id, draft.isShared).catch(error => { console.error(error); reread(); });
     return true;
   }
   if (action === 'cancel') {
@@ -407,6 +432,8 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     const date = current.battleDate;
     closeEditing(state, part);
     void ((draft && savesInOrder.get(draft.id)) ?? Promise.resolve())
+      // Published, it is no longer private: the others who edit this part open the same version.
+      .then(() => draft && action === 'publish' && !draft.isShared ? shareDraft(draft.id, draft.isShared = true) : undefined)
       .then(() => draft && action === 'publish' ? publishDraft(draft.id) : unpublishPart(date, part))
       .then(() => readPublishedParts(date))
       .then(published => { state.published = published; redraw(); })

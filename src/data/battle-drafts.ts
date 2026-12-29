@@ -96,6 +96,13 @@ export async function publishDraft(draftId: number): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
+// Private: only its maker sees it. Shared: everyone who edits this part does. The time it changed goes with it, so the
+// version shared last is the one all of them open.
+export async function shareDraft(draftId: number, isShared: boolean): Promise<void> {
+  const { error } = await database().from('battle_drafts').update({ is_shared: isShared, updated_at: new Date().toISOString() }).eq('id', draftId);
+  if (error) throw new Error(error.message);
+}
+
 // The players' inboxes told that a part is published (supabase/inbox-notices.sql).
 export async function notifyPlayers(battleDate: string, part: BattlePart): Promise<void> {
   const { error } = await database().rpc('tell_players_published', { battle: battleDate, which: part });
