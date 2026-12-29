@@ -11,7 +11,8 @@ interface FestivePattern {
   scatter?: (width: number, height: number) => string;  // SVG shapes over the header and band, in one drawing
 }
 
-const svgUrl = (picture: string) => `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
+// In single quotes: the bar's background goes into a style="..." attribute.
+const svgUrl = (picture: string) => `url('data:image/svg+xml,${encodeURIComponent(picture)}')`;
 
 // Notes drawn round their own middle, about 20 high: an eighth note, two joined eighths, two joined sixteenths.
 const EIGHTH = '<ellipse cx="-3.2" cy="7" rx="3.9" ry="2.9" transform="rotate(-20 -3.2 7)"/><path d="M-0.6 6.4V-9.5C1.2 -5.6 6.4 -4.8 5.2 1.4C4.6 -1.8 2 -2.6 1 -3V6.4Z"/>';
@@ -23,12 +24,14 @@ const NOTE_GOLD = '#FFE3A0';
 const note = (shape: string, x: number, y: number, size: number, turn: number, strength: number) =>
   `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="${NOTE_GOLD}" fill-opacity="${strength}">${shape}</g>`;
 
-const NOTES_ON_BAR = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24">' +
-  note(EIGHTH, 12, 9, 0.42, -8, 0.42) + note(JOINED, 36, 16, 0.4, 6, 0.34) + note(EIGHTH, 60, 8, 0.34, 10, 0.34) +
-  note(SIXTEENTHS, 84, 14, 0.44, -6, 0.42) + note(EIGHTH, 106, 17, 0.32, 12, 0.3) + '</svg>';
+// The stretch where a bar's name starts is left clear, so no note reads as a letter of it.
+const NOTES_ON_BAR = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="24" viewBox="0 0 240 24">' +
+  note(EIGHTH, 96, 9, 0.42, -8, 0.4) + note(JOINED, 119, 16, 0.4, 6, 0.34) + note(EIGHTH, 142, 8, 0.34, 10, 0.34) +
+  note(SIXTEENTHS, 165, 14, 0.44, -6, 0.4) + note(EIGHTH, 188, 17, 0.32, 12, 0.3) + note(JOINED, 210, 9, 0.38, -8, 0.36) +
+  note(EIGHTH, 231, 16, 0.4, 8, 0.36) + '</svg>';
 
 // Over the header and the band: a few sizes, further apart, softer than the bar's, so the name and the tabs read first.
-const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 40, 88, 1.0, -14, 0.16], [EIGHTH, 222, 20, 0.75, 8, 0.14],
+const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 222, 20, 0.75, 8, 0.14],
   [SIXTEENTHS, 205, 72, 1.0, -8, 0.15], [EIGHTH, 268, 24, 0.9, 12, 0.17], [JOINED, 330, 62, 1.25, -10, 0.2]];
 const HEADER_NOTES_WIDTH = 400;
 function headerNotes(width: number, height: number): string {

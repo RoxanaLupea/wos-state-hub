@@ -3753,7 +3753,8 @@ function drawTabBands(app: HTMLElement): void {
     }
     const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
       `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${atBandTop}'/>` +
-      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient><clipPath id='shape'><path d='${outline}'/></clipPath></defs>` +
+      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient>` +
+      (scatter ? `<clipPath id='shape'><path d='${outline}'/></clipPath>` : '') + '</defs>' +
       `<path fill='url(#band)' d='${outline}'/>` + (scatter ? `<g clip-path='url(#shape)'><g transform='translate(0 ${-bandTop})'>${scatter}</g></g>` : '') + '</svg>';
     row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     row.style.backgroundSize = `${width}px ${height}px`;
