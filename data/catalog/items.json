@@ -1698,7 +1698,8 @@
     "id": "new-year-points"
   },
   {
-    "id": "harmony-points"
+    "id": "harmony-points",
+    "imageFile": "items/harmony-points.png"
   },
   {
     "id": "silvershell-chest"

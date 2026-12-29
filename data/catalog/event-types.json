@@ -990,7 +990,7 @@
     "icon": "flag",
     "partOf": "new-year",
     "sortOrder": 1,
-    "clubNames": ["Free", "Dawn Rhythm", "Dawn Symphony"]
+    "clubMedals": ["items/new-year-harp-bronze", "items/new-year-harp-silver", "items/new-year-harp-gold"]
   },
   {
     "id": "hero-ascension-training",
