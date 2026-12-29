@@ -35,6 +35,8 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 - 2025, a state about 315 days old: once a day Fire Crystal 50 (30 shells), Mythic shard 10 (70), Essence Stones 55 (120). The
   prices and limits of the lasting items are WoSTools' 2027 ones; amounts grow with the state's age.
 - Decoration at 100 shells, new each year: New Year Bell 2025 (58), Polar Hothouse 2027 (21).
+- In May 2026 it came with Blacksmith's Rhapsody, in October with Jolly Journey (guides). Her, 29 Dec: "that means we just haven't
+  built them yet, although we should have most of what we needed already to do it".
 - 2027 list: wostools.net/silverfrost-shop-simulator. The shop also runs without the New Year (May, October 2026).
 
 ## Packs
