@@ -3477,7 +3477,7 @@ let mainNavByHand: { section: string; left: number } | null = null;
 function centreOpenSection(row: HTMLElement, open: HTMLElement): void {
   const section = open.dataset.page ?? '';
   if (mainNavByHand && mainNavByHand.section !== section) mainNavByHand = null;
-  const centred = open.offsetLeft - row.offsetLeft + open.offsetWidth / 2 - row.clientWidth / 2;
+  const centred = open.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft + open.offsetWidth / 2 - row.clientWidth / 2;
   row.scrollLeft = mainNavByHand ? mainNavByHand.left : Math.max(0, centred);
   const setTo = row.scrollLeft;
   row.addEventListener('scroll', () => {
@@ -3522,9 +3522,30 @@ function showOpenTab(app: HTMLElement): void {
     const update = () => {
       row.classList.toggle('more-left', row.scrollLeft > 1);
       row.classList.toggle('more-right', row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+      if (rowSelector === '.main-nav') fadeSections(row);
     };
     update();
     row.addEventListener('scroll', update, { passive: true });
+  }
+}
+// On a phone each section fades by itself at the row's edges: the row also holds the band with the open section's
+// cutout, which never fades.
+function fadeSections(row: HTMLElement): void {
+  const onPhone = !window.matchMedia('(min-width: 1000px)').matches;
+  const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16, fade = ROW_FADE_WIDTH * unit;
+  const rowBox = row.getBoundingClientRect();
+  const more = { left: row.classList.contains('more-left'), right: row.classList.contains('more-right') };
+  const fades = Array.from(row.querySelectorAll<HTMLElement>('.nav-tab')).map(tab => {
+    const box = tab.getBoundingClientRect(), start = rowBox.left - box.left, end = rowBox.right - box.left;
+    const atLeft = more.left && start + fade > 0, atRight = more.right && end - fade < box.width;
+    if (!onPhone || (!atLeft && !atRight)) return { tab, mask: '' };
+    return { tab, mask: `linear-gradient(to right, ${[
+      atLeft ? `transparent ${start}px, #000 ${start + fade}px` : `#000 ${-fade}px`,
+      atRight ? `#000 ${end - fade}px, transparent ${end}px` : '#000 100%'].join(', ')})` };
+  });
+  for (const { tab, mask } of fades) {
+    tab.style.setProperty('-webkit-mask-image', mask);
+    tab.style.setProperty('mask-image', mask);
   }
 }
 
@@ -3774,25 +3795,42 @@ function drawTopBarCutout(): void {
     document.body.style.setProperty('--top-bar-band', image);
     document.body.style.setProperty('--top-bar-line', 'none');
   } else {
-    // It lies over the page's own background (shell.css .bar-cutout) and is drawn in the page, its lines moved as the row
-    // moves: as a picture swapped on every movement an iPhone left it out for a moment each time (her, 29 Dec 10:19).
-    let cutout = bar.querySelector<SVGSVGElement>('.bar-cutout');
-    if (!cutout) {
-      bar.insertAdjacentHTML('beforeend', '<svg class="bar-cutout" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>');
-      cutout = bar.querySelector<SVGSVGElement>('.bar-cutout') as SVGSVGElement;
-    }
-    cutout.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    cutout.children[0].setAttribute('d', band);
-    cutout.children[1].setAttribute('d', line);
     bar.style.borderBottomColor = 'transparent';
     const row = bar.querySelector<HTMLElement>('.main-nav');
-    if (row && !row.dataset.cutoutFollows) { row.dataset.cutoutFollows = 'yes'; row.addEventListener('scroll', drawTopBarCutout, { passive: true }); }
+    if (row?.contains(openTab)) drawCutoutInRow(bar, row, height, edge, left, right + foot);
+    else drawCutout(bar, `0 0 ${width} ${height}`, height, band, line);
   }
+}
+// The phone's cutout is drawn in the page, over the page's own background (shell.css .bar-cutout): as a picture swapped on
+// every movement an iPhone left it out for a moment each time (her, 29 Dec 10:19).
+function drawCutout(home: HTMLElement, box: string, height: number, band: string, line: string): void {
+  let cutout = Array.from(home.children).find((one): one is SVGSVGElement => one.matches('.bar-cutout'));
+  if (!cutout) {
+    home.insertAdjacentHTML('beforeend', '<svg class="bar-cutout" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>');
+    cutout = home.lastElementChild as SVGSVGElement;
+  }
+  cutout.setAttribute('viewBox', box);
+  cutout.style.height = height + 'px';
+  cutout.children[0].setAttribute('d', band);
+  cutout.children[1].setAttribute('d', line);
+}
+// The open section's cutout lies in the row of sections, so the phone moves the two together: moved by the code it trailed
+// behind the name while the row was swiped (her, 29 Dec 10:35). Over the row the bar has its plain tone.
+function drawCutoutInRow(bar: HTMLElement, row: HTMLElement, height: number, edge: (bottom: number) => string, left: number, right: number): void {
+  const barBox = bar.getBoundingClientRect(), rowBox = row.getBoundingClientRect();
+  const above = rowBox.top - barBox.top, inRow = row.scrollLeft - (rowBox.left - barBox.left);
+  bar.style.setProperty('--band-above', above + 'px');
+  // Past both ends of the row too, for a phone that pulls the row further than it goes.
+  const from = left - 2000, to = right + 2000;
+  drawCutout(row, `${-inRow} ${above} ${row.clientWidth} ${height - above}`, height - above,
+    `M${from} ${above}H${to}V${height}${edge(height)}H${from}Z`, `M${to} ${height - 0.5}${edge(height - 0.5)}H${from}`);
 }
 document.fonts?.ready.then(drawTopBarCutout);
 
 window.addEventListener('resize', () => {
   drawTopBarCutout();
+  const sections = document.querySelector<HTMLElement>('.main-nav');
+  if (sections) fadeSections(sections);
   const app = document.getElementById('app');
   if (app) drawTabBands(app);
 });
