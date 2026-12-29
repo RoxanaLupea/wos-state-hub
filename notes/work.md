@@ -16,7 +16,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   29 Dec 22:31 (branch available-start-times).
 - R4 roles matched to the game 29 Dec (22 people; Tokemi Don to TOP, CHiKA's taken away, four added). R4s adding names to the invite
   list: tried as each of them, works.
-- New Year (branch new-year-event): burgundy or purple card WAITS on her; opens 31 Dec 00:00 UTC.
+- New Year (branch new-year-event): she wants it like the game's own screen ("make it like it is in game not the other way
+  around", 29 Dec 22:47). A picture of the shop made after the game (striped awning, cream frame, red strip, gold and
+  purple tiles) was sent; WAITS on her yes, then the whole event is built so. Opens 31 Dec 00:00 UTC.
 
 ## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (702310c8), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
@@ -1041,14 +1043,12 @@ and Alliance requests as three cards on one page.
 - Live 26 Dec (her "Straight to live"): Edit on Phase, Season plan for an empty season, the drafts' list on a phone.
   Rules in notes/pages/fortress.md, last section. On the preview too, the same as live.
 
-## SvS Preparation, 26 Dec afternoon: Edit per tab (NOT on preview, NOT live)
+## SvS Preparation: Edit per tab, RELEASED to the live site 29 Dec 23:43 (her "Yes"), preview has it too
 
-- Branch prep-phone (80d16bcd), pushed only there. Each research tab's "Set max" is replaced by the site's Edit button,
-  which opens three options: Max levels, Reset levels, Clear plan (each with Undo in the toast). Construction has the
-  same Edit for the eight buildings, at the right end of the line above the bonuses. Also in it: a level lowered with
-  nothing planned no longer becomes an upgrade back to MAX (setPlan).
-- She saw the research one ("good enough. Push it") and was sent the Construction pictures. Waiting on her: preview or
-  live. Training gets no Edit unless she asks.
+- Each research tree and the eight buildings have Edit: Max levels, Reset levels, Clear plan, each with Undo (branch
+  calc-levels, which joined prep-phone with the site of 29 Dec). It had been approved on 26 Dec and forgotten on its
+  branch. Training gets no Edit unless she asks.
+- The trees no longer fade at the bottom; they scroll until the last row stands whole, with room under it.
 - "More buildings": only ideas were given to her (one "Other buildings" card with a build time typed in, or every
   building as its own card, which needs guide times and her pictures). Nothing built; she decides.
 
