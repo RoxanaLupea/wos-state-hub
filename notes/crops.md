@@ -475,3 +475,6 @@ public/images/site/report-a-bug.png: her picture for the Report a bug button (25
 background); cut along its own edge with the grey shadow under it taken off (cut-on-white.py kept the shadow as a white
 patch, so this one was cut by colour: the page and shadow are neutral, the paper is cream).
 
+
+# SvS rules' section pictures (29 Dec 2026), in public/images/rules/, her own, sent 02:08
+Came transparent; only the empty border trimmed: location.png (pin on a map), battle.png (crossed swords), other.png (gold and blue globe).
