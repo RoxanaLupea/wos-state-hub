@@ -42,3 +42,12 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 ## Packs
 - 2025: shells and New Year Points equal: 20, 40, 80, 120, 200, 500, 1,000 (CZK 25, 49, 129, 249, 499, 1,290, 2,490); a free one a day, 5 shells.
 - 2027 (WoSTools, expected): the same points; about half the shells direct, the rest in random shell chests.
+
+## The game's colours, read from a frame of the 4K video itself (YouTube 6NIhjErhNGM, 12.9 s; read 30 Dec 2026)
+Never from a video's cover picture: those are brightened (30 Dec 01:14, her: "The colors are wrong").
+- Purple tile, top to bottom: #713BB5, #7842B8, #8A4BBB, #9754BE, #A95FC3; its price strip #FBE6FF.
+- Gold tile (daily items): #FF9C11 to the middle, #FFA41C, #FFAD2E, #FFB63E, #FFC452; its price strip #FFF5E1.
+- Points strip: #EE7B54, #E56847, #DD5E45, #D65443, #D34E41, #D64B42; its bar #7E312E.
+- Orange item square: #9A4F16, #AB5F24, #C57D43, #DD9E68, #F3BA89, #FFD4A5.
+- Behind the tiles #55161C / #4F151A; behind the tabs #50161D; closed tab #8A272E; open tab and frame #FFF1E2.
+- Awning: red #520F0A to #CC4640, gold #602A0E to #F0924A.
