@@ -3,7 +3,7 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (7ba266b1), mockup sent, NOT on preview, NOT live
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (702310c8), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
 - Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,
@@ -11,9 +11,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - On the same branch: every odd pack with gems shows them above the limit (Kasia, Dawn Market, Exclusive Gear, Chief Stamina, Harvests
   change with it), weight 700.
 - Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
-- WAITS ON HER: the look; the gramophone (the Prelude's logo) and the train (the shop's logo, and New Year's own: the game's Glorious
-  Endeavor button on the map is the same train), which she cuts from the pictures sent 29 Dec 18:08; new-year-pictures.zip (17
-  originals from WoSTools, downloaded on her PC) for the ten "?" left. Her harps and music note are in.
+- All pictures are in (29 Dec 18:15), no "?" left. WAITS ON HER: preview or live.
 - Levels from 1,000 are estimated: check on 31 Dec. Two purple books: her pictures and WoSTools name them the other way round; the track
   shows them as the game's picture does (swords at 600, flag at 800). Which name is right: to see in the game.
 
