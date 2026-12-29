@@ -10,7 +10,7 @@ Each part is placed by its day in the event (partDays), so it moves with the eve
 - Penguin Park (days 1-7): new page, the game's park top to bottom: the seven exits with their prize and chance, the two
   Magic Rings' rewards in order, the Fun Point milestones on the target line (King of the Meadows' targets), then its
   rules in small words. Daily Limited Mission: Kasia's mission lines.
-- Lost Loot (days 1-3, estimated; her, 4 Dec: "anything else we'll confirm during the festival"): its 35 stages as a
+- Lost Loot (days 2-4: 23-25 Dec in 2026, Chief Concierge; days 1-3 before, from the video; her, 4 Dec: "anything else we'll confirm during the festival"): its 35 stages as a
   targets list; Daily Missions as Kasia's mission lines.
 - Ice Bomb Frenzy (days 1-7): Gourmet Rally's tracks (Fishing's club) under its three penguins (her pictures); a reward's
   column is its section (free, silver, gold), since Dance of Dreams pays two items a level. Daily Missions as Kasia's.
@@ -63,7 +63,7 @@ the same counts as King of the Meadows' Total, 100/50/25/15/10/8/5).
 ## Open
 
 - The festival's Timeline: built 5 Dec on Harvests' rule (special-events.md, Timeline): Christmas, Penguin Park and King
-  of the Frost on the first row, King's days, Lost Loot's line days 1-3 with its own logo, the Penguin Shop's last day
+  of the Frost on the first row, King's days, Lost Loot's line days 2-4 with its own logo, the Penguin Shop's last day
   dotted. Live 5 Dec (her: "Then make it live").
 
 ## Open (audit 4 Dec, tools/render/audit-parts.py against Harvests and Feasts)
