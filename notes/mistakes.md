@@ -413,3 +413,6 @@ Mistakes: 50
 - 29 Dec 17:06: wrote the source and her name in the note of Christmas' confirmed run; that note shows to every player in the event's head. Sources go in data/captures, never in event_occurrences.note. Cleared 17:16.
 - 29 Dec 17:31: showed New Year with two tabs (no Timeline, no Packs) and called it the mockup, and drew "?" for the Silver Shell and the teleport chest, both already on the site. A new festival is compared tab by tab with Christmas, and every "?" is looked up in public/images by name, before it is shown.
 - 29 Dec 17:50: sent the gems' number in Montserrat 900 without seeing it was heavier than anything else on the card. A picture is looked at as a design, its text weights against the ones beside them, before it is sent.
+- 29 Dec 22:56: the calculator's Edit (max and reset levels), approved on 26 Dec with "good enough. Push it", sat forgotten
+  on its own branch, on neither the preview nor live; she had to ask where it was. What she approves goes up the same day.
+- 29 Dec 22:45: chose New Year's colours without looking at the game's own screens. Look at the game first, then build.
