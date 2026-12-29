@@ -100902,9 +100902,9 @@
     "section": "silver",
     "itemId": "silver-shell",
     "tile": "orange",
-    "quantity": 0,
+    "quantity": 5,
     "sortOrder": 13109,
-    "source": "January 2025, game screenshot at Out of Games (estimate)"
+    "source": "Estimate: 5 shells where January 2025 paid 1 gear chest"
   },
   {
     "id": "rw-new-years-prelude-club-free-1-200-new-year-points",
@@ -101061,15 +101061,15 @@
     "source": "January 2025, game screenshot at Out of Games (estimate)"
   },
   {
-    "id": "rw-new-years-prelude-club-silver-2-000-lucky-hero-gear-chest",
+    "id": "rw-new-years-prelude-club-silver-2-000-silver-shell",
     "eventTypeId": "new-years-prelude",
     "list": "club",
     "section": "silver",
-    "itemId": "lucky-hero-gear-chest",
+    "itemId": "silver-shell",
     "tile": "orange",
-    "quantity": 1,
+    "quantity": 5,
     "sortOrder": 13124,
-    "source": "January 2025, game screenshot at Out of Games (estimate)"
+    "source": "Estimate: 5 shells where January 2025 paid 1 gear chest"
   },
   {
     "id": "rw-new-years-prelude-club-free-2-200-new-year-points",
@@ -101226,15 +101226,15 @@
     "source": "January 2025, game screenshot at Out of Games (estimate)"
   },
   {
-    "id": "rw-new-years-prelude-club-silver-3-000-lucky-hero-gear-chest",
+    "id": "rw-new-years-prelude-club-silver-3-000-silver-shell",
     "eventTypeId": "new-years-prelude",
     "list": "club",
     "section": "silver",
-    "itemId": "lucky-hero-gear-chest",
+    "itemId": "silver-shell",
     "tile": "orange",
-    "quantity": 2,
+    "quantity": 10,
     "sortOrder": 13139,
-    "source": "January 2025, game screenshot at Out of Games (estimate)"
+    "source": "Estimate: 5 shells where January 2025 paid 1 gear chest"
   },
   {
     "id": "rw-new-years-prelude-club-free-3-200-new-year-points",
@@ -101391,15 +101391,367 @@
     "source": "January 2025, game screenshot at Out of Games (estimate)"
   },
   {
-    "id": "rw-new-years-prelude-club-silver-4-000-lucky-hero-gear-chest",
+    "id": "rw-new-years-prelude-club-silver-4-000-silver-shell",
     "eventTypeId": "new-years-prelude",
     "list": "club",
     "section": "silver",
-    "itemId": "lucky-hero-gear-chest",
+    "itemId": "silver-shell",
     "tile": "orange",
-    "quantity": 2,
+    "quantity": 10,
     "sortOrder": 13154,
-    "source": "January 2025, game screenshot at Out of Games (estimate)"
+    "source": "Estimate: 5 shells where January 2025 paid 1 gear chest"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-000-mystery-badge",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "mystery-badge",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13154.01,
+    "source": "Item seen at 1,000 in the sneak peek; amount estimated from Gourmet Rally"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-000-silver-shell",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "silver-shell",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 13154.02,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-200-new-year-points",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "new-year-points",
+    "tile": "purple",
+    "quantity": 40,
+    "sortOrder": 13154.03,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-200-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.04,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-400-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.05,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-400-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.06,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-600-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.07,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-600-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.08,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-800-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 13154.09,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-1-800-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.1,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-000-mystery-badge",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "mystery-badge",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13154.11,
+    "source": "Item seen at 1,000 in the sneak peek; amount estimated from Gourmet Rally"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-000-silver-shell",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "silver-shell",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 13154.12,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-200-new-year-points",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "new-year-points",
+    "tile": "purple",
+    "quantity": 40,
+    "sortOrder": 13154.13,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-200-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.14,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-400-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.15,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-400-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.16,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-600-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.17,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-600-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.18,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-800-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 800,
+    "sortOrder": 13154.19,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-2-800-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.2,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-000-mystery-badge",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "mystery-badge",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13154.21,
+    "source": "Item seen at 1,000 in the sneak peek; amount estimated from Gourmet Rally"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-000-silver-shell",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "silver-shell",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 13154.22,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-200-new-year-points",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "new-year-points",
+    "tile": "purple",
+    "quantity": 40,
+    "sortOrder": 13154.23,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-200-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.24,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-400-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.25,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-400-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.26,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-600-gems",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "gems",
+    "tile": "purple",
+    "quantity": 400,
+    "sortOrder": 13154.27,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-600-enhancement-xp-component",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "enhancement-xp-component",
+    "tile": "purple",
+    "quantity": 5,
+    "sortOrder": 13154.28,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-800-new-year-points",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "new-year-points",
+    "tile": "purple",
+    "quantity": 40,
+    "sortOrder": 13154.29,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-3-800-fire-crystal",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "fire-crystal",
+    "tile": "orange",
+    "quantity": 40,
+    "sortOrder": 13154.3,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-4-000-mystery-badge",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "mystery-badge",
+    "tile": "orange",
+    "quantity": 1000,
+    "sortOrder": 13154.31,
+    "source": "Item seen at 1,000 in the sneak peek; amount estimated from Gourmet Rally"
+  },
+  {
+    "id": "rw-new-years-prelude-club-gold-4-000-silver-shell",
+    "eventTypeId": "new-years-prelude",
+    "list": "club",
+    "section": "gold",
+    "itemId": "silver-shell",
+    "tile": "orange",
+    "quantity": 50,
+    "sortOrder": 13154.32,
+    "source": "Estimate from Ice Bomb Frenzy (Christmas 2026) and the first levels of the sneak peek"
   },
   {
     "id": "rw-new-years-prelude-missions-daily-missions-log-in-harmony-points",
