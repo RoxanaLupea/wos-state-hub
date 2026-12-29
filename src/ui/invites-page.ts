@@ -49,7 +49,7 @@ export interface InvitesContext {
   // The transfer manager and admins change the status.
   managesTransfer(transfer: Transfer | undefined): boolean;
   // The player's profile, as the profile page draws it.
-  profileOf(invite: Invite): string;
+  profileOf(invite: Invite, wide?: boolean): string;
   lookUp(id: string): Promise<LookedUp | null>;
   // A listed player who is already in our state: the tag of the alliance they joined here ('' when none yet); null
   // when they are not here (Roxanne, 9 Dec: "they joined an alliance for the first time in the new state, so they
@@ -611,9 +611,9 @@ function popupMarkup(shown: Shown): string {
 
 const PIN_BUTTON = backToNowButton('data-invites-current', 'Back to the current transfer');
 
-function profileCard(invite: Invite, context: InvitesContext, colour: string | null): string {
+function profileCard(invite: Invite, context: InvitesContext, colour: string | null, wide = false): string {
   const tint = colour ?? 'var(--section)';
-  return `<section class="glass prof-card" style="--pc: ${escapeForPage(tint)}">${context.profileOf(invite)}</section>`;
+  return `<section class="glass prof-card" style="--pc: ${escapeForPage(tint)}">${context.profileOf(invite, wide)}</section>`;
 }
 
 export function invitesPage(context: InvitesContext): string {
@@ -774,7 +774,7 @@ export function recordsPage(context: InvitesContext): string {
 function recordProfile(context: InvitesContext): string {
   const invite = context.invites.find(one => one.id === state.profileFor);
   if (!invite) { state.profileFor = null; return ''; }
-  return `<div class="leave-prompt sheet-wrap record-profile" data-invites-profile-close><div class="sheet profile-sheet">${profileCard(invite, context, null)}</div></div>`;
+  return `<div class="leave-prompt sheet-wrap record-profile" data-invites-profile-close><div class="sheet profile-sheet">${profileCard(invite, context, null, onComputer())}</div></div>`;
 }
 
 // ---------------------------------------------------------------------------

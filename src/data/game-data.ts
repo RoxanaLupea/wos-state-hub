@@ -97,7 +97,7 @@ export async function readPlayerAlliances(ids: string[]): Promise<Row[]> {
   const numbers = ids.filter(id => /^\d+$/.test(id)).map(Number);
   if (numbers.length === 0) return [];
   const { data, error } = await database().from('game_player_alliances')
-    .select('player_id, state_number, alliance_tag, moving_state, moving_tag, moving_since, dismissed_until').in('player_id', numbers);
+    .select('*').in('player_id', numbers);
   if (error) throw new Error(error.message);
   return (data ?? []) as Row[];
 }
@@ -107,6 +107,20 @@ export async function readPlayerAlliances(ids: string[]): Promise<Row[]> {
 export async function settleAllianceMove(id: string, choice: 'confirm' | 'dismiss'): Promise<void> {
   const { error } = await database().rpc(choice + '_alliance_move', { player_number: Number(id) });
   if (error) throw new Error(error.message);
+}
+
+// R4s and admins set the alliance a player of the state belongs to (supabase/set-player-alliance.sql): it holds until the
+// game shows them there again or another is set.
+export async function setPlayerAlliance(id: string, tag: string): Promise<void> {
+  const { error } = await database().rpc('set_player_alliance', { player_number: Number(id), new_tag: tag });
+  if (error) throw new Error(error.message);
+}
+
+// The birthday kept for a player by their ID, also with no login (supabase/player-birthdays.sql); null when there is none.
+export async function readKeptBirthday(id: string): Promise<string | null> {
+  const { data, error } = await database().from('player_birthdays').select('birthday').eq('player_id', Number(id)).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? String((data as Row).birthday) : null;
 }
 
 // The states' top-100 boards, as the database last read them (supabase/state-ranks.sql): ours every hour, the SvS

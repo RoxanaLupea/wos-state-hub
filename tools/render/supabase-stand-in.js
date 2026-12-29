@@ -255,6 +255,14 @@ async function rpc(name, args) {
     if (row) row.refresh_asked_at = new Date().toISOString();
     return { data: row?.read_at ?? null, error: null };
   }
+  if (name === 'set_player_alliance') {
+    const row = (tables.game_player_alliances ?? []).find(one => one.player_id === args.player_number);
+    if (!row) return { data: null, error: { message: 'The game data does not have this player yet.' } };
+    const [state, tag] = row.moving_since ? [row.moving_state, row.moving_tag] : [row.state_number, row.alliance_tag];
+    if (tag === args.new_tag) Object.assign(row, { alliance_tag: tag, moving_state: null, moving_tag: null, moving_since: null, set_by: null });
+    else Object.assign(row, { alliance_tag: args.new_tag, moving_state: state, moving_tag: tag, moving_since: row.moving_since ?? new Date().toISOString(), set_by: 'stand-in' });
+    return { data: null, error: null };
+  }
   if (name === 'confirm_alliance_move') {
     const row = (tables.game_player_alliances ?? []).find(one => one.player_id === args.player_number);
     if (row?.moving_since) Object.assign(row, { state_number: row.moving_state, alliance_tag: row.moving_tag, moving_state: null, moving_tag: null, moving_since: null });
