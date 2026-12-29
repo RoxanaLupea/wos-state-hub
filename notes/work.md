@@ -3,13 +3,17 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (4cc57248), mockup sent, NOT on preview, NOT live
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (17cd934c), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
+- Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,
+  Dawn Rhythm, Dawn Symphony). Base changed: a festival with no main game shows its whole-length parts on the timeline.
 - Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
-- WAITS ON HER: the look; the pictures (16: three logos, shell, New Year Points, Harmony Points, two shell chests, seven shop items and
-  the frame). Levels from 1,000 are estimated: check on 31 Dec.
-- Seen, not changed: the pictures of the Epic Exploration and Epic Expedition Skill Manuals are swapped site-wide.
+- WAITS ON HER: the look; pictures she gets herself (her, 17:37): New Year Points, Harmony Points, Silvershell and Zenithshell Chests,
+  Polar Hothouse, Snowdrift Dreamland, Nice Job! emote, Memories of Time nameplate and frame, Flyaway choice, General Master
+  Fragment, the three harps, the logos of New Year, the Prelude and the shop (the Silver Shell stands in for the shop's).
+- Levels from 1,000 are estimated: check on 31 Dec. Two purple books: her pictures and WoSTools name them the other way round; the track
+  shows them as the game's picture does (swords at 600, flag at 800). Which name is right: to see in the game.
 
 ## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)
 - Coming back: the page is drawn again only when what was read changed (main.ts putPage, drawQuietly), and pictures already on
