@@ -478,3 +478,4 @@ patch, so this one was cut by colour: the page and shadow are neutral, the paper
 
 # SvS rules' section pictures (29 Dec 2026), in public/images/rules/, her own, sent 02:08
 Came transparent; only the empty border trimmed: location.png (pin on a map), battle.png (crossed swords), other.png (gold and blue globe).
+vs.png (her VS, sent 29 Dec 02:14, transparent, border trimmed): between the two states in the rules' title.
