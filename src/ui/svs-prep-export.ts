@@ -11,8 +11,12 @@ export interface ExportHolder { spot: number; name: string; id: string; tag: str
 export interface ExportLook { emblem: string; buffs: [string, string][]; weekday: string; date: string; logo: string; state: string }
 
 const SPOTS_A_DAY = 48;
-// How many available slots stand in a row, in the picture and in the text.
+// How many available slots stand in a row of the picture.
 const SLOTS_A_ROW = 4;
+// The text for the game's chat: the times that fit one of its rows, and the rows that fit one message under the titles.
+const TIMES_A_ROW = 4;
+const MESSAGE_ROWS = 10;
+const DOT = ' • ';
 export const exportClock = (spot: number) => spot >= SPOTS_A_DAY ? '24:00' : String(Math.floor(spot / 2)).padStart(2, '0') + ':' + (spot % 2 ? '30' : '00');
 // A time is written as its slot, from its start to its end, as the list writes it: "00:30-01:00".
 export const exportSlot = (from: number, until: number = from + 1) => `${exportClock(from)}-${exportClock(until)}`;
@@ -40,10 +44,13 @@ export class ExportList {
   // "for the confirmed list it will be time, id, name alliance").
   lines(kind: ExportKind): string[] {
     if (kind === 'ids') return this.confirmed.map(one => [exportSlot(one.spot), one.id, one.name + (one.tag ? ` [${one.tag}]` : '')].join('  '));
-    // Available: the slots, as many to a line as the picture has in a row.
-    const slots = this.freeSlots.map(spot => exportSlot(spot)), lines: string[] = [];
-    for (let at = 0; at < slots.length; at += SLOTS_A_ROW) lines.push(slots.slice(at, at + SLOTS_A_ROW).join('  '));
-    return lines;
+    // Available: only the start times, a dot between them, four to a row (her, 29 Dec 21:46: "I only want the start time
+    // with a dot in between"; 21:54, tried in the game's chat: the fifth falls on the next row, "so four per row").
+    const times = this.freeSlots.map(exportClock), rows: string[] = [];
+    for (let at = 0; at < times.length; at += TIMES_A_ROW) rows.push(times.slice(at, at + TIMES_A_ROW).join(DOT));
+    // A message in the game takes 11 new lines, two of them after the titles. On an almost free day the last rows run on
+    // after a dot instead: the game itself starts a new row after the fourth time.
+    return rows.length > MESSAGE_ROWS ? [...rows.slice(0, MESSAGE_ROWS - 1), rows.slice(MESSAGE_ROWS - 1).join(DOT)] : rows;
   }
   // What stands in place of the lines when there are none.
   empty(kind: ExportKind): string { return kind === 'ids' ? 'No reserved slots.' : 'No available slots.'; }
