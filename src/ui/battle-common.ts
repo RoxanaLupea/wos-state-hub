@@ -201,9 +201,14 @@ export function publishButton(part: BattlePart): string {
   return `<button type="button" class="row-word edit-bar-publish" data-bt="publish|${part}|">Publish</button>`;
 }
 
-// Whether the players see it: the site's eye, crossed while they do not.
-const SEEN = 'M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z';
-const seenIcon = (isSeen: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEEN}${isSeen ? '' : 'M4 4l16 16'}"/></svg>`;
+// Whether the players see it: a solid eye, struck through while they do not (the style of her picture, 29 Dec 02:21): the
+// bar runs on the eye's one side and leaves a gap on the other.
+const EYE_SHAPE = 'M.4 12C4 6.6 7.9 4 12 4s8 2.6 11.6 8C20 17.4 16.1 20 12 20S4 17.4.4 12zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 9.1a2.9 2.9 0 1 1 0 5.8 2.9 2.9 0 0 1 0-5.8z';
+const seenIcon = (isSeen: boolean) => isSeen
+  ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${EYE_SHAPE}"/></svg>`
+  : '<svg viewBox="0 0 24 24" aria-hidden="true"><mask id="bt-eye-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><path fill="#fff" d="M0 0h24v24H0z"/>' +
+    `<path fill="none" stroke="#000" stroke-width="4.2" d="M5.2 21.6L22 4.8"/></mask><path fill-rule="evenodd" mask="url(#bt-eye-gap)" d="${EYE_SHAPE}"/>` +
+    '<path class="strike" d="M3.9 20.3L20.3 3.9"/></svg>';
 
 // The one way every plan page is edited (her, 28 Dec: "It should be easy to figure out for any R4 without having to like
 // guess what it is"): one line above the card or map, at its right end. Looking: where the part stands, then Edit.

@@ -5,7 +5,8 @@
   font-size: 0.875rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .edit-bar > * { flex: none; }
 .edit-bar-state { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0; border: none; background: none; font: inherit; font-size: 0.8125rem; color: var(--edit-waiting); cursor: pointer; }
-.edit-bar-state svg { width: 1.0625rem; height: 1.0625rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.edit-bar-state svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.edit-bar-state svg .strike { fill: none; stroke: currentColor; stroke-width: 2.1; }
 @media (hover: hover) { .edit-bar-state:hover { opacity: .85; } }
 .edit-bar-state.published { color: var(--save-green); }
 .edit-bar .edit-bar-publish { font-size: 0.8125rem; color: var(--section); }
