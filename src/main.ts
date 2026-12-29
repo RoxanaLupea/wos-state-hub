@@ -141,7 +141,7 @@ import { ACCOUNT_PAGES, ARROW_LEFT, ARROW_RIGHT, FUNNEL_ICON, PAGES, YEAR_VIEW_S
 import { previewSample } from './data/preview-sample.ts';
 import { pagePlan } from './ui/page-plan.ts';
 import { startKeyboardLift } from './ui/keyboard-lift.ts';
-import { battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
+import { freshenBattles, battleCarries, battleChange, battleClick, battleFocus, battleInput, battlePicked, battlePointerDown, setBattleRedraw, svsBattleMapMarkup, warmBattle, svsPlanMarkup, svsPlanBarMarkup, tyrantMapMarkup, tyrantPlanMarkup, type BattleContext } from './ui/battle-planning.ts';
 import { playerPage } from './ui/player-page.ts';
 import type { AddOptions, ProfileOptions, ProfilePlayer } from './ui/player-profile.ts';
 import { CATEGORY_ORDER, DEFAULT_CATEGORIES, filtersSheet } from './ui/category-chips.ts';
@@ -8089,9 +8089,23 @@ function startListening(): void {
     // The installed app cannot be reloaded (her, 16 Dec): coming back to it after a while reads the forts again, so a
     // plan published meanwhile shows without a reload.
     let hiddenAt = 0;
+    // The person's messages, the results sent to them and the battle plans, read again on coming back and every two
+    // minutes while the page is open; drawn once nothing is being typed or asked.
+    const freshenMessages = async () => {
+      if (!person || document.visibilityState === 'hidden') return;
+      const before = JSON.stringify([tableRows.get('player_inbox'), tableRows.get('result_submissions')]);
+      await rereadTables('player_inbox', 'result_submissions');
+      return before !== JSON.stringify([tableRows.get('player_inbox'), tableRows.get('result_submissions')]);
+    };
+    const isBusy = () => Boolean(document.querySelector('.editing, .dragging, .leave-prompt')) ||
+      Boolean(document.activeElement?.matches('input, textarea, select, [contenteditable="true"]'));
+    window.setInterval(() => { void freshenMessages().then(isChanged => { if (isChanged && !isBusy()) draw(); }).catch(() => undefined); }, 120000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
       drawIfNewDay();
+      if (hiddenAt && Date.now() - hiddenAt > 3000) {
+        void Promise.all([freshenMessages(), freshenBattles()]).then(() => { if (!isBusy()) draw(); }).catch(() => undefined);
+      }
       if (hiddenAt && Date.now() - hiddenAt > 15000 && !document.querySelector('.editing, .dragging, .leave-prompt')) {
         void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => draw());
       }
