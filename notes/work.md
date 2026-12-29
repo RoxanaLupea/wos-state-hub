@@ -3,6 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)
+- Coming back: the page is drawn again only when what was read changed (main.ts putPage, drawQuietly), and pictures already on
+  the screen are kept when it is. The phone's band is drawn in the page (.bar-cutout), not a picture swapped on each swipe.
+- The loading fox: from the first moment until the page is there, no fade (her 10:20). The other fox is taken to be the app's
+  icon Android shows while opening the installed app; WAITS ON HER to say whether that is the one. Not checked on an iPhone.
+
 ## One way of editing for every plan page - live 28 Dec 23:30
 SvS Plan, Map, Rules; Tyrant instructions, setups, map: status and Edit, then Cancel, Save, Publish or Unpublish
 (notes/standards/editing.md). Tried on the real database, undone: admin and battle manager can start, publish and
