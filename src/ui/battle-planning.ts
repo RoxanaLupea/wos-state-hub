@@ -389,11 +389,11 @@ function act(action: string, part: BattlePart, first: string, second: string, co
     // What is being typed goes in first; every save has landed before the players see it.
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const draft = openDraft(part);
-    if (!draft) return true;
+    if (!draft && action === 'publish') return true;
     const date = current.battleDate;
     closeEditing(state, part);
-    void (savesInOrder.get(draft.id) ?? Promise.resolve())
-      .then(() => action === 'publish' ? publishDraft(draft.id) : unpublishPart(date, part))
+    void ((draft && savesInOrder.get(draft.id)) ?? Promise.resolve())
+      .then(() => draft && action === 'publish' ? publishDraft(draft.id) : unpublishPart(date, part))
       .then(() => readPublishedParts(date))
       .then(published => { state.published = published; redraw(); })
       .then(() => tells ? notifyPlayers(date, part) : undefined)

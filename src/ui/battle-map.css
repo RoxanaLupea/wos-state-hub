@@ -206,3 +206,5 @@
 /* Their state while editing: the number whole, without the browser's arrows beside it. */
 .bt-rules-heading .bt-state { -moz-appearance: textfield; appearance: textfield; }
 .bt-rules-heading .bt-state::-webkit-inner-spin-button, .bt-rules-heading .bt-state::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* A narrower phone: the longest word still fits on the map's one line, without its eye. */
+@media (max-width: 399px) { .bt-map-toolbar .edit-bar-state.changed { font-size: 0.75rem; } .bt-map-toolbar .edit-bar-state.changed svg { display: none; } }

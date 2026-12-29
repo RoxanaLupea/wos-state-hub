@@ -201,8 +201,14 @@ export function publishButton(part: BattlePart): string {
   return `<button type="button" class="row-word edit-bar-publish" data-bt="publish|${part}|">Publish</button>`;
 }
 
+// Whether the players see it: the site's eye, crossed while they do not.
+const SEEN = 'M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z';
+const seenIcon = (isSeen: boolean) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SEEN}${isSeen ? '' : 'M4 4l16 16'}"/></svg>`;
+
 // The one way every plan page is edited (her, 28 Dec: "It should be easy to figure out for any R4 without having to like
 // guess what it is"): one line above the card or map, at its right end. Looking: where the part stands, then Edit.
+// Pressed, where it stands asks to publish it, or to unpublish what is published as it is (her, 29 Dec 02:17: "Publishing
+// shouldn't be hidden in edit, tapping on not published should give us the confirmation thing").
 // Editing: Cancel, Save, Publish in the same place; what is published as it is shows Unpublish there instead. One
 // version of each part, shared by everyone who may edit it. Players see only what is published.
 export function editBar(view: PartView, nothingWord: string): string {
@@ -224,7 +230,8 @@ export function editBar(view: PartView, nothingWord: string): string {
   } else {
     const isStarted = Boolean(published || openDraftOf(view));
     const state = !published ? 'Not published' : isChanged ? 'Changes not published' : 'Published';
-    words = (isStarted ? `<span class="edit-bar-state${published && !isChanged ? ' published' : ''}">${state}</span>` : '') +
+    const isSeen = Boolean(published && !isChanged);
+    words = (isStarted ? `<button type="button" class="edit-bar-state${isSeen ? ' published' : published ? ' changed' : ''}" data-bt="${isSeen ? 'unpublish' : 'publish'}|${part}|">${seenIcon(isSeen)}${state}</button>` : '') +
       `<button type="button" class="edit-button" data-bt="edit|${part}|">${EDIT_ICON}<span><span class="words">Edit</span></span></button>`;
   }
   return ownColours(`<div class="edit-bar">${words}</div>`, part);
