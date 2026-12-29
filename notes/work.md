@@ -3,12 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (2f7c6e15), mockup sent, NOT on preview, NOT live
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (4cc57248), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
 - Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
-- WAITS ON HER: the look; the pictures (17: three logos, shell, New Year Points, Harmony Points, two shell chests, eight shop items and
-  the frame); Dawn Symphony after 800 points.
+- WAITS ON HER: the look; the pictures (16: three logos, shell, New Year Points, Harmony Points, two shell chests, seven shop items and
+  the frame). Levels from 1,000 are estimated: check on 31 Dec.
 - Seen, not changed: the pictures of the Epic Exploration and Epic Expedition Skill Manuals are swapped site-wide.
 
 ## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)

@@ -42,3 +42,11 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 ## Packs
 - 2025: shells and New Year Points equal: 20, 40, 80, 120, 200, 500, 1,000 (CZK 25, 49, 129, 249, 499, 1,290, 2,490); a free one a day, 5 shells.
 - 2027 (WoSTools, expected): the same points; about half the shells direct, the rest in random shell chests.
+
+## Prelude, how levels 1,000 to 4,000 are estimated (29 Dec 2026)
+- Compared: Ice Bomb Frenzy has the same 20 levels; its second track equals January 2025's Prelude on 14 of 20 levels (the other six:
+  the event's own currency, and an extra chest at 200). Gourmet Rally has 21 levels and other rewards.
+- Free: January 2025. Dawn Rhythm: January 2025, with 5 shells for each gear chest it paid (200 paid 2 chests then, 10 shells now).
+- Dawn Symphony: second reward as Ice Bomb Frenzy's (Enhancement XP 5, Fire Crystal 40, or its currency times 5: 10 orbs = 50 shells, as
+  at 200). First reward: gems 400 where Christmas paid 300, 800 where it paid 800; New Year Points 40 where the free track pays them (as at
+  400); at the thousands Mystery Badges (seen at 1,000), 1,000 of them from Gourmet Rally's top track: the least sure number.
