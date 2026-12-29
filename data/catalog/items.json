@@ -1691,7 +1691,8 @@
     "imageFile": "heroes/hervor-shard.png"
   },
   {
-    "id": "silver-shell"
+    "id": "silver-shell",
+    "imageFile": "items/silver-shell.png"
   },
   {
     "id": "new-year-points"
@@ -1721,7 +1722,8 @@
     "id": "memories-of-time-avatar-frame"
   },
   {
-    "id": "thundersnow-teleport-skin"
+    "id": "thundersnow-teleport-skin",
+    "imageFile": "items/custom-teleport-skin.png"
   },
   {
     "id": "flyaway-choice"

@@ -118,6 +118,7 @@ function festivalMembers(members: Occurrence[], options: TreeOptions): { members
   const kindOf = options.festivalPartKindOf;
   const whole = members.find(member => !options.partOfByEventTypeId.get(member.eventTypeId));
   if (!kindOf || !whole || !members.some(member => kindOf(member.eventTypeId))) return { members, shopDaysAfter: 0 };
+  const hasMainLine = members.some(member => FESTIVAL_MAIN_LINE.includes(kindOf(member.eventTypeId) ?? ''));
   const shop = members.find(member => kindOf(member.eventTypeId) === 'shop');
   const othersEnd = Math.max(...members.filter(member => member !== whole && member !== shop).map(member => member.endMinute));
   const daysAfter = shop && shop.endMinute === whole.endMinute && othersEnd < shop.endMinute
@@ -128,6 +129,8 @@ function festivalMembers(members: Occurrence[], options: TreeOptions): { members
     const kind = kindOf(member.eventTypeId);
     if (!kind || FESTIVAL_MAIN_LINE.includes(kind)) return true;
     if (member === shop && shown !== whole) return false;
+    // With nothing on the main line (New Year: a pass and a shop), the parts that run the whole festival are its timeline.
+    if (!hasMainLine) return true;
     return !(member.startMinute <= shown.startMinute && member.endMinute >= shown.endMinute);
   });
   // Parts starting together stand in the festival's order: the festival, its main game, King, then the rest.

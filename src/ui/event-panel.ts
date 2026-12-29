@@ -2177,6 +2177,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
     ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: festivalPartTabs(partId, options) ?? partTabs(partId, options) }))
+      // Packs shown on the festival's own Packs page are not shown again under their part.
+      .map(part => festivalPacks(eventTypeId).some(pack => pack.eventTypeId === part.id)
+        ? { ...part, tabs: part.tabs.filter(tab => tab.id !== 'pack') } : part)
       .filter(part => part.tabs.length)
     : [];
   // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name

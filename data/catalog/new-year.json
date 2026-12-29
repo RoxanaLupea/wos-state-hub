@@ -1,0 +1,21 @@
+{
+  "_source": "New Year 2027: data/captures/new-year.md",
+  "packs": [
+    {
+      "name": "Silver Shell Packs",
+      "logo": "items/silver-shell",
+      "eventTypeId": "silver-shell",
+      "bandStarts": ""
+    },
+    {
+      "name": "Dawn Rhythm",
+      "eventTypeId": "new-years-prelude",
+      "bandStarts": "Dawn Rhythm"
+    },
+    {
+      "name": "Dawn Symphony",
+      "eventTypeId": "new-years-prelude",
+      "bandStarts": "Dawn Symphony"
+    }
+  ]
+}

@@ -1140,7 +1140,7 @@
    "it's the chance of getting each one, that can be in a "i" for information, try to mimic the ui there"). */
 .rates-i { display: inline-flex; padding: 0; align-items: center; justify-content: center; width: 1.875rem; height: 1.875rem; border-radius: 50%;
   box-sizing: border-box; border: 0.125rem solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
-  font: italic 800 1.0625rem/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
+  font: italic 800 1.0625rem/1 Georgia, 'Times New Roman', serif; color: var(--band-title, var(--text)); background: rgba(255, 255, 255, 0.08); }
 .rates-i:hover { background: rgba(255, 255, 255, 0.16); }
 .rates-box { --section: var(--event-color); position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 82vh;
   margin: 0; flex-direction: column; padding: 0 0.875rem 0.875rem; box-sizing: border-box; color: var(--text); overflow: hidden;

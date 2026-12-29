@@ -859,6 +859,7 @@
     "color": "#9A5BD0",
     "colorEnd": "#5B2C8C",
     "icon": "gift",
+    "imageFile": "items/silver-shell",
     "partOf": "new-year",
     "alsoStandalone": true,
     "sortOrder": 2

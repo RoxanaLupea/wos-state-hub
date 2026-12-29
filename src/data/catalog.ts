@@ -12,6 +12,7 @@ import buildingRows from '../../data/catalog/event-buildings.json' with { type: 
 import englishText from '../../data/text/en.json' with { type: 'json' };
 import harvestFestivalData from '../../data/catalog/festival.json' with { type: 'json' };
 import christmasFestivalData from '../../data/catalog/christmas.json' with { type: 'json' };
+import newYearFestivalData from '../../data/catalog/new-year.json' with { type: 'json' };
 import type { EventPhase } from '../calendar/bars.ts';
 import type { EventStep } from '../calendar/day-timeline.ts';
 import { todayNumber } from '../calendar/days.ts';
@@ -389,7 +390,8 @@ export function festivalPackSpan(pack: FestivalPack, runStartMinute: number): { 
 }
 const FESTIVAL_PACKS: Record<string, FestivalPack[]> = {
   'harvest-festival': (harvestFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
-  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
+  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  'new-year': (newYearFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
 };
 export function festivalPacks(eventTypeId: string): FestivalPack[] {
   return FESTIVAL_PACKS[eventTypeId] ?? [];
