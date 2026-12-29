@@ -65,7 +65,11 @@
   .top-bar::before { background-color: var(--page-color); background-image: var(--page-background);
     background-attachment: var(--page-attachment); background-size: var(--page-tile-size); background-repeat: var(--page-repeat);
     background-position: var(--page-at, 0 0); }
-  .top-bar::after { background: var(--top-bar-cutout, rgba(24, 30, 43, 0.94)) left top / 100% 100% no-repeat; }
+  .top-bar::after { background: rgba(24, 30, 43, 0.94); }
+  .top-bar:has(> .bar-cutout)::after { background: none; }
+  .bar-cutout { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% + 1px); z-index: -1; pointer-events: none; }
+  .bar-cutout path:first-child { fill: rgba(24, 30, 43, 0.94); }
+  .bar-cutout path:last-child { fill: none; stroke: rgba(255, 255, 255, 0.10); }
   .main-nav .nav-tab { min-height: 1.75rem; padding: 0 0.625rem 0.1875rem; border-radius: 0.5625rem; font-size: 0.9375rem; }
 }
 /* Phones narrower than 390 px: the logo and the clock get smaller with the screen

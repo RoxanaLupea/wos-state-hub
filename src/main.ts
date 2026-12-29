@@ -2565,7 +2565,7 @@ function rowsOf(table: string): Row[] | null {
     loadRows(table)
       .then(loaded => { tableRows.set(table, loaded); keepRead('table:' + table, loaded); })
       .catch(() => { if (!tableRows.has(table)) tableRows.set(table, []); })
-      .finally(() => { tablesBeingRead.delete(table); freshTables.add(table); drawSoon(); });
+      .finally(() => { tablesBeingRead.delete(table); freshTables.add(table); drawSoon(true); });
   }
   if (rows) return rows;
   const kept = keptRead<Row[]>('table:' + table);
@@ -3194,10 +3194,47 @@ const afterEachDraw: (() => void)[] = [];
 // Reads that finish in the background draw the page once per frame, not once each.
 let drawWaiting = false;
 let battlesWarmed = false;
-function drawSoon(): void {
+let waitsQuietly = true;
+function drawSoon(isQuiet = false): void {
+  if (!isQuiet) waitsQuietly = false;
   if (drawWaiting) return;
   drawWaiting = true;
-  requestAnimationFrame(() => { drawWaiting = false; draw(); });
+  requestAnimationFrame(() => {
+    const isAllQuiet = waitsQuietly;
+    drawWaiting = false;
+    waitsQuietly = true;
+    if (isAllQuiet) drawQuietly(); else draw();
+  });
+}
+
+// The page put in place. Its pictures are the ones already on the screen wherever they are the same: an iPhone shows a new
+// picture empty for a moment, so every drawing made them blink (Tif's video, her, 29 Dec 10:19).
+let shownMarkup = '';
+// Drawn because something was read again, not because someone did something: the same page is left as it stands.
+let drawsQuietly = false;
+let isPageSame = false;
+const withoutClock = (markup: string) => markup.replace(/(id="clockTime"[^>]*>)[^<]*/, '$1');
+function putPage(app: HTMLElement, markup: string): boolean {
+  const next = withoutClock(markup);
+  isPageSame = drawsQuietly && next === shownMarkup && app.childElementCount > 0;
+  if (isPageSame) return false;
+  shownMarkup = next;
+  const shown = new Map<string, HTMLImageElement[]>();
+  for (const picture of Array.from(app.querySelectorAll('img'))) {
+    if (!picture.complete || !picture.naturalWidth) continue;
+    const same = shown.get(picture.outerHTML);
+    if (same) same.push(picture); else shown.set(picture.outerHTML, [picture]);
+  }
+  app.innerHTML = markup;
+  if (shown.size) for (const picture of Array.from(app.querySelectorAll('img'))) {
+    const kept = shown.get(picture.outerHTML)?.pop();
+    if (kept) picture.replaceWith(kept);
+  }
+  return true;
+}
+function drawQuietly(): void {
+  drawsQuietly = true;
+  try { draw(); } finally { drawsQuietly = false; }
 }
 
 function draw(): void {
@@ -3223,7 +3260,9 @@ function draw(): void {
   // being looked up redraws what is under it).
   const typing = document.activeElement instanceof HTMLInputElement && document.activeElement.id ? document.activeElement : null;
   const typingPlace = typing ? { id: typing.id, at: typing.selectionStart } : null;
+  isPageSame = false;
   drawPage(app);
+  if (isPageSame) return;
   if (shownProfile) app.insertAdjacentHTML('beforeend', shownProfileMarkup());
   const shownEvent = view.openPage === 'event' ? currentEventTypeId() : null;
   if (shownEvent) warmEvent(shownEvent);
@@ -3707,7 +3746,7 @@ function drawTopBarCutout(): void {
   }
   // With no section open the phone's bar is its plain tone with its own lower line.
   if (bar && (!openTab || onComputer)) {
-    bar.style.removeProperty('--top-bar-cutout');
+    bar.querySelector('.bar-cutout')?.remove();
     bar.style.removeProperty('border-bottom-color');
   }
   if (!bar || !openTab) return;
@@ -3727,19 +3766,24 @@ function drawTopBarCutout(): void {
     `C${right} ${top + round * 0.45} ${right - round * 0.45} ${top} ${right - round} ${top}H${left + round}` +
     `C${left + round * 0.45} ${top} ${left} ${top + round * 0.45} ${left} ${top + round}V${bottom - foot}` +
     `C${left} ${bottom - foot * 0.45} ${left - foot * 0.45} ${bottom} ${left - foot} ${bottom}H0`;
-  const tone = onComputer ? 'rgba(255,255,255,0.05)' : 'rgba(24,30,43,0.94)';
-  // The phone's picture is stretched over the bar exactly, never fitted inside it with room left at the sides.
-  const stretch = onComputer ? '' : " preserveAspectRatio='none'";
-  const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'${stretch}>` +
-    `<path fill='${tone}' d='M0 0H${width}V${height}${edge(height)}Z'/>` +
-    `<path fill='none' stroke='rgba(255,255,255,0.10)' d='M${width} ${height - 0.5}${edge(height - 0.5)}'/></svg>`;
-  const image = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
+  const band = `M0 0H${width}V${height}${edge(height)}Z`, line = `M${width} ${height - 0.5}${edge(height - 0.5)}`;
   if (onComputer) {
+    const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
+      `<path fill='rgba(255,255,255,0.05)' d='${band}'/><path fill='none' stroke='rgba(255,255,255,0.10)' d='${line}'/></svg>`;
+    const image = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     document.body.style.setProperty('--top-bar-band', image);
     document.body.style.setProperty('--top-bar-line', 'none');
   } else {
-    // The picture lies over the page's own background (shell.css, the phone's .top-bar::after).
-    bar.style.setProperty('--top-bar-cutout', image);
+    // It lies over the page's own background (shell.css .bar-cutout) and is drawn in the page, its lines moved as the row
+    // moves: as a picture swapped on every movement an iPhone left it out for a moment each time (her, 29 Dec 10:19).
+    let cutout = bar.querySelector<SVGSVGElement>('.bar-cutout');
+    if (!cutout) {
+      bar.insertAdjacentHTML('beforeend', '<svg class="bar-cutout" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>');
+      cutout = bar.querySelector<SVGSVGElement>('.bar-cutout') as SVGSVGElement;
+    }
+    cutout.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    cutout.children[0].setAttribute('d', band);
+    cutout.children[1].setAttribute('d', line);
     bar.style.borderBottomColor = 'transparent';
     const row = bar.querySelector<HTMLElement>('.main-nav');
     if (row && !row.dataset.cutoutFollows) { row.dataset.cutoutFollows = 'yes'; row.addEventListener('scroll', drawTopBarCutout, { passive: true }); }
@@ -3947,10 +3991,10 @@ function drawPage(app: HTMLElement): void {
 
   setPageColour(allianceColour);
   if (view.openPage === 'player') {
-    app.innerHTML = bar + `<main class="page" data-section="player">${playerPage({
+    if (!putPage(app, bar + `<main class="page" data-section="player">${playerPage({
       signedIn: person !== null, profile: profileOptions(), adding: addOptions(),
       leavePrompt: pendingLeave !== null
-    })}</main>`;
+    })}</main>`)) return;
     // The player page has the colour of the account's alliance, evened to the sections'
     // lightness and strength: the 1458, the page's accent and its second colour all come
     // from it.
@@ -4005,11 +4049,11 @@ function drawPage(app: HTMLElement): void {
       ? { index: document.activeElement.dataset.compareState, value: document.activeElement.value,
           caret: document.activeElement.selectionStart ?? document.activeElement.value.length } : null;
     setViewerLeads(leadsViewer());
-    app.innerHTML = bar +
+    if (!putPage(app, bar +
       `<main class="page" data-section="${view.openPage}">` +
       `${sectionNav(view.openPage, shownTab(view.openPage, subPage), pageControls(view.openPage, subPage), currentEventTypeId(),
         isAdmin(person), seesAsGuest(person), view.openPage === 'fortress' ? fortressTabLabels() : {}, limitedView())}` +
-      `${built || pagePlan(view.openPage, subPage)}</main>`;
+      `${built || pagePlan(view.openPage, subPage)}</main>`)) return;
     if (typing) {
       const box = Array.from(app.querySelectorAll<HTMLInputElement>(`[data-compare-state="${typing.index}"]`))
         .find(one => one.offsetParent !== null);
@@ -4025,7 +4069,7 @@ function drawPage(app: HTMLElement): void {
   // The year view has its own four events, so the filters do not apply to it.
   const filtersShown = view.calendarView !== 'year';
   if (!filtersShown) view.filtersOpen = false;
-  app.innerHTML = bar +
+  if (!putPage(app, bar +
     `<main class="page" data-section="calendar">` +
       calendarToolbar({
         title: range.title, view: view.calendarView, todayInView: todayInView(range),
@@ -4041,7 +4085,7 @@ function drawPage(app: HTMLElement): void {
         `<section class="calendar-panel glass ${view.calendarView}-mode">${calendarBody(range)}</section>` +
         `<div class="side-column">${sideColumn()}</div>` +
       '</div>' +
-    '</main>';
+    '</main>')) return;
 
   placeFiltersPanel(app);
   fitNextTiles(app);
@@ -8118,20 +8162,20 @@ function startListening(): void {
         rememberAlliances(alliances);
         freshTables.clear();
         readAt = Date.now();
-        draw();
+        drawQuietly();
       } catch { isBehind = true; }
     };
     window.addEventListener('focus', () => { if (Date.now() - readAt > 300000) void freshenPage(); });
-    window.setInterval(() => { void freshenMessages().then(isChanged => { if (isChanged && !isBusy()) draw(); }).catch(() => undefined); }, 120000);
+    window.setInterval(() => { void freshenMessages().then(isChanged => { if (isChanged && !isBusy()) drawQuietly(); }).catch(() => undefined); }, 120000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
       drawIfNewDay();
       if (hiddenAt && Date.now() - hiddenAt > 3000) {
-        void Promise.all([freshenMessages(), freshenBattles()]).then(() => { if (!isBusy()) draw(); }).catch(() => undefined);
+        void Promise.all([freshenMessages(), freshenBattles()]).then(() => { if (!isBusy()) drawQuietly(); }).catch(() => undefined);
       }
       if (hiddenAt && Date.now() - readAt > 60000) void freshenPage();
       if (hiddenAt && Date.now() - hiddenAt > 15000 && !document.querySelector('.editing, .dragging, .leave-prompt')) {
-        void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => draw());
+        void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => drawQuietly());
       }
     });
     // The clock in the top bar, and the bars when the window changes width.

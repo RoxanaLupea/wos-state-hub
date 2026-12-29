@@ -44,19 +44,19 @@
     })();
   </script>
   <!-- The fox while there is nothing to show yet (Roxanne, 26 Dec: "Why can't we display the pretty fox with an animation
-       until it is loaded?"). Here and not in the site's code, so it is up before that code arrives. It waits a moment, so a
-       page drawn at once from its kept copy never flashes it, and goes as soon as #app has something in it. -->
+       until it is loaded?"). Here and not in the site's code, so it is up before that code arrives. There from the
+       first moment until #app has something in it (her, 29 Dec 10:20: "I would prefer the loading fox to be there for the entire time"). -->
   <style>
-    #fox-wait { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0;
-      animation: fox-in 0.3s ease-out 0.2s forwards; transition: opacity 0.35s ease-out; }
-    #app:not(:empty) ~ #fox-wait { animation: none; opacity: 0; }
+    #fox-wait { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    /* Gone the moment the page is there, never fading over it (her, 29 Dec 10:19). The app's own icon that Android shows
+       while it opens the installed app is Android's, before this page exists. */
+    #app:not(:empty) ~ #fox-wait { display: none; }
     #fox-wait div { position: relative; width: 8.5rem; height: 8.5rem; animation: fox-breathe 2.4s ease-in-out infinite; }
     #fox-wait img { display: block; width: 100%; height: 100%; opacity: 0.42; }
     #fox-wait div::after { content: ""; position: absolute; inset: 0; -webkit-mask: var(--fox) center / 100% 100% no-repeat;
       mask: var(--fox) center / 100% 100% no-repeat; animation: fox-light 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       background: linear-gradient(115deg, transparent 30%, #6FA8F5 40%, #9DDCF0 46%, #FFFFFF 50%, #C9A9F5 56%, #A78BFA 61%, transparent 71%)
         100% 0 / 320% 100% no-repeat; }
-    @keyframes fox-in { to { opacity: 1; } }
     @keyframes fox-light { from { background-position: 100% 0; } to { background-position: 0 0; } }
     @keyframes fox-breathe {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0.5rem rgba(111, 168, 245, 0.15)); }
@@ -80,7 +80,7 @@
       new MutationObserver(function (changes, watching) {
         if (!app.childElementCount) return;
         watching.disconnect();
-        setTimeout(function () { wait.remove(); }, 600);
+        wait.remove();
       }).observe(app, { childList: true });
     })();
   </script>
