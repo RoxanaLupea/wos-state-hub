@@ -1089,3 +1089,6 @@ and Alliance requests as three cards on one page.
 ## SvS rules' title and publishing (29 Dec 06:36) - live
 - Her VS between the states, the numbers in its blue and fire (battle-map.css .bt-rules-heading). Where a plan stands is a
   button (battle-common.ts editBar, seenIcon): Not published asks to publish, Published to unpublish.
+- Everything else too (her, 29 Dec 08:44: "i want everything else fixed"): after a minute away, or 5 minutes on a computer when
+  the window is picked again, the calendar, alliances, transfers and every list are read again (main.ts freshenPage).
+- Messages: the red dot only, no popup (her, 29 Dec 08:44). Phone notifications: later.

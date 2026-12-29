@@ -8042,7 +8042,8 @@ function startListening(): void {
     }
     // A newer version gone live: reloaded in the background, offered on screen; never
     // reloaded by itself while something is being edited.
-    watchForNewVersion(() => view.editing !== null || view.fortressEditing || fortPhaseEdit.isOpen || (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)));
+    const isEditingNow = () => view.editing !== null || view.fortressEditing || fortPhaseEdit.isOpen || (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges));
+    watchForNewVersion(isEditingNow);
     // Closing or reloading the tab with changes not saved: the browser asks in its own words.
     window.addEventListener('beforeunload', event => {
       if (view.openPage === 'player' && PLAYER_PARTS.some(partHasChanges)) event.preventDefault();
@@ -8099,6 +8100,28 @@ function startListening(): void {
     };
     const isBusy = () => Boolean(document.querySelector('.editing, .dragging, .leave-prompt')) ||
       Boolean(document.activeElement?.matches('input, textarea, select, [contenteditable="true"]'));
+    // Everything else the page keeps from when it was opened (her, 29 Dec 08:44: "i want everything else fixed"): the calendar,
+    // alliances and transfers are read again here, and each list as soon as the open page asks for it. Until they arrive
+    // the page stays as it is. Someone typing or editing is left alone; it is done at the next check after they finish.
+    let readAt = Date.now();
+    let isBehind = false;
+    const freshenPage = async () => {
+      if (document.visibilityState === 'hidden' || isBusy() || isEditingNow()) { isBehind = true; return; }
+      isBehind = false;
+      try {
+        const [loadedSchedules, changes, loadedAlliances] = await Promise.all([loadSchedules(), loadDateChanges(), loadAlliances(), reloadTransfers()]);
+        if (isBusy() || isEditingNow()) { isBehind = true; return; }
+        schedules = loadedSchedules;
+        expandOptions = calendarOptions(loadedSchedules, changes);
+        rememberBattleDays();
+        alliances = loadedAlliances;
+        rememberAlliances(alliances);
+        freshTables.clear();
+        readAt = Date.now();
+        draw();
+      } catch { isBehind = true; }
+    };
+    window.addEventListener('focus', () => { if (Date.now() - readAt > 300000) void freshenPage(); });
     window.setInterval(() => { void freshenMessages().then(isChanged => { if (isChanged && !isBusy()) draw(); }).catch(() => undefined); }, 120000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
@@ -8106,6 +8129,7 @@ function startListening(): void {
       if (hiddenAt && Date.now() - hiddenAt > 3000) {
         void Promise.all([freshenMessages(), freshenBattles()]).then(() => { if (!isBusy()) draw(); }).catch(() => undefined);
       }
+      if (hiddenAt && Date.now() - readAt > 60000) void freshenPage();
       if (hiddenAt && Date.now() - hiddenAt > 15000 && !document.querySelector('.editing, .dragging, .leave-prompt')) {
         void rereadTables('fort_assignments', 'rally_leads', 'buff_allocations').then(() => draw());
       }
@@ -8113,6 +8137,7 @@ function startListening(): void {
     // The clock in the top bar, and the bars when the window changes width.
     window.setInterval(() => {
       drawIfNewDay();
+      if (isBehind) void freshenPage();
       const clock = document.getElementById('clockTime');
       if (clock) clock.textContent = gameClockText(nowMinute());
       // The countdown on Invites, while nothing is being typed or moved there.
