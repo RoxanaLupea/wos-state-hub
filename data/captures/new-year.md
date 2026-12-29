@@ -50,3 +50,14 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 - Dawn Symphony: second reward as Ice Bomb Frenzy's (Enhancement XP 5, Fire Crystal 40, or its currency times 5: 10 orbs = 50 shells, as
   at 200). First reward: gems 400 where Christmas paid 300, 800 where it paid 800; New Year Points 40 where the free track pays them (as at
   400); at the thousands Mystery Badges (seen at 1,000), 1,000 of them from Gourmet Rally's top track: the least sure number.
+
+## The beta footage (YouTube short mpLOAqGV9dw, 23 Oct 2026, recorded by emi wos; watched 29 Dec)
+- Confirms: the two tabs and nothing else; the free track to 4,000; all 31 shop items, prices, limits, in WoSTools' order; the five
+  milestones; both chests' chances; the free pack and the seven Silver Shell Packs with their contents and prices.
+- Older than the sneak peek: one paid track then (January 2025's, with gear chests), so Dawn Symphony is in no video found.
+- Extra supply after 4,000: 100 Gems and a 1h General Speedup every 500 points.
+- Polar Hothouse: Troops' Attack +1.0% at Lv. 1, +10.0% at Lv. 10. Snowdrift Dreamland: Troops' Health. Memories of Time frame: Troops'
+  Defense. Thundersnow: choose 20 Mythic General Hero Shards, Thunder Summon or Sword of Ice (Troops' Lethality +2.0%). Flyaway: Skating
+  Rink or Ski Resort.
+- Tab logos: a gramophone (Prelude), the train (Silverfrost Shop).
+- Also looked at: -Kw-P6aYlws, RXrUfitk5Qk (they show only the sneak peek and WoSTools' page).
