@@ -165,6 +165,20 @@ export function warmBattle(context: BattleContext): void {
   stateOf(context);
 }
 
+// Coming back to the page: what was published or saved meanwhile is read again, since a phone's page in the background
+// hears nothing (her, 29 Dec 08:37: rules Tif had published still showed as not published). A part being edited stays.
+export async function freshenBattles(): Promise<void> {
+  await Promise.all(Array.from(battles.entries()).map(async ([date, state]) => {
+    if (!state.published || !state.drafts || Object.values(state.editing).some(Boolean)) return;
+    const hadDrafts = state.editsRules || state.drafts.length > 0 || Boolean(current?.isPlanner);
+    const [published, drafts] = await Promise.all([readPublishedParts(date), hadDrafts ? readBattleDrafts(date) : Promise.resolve([] as BattleDraft[])]);
+    if (Object.values(state.editing).some(Boolean)) return;
+    for (const one of state.published ?? []) state.started[one.part] = true;
+    state.published = published;
+    state.drafts = drafts;
+  })).catch(() => undefined);
+}
+
 export function svsPlanMarkup(context: BattleContext): string {
   planPart = 'plan';
   current = context;
