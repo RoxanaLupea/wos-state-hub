@@ -1,3 +1,4 @@
+import { festivePattern } from './ui/festive-patterns';
 import { closeInbox, inboxPage, inboxWindow, openInboxWindow, type InboxContext } from './ui/inbox.ts';
 import { prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import { bugReportClick, bugReportPop, bugReportsWaiting, type BugData } from './ui/bug-report.ts';
@@ -3731,7 +3732,12 @@ function drawTabBands(app: HTMLElement): void {
     card.classList.add('band-card');
     const head = card.querySelector<HTMLElement>('.event-page-head');
     if (head && !bandHeads.has(head)) { bandHeads.add(head); bandHeadWatch.observe(head); }
-    card.style.background = `linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
+    // The event's pattern runs over the header and the band as one drawing: the header's part on the card, the band's part
+    // in the row's own picture.
+    const scatter = festivePattern(band.pattern)?.scatter?.(Math.max(width, card.offsetWidth), bandTop + height) ?? '';
+    const onHeader = scatter ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' ` +
+      `width='${card.offsetWidth}' height='${bandTop}'>${scatter}</svg>`)}") no-repeat 0 0,` : '';
+    card.style.background = `${onHeader}linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
     card.style.setProperty('--band-title', band.title);
     card.style.setProperty('--band-subtitle', band.subtitle);
     let outline = `M0 0H${width}V${height}H0Z`;
@@ -3747,7 +3753,8 @@ function drawTabBands(app: HTMLElement): void {
     }
     const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
       `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${atBandTop}'/>` +
-      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient></defs><path fill='url(#band)' d='${outline}'/></svg>`;
+      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient><clipPath id='shape'><path d='${outline}'/></clipPath></defs>` +
+      `<path fill='url(#band)' d='${outline}'/>` + (scatter ? `<g clip-path='url(#shape)'><g transform='translate(0 ${-bandTop})'>${scatter}</g></g>` : '') + '</svg>';
     row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     row.style.backgroundSize = `${width}px ${height}px`;
   }

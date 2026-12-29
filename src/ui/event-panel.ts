@@ -4,6 +4,7 @@
 // and beside that an info view with the notes, the rules, the points and the rewards.
 // The button in the head swaps between the two.
 
+import { festivePattern } from './festive-patterns';
 import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
@@ -1324,7 +1325,8 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const repeatsTime = index > 0 && rows[index - 1].minute === row.minute && !row.isEndRow;
     // Christmas' timeline has white snowflakes for dots, as its bar has (Roxanne, 5 Dec: "snowflakes instead of round
     // dots", "white snowflakes").
-    const snowDots = eventTypeById(mainEventTypeId)?.barPattern === 'snowflakes' ? ' snow' : '';
+    const festive = festivePattern(eventTypeById(mainEventTypeId)?.barPattern);
+    const festiveDot = festive ? ' ' + festive.dotClass : '';
     const isGrowStop = isPlan && !repeatsTime && (row.minute < planEventStart || index === planStartIndex);
     const isEvenStop = dottedFrom >= 0 && index >= dottedFrom;
     const stop = isGrowStop ? ' data-dots="grow"' : isEvenStop ? ' data-dots="even"' : '';
@@ -1332,9 +1334,9 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       ` style="--line-above:${lineAbove};--line-below:${lineBelow}">` +
       (repeatsTime ? ''
         : row.isEndRow ? `<span class="tree-cap" style="background:${dotColor}"${stop}></span>`
-        : row.level === 0 ? `<span class="tree-dot${snowDots}" style="background:${snowDots ? '#FFFFFF' : dotColor}"${stop}></span>`
+        : row.level === 0 ? `<span class="tree-dot${festiveDot}" style="background:${festive ? festive.dotColour : dotColor}"${stop}></span>`
         : row.isSideRow ? ''
-        : `<span class="tree-step-dot${snowDots}" style="background:${snowDots ? '#FFFFFF' : dotColor}"${stop}></span>`) + '</span>';
+        : `<span class="tree-step-dot${festiveDot}" style="background:${festive ? festive.dotColour : dotColor}"${stop}></span>`) + '</span>';
 
     let sideCell = '';
     if (side) {

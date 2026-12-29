@@ -97,6 +97,10 @@
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-10.5V10.5M-9.1%20-5.25L9.1%205.25M-9.1%205.25L9.1%20-5.25%27%2F%3E%3Cpath%20d%3D%27M-3%20-8L0%20-5L3%20-8M-3%208L0%205L3%208M-8.4%20-1.4L-4.3%20-2.5L-5.4%20-6.6M8.4%201.4L4.3%202.5L5.4%206.6M-8.4%201.4L-4.3%202.5L-5.4%206.6M8.4%20-1.4L4.3%20-2.5L5.4%20-6.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat; }
 .tree-dot.snow { width: 1.0625rem; height: 1.0625rem; margin: -2px; }
 .tree-step-dot.snow { width: 0.8125rem; height: 0.8125rem; margin: -2px; }
+/* New Year's: musical notes, as its bar has (Roxanne, 29 Dec). */
+.tree-dot.note, .tree-step-dot.note { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cellipse%20cx%3D%27-3.2%27%20cy%3D%277%27%20rx%3D%274.4%27%20ry%3D%273.3%27%20transform%3D%27rotate%28-20%20-3.2%207%29%27/%3E%3Cpath%20d%3D%27M-0.9%206.4V-10.5C1.2%20-6%207%20-5%205.6%202C4.8%20-1.6%202.4%20-2.4%201.4%20-2.8V6.4Z%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cellipse%20cx%3D%27-3.2%27%20cy%3D%277%27%20rx%3D%274.4%27%20ry%3D%273.3%27%20transform%3D%27rotate%28-20%20-3.2%207%29%27/%3E%3Cpath%20d%3D%27M-0.9%206.4V-10.5C1.2%20-6%207%20-5%205.6%202C4.8%20-1.6%202.4%20-2.4%201.4%20-2.8V6.4Z%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.tree-dot.note { width: 1.1875rem; height: 1.1875rem; margin: -3px; }
+.tree-step-dot.note { width: 0.875rem; height: 0.875rem; margin: -2px; }
 .tree-when { text-align: right; padding-right: 0.5rem; line-height: 1.2; }
 .tree-when b { display: block; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
 .tree-when span { display: block; font-size: 0.8125rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }

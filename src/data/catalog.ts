@@ -24,6 +24,7 @@ export interface TabBand {
   body: string;         // the card under the band, also what shows in the open tab
   title: string;        // the event's name on the band's colour
   subtitle: string;     // the dates under it
+  pattern?: 'snowflakes' | 'notes'; // the event's festive pattern over the band's colour (festive-patterns.ts)
 }
 
 export interface EventType {
@@ -57,7 +58,7 @@ export interface EventType {
   festivalGame?: string;
   // A festive pattern over the bar's usual fade (Christmas: snowflakes; Roxanne, 5 Dec: "Make it red and put like
   // snowflakes or whatever, make it festive, but make it pretty and consistent with the site").
-  barPattern?: 'snowflakes';
+  barPattern?: 'snowflakes' | 'notes';
   // A card background of the event's own, laid over the glass, where its colour alone turns brown or purple over
   // the dark blue page (Christmas, Roxanne 5 Dec: red at the top, a soft pink in the middle of the right side, a
   // golden feel low in the middle of the left side, red again at the bottom).
