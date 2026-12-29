@@ -590,7 +590,7 @@ function rulesMarkup(view: PartView, ourState: number, theirState: number | null
   const editing = view.editing && Boolean(openDraftOf(view));
   const rules = rulesOf(content);
   const theirs = rules.theirs ?? theirState;
-  const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i> vs ` +
+  const heading = `<h2 class="bt-rules-heading">SvS RULES <span><i class="ours">${ourState}</i><img class="bt-vs" src="${imageUrl('rules/vs')}" alt="vs">` +
     (editing ? `<input type="number" inputmode="numeric" class="svs-field bt-field bt-state" data-bt-field="rules|heading|theirs" value="${theirs ?? ''}" aria-label="Their state">`
       : `<i class="theirs">${theirs ?? '?'}</i>`) + '</span></h2>';
   const sections = ruleSectionsMarkup('rules', content, editing, openPick);

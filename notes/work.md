@@ -1085,3 +1085,7 @@ and Alliance requests as three cards on one page.
 ## SvS rules' pictures (29 Dec 02:10) - live
 - Location, Battle and Other (Global in the picker, Tyrant too) are her own pictures: public/images/rules, battle-map.ts RULE_ICONS.
 - Waits on her: an X on the Inbox line on the phone; Private back for plan versions; the login-code-state database change.
+
+## SvS rules' title and publishing (29 Dec 06:36) - live
+- Her VS between the states, the numbers in its blue and fire (battle-map.css .bt-rules-heading). Where a plan stands is a
+  button (battle-common.ts editBar, seenIcon): Not published asks to publish, Published to unpublish.
