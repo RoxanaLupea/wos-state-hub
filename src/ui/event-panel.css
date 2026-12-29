@@ -443,6 +443,14 @@
   backdrop-filter: blur(0.25rem);
   font-size: 0.875rem; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.4); white-space: nowrap; }
 .shop-price img { width: 1rem; height: 1rem; object-fit: contain; }
+/* A shop with its own colours from the game (catalog, shopLook; New Year's Silverfrost Shop): the same cards, with the game's
+   fades, its festive pattern faint on them, its price bars and its item squares. */
+.own-look .shop-card { background: var(--card-pattern), var(--card-fade); }
+.own-look .shop-card.daily { background: var(--card-pattern), var(--daily-fade); }
+.own-look .shop-price { background: var(--price-bar); box-shadow: none; backdrop-filter: none; color: var(--price-ink); text-shadow: none; }
+.own-look .shop-card.daily .shop-price { background: var(--daily-price-bar); }
+.own-look .tile-orange { --tile-top: var(--orange-top, #8B562E); --tile-middle: var(--orange-middle, #C98A57); --tile-low: var(--orange-low, #F0D1AD); --tile-border: var(--orange-border, #E89F6A); }
+.own-look .tile-purple { --tile-top: var(--purple-top, #6E39B0); --tile-middle: var(--purple-middle, #9A6FD6); --tile-low: var(--purple-low, #CFB7EC); --tile-border: var(--purple-border, #9B64EF); }
 /* A pack on the shop card's glass (Roxanne, 30 Nov: "I like your card, it's cleaner"): its rewards 3 or 4 to a line
    (pack-per-3, -4), by how many it has (packsFold), and the limit and the price on the right. */
 .pack-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0.875rem; }
@@ -1147,6 +1155,8 @@
   box-sizing: border-box; border: 0.125rem solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
   font: italic 800 1.0625rem/1 Georgia, 'Times New Roman', serif; color: var(--band-title, var(--text)); background: rgba(255, 255, 255, 0.08); }
 .rates-i:hover { background: rgba(255, 255, 255, 0.16); }
+/* Over a shop with its own colours the ring is in the title's colour, as its letter. */
+.band-card:has(.own-look) .event-page-head .rates-i { border-color: var(--band-title, var(--text)); }
 .rates-box { --section: var(--event-color); position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 82vh;
   margin: 0; flex-direction: column; padding: 0 0.875rem 0.875rem; box-sizing: border-box; color: var(--text); overflow: hidden;
   border-radius: 1.375rem 1.375rem 0 0; border: 1px solid var(--glass-border); border-bottom: none;
@@ -1484,7 +1494,7 @@
 /* Kasia's milestones (mockup, 1 Dec 20:59): a solid bar with room above and below it, a dot on it under each reward,
    and under the dot the wishes it takes, with the Wish Voucher a wish costs. */
 .wish-house:not(:has(.target-line)) .wish-milestone { gap: 7cqw; }
-.wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: #6E6A7E; }
+.wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: var(--milestone-line, #6E6A7E); }
 .wish-house:not(:has(.target-line)) .wish-milestone::after { content: ''; position: absolute; left: 50%; bottom: 7.1cqw;
   width: 2.8cqw; height: 2.8cqw; margin-left: -1.4cqw; border-radius: 50%; background: #F3E3C8; }
 .wish-count { display: inline-flex; align-items: center; gap: 0.6cqw; }

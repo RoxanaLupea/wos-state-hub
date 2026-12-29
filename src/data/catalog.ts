@@ -27,8 +27,19 @@ export interface TabBand {
   pattern?: 'snowflakes' | 'notes'; // the event's festive pattern over the band's colour (festive-patterns.ts)
 }
 
+// A shop's own colours, read from the game's screen, on the same cards every shop has: the fades of its cards and of its
+// daily cards from top to bottom, the price bars, the price's ink, and the item squares' fades (Roxanne, 30 Dec: "we are
+// gonna use what we have already set ... but with these colors, with these effects ... add the notes").
+export interface ShopLook {
+  card: string[]; daily: string[];
+  price: string; dailyPrice: string; ink: string;
+  line: string;                              // the points' line over the shop
+  squares?: Record<string, string[]>;        // by grade: top, middle, low, border
+}
+
 export interface EventType {
   id: string;
+  shopLook?: ShopLook;
   category: string;
   color?: string;
   colorEnd?: string;

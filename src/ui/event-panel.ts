@@ -31,7 +31,7 @@ import {
 } from './reward-names.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
 import { eventCardStyle, tintedPanelStyle } from './next-up.ts';
-import type { FestivalPack } from '../data/catalog.ts';
+import type { FestivalPack, ShopLook } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { EventTree } from '../calendar/event-tree.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
@@ -687,11 +687,13 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     // on event").
     const eventStyle = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
     const ownColors = SHOP_COLORS[eventTypeId];
-    const shopStyle = ownColors ? `--shop-a:${ownColors[0]};--shop-b:${ownColors[1]}` : eventStyle;
+    const look = eventTypeById(eventTypeId)?.shopLook;
+    const shopStyle = (ownColors ? `--shop-a:${ownColors[0]};--shop-b:${ownColors[1]}` : eventStyle) + (look ? ';' + shopLookStyle(eventTypeId, look) : '');
+    const daily = (row: RewardRow) => look && /^Daily Limit/.test(row.note ?? '') ? ' daily' : '';
     // Items only the winner may buy sit first in a gold card with a crown, as the game draws them (Roxanne, 29 Nov:
     // "Merge winner and everyone shop, keep the special format for the winner items").
     const exclusiveFirst = shown.filter(row => row.section === 'exclusive').concat(shown.filter(row => row.section !== 'exclusive'));
-    return `<div class="shop-grid" style="${escapeForPage(shopStyle)}">` + exclusiveFirst.map(row =>
+    return `<div class="shop-grid${look ? ' own-look' : ''}" style="${escapeForPage(shopStyle)}">` + exclusiveFirst.map(row =>
       (row.section === 'exclusive'
         ? `<div class="shop-card exclusive" title="${escapeForPage(SHOP_EXCLUSIVE_TEXT[eventTypeId] ?? 'Exclusive item')}">` + SHOP_CROWN
         // A hero's extra item keeps the event's own colours, so it stands out from the blue cards (Roxanne, 29 Nov:
@@ -699,7 +701,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
         : row.section === 'valeria'
           ? `<div class="shop-card hero-item" style="${escapeForPage(eventStyle)}"` +
             ` title="${escapeForPage(`Valeria's Radiant Honor adds this item to the shop from Lv. ${VALERIA_SHOP_LEVELS[row.itemId] ?? 1}`)}">` + SHOP_CAP
-          : '<div class="shop-card">' + SHOP_CAP) +
+          : `<div class="shop-card${daily(row)}">` + SHOP_CAP) +
       `<span class="shop-item">${rewardTile(row)}</span>` +
       (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^(Daily Limit|Limit|Stock)\s*/, '$1: '))}</span>` : '') +
       '<span class="shop-price">' +
@@ -714,6 +716,17 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     return sectionHeading(list, section) + (inSection.some(row => row.rowLabel)
       ? rewardLines(inSection) : `<div class="reward-flat">${inSection.map(rewardTile).join('')}</div>`);
   }).join('') + (list === 'milestones' && band ? expertChests(eventTypeId, band) : '');
+}
+
+// A shop's own colours as the style its cards read (event-panel.css, .own-look), with the festive pattern of its event.
+function shopLookStyle(eventTypeId: string, look: ShopLook): string {
+  const fade = (colours: string[]) => `linear-gradient(to bottom, ${colours.join(', ')})`;
+  const event = eventTypeById(eventTypeId);
+  const pattern = festivePattern(event?.barPattern ?? eventTypeById(event?.partOf ?? '')?.barPattern)?.card;
+  const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
+    `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
+  return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
+    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`, `--card-pattern:${pattern ?? 'none'}`, ...squares].join(';');
 }
 
 // A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the
@@ -1886,11 +1899,12 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   if (kind === 'shop' && SHOP_MILESTONE_POINTS[partId]) {
     // A shop with milestones (the Silverfrost Shop): its milestones on a line over the cards, as the game shows them, then
     // its notes; its packs in their own tab after it, as Kasia's Wish House.
+    const look = eventTypeById(partId)?.shopLook;
     const milestones = milestoneLine(rewardsOf(partId, 'wish-milestones'), SHOP_MILESTONE_POINTS[partId]);
     const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
     const shop = defaults.find(one => one.id === 'merchant');
     return [
-      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house">${milestones}</div>` + shop.html + notes) }] : []),
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
       ...defaults.filter(one => one.id === 'pack')
     ];
   }

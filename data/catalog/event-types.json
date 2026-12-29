@@ -862,6 +862,12 @@
     "imageFile": "items/silver-shell",
     "partOf": "new-year",
     "alsoStandalone": true,
+    "shopLook": {
+      "card": ["#713BB5", "#7842B8 21%", "#8A4BBB 47%", "#9754BE 64%", "#A95FC3"],
+      "daily": ["#FF9C11 34%", "#FFA41C 48%", "#FFAD2E 60%", "#FFB63E 74%", "#FFC452"],
+      "price": "#FBE6FF", "dailyPrice": "#FFF5E1", "ink": "#6E3E70", "line": "#7E312E",
+      "squares": {"orange": ["#9A4F16", "#DD9E68", "#FFD4A5", "#F9A26C"], "purple": ["#7831BB", "#A673E0", "#DBAEFF", "#A673E0"]}
+    },
     "sortOrder": 2
   },
   {
@@ -971,7 +977,7 @@
   },
   {
     "id": "new-year",
-    "tabBand": {"top": "#8E2A3A", "bottom": "#701E2E", "body": "#3C1224", "title": "#FFE9B8", "subtitle": "rgba(255,233,184,0.8)", "pattern": "notes"},
+    "tabBand": {"top": "#EE7B54", "bottom": "#D34E41", "body": "#55161C", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "pattern": "notes"},
     "barPattern": "notes",
     "category": "special",
     "color": "#9A5BD0",

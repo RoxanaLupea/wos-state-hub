@@ -102077,7 +102077,7 @@
     "eventTypeId": "silver-shell",
     "list": "shop",
     "itemId": "memories-of-time-nameplate",
-    "tile": "orange",
+    "tile": "purple",
     "quantity": 1,
     "sortOrder": 13185,
     "source": "WoSTools (guide)"
@@ -102097,7 +102097,7 @@
     "eventTypeId": "silver-shell",
     "list": "shop",
     "itemId": "flyaway-choice",
-    "tile": "orange",
+    "tile": "purple",
     "quantity": 1,
     "sortOrder": 13187,
     "source": "WoSTools (guide)"
