@@ -32,7 +32,7 @@ const NOTES_ON_BAR = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height
   note(EIGHTH, 231, 16, 0.4, 8, 0.36) + '</svg>';
 
 const NOTES_ON_CARD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 113" preserveAspectRatio="none">' +
-  note(EIGHTH, 10, 46, 0.6, -8, 0.24) + note(JOINED, 13, 68, 0.7, -10, 0.3) + note(SIXTEENTHS, 80, 62, 0.72, -4, 0.27) + note(EIGHTH, 82, 36, 0.5, 10, 0.2) + '</svg>';
+  note(EIGHTH, 10, 48, 0.6, -8, 0.14) + note(JOINED, 13, 69, 0.72, -10, 0.2) + note(SIXTEENTHS, 80, 63, 0.76, -4, 0.17) + '</svg>';
 
 // Over the header and the band: a few sizes, further apart, softer than the bar's, so the name and the tabs read first.
 const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 222, 20, 0.75, 8, 0.14],

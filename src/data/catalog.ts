@@ -24,6 +24,7 @@ export interface TabBand {
   body: string;         // the card under the band, also what shows in the open tab
   title: string;        // the event's name on the band's colour
   subtitle: string;     // the dates under it
+  stripes?: boolean;    // the game's faint upright stripes in the card under the band (New Year)
   pattern?: 'snowflakes' | 'notes'; // the event's festive pattern over the band's colour (festive-patterns.ts)
 }
 
@@ -34,6 +35,8 @@ export interface ShopLook {
   card: string[]; daily: string[];
   price: string; dailyPrice: string; ink: string;
   line: string;                              // the points' line over the shop
+  strip?: string[];                          // the fade behind the points, from edge to edge of the card
+  snow?: [string, string];                   // the game's thin snow, dripping at the right corner: on the cards, on the daily ones
   squares?: Record<string, string[]>;        // by grade: top, middle, low, border
 }
 

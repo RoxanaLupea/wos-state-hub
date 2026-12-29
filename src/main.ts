@@ -3737,7 +3737,9 @@ function drawTabBands(app: HTMLElement): void {
     const scatter = festivePattern(band.pattern)?.scatter?.(Math.max(width, card.offsetWidth), bandTop + height) ?? '';
     const onHeader = scatter ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' ` +
       `width='${card.offsetWidth}' height='${bandTop}'>${scatter}</svg>`)}") no-repeat 0 0,` : '';
-    card.style.background = `${onHeader}linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
+    const stripes = band.stripes ? `repeating-linear-gradient(90deg,transparent 0 1.5rem,rgba(20,0,4,.24) 1.5rem 1.5625rem,rgba(20,0,4,.1) 1.5625rem 3rem,` +
+      `rgba(20,0,4,.24) 3rem 3.0625rem) 0 ${bandTop}px / 100% 100% no-repeat,` : '';
+    card.style.background = `${onHeader}${stripes}linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
     card.style.setProperty('--band-title', band.title);
     card.style.setProperty('--band-subtitle', band.subtitle);
     let outline = `M0 0H${width}V${height}H0Z`;

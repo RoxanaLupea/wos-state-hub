@@ -701,7 +701,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
         : row.section === 'valeria'
           ? `<div class="shop-card hero-item" style="${escapeForPage(eventStyle)}"` +
             ` title="${escapeForPage(`Valeria's Radiant Honor adds this item to the shop from Lv. ${VALERIA_SHOP_LEVELS[row.itemId] ?? 1}`)}">` + SHOP_CAP
-          : `<div class="shop-card${daily(row)}">` + SHOP_CAP) +
+          : `<div class="shop-card${daily(row)}">` + (look?.snow ? SHOP_SNOW : SHOP_CAP)) +
       `<span class="shop-item">${rewardTile(row)}</span>` +
       (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^(Daily Limit|Limit|Stock)\s*/, '$1: '))}</span>` : '') +
       '<span class="shop-price">' +
@@ -726,7 +726,8 @@ function shopLookStyle(eventTypeId: string, look: ShopLook): string {
   const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
     `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
   return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
-    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`, `--card-pattern:${pattern ?? 'none'}`, ...squares].join(';');
+    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`, `--points-strip:${look.strip ? fade(look.strip) : 'none'}`,
+    `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern ?? 'none'}`, ...squares].join(';');
 }
 
 // A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the
@@ -904,6 +905,9 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
 
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip
 // near each, thin in the middle.
+// The game's snow on New Year's shop: a thin strip along the card's top that drips only at its right corner.
+const SHOP_SNOW = '<svg class="shop-cap thin" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path d="M0 0H100V10.5C97.5 10.5 96.5 8 95 6.6C93.6 5.3 92.4 4.6 90.6 5.2C89 5.8 88 6.6 86.4 5.6C84.6 4.4 83 2.9 80 2.8C60 2.3 20 2.2 0 2.9Z"/></svg>';
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H100V7.5C97.5 7.5 97 11.5 94.5 11.5C92 11.5 92 6.2 88 5.4C72 4 28 4 12 5.4C8 6.2 8 11.5 5.5 11.5C3 11.5 2.5 7.5 0 7.5Z"/></svg>';
 
@@ -1904,7 +1908,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
     const shop = defaults.find(one => one.id === 'merchant');
     return [
-      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}${look?.strip ? ' on-strip' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
       ...defaults.filter(one => one.id === 'pack')
     ];
   }
