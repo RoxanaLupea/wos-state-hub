@@ -3,11 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
-## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (17cd934c), mockup sent, NOT on preview, NOT live
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (82df2cfc), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
 - Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,
   Dawn Rhythm, Dawn Symphony). Base changed: a festival with no main game shows its whole-length parts on the timeline.
+- On the same branch: packs of 5 with gems on one line (Kasia's Wishful Packs 1 and 2 change with it).
 - Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
 - WAITS ON HER: the look; pictures she gets herself (her, 17:37): New Year Points, Harmony Points, Silvershell and Zenithshell Chests,
   Polar Hothouse, Snowdrift Dreamland, Nice Job! emote, Memories of Time nameplate and frame, Flyaway choice, General Master
