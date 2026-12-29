@@ -3,6 +3,21 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: R4s set a player's alliance, whole profiles on a computer, the export's text (29 Dec evening)
+- On the PREVIEW (349d0c03, branch set-player-alliance), NOT live: Edit under the alliance's logo on a profile (R4s and
+  admins), a small panel under it: the 4 main alliances and More, one tap saves. The card says "now in X" while the game
+  has the player elsewhere. On a computer a tapped player's profile is a wide card laid out as the own page, with Player
+  (time zone, birthday, languages, preferred times; the birthday from player_birthdays when not set by the player). Phone
+  and Invites' side card: as before, without Player. Hero names in the phone's card now fit (they were cut).
+- Database DONE on live (supabase/set-player-alliance.sql, her yes 21:46 and 21:52), tried undone first: set_by holds the
+  alliance until the game shows the player there again or an R4 sets another; leaving the state ends it.
+- Only the site's own alliance changes; Members lists still come from the game's rosters.
+- Export, available slots as text: start times only, a dot between, 4 to a row (she tried 5 in the game: it wraps). Branch
+  available-start-times (07004b08), tested; WAITS on her: preview or live.
+- R4 roles matched to the game 29 Dec (22 people; Tokemi Don to TOP, CHiKA's taken away, four added). R4s adding names to the invite
+  list: tried as each of them, works.
+- New Year (branch new-year-event): burgundy or purple card WAITS on her; opens 31 Dec 00:00 UTC.
+
 ## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (702310c8), mockup sent, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
