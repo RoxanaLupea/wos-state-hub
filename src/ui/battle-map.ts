@@ -20,7 +20,7 @@ import { evenName, mapWords } from './plain-name.ts';
 import type { DraftContent, BattlePart } from '../data/battle-drafts.ts';
 import {
   type PartView, contentOf, openDraftOf, editBar, richText, clock, newId, addButton, textField,
-  textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, PIN_DRAWN, BATTLE_ICON, GLOBE_DRAWN, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
+  textArea, pickMenu, CANCEL_ICON, typedPick, pageTabs, sunfireLogo, iconButton, UP_ICON, DOWN_ICON, ATTACK_PICTURE, DEFENCE_PICTURE
 } from './battle-common.ts';
 
 // The map as her example draws it: 14 x 14 spots; spot (row, column), row growing down-left,
@@ -510,9 +510,11 @@ function mapTools(data: MapData, options: BattleMapOptions, time: number): MapTo
 
 // The rules' icons, drawn (her, 3 Dec: "a pin for location, the sunfire logo for battle rules or a battle
 // logo, and something else for others, like global rules"); whoever makes them picks one.
-const RULE_ICONS: Record<string, () => string> = { location: () => PIN_DRAWN, sunfire: sunfireLogo, battle: () => BATTLE_ICON,
+// Location, battle and other are her own pictures (29 Dec 02:08).
+const rulePicture = (name: string) => () => `<img class="bt-drawn bt-logo" src="${imageUrl('rules/' + name)}" alt="">`;
+const RULE_ICONS: Record<string, () => string> = { location: rulePicture('location'), sunfire: sunfireLogo, battle: rulePicture('battle'),
   attack: () => ATTACK_PICTURE, defence: () => DEFENCE_PICTURE,
-  global: () => GLOBE_DRAWN, other: () => GLOBE_DRAWN,
+  global: rulePicture('other'), other: rulePicture('other'),
   // The Frostdragon Tyrant's own pictures (12 Dec): its Dragonite and its Escorts.
   dragonite: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/dragonite-ore-large')}" alt="">`,
   escort: () => `<img class="bt-drawn bt-logo" src="${imageUrl('frostdragon-tyrant/frostdragon-escort')}" alt="">`,

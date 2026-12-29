@@ -1081,3 +1081,7 @@ and Alliance requests as three cards on one page.
 - No "Make a code" once a code is made (works 3 days) or the request is over; the card says who made it.
   supabase/login-help-state.sql, not run. Asked again after the code: the button is back.
 - Open: she thought a private version could stay private; the new editing has one shared version. Ask what she wants.
+
+## SvS rules' pictures (29 Dec 02:10) - live
+- Location, Battle and Other (Global in the picker, Tyrant too) are her own pictures: public/images/rules, battle-map.ts RULE_ICONS.
+- Waits on her: an X on the Inbox line on the phone; Private back for plan versions; the login-code-state database change.

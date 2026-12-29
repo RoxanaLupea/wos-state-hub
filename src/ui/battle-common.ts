@@ -64,16 +64,6 @@ const icon = (path: string, extra = '') =>
   `<svg viewBox="0 0 24 24" aria-hidden="true"${extra}><path d="${path}" fill="none" stroke="currentColor" stroke-width="2"` +
   ' stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-// Icons drawn as the site's buttons are: one stroke from a colour into white (lineIcon). Each has its own
-// gradient name, so each keeps its own colour.
-function drawn(id: string, path: string, tint: string): string {
-  return `<svg class="line-icon bt-drawn" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">` +
-    `<stop offset="0" style="stop-color: ${tint}"/><stop offset="1" style="stop-color: var(--text)"/></linearGradient></defs>` +
-    `<path d="${path}" fill="none" stroke="url(#${id})" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-}
-export const BATTLE_ICON = drawn('bt-battle-colour', 'M4 4l11 11M4 4h3.6M4 4v3.6M20 4L9 15M20 4h-3.6M20 4v3.6M6.5 16l3.5 3.5M17.5 16L14 19.5M4.5 19.5l2-2M19.5 19.5l-2-2', '#E07A7F');
-export const PIN_DRAWN = drawn('bt-pin-colour', 'M12 21.3c-.6-.5-7-6.2-7-11.4a7 7 0 0 1 14 0c0 5.2-6.4 10.9-7 11.4zM12 7.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0-5.2z', '#E07A7F');
-export const GLOBE_DRAWN = drawn('bt-globe-colour', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3.4 9h17.2M3.4 15h17.2M12 3c2.6 2.6 3.4 5.6 3.4 9s-.8 6.4-3.4 9M12 3c-2.6 2.6-3.4 5.6-3.4 9s.8 6.4 3.4 9', '#8FB5F4');
 // Her pictures for the rallies (4 Dec: "For defence rally, attack rally, and the bow for the handoff rally"): the
 // sword for the attack rally (the Counter waves), the bow for the Handover; the shield waits for a defence rally. They
 // take the drawn icons' sizes wherever those sat (bt-drawn) and the logo's fit (bt-logo).
