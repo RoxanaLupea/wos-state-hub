@@ -12683,7 +12683,7 @@
   "reward.rw-silver-shell-pack-price-rare-silver-shell-pack-top-up-points.note": "Daily Limit: 1",
   "reward.rw-silver-shell-pack-price-epic-silver-shell-pack-top-up-points.note": "Daily Limit: 1",
   "reward.rw-silver-shell-pack-price-mythic-silver-shell-pack-top-up-points.note": "Daily Limit: 5",
-  "pointSource.pcny1.task": "After all the rewards have been claimed, every 500 points gained gives an extra supply.",
+  "pointSource.pcny1.task": "After all the rewards have been claimed, every 500 points gained gives 100 Gems and a 1h General Speedup.",
   "pointSource.pcny2.task": "Dawn Rhythm (2,500 points) and Dawn Symphony (10,000 points) unlock their reward tracks; Dawn Rhythm also doubles the Daily Mission rewards.",
   "pointSource.pcny3.task": "From 1,000 points on, the rewards are estimated from January 2025 and Christmas.",
   "pointSource.pcny4.task": "Silver Shells are kept after the event ends.",

@@ -832,11 +832,12 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     // do the same in lines of 4 ("Just show them on 3 lines, and for the one with 13 will be 4x3 and the gems will be on
     // the right"). Otherwise the gems are a tile like the other rewards, as in the game's Mark of Valor packs.
     const count = ordered.length + (gems ? 1 : 0);
-    // A pack of 5 with gems does as a pack of 9: the other 4 on one line, the gems above the limit (Roxanne, 29 Dec: "if we
-    // have like 5, we build a card with 4 of them, just one line, and we put the gems outside").
-    const isOneLine = count === 5 && Boolean(gems) && !choices.length;
-    const layout = count <= 6 && !isOneLine ? 'side' : count <= 10 ? 'rows' : 'tall';
-    const gemsBeside = (count === 9 || isOneLine || layout === 'tall') && Boolean(gems);
+    // Every odd pack with gems does as the pack of 9: the gems above the limit, the rest in even lines, 4 for a pack of 5,
+    // 3 and 3 for 7, 4 and 4 for 9 (Roxanne, 29 Dec: "The same for all uneven packs").
+    const isOdd = count > 1 && count % 2 === 1 && Boolean(gems) && !choices.length;
+    const besideCount = isOdd ? count - 1 : count;
+    const layout = count > 10 ? 'tall' : besideCount <= 6 && besideCount !== 4 ? 'side' : isOdd || count > 6 ? 'rows' : 'side';
+    const gemsBeside = (isOdd || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
     // At most 4 on a line, so the limit and the price keep their room on the right of every card (Roxanne, 9 Dec, on
     // the 5x2 packs cut on the laptop: "do we need to make 4 the max and show 3 rows?", then "ok, do it"): a pack of 5 without gems

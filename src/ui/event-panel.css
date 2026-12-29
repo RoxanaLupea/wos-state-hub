@@ -480,8 +480,9 @@
 .pack-limit-words { white-space: nowrap; } /* "Remaining: 1" stays on one line */
 .pack-price { height: 1.5625rem; margin: 0 0.5rem; font-size: 0.875rem; }
 .pack-price img { width: 1.125rem; height: 1.125rem; }
-/* The gems written on the right over the limit, on the 9 and on more than 10. */
-.pack-gems { display: flex; align-items: center; gap: 0.375rem; font-family: Montserrat, Roboto, sans-serif; font-weight: 900;
+/* The gems written on the right over the limit, on the odd packs and on more than 10. Weight 700, as it always showed: the
+   heavier one came in by itself with the site's own fonts on 11 Dec (Roxanne, 29 Dec: "that font is ridiculous"). */
+.pack-gems { display: flex; align-items: center; gap: 0.375rem; font-family: Montserrat, Roboto, sans-serif; font-weight: 700;
   color: #fff; text-shadow: 0 0.125rem 0 rgba(0, 0, 0, 0.45), 0 0 0.25rem rgba(0, 0, 0, 0.35); }
 .pack-gems img { object-fit: contain; }
 /* 9 with gems: the gems written on the right over the limit, centred with the price button (Roxanne, 30 Nov: "The gems
