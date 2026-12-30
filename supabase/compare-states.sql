@@ -32,18 +32,23 @@ create table if not exists public.state_comparison (
   asked_by         uuid
 );
 
+-- Who compares states: admins, every R4 of the state (Roxanne, 30 Dec 10:58) and those given the right to it alone.
+create or replace function public.compares_states() returns boolean language sql stable set search_path = public as $$
+  select public.is_admin() or public.has_any_role(array['state_comparer', 'alliance_manager']);
+$$;
+
 alter table public.state_comparison enable row level security;
 grant select on public.state_comparison to authenticated;
 drop policy if exists "comparers read" on public.state_comparison;
 create policy "comparers read" on public.state_comparison for select to authenticated
-  using (public.is_admin() or public.has_any_role(array['state_comparer']));
+  using (public.compares_states());
 
 -- Two states asked for: they replace the pair (and its boards, when either state changed), read within the minute.
 -- The same two states again are a refresh.
 create or replace function public.compare_states(first_state integer, second_state integer)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if not (public.is_admin() or public.has_any_role(array['state_comparer'])) then raise exception 'not allowed'; end if;
+  if not public.compares_states() then raise exception 'not allowed'; end if;
   if first_state is not null and (first_state < 1 or first_state > 9999)
     or second_state is not null and (second_state < 1 or second_state > 9999) then raise exception 'no such state'; end if;
   insert into state_comparison (id, left_state, right_state, refresh_asked_at, asked_by)
