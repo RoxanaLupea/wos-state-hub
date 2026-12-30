@@ -16,11 +16,13 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   29 Dec 22:31 (branch available-start-times).
 - R4 roles matched to the game 29 Dec (22 people; Tokemi Don to TOP, CHiKA's taken away, four added). R4s adding names to the invite
   list: tried as each of them, works.
-- New Year (branch new-year-event): she wants it like the game's own screen ("make it like it is in game not the other way
-  around", 29 Dec 22:47). A picture of the shop made after the game (striped awning, cream frame, red strip, gold and
-  purple tiles) was sent; WAITS on her yes, then the whole event is built so. Opens 31 Dec 00:00 UTC.
+- Admin > Compare opens for every R4 too: LIVE 30 Dec 11:04 (her, 10:58 and "Live"). Database done (supabase/compare-states.sql,
+  compares_states()). R4s see the Admin tab with Compare alone; the pair of states is still one for everyone.
+- New Year (branch new-year-event, a833c5d0): the site's own cards and tabs with the game's colours, points strip, stripes, thin snow
+  and notes (her, 30 Dec 01:27: "we are still using the objects we already have"; no awning, frame or other new shapes). Pictures of
+  all pages sent 30 Dec night; WAITS on her yes to the look, then preview or live, then its dates in the database. Opens 31 Dec 00:00 UTC.
 
-## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event (702310c8), mockup sent, NOT on preview, NOT live
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
   the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
 - Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,

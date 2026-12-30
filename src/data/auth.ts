@@ -142,9 +142,11 @@ export function managesPreparation(person: SignedInPerson | null): boolean {
   return plansForts(person);
 }
 
-// The Admin tab's Compare page: admins, and those given the right to it alone (Tif, 29 Nov: "let Tif see it", "Just this").
+// The Admin tab's Compare page: admins, every R4 (Roxanne, 30 Dec 10:58: "Make the compare available for all r4s too"), and
+// those given the right to it alone (Tif, 29 Nov: "let Tif see it", "Just this"). The database checks the same with
+// compares_states().
 export function comparesStates(person: SignedInPerson | null): boolean {
-  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_comparer'));
+  return isAdmin(person) || Boolean(person?.roles.some(one => one.role === 'state_comparer' || one.role === 'alliance_manager'));
 }
 
 export function managesBattles(person: SignedInPerson | null): boolean {
