@@ -45,6 +45,7 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 
 ## The game's colours, read from a frame of the 4K video itself (YouTube 6NIhjErhNGM, 12.9 s; read 30 Dec 2026)
 Never from a video's cover picture: those are brightened (30 Dec 01:14, her: "The colors are wrong").
+- The night sky behind the train, at the top of the event: #0E1657, #322D63, #504272, #7654A1 near the snow. The top of our card.
 - Purple tile, top to bottom: #713BB5, #7842B8, #8A4BBB, #9754BE, #A95FC3; its price strip #FBE6FF.
 - Gold tile (daily items): #FF9C11 to the middle, #FFA41C, #FFAD2E, #FFB63E, #FFC452; its price strip #FFF5E1.
 - Points strip: #EE7B54, #E56847, #DD5E45, #D65443, #D34E41, #D64B42; its bar #7E312E.

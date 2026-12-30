@@ -22,6 +22,8 @@ const JOINED = '<ellipse cx="-7.2" cy="7.6" rx="3.7" ry="2.8" transform="rotate(
 const SIXTEENTHS = '<ellipse cx="-7.2" cy="7.6" rx="3.7" ry="2.8" transform="rotate(-20 -7.2 7.6)"/><ellipse cx="4.8" cy="5.4" rx="3.7" ry="2.8" transform="rotate(-20 4.8 5.4)"/>' +
   '<path d="M-4.7 7V-8.2L8.3 -10.8V4.8H6.7V-7.6L-3.1 -5.6V7Z"/><path d="M-4 -2.6L7.6 -4.9V-2.6L-4 -0.3Z"/>';
 const NOTE_GOLD = '#FFE3A0';
+// The game's own notes over its points strip, a warmer gold, so they stay gold on the night purple.
+const NOTE_WARM = '#FFC878';
 const note = (shape: string, x: number, y: number, size: number, turn: number, strength: number) =>
   `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="${NOTE_GOLD}" fill-opacity="${strength}">${shape}</g>`;
 
@@ -35,14 +37,14 @@ const NOTES_ON_CARD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 1
   note(EIGHTH, 10, 48, 0.6, -8, 0.14) + note(JOINED, 13, 69, 0.72, -10, 0.2) + note(SIXTEENTHS, 80, 63, 0.76, -4, 0.17) + '</svg>';
 
 // Over the header and the band: a few sizes, further apart, softer than the bar's, so the name and the tabs read first.
-const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 222, 20, 0.75, 8, 0.14],
-  [SIXTEENTHS, 205, 72, 1.0, -8, 0.15], [EIGHTH, 268, 24, 0.9, 12, 0.17], [JOINED, 330, 62, 1.25, -10, 0.2]];
+const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 222, 20, 0.75, 8, 0.32],
+  [SIXTEENTHS, 205, 72, 1.0, -8, 0.32], [EIGHTH, 268, 24, 0.9, 12, 0.38], [JOINED, 330, 62, 1.25, -10, 0.44]];
 const HEADER_NOTES_WIDTH = 400;
 function headerNotes(width: number, height: number): string {
   let drawn = '';
   for (let start = 0; start < width; start += HEADER_NOTES_WIDTH) {
     for (const [shape, x, y, size, turn, strength] of HEADER_NOTES) {
-      if (start + x - 16 < width && y - 16 < height) drawn += note(shape, start + x, y, size, turn, strength);
+      if (start + x - 16 < width && y - 16 < height) drawn += note(shape, start + x, y, size, turn, strength).replace(NOTE_GOLD, NOTE_WARM);
     }
   }
   return drawn;

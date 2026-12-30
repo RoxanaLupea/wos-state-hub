@@ -978,7 +978,7 @@
   },
   {
     "id": "new-year",
-    "tabBand": {"top": "#520F0A", "bottom": "#C7463D", "body": "#55161C", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "stripes": true, "pattern": "notes"},
+    "tabBand": {"top": "#0E1657", "bottom": "#7654A1", "body": "#55161C", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "stripes": "#4F151A", "pattern": "notes"},
     "barPattern": "notes",
     "category": "special",
     "color": "#9A5BD0",
