@@ -49,7 +49,7 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
   Frame (Permanent), Troops' Defense +2%, last, price not seen (Owned on hers). The Flyaway chest shows a purple tree.
 - Not seen: Dawn Rhythm and Dawn Symphony packs; the snowflake chest in the shell packs of 6 (their card shows six items).
 - Colours measured on these screenshots replace the video's: purple card #6738A9 to #9A5BB8, gold #E89F42 to #EFC169, points strip
-  #D48267 to #B34C4C, body #521B25, plain (no stripes: her, 31 Dec 02:30), snow #E5DFF0 and #FBEDDF.
+  #D48267 to #B34C4C, body #521B25 in the game; ours is the purple curtain behind the musicians, #301333, plain (her, 31 Dec 02:30 and 03:06), snow #E5DFF0 and #FBEDDF.
 
 ## The game's colours, read from a frame of the 4K video itself (YouTube 6NIhjErhNGM, 12.9 s; read 30 Dec 2026)
 Never from a video's cover picture: those are brightened (30 Dec 01:14, her: "The colors are wrong").
