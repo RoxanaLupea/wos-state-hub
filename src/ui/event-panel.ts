@@ -200,22 +200,27 @@ function rewardTile(row: RewardRow): string {
   const inside = (one: ItemChoice): RewardRow => ({ ...row, itemId: one.itemId, quantity: one.quantity, tile: one.tile ?? row.tile, rowLabel: one.chance ?? '' });
   const choices = itemChoices(row.itemId).map(inside);
   if (choices.length) {
-    return chestTile(row, itemName(row.itemId), 'Select any item', '<div class="rates-section">' +
-      choices.map(choice => `<div class="rates-row">${plainRewardTile(choice)}` +
-        `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span></div>`)
-        .join('') + '</div>');
+    // The custom packs' own pop-up: the items as tiles, on the spot (Roxanne, 31 Dec: "You are not allowed to create new things
+    // unless I am not happy with what we already have").
+    return chestButton(row, 'data-chest-open') + pickBox(itemName(row.itemId), choices.map(choice => plainRewardTile(choice)));
   }
   // A chest that pays by chance opens its chances: its own, or the ones its event gives, the same as in the event's "i"
   // (Roxanne, 31 Dec: "when I tap on the boxes for the chests, I get to see what's inside", "add the content for everything").
   const chances = itemChances(row.itemId).map(one => ({ ...inside(one), list: 'rates', section: row.itemId }));
   const rates = chances.length ? chances : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
-  return rates.length ? chestTile(row, 'Reward Rates', 'Contains one from below', ratesSections(rates)) : plainRewardTile(row);
+  return rates.length ? chestButton(row, 'data-rates-open') + ratesSheet('Reward Rates', '', ratesSections(rates)) : plainRewardTile(row);
 }
 
-// A chest's tile as a button, with the sheet of what is inside it.
-function chestTile(row: RewardRow, title: string, intro: string, body: string): string {
-  return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
-    plainRewardTile(row) + '</button>' + ratesSheet(title, `<p class="rates-intro">${intro}</p>`, body);
+// A chest's tile as a button; what it opens follows it (main.ts).
+function chestButton(row: RewardRow, opens: string): string {
+  return `<button type="button" class="chest-open" ${opens} aria-label="${escapeForPage(itemName(row.itemId))}">${plainRewardTile(row)}</button>`;
+}
+
+// The small pop-up of tiles, up to four on a line: a custom pack's choices, or what is inside a chest.
+function pickBox(name: string, tiles: string[]): string {
+  const few = tiles.length < 4;
+  return `<dialog class="pick-box" aria-label="${escapeForPage(name)}"${few ? ' style="width:fit-content"' : ''}>` +
+    `<div class="pick-grid"${few ? ` style="grid-template-columns:repeat(${tiles.length},3.25rem)"` : ''}>${tiles.join('')}</div></dialog>`;
 }
 
 // An event's daily chests in its Rewards tab, a tab per day (Roxanne, 29 Nov: "they shouldn't be in the timeline, we
@@ -777,11 +782,11 @@ const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
 function pickSlots(choices: RewardRow[]): string {
   const slot = plainRewardTile({ ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 0 });
   const tiles = choices.map(choice => `<button type="button" class="pick-choice" data-pick-choice ` +
-    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice, { swap: true })}</button>`).join('');
+    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice, { swap: true })}</button>`);
   return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}">` +
     [0, 1, 2].map(index => `<button type="button" class="pick-open" data-pick-open="${index}" aria-label="Select an item">${slot}</button>`).join('') +
     '</span>' + PICK_SHEET_SPLIT +
-    '<dialog class="pick-box" aria-label="Select an item"><div class="pick-grid">' + tiles + '</div></dialog>';
+    pickBox('Select an item', tiles);
 }
 
 function packsFold(eventTypeId: string, only: PackChoice = {}): string {

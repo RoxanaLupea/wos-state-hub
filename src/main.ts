@@ -3570,6 +3570,22 @@ function watchTableEdges(app: HTMLElement): void {
 const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .season-merge .fp-side, .work-page';
 
 // Reward Rates (Kasia's Wish House): the "i" opens its dialog; the cross or a tap outside it closes it.
+// The small pop-up of tiles, under what was tapped on every screen (above it when there is no room under), in its card's own
+// colours (Roxanne, 2 Dec: "show it on the phone as we do on the laptop too in this case, the popup has to match the colours
+// of the pack").
+function showPickBox(box: HTMLDialogElement, tapped: HTMLElement): void {
+  const card = tapped.closest<HTMLElement>('.pack-card, .shop-card');
+  const place = tapped.getBoundingClientRect();
+  // The card's fade alone: the last of its layers, without a pattern over it.
+  const layers = card ? getComputedStyle(card).backgroundImage : '';
+  box.style.background = layers.includes('url(') ? layers.slice(layers.lastIndexOf('linear-gradient(')) : layers;
+  box.showModal();
+  const left = Math.max(8, Math.min(place.left, window.innerWidth - box.offsetWidth - 8));
+  const under = place.bottom + 6;
+  const top = under + box.offsetHeight + 8 > window.innerHeight ? Math.max(8, place.top - box.offsetHeight - 6) : under;
+  Object.assign(box.style, { left: left + 'px', top: top + 'px' });
+}
+
 document.addEventListener('click', event => {
   const target = event.target as HTMLElement;
   // A custom chest: a slot opens the small pop-up of its choices under it; one tap on a choice puts it in that slot with
@@ -3578,14 +3594,12 @@ document.addEventListener('click', event => {
   const pickBox = pickSlot?.closest('.pack-card')?.nextElementSibling;
   if (pickSlot && pickBox instanceof HTMLDialogElement) {
     pickBox.dataset.slot = pickSlot.dataset.pickOpen ?? '0';
-    // Under the slot on every screen, in the pack card's own colours (Roxanne, 2 Dec: "show it on the phone as we do on
-    // the laptop too in this case, the popup has to match the colours of the pack").
-    const card = pickSlot.closest<HTMLElement>('.pack-card');
-    const place = pickSlot.getBoundingClientRect();
-    pickBox.style.background = card ? getComputedStyle(card).backgroundImage : '';
-    pickBox.showModal();
-    const left = Math.max(8, Math.min(place.left, window.innerWidth - pickBox.offsetWidth - 8));
-    Object.assign(pickBox.style, { left: left + 'px', top: place.bottom + 6 + 'px' });
+    showPickBox(pickBox, pickSlot);
+    return;
+  }
+  const chest = target.closest<HTMLElement>('[data-chest-open]');
+  if (chest?.nextElementSibling instanceof HTMLDialogElement) {
+    showPickBox(chest.nextElementSibling, chest);
     return;
   }
   const reset = target.closest<HTMLElement>('[data-pick-reset]');
