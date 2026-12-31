@@ -23,7 +23,7 @@ import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { EDIT_ICON } from './edit-icon.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, GLOBE_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, GLOBE_TRAINING, RESEARCHED_TRAINING, countedAmounts, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 export const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -437,7 +437,7 @@ abstract class BuffKind {
     // Research, the three helmets for Training.
     const logo = `<img src="${ITEM(`form/${this.id}-speed`)}" alt="">`;
     const before = `<label class="sp-speedcard"><span class="sp-speedcard-name">${logo}<b>${this.name} speed</b></span>` +
-      `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="0" maxlength="${SPEED_DIGITS}" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
+      `<span class="sp-speedcard-line"><span class="sp-set-box"><input class="sp-box-in" inputmode="decimal" placeholder="${this.id === 'training' ? RESEARCHED_TRAINING : 0}" maxlength="${SPEED_DIGITS}" aria-label="${this.name} speed, from Bonus Overview" data-amount="${this.speedKey}" value="${typed(a[this.speedKey])}"><i>%</i></span>` +
       `<span class="sp-arrow">→</span><b class="sp-speedcard-total">${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b></span></label>`;
     // What to do when the speed is read on a day a buff is already running, said before the settings (her, 25 Dec 06:18:
     // "if they are calculating in a day that has those buffs active already, then it's included, and they should
@@ -450,7 +450,7 @@ abstract class BuffKind {
   // The speed everything set adds up to, in percent.
   speedTotal(a: Amounts): number {
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
-    return (Number(a[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
+    return (Number(counted(a)[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
       (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0) +
       (this.id === 'training' ? (a.globe || 0) + (a.noAdvancedTraining ? 0 : Math.round(ADVANCED_TRAINING * 100)) : 0);
   }
@@ -788,16 +788,16 @@ class TrainingBuff extends BuffKind {
   protected override canAdd(plans: Plans): boolean { return !(['promote', 'train'] as const).every(kind => plans.training.rows.some(row => row.kind === kind)); }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const tier = prep.topTier || 11;
-    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(a, outcome.days, tier) * valeriaBonus(a))) : '';
+    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(counted(a), outcome.days, tier) * valeriaBonus(a))) : '';
   }
   readonly emptyWords = 'Add the troops you plan to train or promote for exact points.';
   have(a: Amounts, outcome: BuffOutcome): string {
     return amountBox(this.speedup, 'Training speedups', 'trainingDays', a, 'days') + generalShareBox('trainingGeneralDays', a, outcome.generalLeft);
   }
   override estimate(outcome: BuffOutcome): { words: string; value: string } {
-    if (outcome.calculated) return super.estimate(outcome);
+    if (outcome.calculated) return { words: 'points', value: (speedIsTyped(prep.mine.amounts) ? '' : '≈ ') + whole(outcome.points) };
     // Not calculated: its days of speedups as troops of his top tier; while the tier is not known, the days themselves.
-    return { words: 'points', value: '≈ ' + whole(trainingGuess(prep.mine.amounts, outcome.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) };
+    return { words: 'points', value: '≈ ' + whole(trainingGuess(counted(prep.mine.amounts), outcome.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) };
   }
   // The first rows: the promotion to his top tier and its training; after that, another promotion, before the training
   // (which takes all the speedups left).
@@ -870,21 +870,22 @@ class Section {
   // up those points for Monday"), and the days of a Training not calculated.
   // The day's number for one account and one set of plans; exact when every buff of the day is calculated.
   private dayPoints(one: { amounts: Amounts; plans: Plans }, plans: Plans, title: Title): { points: number; days: number; exact: boolean } {
-    const all = outcomes(one.amounts, plans, TITLE_TRAINING[title]);
+    const amounts = counted(one.amounts, one.plans, (one as Partial<Applicant>).id);
+    const all = outcomes(amounts, plans, TITLE_TRAINING[title]);
     const sum = this.buffs.reduce((so, buff) => ({ points: so.points + all[buff.id].points, days: so.days + all[buff.id].days }), { points: 0, days: 0 });
     // Training not calculated: its days of speedups as troops of the account's tier (the highest the site knows for it; the
     // eleventh while it knows none), at his training speed, the day's and the title's.
     if (this.has('training') && !all.training.calculated && all.training.days > 0) {
       const id = (one as Partial<Applicant>).id;
       const tier = (id && id !== myId() ? source?.tier?.(id) : prep.topTier) || 11;
-      sum.points += Math.round(trainingGuess(one.amounts, all.training.days, tier, TITLE_TRAINING[title]) * valeriaBonus(one.amounts));
+      sum.points += Math.round(trainingGuess(amounts, all.training.days, tier, TITLE_TRAINING[title]) * valeriaBonus(one.amounts));
       sum.days = 0;
     }
     // Refined works on buildings and on research. Neither calculated and on different days: each day counts it, the most
     // he could bring to that day (25 Dec 04:07); Construction's own estimate took it from Research's.
     const refinedOnly = !all.construction.calculated && !all.research.calculated && this.has('research') && !this.has('construction');
     if (refinedOnly) sum.points += Math.round(one.amounts.refined * POINTS.refined * valeriaBonus(one.amounts));
-    return { ...sum, exact: this.buffs.every(buff => all[buff.id].calculated) };
+    return { ...sum, exact: this.buffs.every(buff => all[buff.id].calculated) && (!this.has('training') || amounts === one.amounts) };
   }
   // What an account is estimated to make on this day with a title: its buffs' points together (her, 24 Dec 06:55: "we add
   // up those points for Monday"), and the days of a Training not calculated. Nothing planned: the rough estimate from
@@ -927,6 +928,12 @@ let source: PrepSource | null = null;
 // own (her, 25 Dec 03:10: "I need to swap accounts strictly for this page").
 const meNow = (): Holder | null => source?.accounts.find(one => one.id === prep.account) ?? source?.me ?? null;
 const myId = () => meNow()?.id ?? 'me';
+// An account's amounts with the training speed that is counted for it (countedAmounts), by its best troops: the game's
+// read of it, and the troops its own plan trains, since the page reads only the person's own accounts. No id: the account
+// whose calculator is drawn. The same amounts come back when the speed typed is the one counted.
+const counted = (amounts: Amounts, plans: Plans = prep.mine.plans, id = prep.drawnFor || myId()): Amounts =>
+  countedAmounts(amounts, Math.max(source?.tier?.(id) || (id === myId() ? prep.topTier : 0), ...plans.training.rows.map(row => row.to)));
+const speedIsTyped = (amounts: Amounts): boolean => counted(amounts) === amounts;
 // The other accounts' applications, as saved.
 function othersApplications(): Applicant[] {
   return (source?.applications ?? []).filter(row => String(row.player_id) !== myId()).map(row => ({ id: String(row.player_id),
@@ -957,6 +964,7 @@ const prep = {
   notes: [] as Buff[],             // the buffs whose comment box is open
   prepStart: 0,                    // the day number of the preparation's Monday
   today: 0,                        // today's day number, as the page was last drawn
+  drawnFor: '',                    // the player whose calculator is being drawn, when it is not the page's own
   topTier: 0,                      // the person's highest troop tier, 0 until read
   // The player's application: what he has, his calculators, his comments, his spots per list.
   mine: { amounts: { ...BLANK_AMOUNTS }, plans: blankPlans(), comments: {} as Record<string, string>, spots: {} as Record<string, number[]> },
@@ -1141,13 +1149,14 @@ function detailsPop(pop: { player: string; buff: Buff; buffs: Buff[]; size?: [nu
   const one = applicants().get(pop.player);
   if (!one) return '';
   const plans = tidied(one.plans);
-  const all = outcomes(one.amounts, plans), kind = BUFF_KINDS[pop.buff], face = faceOf(one);
+  const all = outcomes(counted(one.amounts, plans, one.id), plans), kind = BUFF_KINDS[pop.buff], face = faceOf(one);
   // The calculators read the page's own player in a few places (his tier, his training speed): his for as long as they draw.
   const mine = prep.mine, tier = prep.topTier;
+  prep.drawnFor = one.id;
   let body = '', estimate = { words: '', value: '' };
   prep.mine = { ...mine, amounts: one.amounts, plans };
   prep.topTier = (one.id !== myId() ? source?.tier?.(one.id) : tier) || tier;
-  try { estimate = kind.estimate(all[pop.buff]); body = kind.calculator(plans, all, one.amounts); } finally { prep.mine = mine; prep.topTier = tier; }
+  try { estimate = kind.estimate(all[pop.buff]); body = kind.calculator(plans, all, one.amounts); } finally { prep.mine = mine; prep.topTier = tier; prep.drawnFor = ''; }
   body = body.replace(/<(input|select|textarea) /g, '<$1 disabled ');
   const tabs = pop.buffs.length > 1 ? `<div class="sp-tabs" role="tablist">${pop.buffs.map(id => `<button type="button" role="tab" class="sp-tab${id === pop.buff ? ' on' : ''}" aria-selected="${id === pop.buff}" data-prep="details|${id}">${BUFF_KINDS[id].name}</button>`).join('')}</div>` : '';
   return `<div class="sp-pop" data-prep="pop|ok"><div class="sp-calculator sp-details${pop.size ? '' : ' open'}" data-buff="${pop.buff}" data-prep="pop|stay"${pop.size ? ` style="width:${pop.size[0]}px;height:${pop.size[1]}px"` : ''}>` +
@@ -1244,7 +1253,7 @@ function popMarkup(outcomesNow: Outcomes): string {
 function formsMarkup(): string {
   ConstructionBuff.everyBuilding(prep.mine.plans);
   ResearchBuff.tidy(prep.mine.plans);
-  const all = outcomes(prep.mine.amounts, prep.mine.plans);
+  const all = outcomes(counted(prep.mine.amounts), prep.mine.plans);
   return accountLine() + `<div class="sp-mine-body">` + stockMarkup(prep.mine.amounts, all) + calculatorCard(all) + `</div>` + popMarkup(all);
 }
 // The calculator: its name, the pick among the three buffs as words and the picked buff's total on one line (her, 25 Dec
@@ -1258,13 +1267,13 @@ function calculatorCard(all: Outcomes): string {
   // days of speedups: the line shows what the calculator's head shows for it, those days as troops trained (her, 26 Dec
   // 00:59: "Training is still 0 on the points").
   const cellPoints = (id: Buff): number => id === 'training' && !all.training.calculated
-    ? Math.round(trainingGuess(prep.mine.amounts, all.training.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) : all[id].points;
+    ? Math.round(trainingGuess(counted(prep.mine.amounts), all.training.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) : all[id].points;
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
   return `<div class="sp-calculator${prep.calcOpen ? ' open' : ''}" data-buff="${prep.calculator}"><div class="sp-calc-head" data-prep="calc|open"><span class="sp-calc-title">${CALCULATOR}<b><span class="sp-calc-go">Go to calculator</span><span class="sp-calc-name">Calculator</span></b></span><span class="sp-estimate sp-calc-total"><b>${estimate.value}</b><span>${estimate.words}</span></span>` +
     (prep.calculator === 'training' ? '' : `<button type="button" class="edit-button sp-rule-open" data-prep="pop|rule" title="Cancelling upgrades">${WARN_MARK}<span><span class="words">Warning</span></span></button>`) +
-    `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated ? '' : '≈ '}${shortPoints(cellPoints(id))}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
+    `<span class="sp-calc-cells">${BUFF_ORDER.map(id => `<button type="button" class="sp-calc-cell" data-prep="calctab|${id}"><span>${BUFF_KINDS[id].name}</span><b>${all[id].calculated && (id !== 'training' || speedIsTyped(prep.mine.amounts)) ? '' : '≈ '}${shortPoints(cellPoints(id))}</b></button>`).join('')}</span><button type="button" class="sp-calc-close" data-prep="calc|close" aria-label="Close the calculator">${CLOSE_MARK}</button>` +
     `<div class="sp-tabs" role="tablist">${tabs}</div></div>` +
     kind.calculator(prep.mine.plans, all, prep.mine.amounts) + `</div>`;
 }
