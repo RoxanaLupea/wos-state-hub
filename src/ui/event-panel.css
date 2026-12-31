@@ -451,12 +451,14 @@
 .own-look .shop-card.daily .shop-price { background: var(--daily-price-bar); }
 .own-look .shop-cap.thin { height: 0.6875rem; fill: var(--snow); }
 .own-look .shop-card.daily .shop-cap.thin { fill: var(--daily-snow); }
-/* The points over the shop stand on the game's orange-to-red strip, which reaches the card's edges. */
-.wish-house.own-look.on-strip { position: relative; margin: 0.25rem 0 0.875rem; padding: 0.625rem 0 0; border: 0 solid transparent; border-image: var(--points-strip) fill 0 / 0 / 0 100vw; }
-/* The strip stands a little off the burgundy: a light line along its top, its shadow under it. */
-.wish-house.own-look.on-strip::before, .wish-house.own-look.on-strip::after { content: ''; position: absolute; left: -100vw; right: -100vw; pointer-events: none; }
-.wish-house.own-look.on-strip::before { top: 0; height: 0.0625rem; background: rgba(255, 214, 170, 0.75); }
-.wish-house.own-look.on-strip::after { top: 100%; height: 0.5rem; background: linear-gradient(to bottom, rgba(20, 0, 4, 0.5), transparent); }
+/* The shop's name and its points stand on the game's one strip, from edge to edge, and the open tab runs into it in the same
+   colour (Roxanne, 31 Dec: "writing the Silver Frost shop on the same banner that is there for the rewards"). main.ts
+   (drawTabBands) measures how far it rises to the tabs and colours the tab. */
+.wish-house.own-look.on-strip { position: relative; margin: 0 0 0.875rem; padding: 0.25rem 0 0; border: 0 solid transparent;
+  border-image: var(--points-strip) fill 0 / 0 / var(--strip-rise, 0) 100vw 0; }
+.event-page-body:has(.on-strip) .part-name { position: relative; z-index: 1; }
+.wish-house.own-look.on-strip::after { content: ''; position: absolute; top: 100%; left: -100vw; right: -100vw; height: 0.5rem; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(20, 0, 4, 0.5), transparent); }
 /* The squares in the game's own fade, without the deeper top the site's tiles have: nothing is written there. */
 .own-look .reward-tile { background: linear-gradient(to bottom, var(--tile-top), var(--tile-middle) 55%, var(--tile-low)); }
 .own-look .tile-orange { --tile-top: var(--orange-top, #8B562E); --tile-middle: var(--orange-middle, #C98A57); --tile-low: var(--orange-low, #F0D1AD); --tile-border: var(--orange-border, #E89F6A); }

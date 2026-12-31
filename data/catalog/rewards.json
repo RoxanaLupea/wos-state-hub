@@ -103052,7 +103052,7 @@
     "band": "Dawn Rhythm",
     "itemId": "silver-shell",
     "tile": "orange",
-    "quantity": 40,
+    "quantity": 50,
     "sortOrder": 13275,
     "source": "Sum of its track"
   },
@@ -103163,7 +103163,7 @@
     "band": "Dawn Symphony",
     "itemId": "gems",
     "tile": "purple",
-    "quantity": 4800,
+    "quantity": 6000,
     "sortOrder": 13285,
     "source": "Sum of its track"
   },
@@ -103229,7 +103229,7 @@
     "band": "Dawn Symphony",
     "itemId": "mystery-badge",
     "tile": "orange",
-    "quantity": 4000,
+    "quantity": 10000,
     "sortOrder": 13291,
     "source": "Sum of its track"
   },

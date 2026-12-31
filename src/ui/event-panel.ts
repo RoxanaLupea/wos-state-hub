@@ -1908,7 +1908,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
     const shop = defaults.find(one => one.id === 'merchant');
     return [
-      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}${look?.strip ? ' on-strip' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}${look?.strip ? ` on-strip" data-strip-top="${look.strip[0]}` : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
       ...defaults.filter(one => one.id === 'pack')
     ];
   }

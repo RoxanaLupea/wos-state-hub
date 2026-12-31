@@ -9,11 +9,13 @@
     },
     {
       "name": "Dawn Rhythm",
+      "logo": "items/new-year-harp-silver",
       "eventTypeId": "new-years-prelude",
       "bandStarts": "Dawn Rhythm"
     },
     {
       "name": "Dawn Symphony",
+      "logo": "items/new-year-harp-gold",
       "eventTypeId": "new-years-prelude",
       "bandStarts": "Dawn Symphony"
     }
