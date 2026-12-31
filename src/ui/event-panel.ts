@@ -1678,7 +1678,8 @@ function festivalPacksPage(eventTypeId: string, runStartMinute: number): string 
     return span ? `<p class="pk-dates grade-${index}">${escapeForPage(spanText(span.startMinute, span.endMinute))}</p>` : '';
   }).join('');
   const logo = (path: string | undefined) => path ? `<img src="${escapeForPage(imageUrl(path))}" alt="">` : '';
-  const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
+  // One kind of pack leaves nothing to pick (New Year's Silver Shell packs).
+  const picker = packs.length < 2 ? '' : '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
     `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
     `${logo(pack.logo)}<span>${escapeForPage(pack.name)}</span></label>`).join('') + '</div>';
   const cards = packs.map((pack, index) => packsFold(pack.eventTypeId, { bands: band => !pack.bandStarts || band.startsWith(pack.bandStarts),
@@ -1765,7 +1766,7 @@ const TRACK_NOTES: Record<string, string[]> = {
   'harvest-gourmet-rally': ['After all the rewards have been claimed'],
   'ice-bomb-frenzy': ['After all the rewards have been claimed', 'Dance of Dreams'],
   'holiday-greetings': ['Heartfelt Wish'],
-  'new-years-prelude': ['After all the rewards have been claimed', 'Dawn Rhythm', 'From 1,000 points on'],
+  'new-years-prelude': ['After all the rewards have been claimed'],
   'silver-shell': ['kept after the event']
 };
 // What a festival shop's milestones count, for the shops that have them.
