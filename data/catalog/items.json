@@ -1956,9 +1956,11 @@
     "imageFile": "items/sword-of-ice-teleport-skin.png"
   },
   {
-    "id": "skating-rink"
+    "id": "skating-rink",
+    "imageFile": "items/skating-rink.png"
   },
   {
-    "id": "ski-resort"
+    "id": "ski-resort",
+    "imageFile": "items/ski-resort.png"
   }
 ]
