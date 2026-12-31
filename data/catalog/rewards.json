@@ -102083,6 +102083,16 @@
     "source": "Her game screenshots, 31 Dec 2026"
   },
   {
+    "id": "rw-silver-shell-shop-new-year-2026-decoration",
+    "eventTypeId": "silver-shell",
+    "list": "shop",
+    "itemId": "new-year-2026-decoration",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13185.5,
+    "source": "Her game screenshots, 31 Dec 2026"
+  },
+  {
     "id": "rw-silver-shell-shop-400-thundersnow-teleport-skin",
     "eventTypeId": "silver-shell",
     "list": "shop",
@@ -102850,7 +102860,7 @@
     "eventTypeId": "silver-shell",
     "list": "pack",
     "band": "Epic Silver Shell Pack",
-    "itemId": "resource-chest-purple-unnamed",
+    "itemId": "resource-chest-purple-wood-unnamed",
     "tile": "purple",
     "quantity": 200,
     "sortOrder": 13257,
@@ -102939,7 +102949,7 @@
     "eventTypeId": "silver-shell",
     "list": "pack",
     "band": "Mythic Silver Shell Pack",
-    "itemId": "resource-chest-purple-unnamed",
+    "itemId": "resource-chest-purple-wood-unnamed",
     "tile": "purple",
     "quantity": 400,
     "sortOrder": 13265,

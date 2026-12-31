@@ -479,3 +479,7 @@ patch, so this one was cut by colour: the page and shadow are neutral, the paper
 # SvS rules' section pictures (29 Dec 2026), in public/images/rules/, her own, sent 02:08
 Came transparent; only the empty border trimmed: location.png (pin on a map), battle.png (crossed swords), other.png (gold and blue globe).
 vs.png (her VS, sent 29 Dec 02:14, transparent, border trimmed): between the two states in the rules' title.
+
+# New Year's shop, her three pictures (31 Dec 2026, 03:00), in public/images/items/
+Came transparent; only the empty border trimmed: flyaway-choice.png (chest with the purple tree), new-year-2026-decoration.png (bell
+between two towers), jubilee-pact-avatar-frame.png (waits for its price before it goes in the shop).

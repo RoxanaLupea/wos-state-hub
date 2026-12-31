@@ -11684,6 +11684,7 @@
   "item.dream-mark.name": "Dream Mark",
   "item.wish-voucher.name": "Wish Voucher",
   "item.resource-chest-purple-unnamed.name": "Purple resource chest, name not seen",
+  "item.resource-chest-purple-wood-unnamed.name": "Resource chest on a purple square, name not seen",
   "item.wishful-crate-grey.name": "Grey crate with a snowflake, name not seen",
   "item.wishful-crate-green.name": "Green crate with a snowflake, name not seen",
   "item.wishful-crate-blue.name": "Blue crate with a snowflake, name not seen",
@@ -12521,6 +12522,8 @@
   "item.silvershell-chest.name": "Silvershell Chest",
   "item.zenithshell-chest.name": "Zenithshell Chest",
   "item.polar-hothouse.name": "Polar Hothouse",
+  "item.new-year-2026-decoration.name": "New Year 2026 decoration (a bell between two towers), name not seen",
+  "item.jubilee-pact-avatar-frame.name": "Jubilee Pact Avatar Frame (Permanent)",
   "item.snowdrift-dreamland.name": "Snowdrift Dreamland (Permanent)",
   "item.nice-job-emote.name": "Action Emote: Nice Job!",
   "item.memories-of-time-nameplate.name": "Memories of Time Nameplate (Permanent)",
@@ -12733,5 +12736,7 @@
   "reward.rw-silver-shell-rates-silvershell-chest-0-1-silver-shell.rowLabel": "0.1%",
   "reward.rw-silver-shell-rates-zenithshell-chest-94-9-silver-shell.rowLabel": "94.9%",
   "reward.rw-silver-shell-rates-zenithshell-chest-5-silver-shell.rowLabel": "5%",
-  "reward.rw-silver-shell-rates-zenithshell-chest-0-1-silver-shell.rowLabel": "0.1%"
+  "reward.rw-silver-shell-rates-zenithshell-chest-0-1-silver-shell.rowLabel": "0.1%",
+  "reward.rw-silver-shell-shop-new-year-2026-decoration.rowLabel": "100",
+  "reward.rw-silver-shell-shop-new-year-2026-decoration.note": "Limit 21"
 }

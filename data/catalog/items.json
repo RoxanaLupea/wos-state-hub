@@ -1506,6 +1506,10 @@
     "imageFile": "items/custom-resource-chest-lvl-3.png"
   },
   {
+    "id": "resource-chest-purple-wood-unnamed",
+    "imageFile": "items/resource-chest-lvl-1-2.png"
+  },
+  {
     "id": "wishful-crate-grey",
     "imageFile": "items/wishful-crate-grey.png"
   },
@@ -1713,6 +1717,14 @@
   {
     "id": "polar-hothouse",
     "imageFile": "items/polar-hothouse.png"
+  },
+  {
+    "id": "new-year-2026-decoration",
+    "imageFile": "items/new-year-2026-decoration.png"
+  },
+  {
+    "id": "jubilee-pact-avatar-frame",
+    "imageFile": "items/jubilee-pact-avatar-frame.png"
   },
   {
     "id": "snowdrift-dreamland",
