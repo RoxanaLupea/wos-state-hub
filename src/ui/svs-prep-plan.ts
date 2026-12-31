@@ -264,12 +264,11 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
 
 // Training not calculated, guessed in points from its days of speedups (her, 25 Dec 03:31: the estimate is points, with the
 // sign for about; 04:33: "we know their troop tier ... we're gonna estimate points"): troops of the account's tier trained
-// with all those days, at his own training speed, the day's and the title's.
-// The training speed that is the account's: its own, and the globe's over its city.
-export const accountTrainingSpeed = (amounts: { trainingSpeed: number; globe: number }) => (amounts.trainingSpeed || 0) + (amounts.globe || 0);
-export function trainingGuess(days: number, tier: number, title: number = MINISTER_TRAINING, ownSpeed = 0): number {
+// with all those days, at the speed the calculator's own rows use, with everything the player set or switched off (31 Dec:
+// it had a formula of its own, which missed Advanced Training).
+export function trainingGuess(amounts: Amounts, days: number, tier: number, title: number = MINISTER_TRAINING): number {
   const troop = TROOPS[tier];
-  return troop ? Math.floor(days * DAY_SECONDS * (1 + ownSpeed / 100 + STATE_SPEED.training + title) / troop.seconds) * troop.points : 0;
+  return troop ? Math.floor(days * DAY_SECONDS * speedOf('training', amounts, title) / troop.seconds) * troop.points : 0;
 }
 
 // The speed a buff's time is divided by: the account's own, the state's buff that day, the title's; Construction has the

@@ -6,8 +6,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 ## Now: the globe on the Training calculator (31 Dec evening)
 - LIVE 31 Dec 20:15 (her, 19:24: "we need one option for globes buffs too, we should be able to set the level of the globe"; 20:13: "Yes, put
   it live"; branch globe-buff), preview has it too. Percentages from a guide, data/captures/svs-prep-buffs.md. Pictures of globes IV to VI missing: III is shown.
-- Told her, not decided: the "about" estimate of Training with no troops added (trainingGuess) leaves out Advanced Training and still counts
-  Mobilize and the title when switched off.
+- LIVE 31 Dec 20:45 (her, 20:38: "Ok, fix it"; branch training-estimate): the "about" estimate of Training uses the calculator's own speed
+  (speedOf), so it counts Advanced Training and respects every switch. It gives the same as Train with all the speedups.
+- Being discussed (her, 20:38: "can someone only have 60% training speed? Could we calculate it for them?"): this preparation only 3 of the 16 with
+  training speedups typed a training speed; an empty one counts as 0. Trainer Tools I to VII, from a guide, sum to 202.2%.
 - SvS points checked with her screenshots of all 5 days (31 Dec): the calculator's are right. The list in wostools-daily-brief.json is old for
   charms (now Secret 90,000, Guide and Design 2,800) and Chief Gear (Lunar Amber 14,400, Design Plan 1,440, Polishing Solution 288,
   50 Hardened Alloy 144): asked if the notes should have them, no answer yet.
