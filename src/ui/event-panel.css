@@ -381,7 +381,9 @@
   .club-cell { padding-top: 0.1875rem; padding-bottom: 0.1875rem; }
   .club-cell.head img { width: 1.875rem; height: 1.875rem; }
 }
-.reward-tile img[src*="fishing-mockup"] { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+/* Pictures that fill their square, as in the game: the mockup skins, and teleport skins (Roxanne, 31 Dec: "they kind of take up
+   all the space"). */
+.reward-tile img[src*="fishing-mockup"], .reward-tile img[src*="thunder-summon"], .reward-tile img[src*="sword-of-ice"] { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .reward-tabs { display: grid; gap: 0.25rem; padding: 0.1875rem; margin: 0.125rem 0 0.625rem; border-radius: 0.625rem; background: rgba(255, 255, 255, 0.06); }
 .reward-tab { border: none; background: none; padding: 0.4375rem 0.125rem; border-radius: 0.5rem; font: inherit; font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
 .reward-tab.on { background: rgba(255, 255, 255, 0.14); color: var(--text); }
