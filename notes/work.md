@@ -3,6 +3,15 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: the globe on the Training calculator (31 Dec evening)
+- LIVE 31 Dec 20:15 (her, 19:24: "we need one option for globes buffs too, we should be able to set the level of the globe"; 20:13: "Yes, put
+  it live"; branch globe-buff), preview has it too. Percentages from a guide, data/captures/svs-prep-buffs.md. Pictures of globes IV to VI missing: III is shown.
+- Told her, not decided: the "about" estimate of Training with no troops added (trainingGuess) leaves out Advanced Training and still counts
+  Mobilize and the title when switched off.
+- SvS points checked with her screenshots of all 5 days (31 Dec): the calculator's are right. The list in wostools-daily-brief.json is old for
+  charms (now Secret 90,000, Guide and Design 2,800) and Chief Gear (Lunar Amber 14,400, Design Plan 1,440, Polishing Solution 288,
+  50 Hardened Alloy 144): asked if the notes should have them, no answer yet.
+
 ## Now: R4s set a player's alliance, whole profiles on a computer, the export's text (29 Dec evening)
 - LIVE 29 Dec 22:31 (her: "put both of them on live"; branch set-player-alliance), preview has it too: Edit under the alliance's logo on a profile (R4s and
   admins), a small panel under it: the 4 main alliances and More, one tap saves. The card says "now in X" while the game
