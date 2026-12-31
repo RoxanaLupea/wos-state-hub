@@ -23,7 +23,7 @@ import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { EDIT_ICON } from './edit-icon.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, GLOBE_TRAINING, accountTrainingSpeed, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 export const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -38,6 +38,8 @@ export const TITLE_NAME: Record<Title, string> = { vp: 'Vice President', moe: 'M
 // Her title pictures (23 Dec).
 export const TITLE_PICTURE: Record<Title, string> = { vp: 'titles/vice-president', moe: 'titles/minister-of-education' };
 // The buffs are the President's skills, for all State Chiefs for 24 hours (her screenshot of President Skills, 23 Dec).
+// The globe's picture at the level that gives this much speed; IV to VI have none yet and show III's.
+const globePicture = (speed: number) => `map/castle-skin/frost-sphere-${Math.max(1, Math.min(3, GLOBE_TRAINING.indexOf(speed) + 1))}`;
 const SKILL: Record<Buff, { name: string; value: string; speed: string; picture: string }> = {
   construction: { name: 'Mercantilism', value: '+10%', speed: 'Construction speed', picture: 'president-skills/mercantilism' },
   research: { name: 'Research Advancement', value: '+10%', speed: 'Research speed', picture: 'president-skills/research-advancement' },
@@ -393,7 +395,8 @@ abstract class BuffKind {
     // and the level has to be discrete"; the picture as tall as the words beside it. Four skills or fewer (Research,
     // Training) sit on one line with the speed (14:07: "All 5 will be on one line"); there a long name goes on two lines,
     // broken at its middle space ("research advancement on 2 lines, then the 10% research speed").
-    const oneLine = !building;
+    // Training has five since the globe (31 Dec): with the speed they fill two lines of three, so no name is cut.
+    const oneLine = research;
     const shown = (name: string) => { if (!oneLine || name.length < 13) return name; const spaces = Array.from(name.matchAll(/ /g)).map(one => one.index ?? 0);
       const at = spaces.sort((x, y) => Math.abs(x - name.length / 2) - Math.abs(y - name.length / 2))[0]; return at ? `${name.slice(0, at)}<br class="sp-br"> ${name.slice(at + 1)}` : name; };
     // The whole card is what is pressed (her, 25 Dec 18:49: "it's terrible that we can only click on that tiny line.
@@ -419,6 +422,9 @@ abstract class BuffKind {
     // On unless switched off, as every buff here is (her, 25 Dec 21:21: "Advanced training should be on by default, like all these buffs").
     if (this.id === 'training') switches.push(flip('form/advanced-training', 'Advanced Training', 'noAdvancedTraining', !a.noAdvancedTraining, !a.noAdvancedTraining ? `+${Math.round(ADVANCED_TRAINING * 100)}% ${speed}` : 'Chief order: off'));
     if (research) levels.push(pick('experts/agnes', 'Agnes', 'agnes', [1, 2, 3, 4, 5], agnes ? `+${AGNES_RESEARCH[agnes - 1]}% research speed` : 'Expert: none'));
+    // The globe over the player's city (her, 31 Dec 19:24: "we need one option for globes buffs too, we should be able to
+    // set the level of the globe"). It speeds up training only.
+    if (this.id === 'training') levels.push(pick(globePicture(a.globe), 'Frost Sphere', 'globe', GLOBE_TRAINING, a.globe ? `+${typed(a.globe)}% ${speed}` : 'Globe: none'));
     levels.push(pick('experts/valeria', 'Valeria', 'valeria', [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], a.valeria ? `+${typed(Math.min(20, a.valeria))}% points` : 'Expert: none'));
     switches.push(flip(SKILL[this.id].picture, SKILL[this.id].name, 'noState', !a.noState, a.noState ? 'State buff: off' : `+${state}% ${speed}`));
     const holder = this.id === 'training' ? 'moe' : 'vp';
@@ -438,7 +444,7 @@ abstract class BuffKind {
     // deactivate them in the calculation").
     const note = `<button type="button" class="sp-speed-note sp-fold" data-prep="fold|buffs" aria-expanded="${!prep.fold.buffs}"><span>${prep.fold.buffs ? `${this.name} speed <b>${this.speedTotal(a).toLocaleString('en-US', { maximumFractionDigits: 2 })}%</b>` : `${this.name} speed already includes every bonus that is active now. Switch those off here.`}</span>${FOLD}</button>`;
     if (prep.fold.buffs) return note;
-    return `${note}<div class="sp-buffs${oneLine ? ' line' : ''}">${oneLine ? levels.concat(switches).join('') : blank(levels) + blank(switches)}${before}</div>`;
+    return `${note}<div class="sp-buffs${oneLine ? ' line' : building ? '' : ' thirds'}">${!building ? levels.concat(switches).join('') : blank(levels) + blank(switches)}${before}</div>`;
 
   }
   // The speed everything set adds up to, in percent.
@@ -446,7 +452,7 @@ abstract class BuffKind {
     const agnes = Math.max(0, Math.min(5, Math.round(a.agnes)));
     return (Number(a[this.speedKey]) || 0) + (a.noState ? 0 : Math.round(STATE_SPEED[this.id] * 100)) + (a.noTitle ? 0 : Math.round((this.id === 'training' ? MINISTER_TRAINING : VICE_PRESIDENT) * 100)) +
       (this.id === 'construction' ? a.zinman + a.buildersAide : 0) + (this.id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] : 0) +
-      (this.id === 'training' && !a.noAdvancedTraining ? Math.round(ADVANCED_TRAINING * 100) : 0);
+      (this.id === 'training' ? (a.globe || 0) + (a.noAdvancedTraining ? 0 : Math.round(ADVANCED_TRAINING * 100)) : 0);
   }
   // The buff's part of the calculator: a row per upgrade or troops, then the button that adds one and the total.
   // The buff's calculator: the speed its rows use, added up; the rows; then Add and the buff's total on one line.
@@ -782,7 +788,7 @@ class TrainingBuff extends BuffKind {
   protected override canAdd(plans: Plans): boolean { return !(['promote', 'train'] as const).every(kind => plans.training.rows.some(row => row.kind === kind)); }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const tier = prep.topTier || 11;
-    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, a.trainingSpeed) * valeriaBonus(a))) : '';
+    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, accountTrainingSpeed(a)) * valeriaBonus(a))) : '';
   }
   readonly emptyWords = 'Add the troops you plan to train or promote for exact points.';
   have(a: Amounts, outcome: BuffOutcome): string {
@@ -791,7 +797,7 @@ class TrainingBuff extends BuffKind {
   override estimate(outcome: BuffOutcome): { words: string; value: string } {
     if (outcome.calculated) return super.estimate(outcome);
     // Not calculated: its days of speedups as troops of his top tier; while the tier is not known, the days themselves.
-    return { words: 'points', value: '≈ ' + whole(trainingGuess(outcome.days, prep.topTier || 11, undefined, prep.mine.amounts.trainingSpeed) * valeriaBonus(prep.mine.amounts)) };
+    return { words: 'points', value: '≈ ' + whole(trainingGuess(outcome.days, prep.topTier || 11, undefined, accountTrainingSpeed(prep.mine.amounts)) * valeriaBonus(prep.mine.amounts)) };
   }
   // The first rows: the promotion to his top tier and its training; after that, another promotion, before the training
   // (which takes all the speedups left).
@@ -871,7 +877,7 @@ class Section {
     if (this.has('training') && !all.training.calculated && all.training.days > 0) {
       const id = (one as Partial<Applicant>).id;
       const tier = (id && id !== myId() ? source?.tier?.(id) : prep.topTier) || 11;
-      sum.points += Math.round(trainingGuess(all.training.days, tier, TITLE_TRAINING[title], one.amounts.trainingSpeed) * valeriaBonus(one.amounts));
+      sum.points += Math.round(trainingGuess(all.training.days, tier, TITLE_TRAINING[title], accountTrainingSpeed(one.amounts)) * valeriaBonus(one.amounts));
       sum.days = 0;
     }
     // Refined works on buildings and on research. Neither calculated and on different days: each day counts it, the most
@@ -1203,9 +1209,9 @@ function popMarkup(outcomesNow: Outcomes): string {
     const now = Math.round(Number(prep.mine.amounts[pop.key]) || 0);
     // No Confirm: the level pressed is the level, and a press anywhere else closes the picker (her, 25 Dec 21:23: "for
     // setting skills, I really don't think we should need a confirm. Clicking away is enough").
-    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.picture)}" alt="">` +
+    return `<div class="sp-pop${pop.near ? ' near' : ''}" data-prep="pop|ok"><div class="sp-pop-card sp-pop-level" data-prep="pop|stay"${pop.near ? ` style="left:${Math.round(pop.near[0])}px;top:${Math.round(pop.near[1])}px"` : ''}><div class="sp-pop-head"><img src="${ITEM(pop.key === 'globe' ? globePicture(now) : pop.picture)}" alt="">` +
       `<span class="sp-pop-what"><b>${pop.name}</b></span></div>` +
-      `<div class="sp-tiers plain">${pop.values.map((value, at) => `<button type="button" class="sp-tier${value === now ? ' on' : ''}" data-prep="skl|${value}"><b>Lv. ${at + 1}</b></button>`).reverse().join('')}</div></div></div>`;
+      `<div class="sp-tiers plain${pop.values.length === 6 ? ' six' : ''}">${pop.values.map((value, at) => `<button type="button" class="sp-tier${value === now ? ' on' : ''}" data-prep="skl|${value}"><b>Lv. ${at + 1}</b></button>`).reverse().join('')}</div></div></div>`;
   }
   if (pop.kind === 'rlevel') {
     // A research's level, in the site's own picker (her, 25 Dec 18:21: the phone's own list "is not in our style", and
@@ -1252,7 +1258,7 @@ function calculatorCard(all: Outcomes): string {
   // days of speedups: the line shows what the calculator's head shows for it, those days as troops trained (her, 26 Dec
   // 00:59: "Training is still 0 on the points").
   const cellPoints = (id: Buff): number => id === 'training' && !all.training.calculated
-    ? Math.round(trainingGuess(all.training.days, prep.topTier || 11, undefined, prep.mine.amounts.trainingSpeed) * valeriaBonus(prep.mine.amounts)) : all[id].points;
+    ? Math.round(trainingGuess(all.training.days, prep.topTier || 11, undefined, accountTrainingSpeed(prep.mine.amounts)) * valeriaBonus(prep.mine.amounts)) : all[id].points;
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
