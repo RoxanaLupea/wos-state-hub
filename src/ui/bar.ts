@@ -7,7 +7,7 @@
 // Nothing here measures anything; the exact places are set afterwards, in
 // layout-bars.ts, once the browser knows how wide a day column is.
 
-import { festivePattern } from './festive-patterns';
+import { festivePattern } from './festive-patterns.ts';
 import {
   eventBarSubtitle, eventTypeById, seasonOf, eventTypeColor, eventTypeColorEnd, eventTypeInitials, eventTypeName, eventTypeShortName, eventTypeTag,
   SVS_FAMILY, eventStepsByEventType, festivalPacks, hasLogoColors, logoColors, phaseName, showsTimesInLine, windowLabel

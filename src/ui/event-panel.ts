@@ -4,7 +4,7 @@
 // and beside that an info view with the notes, the rules, the points and the rewards.
 // The button in the head swaps between the two.
 
-import { festivePattern } from './festive-patterns';
+import { festivePattern } from './festive-patterns.ts';
 import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
