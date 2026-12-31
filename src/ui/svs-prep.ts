@@ -23,7 +23,7 @@ import { pictureAddress, playerPictureMarkup } from './broken-picture.ts';
 import { forgetPlayerSearch, playerSearchChoice, playerSearchField } from './player-search.ts';
 import { playerPictureForExport, savePrepApplication, savePrepConfirmed, savePrepRejected, savePrepSettings, sendNotice, type NoticeRow, type PrepApplicationRow, type PrepConfirmedRow, type PrepRejectedRow, type PrepSettingsRow } from '../data/svs-prep.ts';
 import { EDIT_ICON } from './edit-icon.ts';
-import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, GLOBE_TRAINING, accountTrainingSpeed, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
+import { BLANK_AMOUNTS, BUFF_ORDER, DAY_SECONDS, MINISTER_TRAINING, AGNES_HOURS, AGNES_RESEARCH, BUILDERS_AIDE, DOUBLE_TIME, ADVANCED_TRAINING, GLOBE_TRAINING, POINTS, STATE_SPEED, VICE_PRESIDENT, upgradeNeeds, valeriaBonus, TROOP_TIERS, UPGRADES, blankPlans, newTroopRows, newUpgradeRow, outcomes, readAmounts, readPlans, trainingGuess, type UpgradeRow,
   type Amounts, type BuffOutcome, type Outcomes, type OwnShare, type PlainAmount, type Plans, type RowOutcome, type Used } from './svs-prep-plan.ts';
 
 export const ITEM = (name: string) => imageUrl(name.includes('/') ? name : 'items/' + name);
@@ -788,7 +788,7 @@ class TrainingBuff extends BuffKind {
   protected override canAdd(plans: Plans): boolean { return !(['promote', 'train'] as const).every(kind => plans.training.rows.some(row => row.kind === kind)); }
   fromStock(a: Amounts, outcome: BuffOutcome): string {
     const tier = prep.topTier || 11;
-    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(outcome.days, tier, undefined, accountTrainingSpeed(a)) * valeriaBonus(a))) : '';
+    return outcome.days > 0 ? this.stockRow('speedup-training', daysText(outcome.days), `of speedups, as T${tier} troops trained`, Math.round(trainingGuess(a, outcome.days, tier) * valeriaBonus(a))) : '';
   }
   readonly emptyWords = 'Add the troops you plan to train or promote for exact points.';
   have(a: Amounts, outcome: BuffOutcome): string {
@@ -797,7 +797,7 @@ class TrainingBuff extends BuffKind {
   override estimate(outcome: BuffOutcome): { words: string; value: string } {
     if (outcome.calculated) return super.estimate(outcome);
     // Not calculated: its days of speedups as troops of his top tier; while the tier is not known, the days themselves.
-    return { words: 'points', value: '≈ ' + whole(trainingGuess(outcome.days, prep.topTier || 11, undefined, accountTrainingSpeed(prep.mine.amounts)) * valeriaBonus(prep.mine.amounts)) };
+    return { words: 'points', value: '≈ ' + whole(trainingGuess(prep.mine.amounts, outcome.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) };
   }
   // The first rows: the promotion to his top tier and its training; after that, another promotion, before the training
   // (which takes all the speedups left).
@@ -877,7 +877,7 @@ class Section {
     if (this.has('training') && !all.training.calculated && all.training.days > 0) {
       const id = (one as Partial<Applicant>).id;
       const tier = (id && id !== myId() ? source?.tier?.(id) : prep.topTier) || 11;
-      sum.points += Math.round(trainingGuess(all.training.days, tier, TITLE_TRAINING[title], accountTrainingSpeed(one.amounts)) * valeriaBonus(one.amounts));
+      sum.points += Math.round(trainingGuess(one.amounts, all.training.days, tier, TITLE_TRAINING[title]) * valeriaBonus(one.amounts));
       sum.days = 0;
     }
     // Refined works on buildings and on research. Neither calculated and on different days: each day counts it, the most
@@ -1258,7 +1258,7 @@ function calculatorCard(all: Outcomes): string {
   // days of speedups: the line shows what the calculator's head shows for it, those days as troops trained (her, 26 Dec
   // 00:59: "Training is still 0 on the points").
   const cellPoints = (id: Buff): number => id === 'training' && !all.training.calculated
-    ? Math.round(trainingGuess(all.training.days, prep.topTier || 11, undefined, accountTrainingSpeed(prep.mine.amounts)) * valeriaBonus(prep.mine.amounts)) : all[id].points;
+    ? Math.round(trainingGuess(prep.mine.amounts, all.training.days, prep.topTier || 11) * valeriaBonus(prep.mine.amounts)) : all[id].points;
   // On a phone the calculator is a line on the page that opens over it, as tall as the screen (her, 25 Dec 16:47: "for the
   // phone, the calculator should open a ... pop-up"). There its line on the page is the three buffs, each with the points
   // planned for it, and a tap on one opens the calculator on it; the cells and the way back show only there.
