@@ -3580,7 +3580,10 @@ function showPickBox(box: HTMLDialogElement, tapped: HTMLElement): void {
   const layers = card ? getComputedStyle(card).backgroundImage : '';
   box.style.background = layers.includes('url(') ? layers.slice(layers.lastIndexOf('linear-gradient(')) : layers;
   box.showModal();
-  const left = Math.max(8, Math.min(place.left, window.innerWidth - box.offsetWidth - 8));
+  // Inside the event's panel, never past its edges (Roxanne, 31 Dec: "Why is the first one getting outside of the panel area").
+  const panel = tapped.closest<HTMLElement>('.event-page')?.getBoundingClientRect();
+  const from = Math.max(8, (panel?.left ?? 0) + 8), to = Math.min(window.innerWidth, panel?.right ?? window.innerWidth) - 8;
+  const left = Math.max(from, Math.min(place.left, to - box.offsetWidth));
   const under = place.bottom + 6;
   const top = under + box.offsetHeight + 8 > window.innerHeight ? Math.max(8, place.top - box.offsetHeight - 6) : under;
   Object.assign(box.style, { left: left + 'px', top: top + 'px' });

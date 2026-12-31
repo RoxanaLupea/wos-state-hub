@@ -1534,7 +1534,7 @@
 .event-tree.has-packs { margin-top: 0.75rem; }
 
 /* A chest the player picks one item from: its tile is a button that opens the Reward Rates sheet with the choices. */
-.chest-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.chest-open { display: inline-flex; vertical-align: top; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 
 /* A custom chest's pick slots: buttons with the "+" until a pick fills them; a filled slot carries the swap mark in its
    bottom left corner, as in the game. */
