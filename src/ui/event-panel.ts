@@ -722,12 +722,12 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
 function shopLookStyle(eventTypeId: string, look: ShopLook): string {
   const fade = (colours: string[]) => `linear-gradient(to bottom, ${colours.join(', ')})`;
   const event = eventTypeById(eventTypeId);
-  const pattern = festivePattern(event?.barPattern ?? eventTypeById(event?.partOf ?? '')?.barPattern)?.card;
+  const pattern = festivePattern(event?.barPattern ?? eventTypeById(event?.partOf ?? '')?.barPattern);
   const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
     `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
   return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
     `--price-ink:${look.ink}`, `--milestone-line:${look.line}`, `--points-strip:${look.strip ? fade(look.strip) : 'none'}`,
-    `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern ?? 'none'}`, ...squares].join(';');
+    `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern?.card ?? 'none'}`, `--daily-pattern:${pattern?.dailyCard ?? pattern?.card ?? 'none'}`, ...squares].join(';');
 }
 
 // A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the

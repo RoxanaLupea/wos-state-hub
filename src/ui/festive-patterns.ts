@@ -9,7 +9,8 @@ interface FestivePattern {
   dotClass: string;                                     // the timeline's dots (event-panel.css)
   dotColour: string;
   scatter?: (width: number, height: number) => string;  // SVG shapes over the header and band, in one drawing
-  card?: string;                                        // a CSS background layer over a shop's card, faint, low in its corners
+  card?: string;                                        // a CSS background layer over a shop's card
+  dailyCard?: string;                                   // the same over its daily cards, in their own shade
 }
 
 // In single quotes: the bar's background goes into a style="..." attribute.
@@ -22,8 +23,6 @@ const JOINED = '<ellipse cx="-7.2" cy="7.6" rx="3.7" ry="2.8" transform="rotate(
 const SIXTEENTHS = '<ellipse cx="-7.2" cy="7.6" rx="3.7" ry="2.8" transform="rotate(-20 -7.2 7.6)"/><ellipse cx="4.8" cy="5.4" rx="3.7" ry="2.8" transform="rotate(-20 4.8 5.4)"/>' +
   '<path d="M-4.7 7V-8.2L8.3 -10.8V4.8H6.7V-7.6L-3.1 -5.6V7Z"/><path d="M-4 -2.6L7.6 -4.9V-2.6L-4 -0.3Z"/>';
 const NOTE_GOLD = '#FFE3A0';
-// The game's own notes over its points strip, a warmer gold, so they stay gold on the night purple.
-const NOTE_WARM = '#FFC878';
 const note = (shape: string, x: number, y: number, size: number, turn: number, strength: number) =>
   `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="${NOTE_GOLD}" fill-opacity="${strength}">${shape}</g>`;
 
@@ -33,18 +32,36 @@ const NOTES_ON_BAR = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height
   note(SIXTEENTHS, 165, 14, 0.44, -6, 0.4) + note(EIGHTH, 188, 17, 0.32, 12, 0.3) + note(JOINED, 210, 9, 0.38, -8, 0.36) +
   note(EIGHTH, 231, 16, 0.4, 8, 0.36) + '</svg>';
 
-const NOTES_ON_CARD = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 113" preserveAspectRatio="none">' +
-  note(EIGHTH, 10, 48, 0.6, -8, 0.14) + note(JOINED, 13, 69, 0.72, -10, 0.2) + note(SIXTEENTHS, 80, 63, 0.76, -4, 0.17) + '</svg>';
+// On a shop's card, traced from the game's own card (her screenshot, 31 Dec 2026: "The notes are not the same"): an eighth on
+// the left, two joined ones low on the left and on the right, over five music lines that hang between them, all in a lighter
+// shade of the card's colour. Drawn on the game's card, 300 by 384, which is the shape of ours.
+const GAME_EIGHTH = '<path d="M128 150L160 45Q168 28 174 14Q182 48 205 72Q222 100 204 124Q194 140 178 148Q190 112 178 92Q170 82 158 78L136 150Z"/>' +
+  '<ellipse cx="103" cy="147" rx="33" ry="28" transform="rotate(-15 103 147)"/>';
+const GAME_JOINED = '<path d="M900 205Q900 188 915 182L985 152Q1000 148 1002 160L1016 282L994 290L986 196L918 224L927 316L905 318Z"/>' +
+  '<ellipse cx="898" cy="318" rx="31" ry="27" transform="rotate(-15 898 318)"/><ellipse cx="985" cy="286" rx="31" ry="27" transform="rotate(-15 985 286)"/>';
+const GAME_JOINED_LOW = '<path d="M205 262Q208 248 222 246L300 236Q310 236 309 250L286 365L266 362L284 278L214 286L190 362L172 352Z"/>' +
+  '<ellipse cx="157" cy="357" rx="33" ry="26" transform="rotate(-12 157 357)"/><ellipse cx="252" cy="362" rx="35" ry="27" transform="rotate(-12 252 362)"/>';
+const GAME_LINES = '<path d="M10 45C250 90 420 185 720 183S1000 170 1085 155M10 95C250 130 420 225 650 235S1000 215 1085 205' +
+  'M10 155C200 185 400 290 700 295S1000 270 1085 255M10 215C200 240 400 335 700 345S1000 330 1085 320M10 265C200 290 400 385 700 402S1000 385 1085 370"/>';
+const notesOnCard = (colour: string, strength: number) => `${svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 384" preserveAspectRatio="none">' +
+  `<g transform="translate(0 180) scale(0.2727)" fill="${colour}"><g fill="none" stroke="${colour}" stroke-width="7" opacity="${strength * 0.5}">${GAME_LINES}</g>` +
+  [GAME_EIGHTH, GAME_JOINED_LOW, GAME_JOINED].map(shape => `<g opacity="${strength}">${shape}</g>`).join('') + '</g></svg>')} center / 100% 100% no-repeat`;
 
-// Over the header and the band: a few sizes, further apart, softer than the bar's, so the name and the tabs read first.
-const HEADER_NOTES: [string, number, number, number, number, number][] = [[EIGHTH, 222, 20, 0.75, 8, 0.32],
-  [SIXTEENTHS, 205, 72, 1.0, -8, 0.32], [EIGHTH, 268, 24, 0.9, 12, 0.38], [JOINED, 330, 62, 1.25, -10, 0.44]];
+// Over the header and the band: the game's own notes in its gold, as they stand by the shop's points, a few sizes, apart
+// from each other and clear of the name and the dates.
+const NOTE_WARM = '#F7CE7D';
+const centred = (shape: string, x: number, y: number) => `<g transform="scale(0.125) translate(${-x} ${-y})">${shape}</g>`;
+const HEADER_EIGHTH = centred(GAME_EIGHTH, 140, 90), HEADER_JOINED = centred(GAME_JOINED, 942, 245);
+const HEADER_NOTES: [string, number, number, number, number, number][] = [[HEADER_EIGHTH, 224, 20, 0.7, 0, 0.55],
+  [HEADER_JOINED, 206, 70, 0.95, -4, 0.55], [HEADER_EIGHTH, 268, 26, 0.95, 6, 0.65], [HEADER_JOINED, 330, 62, 1.3, 0, 0.75]];
 const HEADER_NOTES_WIDTH = 400;
 function headerNotes(width: number, height: number): string {
   let drawn = '';
   for (let start = 0; start < width; start += HEADER_NOTES_WIDTH) {
     for (const [shape, x, y, size, turn, strength] of HEADER_NOTES) {
-      if (start + x - 16 < width && y - 16 < height) drawn += note(shape, start + x, y, size, turn, strength).replace(NOTE_GOLD, NOTE_WARM);
+      if (start + x - 16 < width && y - 16 < height) {
+        drawn += `<g transform="translate(${start + x} ${y}) rotate(${turn}) scale(${size})" fill="${NOTE_WARM}" opacity="${strength}">${shape}</g>`;
+      }
     }
   }
   return drawn;
@@ -57,7 +74,7 @@ const PATTERNS: Record<FestivePatternName, FestivePattern> = {
     dotClass: 'snow', dotColour: '#FFFFFF',
     bar: 'url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2724%27%20viewBox%3D%270%200%2096%2024%27%3E%3Cg%20transform%3D%27translate%2810%207%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.38%27%20stroke-width%3D%270.64%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.2V3.2M-2.77%20-1.6L2.77%201.6M-2.77%201.6L2.77%20-1.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2831%2017%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.3%27%20stroke-width%3D%270.44%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.2V2.2M-1.91%20-1.1L1.91%201.1M-1.91%201.1L1.91%20-1.1%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2852%208%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%270.52%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.6V2.6M-2.25%20-1.3L2.25%201.3M-2.25%201.3L2.25%20-1.3%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2874%2015%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%270.68%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.4V3.4M-2.94%20-1.7L2.94%201.7M-2.94%201.7L2.94%20-1.7%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2890%205%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.28%27%20stroke-width%3D%270.36%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-1.8V1.8M-1.56%20-0.9L1.56%200.9M-1.56%200.9L1.56%20-0.9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) repeat-x left center / auto 100%'
   },
-  notes: { dotClass: 'note', dotColour: NOTE_GOLD, bar: `${svgUrl(NOTES_ON_BAR)} repeat-x left center / auto 100%`, scatter: headerNotes, card: `${svgUrl(NOTES_ON_CARD)} center / 100% 100% no-repeat` }
+  notes: { dotClass: 'note', dotColour: NOTE_GOLD, bar: `${svgUrl(NOTES_ON_BAR)} repeat-x left center / auto 100%`, scatter: headerNotes, card: notesOnCard('#CC90F8', 0.36), dailyCard: notesOnCard('#FFF2A0', 0.5) }
 };
 
 export function festivePattern(name: FestivePatternName | undefined): FestivePattern | null {

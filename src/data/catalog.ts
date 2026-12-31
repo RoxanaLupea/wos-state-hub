@@ -24,7 +24,6 @@ export interface TabBand {
   body: string;         // the card under the band, also what shows in the open tab
   title: string;        // the event's name on the band's colour
   subtitle: string;     // the dates under it
-  stripes?: string;     // the game's faint upright stripes in the card under the band: every other one in this colour (New Year)
   pattern?: 'snowflakes' | 'notes'; // the event's festive pattern over the band's colour (festive-patterns.ts)
 }
 
