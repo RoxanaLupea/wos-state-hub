@@ -37,6 +37,9 @@ export const DOUBLE_TIME = 0.2;
 // The chief order Advanced Training: "Increases troop training speed by 20% for 2 hours" (her screenshot of the order,
 // 25 Dec 19:31; data/captures/svs-prep-buffs.md).
 export const ADVANCED_TRAINING = 0.2;
+// The globe (the city skin Frost Sphere, levels I to VI) whose domain covers the player's city: training speed, by level.
+// Only the highest one covering a city counts. Guide: whiteoutsurvival.wiki, read 31 Dec 2026; not yet checked in the game.
+export const GLOBE_TRAINING = [2, 4, 6, 9, 12, 15];
 // The most Valeria's first skill adds to the points of the preparation (the same calculator: 2% a level, ten levels).
 export const VALERIA_MOST = 20;
 export const valeriaBonus = (amounts: { valeria: number }) => 1 + Math.min(VALERIA_MOST, Math.max(0, amounts.valeria || 0)) / 100;
@@ -48,14 +51,14 @@ export const MINISTER_TRAINING = 0.5;
 // null until typed, and until then the card has what the cards before it left.
 export interface Amounts { constructionDays: number; researchDays: number; trainingDays: number; generalDays: number;
   fireCrystals: number; refined: number; shards: number; constructionSpeed: number; researchSpeed: number; trainingSpeed: number;
-  zinman: number; buildersAide: number; doubleTime: number; noDoubleTime: number; advancedTraining: number; noAdvancedTraining: number; agnes: number; valeria: number; noState: number; noTitle: number;
+  zinman: number; buildersAide: number; doubleTime: number; noDoubleTime: number; advancedTraining: number; noAdvancedTraining: number; globe: number; agnes: number; valeria: number; noState: number; noTitle: number;
   researchGeneralDays: number | null; trainingGeneralDays: number | null; researchRefined: number | null }
 // The amounts typed on a later card in place of what was left.
 export type OwnShare = 'researchGeneralDays' | 'trainingGeneralDays' | 'researchRefined';
 export type PlainAmount = Exclude<keyof Amounts, OwnShare>;
 const OWN_SHARES: OwnShare[] = ['researchGeneralDays', 'trainingGeneralDays', 'researchRefined'];
 export const BLANK_AMOUNTS: Amounts = { constructionDays: 0, researchDays: 0, trainingDays: 0, generalDays: 0, fireCrystals: 0, refined: 0, shards: 0,
-  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, zinman: 0, buildersAide: 0, doubleTime: 0, noDoubleTime: 0, advancedTraining: 0, noAdvancedTraining: 0, agnes: 0, valeria: 0, noState: 0, noTitle: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
+  constructionSpeed: 0, researchSpeed: 0, trainingSpeed: 0, zinman: 0, buildersAide: 0, doubleTime: 0, noDoubleTime: 0, advancedTraining: 0, noAdvancedTraining: 0, globe: 0, agnes: 0, valeria: 0, noState: 0, noTitle: 0, researchGeneralDays: null, trainingGeneralDays: null, researchRefined: null };
 
 // A row of a calculator. An upgrade: what, the level it starts from, the level it stops at (-1: as far as it goes).
 // Troops: promoted from a tier to another, so many of them; or trained, of a tier, as many as the speedups left allow.
@@ -262,6 +265,8 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
 // Training not calculated, guessed in points from its days of speedups (her, 25 Dec 03:31: the estimate is points, with the
 // sign for about; 04:33: "we know their troop tier ... we're gonna estimate points"): troops of the account's tier trained
 // with all those days, at his own training speed, the day's and the title's.
+// The training speed that is the account's: its own, and the globe's over its city.
+export const accountTrainingSpeed = (amounts: { trainingSpeed: number; globe: number }) => (amounts.trainingSpeed || 0) + (amounts.globe || 0);
 export function trainingGuess(days: number, tier: number, title: number = MINISTER_TRAINING, ownSpeed = 0): number {
   const troop = TROOPS[tier];
   return troop ? Math.floor(days * DAY_SECONDS * (1 + ownSpeed / 100 + STATE_SPEED.training + title) / troop.seconds) * troop.points : 0;
@@ -275,7 +280,7 @@ export function speedOf(id: BuffId, amounts: Amounts, title: number): number {
   const agnes = Math.max(0, Math.min(5, Math.round(amounts.agnes)));
   // The state's buff and the title count unless the account turns them off (her, 25 Dec 05:36: on by default).
   const speed = 1 + own / 100 + (amounts.noState ? 0 : STATE_SPEED[id]) + (amounts.noTitle ? 0 : title) + (id === 'construction' ? (amounts.zinman + amounts.buildersAide) / 100 : 0) +
-    (id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] / 100 : 0) + (id === 'training' && !amounts.noAdvancedTraining ? ADVANCED_TRAINING : 0);
+    (id === 'research' && agnes ? AGNES_RESEARCH[agnes - 1] / 100 : 0) + (id === 'training' ? amounts.globe / 100 + (amounts.noAdvancedTraining ? 0 : ADVANCED_TRAINING) : 0);
   // Double Time counts unless the account turns it off (her, 25 Dec 20:09: "Double time needs to be on by default"), as
   // the state's buff and the title do; the older doubleTime, off until turned on, is no longer read.
   return id === 'construction' && !amounts.noDoubleTime ? speed / (1 - DOUBLE_TIME) : speed;

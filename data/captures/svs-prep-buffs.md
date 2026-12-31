@@ -49,3 +49,10 @@ the game gives for an upgrade (the wiki calculator's base-time number or speedup
   each other is taken from how the speeds are already counted, not read from the game.
 - Her pictures for it and for the speeds (transparent, cropped to their content, 512 px): public/images/form/
   advanced-training.png, training-speed.png, research-speed.png, construction-speed.png.
+
+## The globe (city skin Frost Sphere), added 31 Dec 2026
+
+- Not from the game (guide): whiteoutsurvival.wiki, read 31 Dec 2026. Training speed for a city inside its domain: +2 / 4 / 6 / 9 / 12 / 15%
+  for levels I to VI. Its other bonuses (gathering, defender attack and defense) do not touch the preparation. Only the highest
+  globe covering a city counts. Waits for a screenshot of a globe's bonus from the game.
+- On the Training calculator only (GLOBE_TRAINING in src/ui/svs-prep-plan.ts), no level until the player picks one.
