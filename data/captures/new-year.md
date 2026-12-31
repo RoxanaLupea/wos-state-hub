@@ -48,7 +48,8 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 - Shop has two more than WoSTools: a 2026 decoration (limit 21, 100 shells) after the nameplate, name not seen; Jubilee Pact Avatar
   Frame (Permanent), Troops' Defense +2%, 60 shells, limit 1, right after the nameplate for a player
   without it (her, 03:23); last and Owned on hers. The Flyaway chest shows a purple tree.
-- Not seen: Dawn Rhythm and Dawn Symphony packs; the snowflake chest in the shell packs of 6 (their card shows six items).
+- The packs from 2,500 up end with the snowflake chest (grey, green, blue, purple, gold), and the top-up points are 2,500 to 50,000
+  (her screenshot, 03:44). The Prelude's two paid columns are not packs (her, 02:59).
 - Colours measured on these screenshots replace the video's: purple card #6738A9 to #9A5BB8, gold #E89F42 to #EFC169, points strip
   #D48267 to #B34C4C, body #521B25 in the game; ours is the purple curtain behind the musicians, #301333, plain (her, 31 Dec 02:30 and 03:06), snow #E5DFF0 and #FBEDDF.
 

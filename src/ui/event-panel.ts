@@ -194,26 +194,20 @@ function plainRewardTile(row: RewardRow, parts: { swap?: boolean } = {}): string
     '</span>';
 }
 
-// A reward tile anywhere on the site: a chest the player picks one item from opens the Reward Rates sheet with its
-// choices (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
+// A reward tile anywhere on the site: a chest opens what is inside it (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
 function rewardTile(row: RewardRow): string {
   const inside = (one: ItemChoice): RewardRow => ({ ...row, itemId: one.itemId, quantity: one.quantity, tile: one.tile ?? row.tile, rowLabel: one.chance ?? '' });
-  const choices = itemChoices(row.itemId).map(inside);
-  if (choices.length) {
-    // The custom packs' own pop-up: the items as tiles, on the spot (Roxanne, 31 Dec: "You are not allowed to create new things
-    // unless I am not happy with what we already have").
-    return chestButton(row, 'data-chest-open') + pickBox(itemName(row.itemId), choices.map(choice => plainRewardTile(choice)));
-  }
-  // A chest that pays by chance opens its chances: its own, or the ones its event gives, the same as in the event's "i"
-  // (Roxanne, 31 Dec: "when I tap on the boxes for the chests, I get to see what's inside", "add the content for everything").
-  const chances = itemChances(row.itemId).map(one => ({ ...inside(one), list: 'rates', section: row.itemId }));
-  const rates = chances.length ? chances : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
-  return rates.length ? chestButton(row, 'data-rates-open') + ratesSheet('Reward Rates', '', ratesSections(rates)) : plainRewardTile(row);
+  // What the player picks from, what the chest can pay, or what its event says it can pay. Always the custom packs' own pop-up:
+  // the items as tiles, on the spot, never the sheet from the bottom, which is the "i"'s alone, with the chances (Roxanne,
+  // 31 Dec: "Is that how we display items when we tap on things?", "Why did you just send me an image with the bottom thing again?").
+  const own = itemChoices(row.itemId).concat(itemChances(row.itemId)).map(inside);
+  const contents = own.length ? own : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
+  return contents.length ? chestButton(row) + pickBox(itemName(row.itemId), contents.map(one => plainRewardTile(one))) : plainRewardTile(row);
 }
 
 // A chest's tile as a button; what it opens follows it (main.ts).
-function chestButton(row: RewardRow, opens: string): string {
-  return `<button type="button" class="chest-open" ${opens} aria-label="${escapeForPage(itemName(row.itemId))}">${plainRewardTile(row)}</button>`;
+function chestButton(row: RewardRow): string {
+  return `<button type="button" class="chest-open" data-chest-open aria-label="${escapeForPage(itemName(row.itemId))}">${plainRewardTile(row)}</button>`;
 }
 
 // The small pop-up of tiles, up to four on a line: a custom pack's choices, or what is inside a chest.

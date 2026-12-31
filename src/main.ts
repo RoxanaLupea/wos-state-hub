@@ -3577,7 +3577,8 @@ function showPickBox(box: HTMLDialogElement, tapped: HTMLElement): void {
   const card = tapped.closest<HTMLElement>('.pack-card, .shop-card');
   const place = tapped.getBoundingClientRect();
   // The card's fade alone: the last of its layers, without a pattern over it.
-  const layers = card ? getComputedStyle(card).backgroundImage : '';
+  // Off a card (a shop's points line) it takes the shop's card fade, or the site's pop-up glass.
+  const layers = card ? getComputedStyle(card).backgroundImage : getComputedStyle(tapped).getPropertyValue('--card-fade').trim() || 'var(--popup-glass)';
   box.style.background = layers.includes('url(') ? layers.slice(layers.lastIndexOf('linear-gradient(')) : layers;
   box.showModal();
   // Inside the event's panel, never past its edges (Roxanne, 31 Dec: "Why is the first one getting outside of the panel area").
