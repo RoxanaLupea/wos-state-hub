@@ -198,6 +198,13 @@ function plainRewardTile(row: RewardRow, parts: { swap?: boolean } = {}): string
 // choices (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
 function rewardTile(row: RewardRow): string {
   const choices = itemChoices(row.itemId);
+  // A chest that pays by chance opens its own chances, the same ones as in the event's "i" (Roxanne, 31 Dec: "when I tap on
+  // the boxes for the chests, I get to see what's inside").
+  const chances = choices.length ? [] : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
+  if (chances.length) {
+    return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
+      plainRewardTile(row) + '</button>' + ratesSheet('Reward Rates', '<p class="rates-intro">Contains one from below</p>', ratesSections(chances));
+  }
   if (!choices.length) return plainRewardTile(row);
   const rows = choices.map(choice => ({ ...row, itemId: choice.itemId, quantity: choice.quantity }));
   return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
@@ -726,7 +733,7 @@ function shopLookStyle(eventTypeId: string, look: ShopLook): string {
   const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
     `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
   return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
-    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`, `--points-strip:${look.strip ? fade(look.strip) : 'none'}`,
+    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`,
     `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern?.card ?? 'none'}`, `--daily-pattern:${pattern?.dailyCard ?? pattern?.card ?? 'none'}`, ...squares].join(';');
 }
 
@@ -1909,7 +1916,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
     const shop = defaults.find(one => one.id === 'merchant');
     return [
-      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}${look?.strip ? ` on-strip" data-strip-top="${look.strip[0]}` : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
       ...defaults.filter(one => one.id === 'pack')
     ];
   }

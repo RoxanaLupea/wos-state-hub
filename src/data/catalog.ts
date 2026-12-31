@@ -34,7 +34,6 @@ export interface ShopLook {
   card: string[]; daily: string[];
   price: string; dailyPrice: string; ink: string;
   line: string;                              // the points' line over the shop
-  strip?: string[];                          // the fade behind the points, from edge to edge of the card
   snow?: [string, string];                   // the game's thin snow, dripping at the right corner: on the cards, on the daily ones
   squares?: Record<string, string[]>;        // by grade: top, middle, low, border
 }
