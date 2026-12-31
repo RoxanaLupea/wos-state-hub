@@ -3758,10 +3758,11 @@ function drawTabBands(app: HTMLElement): void {
       `<path fill='url(#band)' d='${outline}'/>` + (scatter ? `<g clip-path='url(#shape)'><g transform='translate(0 ${-bandTop})'>${scatter}</g></g>` : '') + '</svg>';
     row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     row.style.backgroundSize = `${width}px ${height}px`;
-    // A page whose name stands on its own strip (New Year's shop): the strip rises to the tabs, and shows in the open one.
+    // A page whose name stands on its own strip (New Year's shop): the strip rises to the tabs, half a pixel under them so no
+    // line shows between, and its colour is in the open one.
     const strip = Array.from(body.querySelectorAll<HTMLElement>('.on-strip')).find(one => one.offsetParent);
     row.style.backgroundColor = strip?.dataset.stripTop ?? '';
-    strip?.style.setProperty('--strip-rise', `${strip.getBoundingClientRect().top - row.getBoundingClientRect().bottom}px`);
+    strip?.style.setProperty('--strip-rise', `${strip.getBoundingClientRect().top - row.getBoundingClientRect().bottom + 0.5}px`);
   }
 }
 // The top bar's cutout on a computer (Roxanne, 8 Dec: "what if we used the same thing we do for the special events
