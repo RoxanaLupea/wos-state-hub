@@ -105,7 +105,7 @@ const SECTIONS: Record<string, string> = {
   'svs-battle-personal': 'Personal Ranking', 'svs-battle-alliance': 'Alliance Ranking',
   'mobilization-personal': 'Personal Ranking', 'mobilization-alliance': 'Alliance Ranking',
   'kasia-wish': 'Wish Rewards', 'kasia-sincere': 'Sincere Wish Rewards',
-  'silvershell-chest': 'Silvershell Chest', 'zenithshell-chest': 'Zenithshell Chest'
+  'lucky-hero-gear-chest': 'Lucky Hero Gear Chest', 'silvershell-chest': 'Silvershell Chest', 'zenithshell-chest': 'Zenithshell Chest'
 };
 
 // Lists whose left words are ranks, drawn with the game's medals for 1 to 3.

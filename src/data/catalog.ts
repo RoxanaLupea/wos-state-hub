@@ -720,14 +720,21 @@ export function itemLabel(itemId: string): string {
   return fillGeneration(text['item.' + itemId + '.label'] ?? '', todayNumber());
 }
 
-export interface ItemChoice { itemId: string; quantity: number }
+// What a chest holds: an item, how many, its square's colour when it is not the chest's own, and its chance when the chest
+// pays one at random instead of letting the player pick.
+export interface ItemChoice { itemId: string; quantity: number; tile?: string; chance?: string }
 
-const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string; choices?: ItemChoice[] }[])
+const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string; choices?: ItemChoice[]; chances?: ItemChoice[] }[])
   .map(item => [item.id, item]));
 
 // A chest the player opens to pick one item (Custom City Skin: Harvest): what it offers, in the game's order.
 export function itemChoices(itemId: string): ItemChoice[] {
   return itemsById.get(itemId)?.choices ?? [];
+}
+
+// A chest that pays one item at random (Lucky Hero Gear Chest): what it can pay, with the chances.
+export function itemChances(itemId: string): ItemChoice[] {
+  return itemsById.get(itemId)?.chances ?? [];
 }
 
 // A hero's shards without an item of their own use the hero's shard picture.

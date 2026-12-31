@@ -117,7 +117,27 @@
   },
   {
     "id": "lucky-hero-gear-chest",
-    "imageFile": "items/lucky-hero-gear-chest.png"
+    "imageFile": "items/lucky-hero-gear-chest.png",
+    "chances": [
+      {
+        "itemId": "random-mythic-hero-gear",
+        "quantity": 1,
+        "tile": "orange",
+        "chance": "1%"
+      },
+      {
+        "itemId": "random-epic-hero-gear",
+        "quantity": 1,
+        "tile": "purple",
+        "chance": "10%"
+      },
+      {
+        "itemId": "random-rare-hero-gear",
+        "quantity": 1,
+        "tile": "blue",
+        "chance": "89%"
+      }
+    ]
   },
   {
     "id": "truck-voucher",
@@ -276,7 +296,24 @@
   },
   {
     "id": "pet-advancement-materials-custom-chest",
-    "imageFile": "items/pet-advancement-materials-custom-chest.png"
+    "imageFile": "items/pet-advancement-materials-custom-chest.png",
+    "choices": [
+      {
+        "itemId": "taming-manual",
+        "quantity": 7,
+        "tile": "blue"
+      },
+      {
+        "itemId": "energizing-potion",
+        "quantity": 2,
+        "tile": "purple"
+      },
+      {
+        "itemId": "strengthening-serum",
+        "quantity": 1,
+        "tile": "orange"
+      }
+    ]
   },
   {
     "id": "fred-shards",
@@ -916,7 +953,69 @@
   },
   {
     "id": "custom-mythic-hero-gear-chest",
-    "imageFile": "items/custom-mythic-hero-gear-chest.png"
+    "imageFile": "items/custom-mythic-hero-gear-chest.png",
+    "choices": [
+      {
+        "itemId": "mythic-infantry-goggles",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-infantry-gloves",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-infantry-belt",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-infantry-boots",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-lancer-goggles",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-lancer-gloves",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-lancer-belt",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-lancer-boots",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-marksmen-goggles",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-marksmen-gloves",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-marksmen-belt",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-marksmen-boots",
+        "quantity": 1,
+        "tile": "orange"
+      }
+    ]
   },
   {
     "id": "gear-boost-custom-chest",
@@ -1744,14 +1843,120 @@
   },
   {
     "id": "thundersnow-teleport-skin",
-    "imageFile": "items/custom-teleport-skin.png"
+    "imageFile": "items/custom-teleport-skin.png",
+    "choices": [
+      {
+        "itemId": "thunder-summon-teleport-skin",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "sword-of-ice-teleport-skin",
+        "quantity": 1,
+        "tile": "orange"
+      },
+      {
+        "itemId": "mythic-general-hero-shard",
+        "quantity": 20,
+        "tile": "orange"
+      }
+    ]
   },
   {
     "id": "flyaway-choice",
-    "imageFile": "items/flyaway-choice.png"
+    "imageFile": "items/flyaway-choice.png",
+    "choices": [
+      {
+        "itemId": "skating-rink",
+        "quantity": 1,
+        "tile": "purple"
+      },
+      {
+        "itemId": "ski-resort",
+        "quantity": 1,
+        "tile": "purple"
+      },
+      {
+        "itemId": "mythic-general-decoration-component",
+        "quantity": 2,
+        "tile": "orange"
+      }
+    ]
   },
   {
     "id": "general-master-fragment",
     "imageFile": "items/general-master-fragment.png"
+  },
+  {
+    "id": "mythic-infantry-goggles",
+    "imageFile": "gear/infantry-goggles.png"
+  },
+  {
+    "id": "mythic-infantry-gloves",
+    "imageFile": "gear/infantry-gloves.png"
+  },
+  {
+    "id": "mythic-infantry-belt",
+    "imageFile": "gear/infantry-belt.png"
+  },
+  {
+    "id": "mythic-infantry-boots",
+    "imageFile": "gear/infantry-boots.png"
+  },
+  {
+    "id": "mythic-lancer-goggles",
+    "imageFile": "gear/lancer-goggles.png"
+  },
+  {
+    "id": "mythic-lancer-gloves",
+    "imageFile": "gear/lancer-gloves.png"
+  },
+  {
+    "id": "mythic-lancer-belt",
+    "imageFile": "gear/lancer-belt.png"
+  },
+  {
+    "id": "mythic-lancer-boots",
+    "imageFile": "gear/lancer-boots.png"
+  },
+  {
+    "id": "mythic-marksmen-goggles",
+    "imageFile": "gear/marksmen-goggles.png"
+  },
+  {
+    "id": "mythic-marksmen-gloves",
+    "imageFile": "gear/marksmen-gloves.png"
+  },
+  {
+    "id": "mythic-marksmen-belt",
+    "imageFile": "gear/marksmen-belt.png"
+  },
+  {
+    "id": "mythic-marksmen-boots",
+    "imageFile": "gear/marksmen-boots.png"
+  },
+  {
+    "id": "random-mythic-hero-gear",
+    "imageFile": "gear/infantry-goggles.png"
+  },
+  {
+    "id": "random-epic-hero-gear",
+    "imageFile": "gear/infantry-goggles.png"
+  },
+  {
+    "id": "random-rare-hero-gear",
+    "imageFile": "gear/infantry-goggles.png"
+  },
+  {
+    "id": "thunder-summon-teleport-skin"
+  },
+  {
+    "id": "sword-of-ice-teleport-skin"
+  },
+  {
+    "id": "skating-rink"
+  },
+  {
+    "id": "ski-resort"
   }
 ]

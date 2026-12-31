@@ -10,9 +10,9 @@ import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChances, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
-  pointsTitle, rewardsOf, type PointSource, type RewardRow
+  pointsTitle, rewardsOf, type ItemChoice, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
   dayNameOf
 } from '../data/catalog.ts';
@@ -197,22 +197,25 @@ function plainRewardTile(row: RewardRow, parts: { swap?: boolean } = {}): string
 // A reward tile anywhere on the site: a chest the player picks one item from opens the Reward Rates sheet with its
 // choices (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
 function rewardTile(row: RewardRow): string {
-  const choices = itemChoices(row.itemId);
-  // A chest that pays by chance opens its own chances, the same ones as in the event's "i" (Roxanne, 31 Dec: "when I tap on
-  // the boxes for the chests, I get to see what's inside").
-  const chances = choices.length ? [] : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
-  if (chances.length) {
-    return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
-      plainRewardTile(row) + '</button>' + ratesSheet('Reward Rates', '<p class="rates-intro">Contains one from below</p>', ratesSections(chances));
-  }
-  if (!choices.length) return plainRewardTile(row);
-  const rows = choices.map(choice => ({ ...row, itemId: choice.itemId, quantity: choice.quantity }));
-  return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
-    plainRewardTile(row) + '</button>' +
-    ratesSheet(itemName(row.itemId), '<p class="rates-intro">Select any item</p>', '<div class="rates-section">' +
-      rows.map(choice => `<div class="rates-row">${plainRewardTile(choice)}` +
+  const inside = (one: ItemChoice): RewardRow => ({ ...row, itemId: one.itemId, quantity: one.quantity, tile: one.tile ?? row.tile, rowLabel: one.chance ?? '' });
+  const choices = itemChoices(row.itemId).map(inside);
+  if (choices.length) {
+    return chestTile(row, itemName(row.itemId), 'Select any item', '<div class="rates-section">' +
+      choices.map(choice => `<div class="rates-row">${plainRewardTile(choice)}` +
         `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span></div>`)
         .join('') + '</div>');
+  }
+  // A chest that pays by chance opens its chances: its own, or the ones its event gives, the same as in the event's "i"
+  // (Roxanne, 31 Dec: "when I tap on the boxes for the chests, I get to see what's inside", "add the content for everything").
+  const chances = itemChances(row.itemId).map(one => ({ ...inside(one), list: 'rates', section: row.itemId }));
+  const rates = chances.length ? chances : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
+  return rates.length ? chestTile(row, 'Reward Rates', 'Contains one from below', ratesSections(rates)) : plainRewardTile(row);
+}
+
+// A chest's tile as a button, with the sheet of what is inside it.
+function chestTile(row: RewardRow, title: string, intro: string, body: string): string {
+  return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
+    plainRewardTile(row) + '</button>' + ratesSheet(title, `<p class="rates-intro">${intro}</p>`, body);
 }
 
 // An event's daily chests in its Rewards tab, a tab per day (Roxanne, 29 Nov: "they shouldn't be in the timeline, we

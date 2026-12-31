@@ -102333,6 +102333,16 @@
     "source": "Her game screenshots, 31 Dec 2026"
   },
   {
+    "id": "rw-silver-shell-shop-60-jubilee-pact-avatar-frame",
+    "eventTypeId": "silver-shell",
+    "list": "shop",
+    "itemId": "jubilee-pact-avatar-frame",
+    "tile": "orange",
+    "quantity": 1,
+    "sortOrder": 13209.5,
+    "source": "Her game screenshots, 31 Dec 2026; price WoSTools (guide)"
+  },
+  {
     "id": "rw-silver-shell-pack-free-silver-shell-pack-silver-shell",
     "eventTypeId": "silver-shell",
     "list": "pack",
