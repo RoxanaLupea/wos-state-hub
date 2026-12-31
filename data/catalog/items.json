@@ -1948,10 +1948,12 @@
     "imageFile": "gear/infantry-goggles.png"
   },
   {
-    "id": "thunder-summon-teleport-skin"
+    "id": "thunder-summon-teleport-skin",
+    "imageFile": "items/thunder-summon-teleport-skin.png"
   },
   {
-    "id": "sword-of-ice-teleport-skin"
+    "id": "sword-of-ice-teleport-skin",
+    "imageFile": "items/sword-of-ice-teleport-skin.png"
   },
   {
     "id": "skating-rink"

@@ -741,7 +741,7 @@ function shopLookStyle(eventTypeId: string, look: ShopLook): string {
   const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
     `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
   return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
-    `--price-ink:${look.ink}`, `--milestone-line:${look.line}`,
+    `--price-ink:${look.ink}`, `--daily-price-ink:${look.dailyInk ?? look.ink}`, `--milestone-line:${look.line}`,
     `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern?.card ?? 'none'}`, `--daily-pattern:${pattern?.dailyCard ?? pattern?.card ?? 'none'}`, ...squares].join(';');
 }
 

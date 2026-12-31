@@ -865,7 +865,7 @@
     "shopLook": {
       "card": ["#6738A9", "#6D3CAB 17%", "#7742AE 37%", "#854CB1 58%", "#965ABE 78%"],
       "daily": ["#E89F42 25%", "#E9A345 37%", "#EBAB4E 48%", "#EDB559 59%", "#EFC169 78%"],
-      "price": "#F5E3F9", "dailyPrice": "#FDF6E7", "ink": "#6E3E70", "line": "rgba(255,255,255,0.28)",
+      "price": "#F5E3F9", "dailyPrice": "#FDF6E7", "ink": "#6C4474", "dailyInk": "#715B38", "line": "rgba(255,255,255,0.28)",
       "snow": ["#E5DFF0", "#FBEDDF"],
       "squares": {"orange": ["#985F33", "#BC8D63", "#F4D6B2", "#E89F6A"], "purple": ["#7940C2", "#9C70D3", "#D2BBEE", "#9B64EF"]}
     },

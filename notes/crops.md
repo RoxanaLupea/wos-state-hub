@@ -483,3 +483,5 @@ vs.png (her VS, sent 29 Dec 02:14, transparent, border trimmed): between the two
 # New Year's shop, her three pictures (31 Dec 2026, 03:00), in public/images/items/
 Came transparent; only the empty border trimmed: flyaway-choice.png (chest with the purple tree), new-year-2026-decoration.png (bell
 between two towers), jubilee-pact-avatar-frame.png (waits for its price before it goes in the shop).
+thunder-summon-teleport-skin.png, sword-of-ice-teleport-skin.png: from her zip of 29 Dec (new-year-pictures), transparent. Not among her pictures (looked through
+all 31 Dec): Ski Resort, Skating Rink.
