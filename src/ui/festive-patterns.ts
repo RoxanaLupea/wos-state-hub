@@ -47,24 +47,23 @@ const notesOnCard = (colour: string, strength: number) => `${svgUrl('<svg xmlns=
   `<g transform="translate(0 180) scale(0.2727)" fill="${colour}"><g fill="none" stroke="${colour}" stroke-width="7" opacity="${strength * 0.5}">${GAME_LINES}</g>` +
   [GAME_EIGHTH, GAME_JOINED_LOW, GAME_JOINED].map(shape => `<g opacity="${strength}">${shape}</g>`).join('') + '</g></svg>')} center / 100% 100% no-repeat`;
 
-// Over the header and the band: the game's own notes in its gold, as they stand by the shop's points, a few sizes, apart
-// from each other and clear of the name and the dates.
-const NOTE_WARM = '#F7CE7D';
+// Over the header and the band: the music lines of the game's cards with its notes sitting on them, in a lighter shade of the
+// night purple. They hang from the right edge and fade out towards the name, clear of the tabs' pictures (Roxanne, 31 Dec:
+// "I don't like how the notes look on the top").
 const centred = (shape: string, x: number, y: number) => `<g transform="scale(0.125) translate(${-x} ${-y})">${shape}</g>`;
 const HEADER_EIGHTH = centred(GAME_EIGHTH, 140, 90), HEADER_JOINED = centred(GAME_JOINED, 942, 245);
-const HEADER_NOTES: [string, number, number, number, number, number][] = [[HEADER_EIGHTH, 224, 20, 0.7, 0, 0.55],
-  [HEADER_JOINED, 206, 70, 0.95, -4, 0.55], [HEADER_EIGHTH, 268, 26, 0.95, 6, 0.65], [HEADER_JOINED, 330, 62, 1.3, 0, 0.75]];
-const HEADER_NOTES_WIDTH = 400;
-function headerNotes(width: number, height: number): string {
-  let drawn = '';
-  for (let start = 0; start < width; start += HEADER_NOTES_WIDTH) {
-    for (const [shape, x, y, size, turn, strength] of HEADER_NOTES) {
-      if (start + x - 16 < width && y - 16 < height) {
-        drawn += `<g transform="translate(${start + x} ${y}) rotate(${turn}) scale(${size})" fill="${NOTE_WARM}" opacity="${strength}">${shape}</g>`;
-      }
-    }
-  }
-  return drawn;
+const HEADER_INK = '#C9A6F2';
+const HEADER_WIDTH = 240;
+const HEADER_LINES = [0, 1, 2, 3, 4].map(line => `M0 ${8 + 10 * line}C70 ${12 + 10 * line} 130 ${42 + 10 * line} ${HEADER_WIDTH} ${24 + 10 * line}`).join('');
+// Each note: its shape, its place on the lines, its size and turn.
+const HEADER_NOTES: [string, number, number, number, number][] = [[HEADER_EIGHTH, 78, 21, 0.85, 4], [HEADER_JOINED, 142, 44, 1.15, 0], [HEADER_EIGHTH, 212, 66, 1, -4]];
+function headerNotes(width: number): string {
+  return `<defs><linearGradient id="lines" x1="0" x2="${HEADER_WIDTH}" y1="0" y2="0" gradientUnits="userSpaceOnUse">` +
+    `<stop offset="0" stop-color="${HEADER_INK}" stop-opacity="0"/><stop offset="0.45" stop-color="${HEADER_INK}" stop-opacity="0.26"/>` +
+    `<stop offset="1" stop-color="${HEADER_INK}" stop-opacity="0.26"/></linearGradient></defs>` +
+    `<g transform="translate(${width - HEADER_WIDTH} 0)"><path d="${HEADER_LINES}" fill="none" stroke="url(#lines)" stroke-width="1"/>` +
+    HEADER_NOTES.map(([shape, x, y, size, turn]) =>
+      `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="${HEADER_INK}" opacity="0.5">${shape}</g>`).join('') + '</g>';
 }
 
 const PATTERNS: Record<FestivePatternName, FestivePattern> = {
