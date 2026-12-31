@@ -23,6 +23,7 @@ import { escapeForPage } from './escape.ts';
 import { connectLogin } from './connect-login.ts';
 import { linkRequest } from './login-help.ts';
 import { imageUrl } from './event-icon.ts';
+import { allianceSettingMarkup, type AllianceSetting } from './set-alliance.ts';
 import type { Alliance } from '../data/alliances.ts';
 import type { Row } from '../data/records.ts';
 import { GEAR } from './shell.ts';
@@ -703,6 +704,13 @@ export interface ProfileOptions {
   // confirmed); null until the site has one, when the game's alliance is shown.
   countedIn: AllianceMove['from'] | null;
   move: AllianceMove | null;
+  // Where the game shows the player now while the site keeps them in another alliance ('' for no alliance); null when it is
+  // the same place.
+  nowIn?: string | null;
+  // Setting the player's alliance, for R4s and admins; null for everyone else.
+  setting?: AllianceSetting | null;
+  // A card with room for the whole profile, laid out as the person's own page (on a computer).
+  wide?: boolean;
   // The state's boards for this account's ID, laid under what the game says of it.
   stateBoards: Record<string, BoardEntry>;
   alliances: Alliance[];
@@ -802,13 +810,15 @@ export function playerProfile(options: ProfileOptions): string {
   // The person's own page gets the card's head too (her, 13 Dec 18:37); foundry power is out of the head (18:39).
   if (options.card || (options.ownAccount && !options.move)) {
     const tag = alliance?.tag ?? game?.allianceTag ?? '';
-    const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${rank}</div>` : '';
+    const nowIn = typeof options.nowIn === 'string' ? `<span class="now-in">now in ${options.nowIn ? escapeForPage(options.nowIn) : 'no alliance'}</span>` : '';
+    const allyLine = tag || game?.allianceRank ? `<div class="ally-line">${tag ? `<b>${escapeForPage(tag)}</b>` : ''}${nowIn}${rank}</div>` : '';
     const logo = !tag ? '' : alliance?.logoFile ? `<img class="ally-logo" src="${imageUrl('alliances/' + alliance.logoFile.replace(/\.png$/, ''))}" alt="">`
       : `<span class="ally-logo none">${escapeForPage(firstLetter(tag))}</span>`;
+    const allySide = options.setting ? `<div class="ally-side">${logo}${allianceSettingMarkup(options.setting)}</div>` : logo;
     const cardHeader = '<header class="chief card-head">' +
       `<div class="pic">${pictureOf(game?.avatar ?? null, name)}</div>` +
       `<div class="who"><div class="name">${escapeForPage(name)}</div><div class="who-rest"><div class="who-lines">` +
-      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}</div>${logo}</div></div></header>`;
+      `<div class="id"><span class="k">ID</span> ${escapeForPage(id)}${elsewhere}</div>${powerLine}${allyLine}</div>${allySide}</div></div></header>`;
     return cardBody(cardHeader);
   }
   return cardBody(header);
@@ -822,7 +832,7 @@ export function playerProfile(options: ProfileOptions): string {
   }
   function cardBody(head: string): string {
     return `<div class="pp"${colour ? ` style="--ally: ${escapeForPage(colour)}"` : ''}>${head}${bar}<div class="body">` +
-      `<div class="half left">${personWithFoundry()}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
+      `<div class="half left">${options.card && !options.wide ? '' : personWithFoundry()}${troopsSection(options, game)}</div>${arenaSection(game, options.arenaOpen)}` +
       `<div class="half right">${boardsSection(boards, options.labyrinthOpen, options)}</div>` +
       `</div>${freshLine(game, id, options.now, 'end', options.ownAccount && !options.card ? connectLogin() : '')}</div>`;
   }

@@ -3,6 +3,37 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: R4s set a player's alliance, whole profiles on a computer, the export's text (29 Dec evening)
+- LIVE 29 Dec 22:31 (her: "put both of them on live"; branch set-player-alliance), preview has it too: Edit under the alliance's logo on a profile (R4s and
+  admins), a small panel under it: the 4 main alliances and More, one tap saves. The card says "now in X" while the game
+  has the player elsewhere. On a computer a tapped player's profile is a wide card laid out as the own page, with Player
+  (time zone, birthday, languages, preferred times; the birthday from player_birthdays when not set by the player). Phone
+  and Invites' side card: as before, without Player. Hero names in the phone's card now fit (they were cut).
+- Database DONE on live (supabase/set-player-alliance.sql, her yes 21:46 and 21:52), tried undone first: set_by holds the
+  alliance until the game shows the player there again or an R4 sets another; leaving the state ends it.
+- Only the site's own alliance changes; Members lists still come from the game's rosters.
+- Export, available slots as text: start times only, a dot between, 4 to a row (she tried 5 in the game: it wraps). LIVE
+  29 Dec 22:31 (branch available-start-times).
+- R4 roles matched to the game 29 Dec (22 people; Tokemi Don to TOP, CHiKA's taken away, four added). R4s adding names to the invite
+  list: tried as each of them, works.
+- Admin > Compare opens for every R4 too: LIVE 30 Dec 11:04 (her, 10:58 and "Live"). Database done (supabase/compare-states.sql,
+  compares_states()). R4s see the Admin tab with Compare alone; the pair of states is still one for everyone.
+- New Year (branch new-year-event, a833c5d0): the site's own cards and tabs with the game's colours, points strip, stripes, thin snow
+  and notes (her, 30 Dec 01:27: "we are still using the objects we already have"; no awning, frame or other new shapes). Pictures of
+  all pages sent 30 Dec night; WAITS on her yes to the look, then preview or live, then its dates in the database. Opens 31 Dec 00:00 UTC.
+
+## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event, NOT on preview, NOT live
+- On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in
+  the base: a shop with milestones. Facts and sources: data/captures/new-year.md. Opens 31 Dec 00:00 UTC.
+- Tabs: Timeline, Prelude (track, missions), Silverfrost Shop (milestones, 31 items, chest chances in the "i"), Packs (Silver Shell,
+  Dawn Rhythm, Dawn Symphony). Base changed: a festival with no main game shows its whole-length parts on the timeline.
+- On the same branch: every odd pack with gems shows them above the limit (Kasia, Dawn Market, Exclusive Gear, Chief Stamina, Harvests
+  change with it), weight 700.
+- Not in the database yet: the yearly schedule (sp-new-year-yearly, on:new-years-eve, 5 days) and 2026's confirmed run. At release.
+- All pictures are in (29 Dec 18:15), no "?" left. WAITS ON HER: preview or live.
+- Levels from 1,000 are estimated: check on 31 Dec. Two purple books: her pictures and WoSTools name them the other way round; the track
+  shows them as the game's picture does (swords at 600, flag at 800). Which name is right: to see in the game.
+
 ## Now: no flicker, one fox. On the live site and the preview, 29 Dec (her 10:19, Tif's two videos)
 - Coming back: the page is drawn again only when what was read changed (main.ts putPage, drawQuietly), and pictures already on
   the screen are kept when it is. The phone's band is drawn in the page (.bar-cutout), not a picture swapped on each swipe.
@@ -1014,14 +1045,12 @@ and Alliance requests as three cards on one page.
 - Live 26 Dec (her "Straight to live"): Edit on Phase, Season plan for an empty season, the drafts' list on a phone.
   Rules in notes/pages/fortress.md, last section. On the preview too, the same as live.
 
-## SvS Preparation, 26 Dec afternoon: Edit per tab (NOT on preview, NOT live)
+## SvS Preparation: Edit per tab, RELEASED to the live site 29 Dec 23:43 (her "Yes"), preview has it too
 
-- Branch prep-phone (80d16bcd), pushed only there. Each research tab's "Set max" is replaced by the site's Edit button,
-  which opens three options: Max levels, Reset levels, Clear plan (each with Undo in the toast). Construction has the
-  same Edit for the eight buildings, at the right end of the line above the bonuses. Also in it: a level lowered with
-  nothing planned no longer becomes an upgrade back to MAX (setPlan).
-- She saw the research one ("good enough. Push it") and was sent the Construction pictures. Waiting on her: preview or
-  live. Training gets no Edit unless she asks.
+- Each research tree and the eight buildings have Edit: Max levels, Reset levels, Clear plan, each with Undo (branch
+  calc-levels, which joined prep-phone with the site of 29 Dec). It had been approved on 26 Dec and forgotten on its
+  branch. Training gets no Edit unless she asks.
+- The trees no longer fade at the bottom; they scroll until the last row stands whole, with room under it.
 - "More buildings": only ideas were given to her (one "Other buildings" card with a build time typed in, or every
   building as its own card, which needs guide times and her pictures). Nothing built; she decides.
 

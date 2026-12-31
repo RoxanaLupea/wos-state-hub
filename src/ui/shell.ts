@@ -126,7 +126,7 @@ export const PAGES: Page[] = [
   // }
 ];
 
-// Behind the gear for admins, and the Admin tab at the end of the top bar for admins and for those let compare states
+// Behind the gear for admins, and the Admin tab at the end of the top bar for admins, R4s and those let compare states
 // (Roxanne, 29 Nov: "I want a page that does a comparison between 2 states that I input, this will be a feature that only
 // admins can use or see, add it in an Admin tab at the end and let Tif see it", Tif "Just this").
 export const ADMIN_PAGE: Page = {
@@ -227,7 +227,7 @@ export interface TopBarOptions {
   // For those who switch events: every planned event as its own tab, in the order they come; isCurrent is the one
   // running now or next, the others are a little dim.
   eventChoices?: { eventTypeId: string; label: string; isCurrent: boolean }[];
-  // The Admin tab at the end, for admins and those let compare states.
+  // The Admin tab at the end, for admins, R4s and those let compare states.
   adminTab?: boolean;
   // Not signed in: only the sections a guest sees.
   isGuest?: boolean;

@@ -108,7 +108,7 @@ import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
-import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
+import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, readKeptBirthday, setPlayerAlliance, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
   compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
@@ -2313,11 +2313,44 @@ function shownProfileMarkup(): string {
   if (!shownProfile) return '';
   const player = { ...shownProfile, skills: {} } as unknown as Invite;
   return '<div class="inv"><div class="leave-prompt sheet-wrap record-profile" data-profile-close><div class="sheet profile-sheet">' +
-    `<section class="glass prof-card" style="--pc: var(--section)">${inviteProfileMarkup(player)}</section></div></div></div>`;
+    `<section class="glass prof-card" style="--pc: var(--section)">${inviteProfileMarkup(player, onComputer())}</section></div></div></div>`;
 }
 
-function inviteProfileMarkup(invite: Invite): string {
+// The alliance panel under Edit: whose it is, on the main alliances or all of them, and whether a tap is being saved.
+let settingAlliance: { id: string; open: 'main' | 'all'; saving: boolean } | null = null;
+const keptAlliancesAsked = new Set<string>();
+const keptBirthdays = new Map<string, string | null>();
+
+// Whether the person sets players' alliances: R4s and admins, as the invite list.
+function setsAlliances(): boolean {
+  return !!person && (isAdmin(person) || person.roles.some(one => one.role === 'alliance_manager'));
+}
+
+// The alliance the site keeps a player of the state in, where the game shows them now when that is another one, and the
+// panel to set it.
+function allianceOnProfile(id: string, game: GameRead | null): Pick<ProfileOptions, 'countedIn' | 'nowIn' | 'setting'> {
+  const home = Number(STATE_NUMBER), here = !!game && game.state === home;
+  const kept = countedInOf(id), counted = here && kept?.state === home && kept.tag ? kept : null;
+  const row = playerAlliances.get(id);
+  // A short hop never shows, only one of 2 hours (moveOf), and always one an R4 set.
+  const away = !!counted && !!game && (game.allianceTag ?? null) !== counted.tag &&
+    (!!row?.set_by || (!!row?.moving_since && Date.now() - Date.parse(String(row.moving_since)) >= MOVE_SHOWN_AFTER));
+  const setting = here && row && setsAlliances() ? { playerId: id, alliances: inAllianceOrder(alliancesStillHere(alliances)),
+    current: counted?.tag ?? game?.allianceTag ?? null, open: settingAlliance?.id === id ? settingAlliance.open : 'closed' as const,
+    saving: settingAlliance?.id === id && settingAlliance.saving } : null;
+  return { countedIn: counted, nowIn: away ? game?.allianceTag ?? '' : null, setting };
+}
+
+function inviteProfileMarkup(invite: Invite, wide = false): string {
   const id = invite.playerId;
+  if (person && !keptAlliancesAsked.has(id)) {
+    keptAlliancesAsked.add(id);
+    void Promise.all([readPlayerAlliances([id]).catch(() => [] as Row[]), readKeptBirthday(id).catch(() => null)]).then(([rows, birthday]) => {
+      for (const row of rows) playerAlliances.set(id, row);
+      keptBirthdays.set(id, birthday);
+      draw();
+    });
+  }
   if (person && !gameReads.has(id) && !invitedGameAsked.has(id)) {
     invitedGameAsked.add(id);
     void readGamePlayers([id]).then(rows => {
@@ -2351,12 +2384,20 @@ function inviteProfileMarkup(invite: Invite): string {
     return { kind: String(one.kind), player: { playerId: otherId, name: read?.name ?? '', avatar: read?.avatar ?? null,
       power: read?.power ?? null, state: read?.state ?? null, troops: read?.troops ?? {} } };
   });
-  return playerProfile({
-    account: { in_game_id: id }, game, countedIn: null, move: null, stateBoards: stateBoards.get(id) ?? {},
+  // The player's own details (time zone, birthday, languages, preferred times), shown where the whole profile fits (Roxanne,
+  // 29 Dec 22:16: "also display the player info like birthday and all of that"); a birthday they did not set themselves
+  // comes from the kept ones.
+  const linkedRow = accounts.find(one => String(one.in_game_id) === id);
+  const account = { ...(linkedRow ?? {}), in_game_id: id, birthday: linkedRow?.birthday ?? keptBirthdays.get(id) ?? null };
+  const profile = playerProfile({
+    account, game, ...allianceOnProfile(id, game), move: null, wide, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(), others: [], linked, card: true,
     kindsEditing: null, ownAccount: false, foundryEditing: null, foundryDue: false, labyrinthOpen, arenaOpen, closedParts: Array.from(closedProfileParts), personEditing: null,
     skills: invite.skills, skillDraft: {}, editingTroops: false, pickedTroop: null, troopsChanged: false, skillsDue: false
-  }).replace('<div class="pp"', '<div class="pp in-card"');
+  });
+  // Inside .in-card none of the Invites lists' own styles reach the profile (invites.css leaves it out).
+  return wide ? `<div class="in-card holds-profile">${profile.replace('<div class="pp"', '<div class="pp wide"')}</div>`
+    : profile.replace('<div class="pp"', '<div class="pp in-card"');
 }
 
 // The pictures of the players on saved results (MVPs, members), read from the game once per ID and handed to the cards.
@@ -3265,6 +3306,9 @@ function draw(): void {
   drawPage(app);
   if (isPageSame) return;
   if (shownProfile) app.insertAdjacentHTML('beforeend', shownProfileMarkup());
+  // A profile in a card has its names fitted as the person's own page: whole, never cut.
+  const profileInCard = app.querySelector<HTMLElement>('.prof-card');
+  if (profileInCard) fitPlayerPage(profileInCard);
   const shownEvent = view.openPage === 'event' ? currentEventTypeId() : null;
   if (shownEvent) warmEvent(shownEvent);
   // A battle under way is read once the site has opened, so its pages are ready before anyone taps them.
@@ -4370,6 +4414,45 @@ function step(direction: number): void {
   view.focusDay = startOfMonth(moved.getUTCFullYear(), moved.getUTCMonth());
 }
 
+// Edit under a profile's alliance opens its panel, More shows the rest, one tap on an alliance saves it; a tap beside the
+// panel closes it and nothing else.
+function allianceSettingClick(target: HTMLElement): boolean {
+  const opener = target.closest<HTMLElement>('[data-set-alliance-open]');
+  if (opener) {
+    const id = opener.dataset.setAllianceOpen as string;
+    settingAlliance = settingAlliance?.id === id ? null : { id, open: 'main', saving: false };
+    draw();
+    return true;
+  }
+  if (!settingAlliance) return false;
+  if (target.closest('[data-set-alliance-more]')) { settingAlliance.open = 'all'; draw(); return true; }
+  const tile = target.closest<HTMLElement>('[data-set-alliance]');
+  if (tile) {
+    const [id, tag] = (tile.dataset.setAlliance as string).split('|');
+    if (settingAlliance.saving) return true;
+    if (tile.classList.contains('picked')) { settingAlliance = null; draw(); return true; }
+    settingAlliance.saving = true;
+    draw();
+    void setPlayerAlliance(id, tag).then(async () => {
+      for (const row of await readPlayerAlliances([id])) playerAlliances.set(id, row);
+      const active = myAccountRow();
+      const allianceId = active && String(active.in_game_id ?? '') === id ? allianceIdOfAccount(active) : null;
+      if (allianceId) view.myAllianceId = allianceId;
+      settingAlliance = null;
+      draw();
+    }).catch(problem => {
+      if (settingAlliance) settingAlliance.saving = false;
+      draw();
+      showPlayerNote('set-alliance', problem instanceof Error ? problem.message : String(problem));
+    });
+    return true;
+  }
+  if (target.closest('.set-alliance-panel')) return true;
+  settingAlliance = null;
+  draw();
+  return true;
+}
+
 function handleClicks(event: MouseEvent): void {
   const target = event.target as HTMLElement | null;
   if (!target) return;
@@ -4380,6 +4463,7 @@ function handleClicks(event: MouseEvent): void {
     draw();
     return;
   }
+  if (allianceSettingClick(target)) return;
   if (shownProfile && target.closest('[data-profile-close]') && !target.closest('.sheet')) {
     shownProfile = null;
     draw();
@@ -6269,7 +6353,8 @@ function profileOptions(): ProfileOptions | null {
     skillDraft[kind] = value === null || value === undefined ? null : Number(value);
   }
   return {
-    account: row, game: gameReads.get(id) ?? null, countedIn: countedInOf(id), move: moveOf(id), stateBoards: stateBoards.get(id) ?? {},
+    account: row, game: gameReads.get(id) ?? null, countedIn: countedInOf(id), move: moveOf(id),
+    nowIn: allianceOnProfile(id, gameReads.get(id) ?? null).nowIn, setting: allianceOnProfile(id, gameReads.get(id) ?? null).setting, stateBoards: stateBoards.get(id) ?? {},
     alliances: alliancesStillHere(alliances), homeState: Number(STATE_NUMBER), now: Date.now(),
     others: allMyAccounts().filter(one => one.id !== row.id).map(barAccountOf),
     kindsEditing: playerEditing.has('kinds') ? {
@@ -6310,6 +6395,8 @@ function countedInOf(id: string): AllianceMove['from'] | null {
 const MOVE_SHOWN_AFTER = 2 * 3600000;
 function moveOf(id: string): AllianceMove | null {
   const kept = playerAlliances.get(id);
+  // One an R4 set holds: there is nothing to confirm.
+  if (kept?.set_by) return null;
   if (!kept?.moving_since || Date.now() - Date.parse(String(kept.moving_since)) < MOVE_SHOWN_AFTER) return null;
   if (kept.dismissed_until && Date.parse(String(kept.dismissed_until)) > Date.now()) return null;
   const tagOf = (value: unknown) => value ? String(value) : null;

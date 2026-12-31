@@ -480,6 +480,13 @@ patch, so this one was cut by colour: the page and shadow are neutral, the paper
 Came transparent; only the empty border trimmed: location.png (pin on a map), battle.png (crossed swords), other.png (gold and blue globe).
 vs.png (her VS, sent 29 Dec 02:14, transparent, border trimmed): between the two states in the rules' title.
 
+
+# New Year (29 Dec 2026)
+Her own, transparent, border trimmed; originals on the screenshots branch, her-pictures/new-year/: items/new-year-harp-bronze, -silver, -gold.png,
+items/harmony-points.png, events/new-year.png (the train: New Year's logo and the Silverfrost Shop's), events/new-years-prelude.png (gramophone).
+From WoSTools as they are, border trimmed (her: "when they're out there, why not?"): items/new-year-points, silvershell-chest, zenithshell-chest,
+polar-hothouse, snowdrift-dreamland, nice-job-emote, memories-of-time-nameplate, memories-of-time-avatar-frame, flyaway-choice, general-master-fragment.
+
 # New Year's shop, her three pictures (31 Dec 2026, 03:00), in public/images/items/
 Came transparent; only the empty border trimmed: flyaway-choice.png (chest with the purple tree), new-year-2026-decoration.png (bell
 between two towers), jubilee-pact-avatar-frame.png (waits for its price before it goes in the shop).

@@ -723,8 +723,9 @@
 .inv .sheet-wrap.record-profile { align-items: flex-end; padding: 0; }
 @media (min-width: 1000px) {
   .inv .sheet-wrap.record-profile { align-items: center !important; padding: 1.25rem !important; }
-  .inv .record-profile .sheet { width: 24.375rem; }
-  .inv .record-profile .prof-card { border-radius: 1.125rem; max-height: 86vh; }
+  .inv .record-profile .sheet { width: max-content; max-width: 96vw; }
+  .inv .record-profile .prof-card { width: auto; max-width: none; padding: 0; border-radius: 1.125rem; max-height: 94vh;
+    background: linear-gradient(135deg, #1A2445, #24365F 60%, #2B4270); }
 }
 
 /* A list opened near the bottom of the box opens above what opened it. */

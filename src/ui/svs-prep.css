@@ -1421,8 +1421,8 @@ button.sp-node-up { font: inherit; }
   transform: rotate(atan2(calc(var(--dy) * var(--uy, var(--u)) + var(--doy) * var(--u)), calc(var(--dx) * var(--ux, var(--u)) + var(--dox) * var(--u)))); }
 .sp-chev.off { background: #8A93A8; }
 .sp-chev.wide { display: none; }
-/* A tree taller than its room runs to the calculator's edge and fades out there, never cut short of it. */
-.sp-trees { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 1.75rem), transparent); }
+/* A tree taller than its room runs to the calculator's edge with no fade, and scrolls until its last row stands whole, clear
+   of the edge (her, 29 Dec 22:56: "It should have a padding so I can see the full items, and it should not be fading"). */
 .sp-trees { margin-bottom: -0.875rem; }
 .sp-tree { margin-bottom: 1.5rem; }
 .sp-node-gives .short { color: #FFA8A0; font-weight: 800; }
@@ -1731,6 +1731,8 @@ label.sp-speedcard { cursor: text; }
   .sp-tree.center { --trim: 6; }
   .sp-trees { margin-bottom: -0.5rem; }
   .sp-tree { margin-bottom: 0; }
+  /* The room under the last row, inside what scrolls. */
+  .sp-tree-slot.at { padding-bottom: 1.75rem; box-sizing: border-box; }
   .sp-tree-head > :not(.sp-tree-go) { display: none; }
   .sp-tree-head { top: calc(var(--uy) * var(--trim)); height: 1.75rem; justify-content: flex-end; }
   .sp-tree-go { position: static; height: 1.75rem; padding: 0 0.625rem; font-size: 0.8125rem; }
@@ -2148,3 +2150,26 @@ button.sp-app-comment.none { font-style: normal; color: #C9D2E6; }
 .sp-pop .sp-pop-export .sp-export-menu .account-menu-item { flex: none; width: 100%; height: auto; min-height: 2.25rem; padding: 0.375rem 0.625rem; border: 1px solid transparent; border-radius: 0.5rem; background: none; color: #fff; font-size: 0.875rem; text-align: left; justify-content: flex-start; white-space: nowrap; }
 @media (hover: hover) { .sp-pop .sp-pop-export .sp-export-menu .account-menu-item:hover { background: rgba(255, 255, 255, 0.08); } }
 @media (max-width: 999px) { .sp-pop-export .sp-export-act { flex: 1; } .sp-pop .sp-pop-export .sp-export-ask { width: 100%; } }
+
+/* A tab's Edit (26 Dec 13:56), in the place Set max had: the site's own Edit button, at the right of the tree's title and
+   no bigger than it; its pop-up holds what can be done to the whole tab, each as one of the page's buttons. */
+.sp-details .sp-tab-edit { display: none; }
+.sp-page .edit-button.sp-tab-edit { flex: none; min-width: 0; height: auto; padding: 0; white-space: nowrap; letter-spacing: 0; text-transform: none; }
+@media (min-width: 1000px) {
+  .sp-tree-head > .sp-tab-edit { grid-column: 3; justify-self: start; gap: calc(var(--u) * 3); font-size: calc(var(--u) * 11); }
+  .sp-tree-head > .sp-tab-edit .edit-icon { width: calc(var(--u) * 12); height: calc(var(--u) * 12); }
+}
+@media (max-width: 999px) {
+  .sp-tree-head > .sp-tab-edit { display: inline-flex; font-size: 0.75rem; gap: 0.25rem; }
+  .sp-tree-head > .sp-tab-edit .edit-icon { width: 1rem; height: 1rem; }
+}
+.sp-pop-card.sp-pop-tabedit { width: auto; min-width: 13rem; max-width: calc(100vw - 2.5rem); }
+.sp-tabedit-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sp-tabedit-acts > .sp-btn { flex: 1 1 auto; min-width: 0; padding: 0 0.75rem; white-space: nowrap; }
+/* The buildings' Edit: at the right end of the line that heads Construction's tools, after the line's own fold mark. */
+.sp-calculator:not(.sp-details) .sp-calc-tools.has-edit { position: relative; }
+.sp-calculator:not(.sp-details) .sp-calc-tools.has-edit > .sp-speed-note { padding-right: 3.75rem; }
+/* Level with its line: the line is pulled 0.375rem up towards the head on computers, so the Edit is too. */
+.sp-calc-tools.has-edit > .sp-tab-edit { position: absolute; right: 0; top: -0.375rem; gap: 0.25rem; font-size: 0.75rem; line-height: 1.3; }
+@media (max-width: 999px) { .sp-calc-tools.has-edit > .sp-tab-edit { top: 0; } }
+.sp-calc-tools.has-edit > .sp-tab-edit .edit-icon { width: 0.9375rem; height: 0.9375rem; }

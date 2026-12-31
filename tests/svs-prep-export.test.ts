@@ -13,21 +13,28 @@ test('the reserved slots are listed by time: the slot, the ID, the name and the 
   assert.equal(list.count('free'), 45);
 });
 
-test('every available half hour is its own slot, never joined, four to a line', () => {
+test('every available half hour is written by its start time, a dot between, four to a row', () => {
   assert.deepEqual(list.freeSlots.slice(0, 6), [0, 2, 3, 4, 5, 7]);
   assert.equal(list.freeSlots.length, 45);
   const lines = list.text('free').split('\n');
-  assert.deepEqual(lines.slice(0, 3), ['Vice President, Monday 28 Dec (UTC)', 'Available slots:', '00:00-00:30  01:00-01:30  01:30-02:00  02:00-02:30']);
-  assert.equal(lines[lines.length - 1], '23:00-23:30');
+  assert.deepEqual(lines.slice(0, 2), ['Vice President, Monday 28 Dec (UTC)', 'Available slots:']);
+  assert.deepEqual(lines.slice(2, 4), ['00:00 • 01:00 • 01:30 • 02:00', '02:30 • 03:30 • 04:00 • 04:30']);
+  assert.ok(lines[lines.length - 1].endsWith('22:30 • 23:00'));
 });
 
 test('an empty list and a full list say so', () => {
   const empty = new ExportList('Minister of Education', 'Thursday 31 Dec', []);
   assert.equal(empty.text('ids'), 'Minister of Education, Thursday 31 Dec (UTC)\nNo reserved slots.');
   const free = empty.text('free').split('\n');
-  assert.equal(free.length, 2 + 12);
-  assert.equal(free[2], '00:00-00:30  00:30-01:00  01:00-01:30  01:30-02:00');
-  assert.equal(free[13], '22:00-22:30  22:30-23:00  23:00-23:30  23:30-24:00');
+  assert.equal(free.slice(2).join(' • ').split(' • ').length, 48);
+  // A whole free day fits one message of the game: 512 characters, 11 new lines.
+  assert.ok(empty.text('free').length <= 512);
+  assert.equal(free.length - 1, 11);
+  // With 40 free, every row is its own line.
+  const forty = new ExportList('Vice President', 'Monday 28 Dec', Array.from({ length: 8 }, (_, spot) => ({ spot, name: 'A', id: String(spot), tag: '' })));
+  const rows = forty.text('free').split('\n').slice(2);
+  assert.equal(rows.length, 10);
+  assert.ok(rows.every(row => row.split(' • ').length === 4));
   const full = new ExportList('Vice President', 'Monday 28 Dec', Array.from({ length: 48 }, (_, spot) => ({ spot, name: 'A', id: String(spot), tag: '' })));
   assert.equal(full.text('free'), 'Vice President, Monday 28 Dec (UTC)\nNo available slots.');
 });
