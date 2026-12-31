@@ -905,9 +905,9 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
 
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip
 // near each, thin in the middle.
-// The game's snow on New Year's shop: a thin strip along the card's top that drips only at its right corner.
+// The game's snow on New Year's shop: a thin strip along the card's top that drips at its corners, more at the right.
 const SHOP_SNOW = '<svg class="shop-cap thin" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
-  '<path d="M0 0H100V10.5C97.5 10.5 96.5 8 95 6.6C93.6 5.3 92.4 4.6 90.6 5.2C89 5.8 88 6.6 86.4 5.6C84.6 4.4 83 2.9 80 2.8C60 2.3 20 2.2 0 2.9Z"/></svg>';
+  '<path d="M0 0H100V11.6C96.8 11.6 94.7 10 93.4 6.8C92.6 4.6 91 3.4 89 3.4C86.4 3.4 86.2 6.2 83.4 6.2C80.2 6.2 79 3.4 75 3.4H25C21 3.4 20 5.1 16.6 5.1C13.4 5.1 13 3.4 9.4 3.4C3.6 3.4 3.2 7.6 0 11Z"/></svg>';
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H100V7.5C97.5 7.5 97 11.5 94.5 11.5C92 11.5 92 6.2 88 5.4C72 4 28 4 12 5.4C8 6.2 8 11.5 5.5 11.5C3 11.5 2.5 7.5 0 7.5Z"/></svg>';
 

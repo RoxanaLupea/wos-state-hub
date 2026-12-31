@@ -43,6 +43,14 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
 - 2025: shells and New Year Points equal: 20, 40, 80, 120, 200, 500, 1,000 (CZK 25, 49, 129, 249, 499, 1,290, 2,490); a free one a day, 5 shells.
 - 2027 (WoSTools, expected): the same points; about half the shells direct, the rest in random shell chests.
 
+## 31 Dec 2026, the event itself (her 16 screenshots, 02:26): the game is right, everything above it is older
+- Open 31 Dec 00:00 UTC, ends 5 Jan 00:00. The whole Prelude track, missions, shop, milestones, shell packs and chest rates checked.
+- Shop has two more than WoSTools: a 2026 decoration (limit 21, 100 shells) after the nameplate, name not seen; Jubilee Pact Avatar
+  Frame (Permanent), Troops' Defense +2%, last, price not seen (Owned on hers). The Flyaway chest shows a purple tree.
+- Not seen: Dawn Rhythm and Dawn Symphony packs; the snowflake chest in the shell packs of 6 (their card shows six items).
+- Colours measured on these screenshots replace the video's: purple card #6738A9 to #9A5BB8, gold #E89F42 to #EFC169, points strip
+  #D48267 to #B34C4C, body #531C26 / #4A1921, snow #E5DFF0 and #FBEDDF.
+
 ## The game's colours, read from a frame of the 4K video itself (YouTube 6NIhjErhNGM, 12.9 s; read 30 Dec 2026)
 Never from a video's cover picture: those are brightened (30 Dec 01:14, her: "The colors are wrong").
 - The night sky behind the train, at the top of the event: #0E1657, #322D63, #504272, #7654A1 near the snow. The top of our card.

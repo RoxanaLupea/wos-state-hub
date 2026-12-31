@@ -863,11 +863,11 @@
     "partOf": "new-year",
     "alsoStandalone": true,
     "shopLook": {
-      "card": ["#713BB5", "#7842B8 21%", "#8A4BBB 47%", "#9754BE 64%", "#A95FC3"],
-      "daily": ["#FF9C11 34%", "#FFA41C 48%", "#FFAD2E 60%", "#FFB63E 74%", "#FFC452"],
-      "price": "#FBE6FF", "dailyPrice": "#FFF5E1", "ink": "#6E3E70", "line": "#7E312E",
-      "strip": ["#EE7B54", "#E56847 14%", "#DD5E45 32%", "#D65443 52%", "#D34E41 68%", "#D64B42"], "snow": ["#F6D9FA", "#FFF0D2"],
-      "squares": {"orange": ["#9A4F16", "#DD9E68", "#FFD4A5", "#F9A26C"], "purple": ["#7831BB", "#A673E0", "#DBAEFF", "#A673E0"]}
+      "card": ["#6738A9", "#6D3CAB 17%", "#7742AE 37%", "#854CB1 58%", "#965ABE 78%"],
+      "daily": ["#E89F42 25%", "#E9A345 37%", "#EBAB4E 48%", "#EDB559 59%", "#EFC169 78%"],
+      "price": "#F5E3F9", "dailyPrice": "#FDF6E7", "ink": "#6E3E70", "line": "#78373A",
+      "strip": ["#D48267", "#C86D57 7%", "#C16453 19%", "#BB5A50 33%", "#B7534E 47%", "#B34D4C 75%", "#B34C4C"], "snow": ["#E5DFF0", "#FBEDDF"],
+      "squares": {"orange": ["#985F33", "#BC8D63", "#F4D6B2", "#E89F6A"], "purple": ["#7940C2", "#9C70D3", "#D2BBEE", "#9B64EF"]}
     },
     "sortOrder": 2
   },
@@ -978,7 +978,7 @@
   },
   {
     "id": "new-year",
-    "tabBand": {"top": "#0E1657", "bottom": "#7654A1", "body": "#55161C", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "stripes": "#4F151A", "pattern": "notes"},
+    "tabBand": {"top": "#0E1657", "bottom": "#7654A1", "body": "#531C26", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "stripes": "#4A1921", "pattern": "notes"},
     "barPattern": "notes",
     "category": "special",
     "color": "#9A5BD0",
