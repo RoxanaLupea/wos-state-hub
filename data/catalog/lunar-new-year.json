@@ -1,0 +1,20 @@
+{
+  "_source": "Lunar New Year 2027 (Gilded Jade), emi wos's preview video: data/captures/spring-festivals-2027.md",
+  "nian": [
+    ["Each attack costs", "frostjade", "20"],
+    ["Each attack gives", "", "2 New Year Points"],
+    ["The 10th attack defeats a Flamehorn Nian", "", "2 Treasure Points"],
+    ["A defeated Flamehorn Nian brings out the Nian King", "", "20%"],
+    ["The Nian King can be attacked", "", "3 to 15 times"]
+  ],
+  "potThrows": [
+    ["Regular Pot, mouth", "100"], ["Regular Pot, handle", "150"], ["Golden Pot, mouth", "150"], ["Golden Pot, handle", "200"]
+  ],
+  "potAchievements": [
+    ["First Hit", "300"], ["Final Hit", "200"], ["Hit Streak", "100"], ["Precision Streak", "200"], ["Perfect Round", "350"]
+  ],
+  "packs": [
+    { "name": "Golden Spring Ram", "kind": "game", "eventTypeId": "lunar-new-year", "bandStarts": "Golden Spring Ram", "colour": "#D9702A", "days": [1, 7] },
+    { "name": "Gala Shadowlight", "kind": "island", "eventTypeId": "lunar-new-year", "bandStarts": "Gala Shadowlight", "colour": "#C9962E", "days": [1, 3] }
+  ]
+}

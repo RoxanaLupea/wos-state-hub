@@ -13,6 +13,8 @@ import englishText from '../../data/text/en.json' with { type: 'json' };
 import harvestFestivalData from '../../data/catalog/festival.json' with { type: 'json' };
 import christmasFestivalData from '../../data/catalog/christmas.json' with { type: 'json' };
 import newYearFestivalData from '../../data/catalog/new-year.json' with { type: 'json' };
+import valentinesFestivalData from '../../data/catalog/valentines.json' with { type: 'json' };
+import lunarNewYearFestivalData from '../../data/catalog/lunar-new-year.json' with { type: 'json' };
 import type { EventPhase } from '../calendar/bars.ts';
 import type { EventStep } from '../calendar/day-timeline.ts';
 import { todayNumber } from '../calendar/days.ts';
@@ -41,6 +43,8 @@ export interface ShopLook {
 export interface EventType {
   id: string;
   shopLook?: ShopLook;
+  // A Symphony board's own colours (Love Symphony's chocolate frame and pink cells); without them, Fertile Symphony's.
+  boardLook?: { frame: string; cell: [string, string]; line: string; ink: string; band: [string, string] };
   category: string;
   color?: string;
   colorEnd?: string;
@@ -404,7 +408,9 @@ export function festivalPackSpan(pack: FestivalPack, runStartMinute: number): { 
 const FESTIVAL_PACKS: Record<string, FestivalPack[]> = {
   'harvest-festival': (harvestFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
   christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
-  'new-year': (newYearFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
+  'new-year': (newYearFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  valentines: (valentinesFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  'lunar-new-year': (lunarNewYearFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
 };
 export function festivalPacks(eventTypeId: string): FestivalPack[] {
   return FESTIVAL_PACKS[eventTypeId] ?? [];

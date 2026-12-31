@@ -3796,7 +3796,7 @@ function drawTabBands(app: HTMLElement): void {
     if (head && !bandHeads.has(head)) { bandHeads.add(head); bandHeadWatch.observe(head); }
     // The event's pattern runs over the header and the band as one drawing: the header's part on the card, the band's part
     // in the row's own picture.
-    const scatter = festivePattern(band.pattern)?.scatter?.(Math.max(width, card.offsetWidth), bandTop + height) ?? '';
+    const scatter = festivePattern(band.pattern)?.scatter?.(card.offsetWidth, bandTop + height) ?? '';
     const onHeader = scatter ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' ` +
       `width='${card.offsetWidth}' height='${bandTop}'>${scatter}</svg>`)}") no-repeat 0 0,` : '';
     card.style.background = `${onHeader}linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)${scatter ? ` repeat-x ${band.body}` : ''}`;

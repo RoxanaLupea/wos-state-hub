@@ -2,7 +2,7 @@
 // solid card for Christmas, but we used it with snow. So if in this one we have musical notes and that combination, then
 // we should do that"). One pattern per name: its shapes along the calendar's bar, its shape as the timeline's dots, and,
 // where it has one, its shapes over the card's header and tab band.
-export type FestivePatternName = 'snowflakes' | 'notes';
+export type FestivePatternName = 'snowflakes' | 'notes' | 'hearts';
 
 interface FestivePattern {
   bar: string;                                          // a CSS background layer over the bar's fade
@@ -66,6 +66,18 @@ function headerNotes(width: number): string {
       `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="${HEADER_INK}" opacity="0.5">${shape}</g>`).join('') + '</g>';
 }
 
+// Valentine's: small hearts along the bar and, fading towards the name, at the right of the header (the game's own awning
+// carries the same small hearts).
+const HEART = '<path d="M0 6.5C-7.5 1.2 -6.6 -5.4 -3 -5.4C-1.2 -5.4 0 -4 0 -2.8C0 -4 1.2 -5.4 3 -5.4C6.6 -5.4 7.5 1.2 0 6.5Z"/>';
+const heart = (x: number, y: number, size: number, turn: number, strength: number) =>
+  `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})" fill="#FFD3E0" fill-opacity="${strength}">${HEART}</g>`;
+const HEARTS_ON_BAR = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="24" viewBox="0 0 240 24">' +
+  heart(100, 8, 0.62, -12, 0.42) + heart(124, 16, 0.5, 10, 0.34) + heart(149, 9, 0.44, 8, 0.32) + heart(174, 15, 0.66, -8, 0.42) +
+  heart(200, 8, 0.48, 12, 0.34) + heart(226, 15, 0.58, -10, 0.38) + '</svg>';
+const headerHearts = (width: number): string =>
+  ([[190, 20, 0.7, -10, 0.12], [158, 44, 0.9, 12, 0.16], [120, 22, 1.1, 8, 0.2], [84, 50, 1, -14, 0.24], [48, 24, 1.4, -6, 0.28], [16, 56, 1.2, 12, 0.3]] as const)
+    .map(([fromRight, y, size, turn, strength]) => heart(width - fromRight, y, size, turn, strength)).join('');
+
 const PATTERNS: Record<FestivePatternName, FestivePattern> = {
   // Small white snowflakes of a few sizes scattered along the bar, over its usual fade, soft enough that the name and logo
   // read as on every bar (Roxanne, 5 Dec).
@@ -73,7 +85,8 @@ const PATTERNS: Record<FestivePatternName, FestivePattern> = {
     dotClass: 'snow', dotColour: '#FFFFFF',
     bar: 'url(data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2796%27%20height%3D%2724%27%20viewBox%3D%270%200%2096%2024%27%3E%3Cg%20transform%3D%27translate%2810%207%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.38%27%20stroke-width%3D%270.64%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.2V3.2M-2.77%20-1.6L2.77%201.6M-2.77%201.6L2.77%20-1.6%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2831%2017%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.3%27%20stroke-width%3D%270.44%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.2V2.2M-1.91%20-1.1L1.91%201.1M-1.91%201.1L1.91%20-1.1%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2852%208%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.34%27%20stroke-width%3D%270.52%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-2.6V2.6M-2.25%20-1.3L2.25%201.3M-2.25%201.3L2.25%20-1.3%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2874%2015%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.4%27%20stroke-width%3D%270.68%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-3.4V3.4M-2.94%20-1.7L2.94%201.7M-2.94%201.7L2.94%20-1.7%27%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%27translate%2890%205%29%27%20stroke%3D%27white%27%20stroke-opacity%3D%270.28%27%20stroke-width%3D%270.36%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-1.8V1.8M-1.56%20-0.9L1.56%200.9M-1.56%200.9L1.56%20-0.9%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E) repeat-x left center / auto 100%'
   },
-  notes: { dotClass: 'note', dotColour: NOTE_GOLD, bar: `${svgUrl(NOTES_ON_BAR)} repeat-x left center / auto 100%`, scatter: headerNotes, card: notesOnCard('#CC90F8', 0.36), dailyCard: notesOnCard('#FFF2A0', 0.5) }
+  notes: { dotClass: 'note', dotColour: NOTE_GOLD, bar: `${svgUrl(NOTES_ON_BAR)} repeat-x left center / auto 100%`, scatter: headerNotes, card: notesOnCard('#CC90F8', 0.36), dailyCard: notesOnCard('#FFF2A0', 0.5) },
+  hearts: { dotClass: 'heart', dotColour: '#FFD3E0', bar: `${svgUrl(HEARTS_ON_BAR)} repeat-x left center / auto 100%`, scatter: headerHearts }
 };
 
 export function festivePattern(name: FestivePatternName | undefined): FestivePattern | null {

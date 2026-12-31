@@ -252,7 +252,11 @@ export function buildEventTree(
     const isTheRest = (whole: Occurrence) => member.endMinute === whole.endMinute && members.some(earlier =>
       earlier !== member && earlier !== whole && earlier.startMinute === whole.startMinute &&
       earlier.endMinute === member.startMinute);
-    const host = isPart ? members.find(other =>
+    // A festival's King starting with the festival stays on the main line, its days under it, also where the main game runs a
+    // day longer (Gilded Jade: the Nian's eighth day).
+    const isKingFromStart = options.festivalPartKindOf?.(member.eventTypeId) === 'king' &&
+      members.every(other => other.startMinute >= member.startMinute);
+    const host = isPart && !isKingFromStart ? members.find(other =>
       other !== member && other.startMinute <= member.startMinute &&
       !(isLong && other.startMinute === member.startMinute && restIsAPart(other)) &&
       !isTheRest(other) &&

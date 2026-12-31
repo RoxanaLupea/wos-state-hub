@@ -1341,7 +1341,8 @@
     "id": "dreamers-lantern"
   },
   {
-    "id": "frostjade"
+    "id": "frostjade",
+    "imageFile": "items/frostjade.png"
   },
   {
     "id": "feast-bag"
@@ -1966,5 +1967,77 @@
   {
     "id": "ski-resort",
     "imageFile": "items/ski-resort.png"
+  },
+  {
+    "id": "sweet-voucher"
+  },
+  {
+    "id": "sweetheart-rose"
+  },
+  {
+    "id": "love-poem-rose"
+  },
+  {
+    "id": "sweetheart-nameplate-unnamed"
+  },
+  {
+    "id": "chocolate-workshop"
+  },
+  {
+    "id": "sweet-sentiments-avatar-frame"
+  },
+  {
+    "id": "sweet-sentiments-name-card"
+  },
+  {
+    "id": "shy-emote"
+  },
+  {
+    "id": "sweetheart-skin-3d"
+  },
+  {
+    "id": "sweetheart-skin-14d"
+  },
+  {
+    "id": "sweetheart-skin"
+  },
+  {
+    "id": "sweetheart-heart-city-unnamed"
+  },
+  {
+    "id": "sweetheart-march-unnamed"
+  },
+  {
+    "id": "cosmic-riches-avatar-frame"
+  },
+  {
+    "id": "cosmic-riches-name-card"
+  },
+  {
+    "id": "cosmic-riches-name-card-7d"
+  },
+  {
+    "id": "cosmic-riches-name-card-3d"
+  },
+  {
+    "id": "gala-shadowlight"
+  },
+  {
+    "id": "pop-pop-emote"
+  },
+  {
+    "id": "prosperity-city-skin"
+  },
+  {
+    "id": "gilded-jade-skin-3d"
+  },
+  {
+    "id": "gilded-jade-skin-14d"
+  },
+  {
+    "id": "gilded-jade-march-unnamed"
+  },
+  {
+    "id": "pot-ticket"
   }
 ]

@@ -1,0 +1,8 @@
+{
+  "_source": "Valentine's 2027 (Sweetheart Season), emi wos's preview video: data/captures/spring-festivals-2027.md",
+  "marvelPoints": [["Lucky Macaron", 2], ["Snap", 2], ["Jackpot", 15]],
+  "jackpotChance": "1.996%",
+  "packs": [
+    { "name": "Sweet Snap Packs", "kind": "game", "eventTypeId": "snap-spree", "bandStarts": "", "colour": "#C2456B" }
+  ]
+}

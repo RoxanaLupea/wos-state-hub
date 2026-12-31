@@ -3,6 +3,13 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: Lunar New Year and Valentine's 2027 (her, 31 Dec 15:37: "Build them as the rest of the special events, i need mock-ups first") - branch spring-festivals, NOT on preview, NOT live
+- Both on the festival base. Facts and what is estimated: data/captures/spring-festivals-2027.md. New in the base: three games (snap,
+  boxing, pot), boardLook (a Symphony board's own colours), the hearts pattern, a target line of more than seven.
+- Database, at release and with her yes: Valentine's schedule (13 Feb, 8 days with the shop; the rule gives 9 Feb, 5 days).
+- WAITS ON HER: her yes to the mock-ups, the pictures (list sent in the chat), preview or live.
+- Found on the way: Lucky Hero Gear Chest did not draw on Kasia's board nor in a top-up track (its tile opens a pop-up now); fixed on this branch.
+
 ## Now: R4s set a player's alliance, whole profiles on a computer, the export's text (29 Dec evening)
 - LIVE 29 Dec 22:31 (her: "put both of them on live"; branch set-player-alliance), preview has it too: Edit under the alliance's logo on a profile (R4s and
   admins), a small panel under it: the 4 main alliances and More, one tap saves. The card says "now in X" while the game

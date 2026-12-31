@@ -788,12 +788,42 @@
     "scheduledWith": "icefire-league",
     "sortOrder": 24,
     "openWindows": [
-      { "fromDay": 4, "fromTime": "00:00", "toDay": 4, "toTime": "10:00" },
-      { "fromDay": 4, "fromTime": "10:00", "toDay": 4, "toTime": "16:00" },
-      { "fromDay": 4, "fromTime": "16:00", "toDay": 4, "toTime": "22:00" },
-      { "fromDay": 5, "fromTime": "00:00", "toDay": 5, "toTime": "11:00" },
-      { "fromDay": 5, "fromTime": "11:00", "toDay": 5, "toTime": "23:00" },
-      { "fromDay": 6, "fromTime": "00:00", "toDay": 6, "toTime": "11:00" }
+      {
+        "fromDay": 4,
+        "fromTime": "00:00",
+        "toDay": 4,
+        "toTime": "10:00"
+      },
+      {
+        "fromDay": 4,
+        "fromTime": "10:00",
+        "toDay": 4,
+        "toTime": "16:00"
+      },
+      {
+        "fromDay": 4,
+        "fromTime": "16:00",
+        "toDay": 4,
+        "toTime": "22:00"
+      },
+      {
+        "fromDay": 5,
+        "fromTime": "00:00",
+        "toDay": 5,
+        "toTime": "11:00"
+      },
+      {
+        "fromDay": 5,
+        "fromTime": "11:00",
+        "toDay": 5,
+        "toTime": "23:00"
+      },
+      {
+        "fromDay": 6,
+        "fromTime": "00:00",
+        "toDay": 6,
+        "toTime": "11:00"
+      }
     ]
   },
   {
@@ -853,7 +883,10 @@
   },
   {
     "id": "silver-shell",
-    "partDays": [1, 5],
+    "partDays": [
+      1,
+      5
+    ],
     "festivalPart": "shop",
     "category": "special",
     "color": "#9A5BD0",
@@ -863,11 +896,43 @@
     "partOf": "new-year",
     "alsoStandalone": true,
     "shopLook": {
-      "card": ["#6738A9", "#6D3CAB 17%", "#7742AE 37%", "#854CB1 58%", "#965ABE 78%"],
-      "daily": ["#E89F42 25%", "#E9A345 37%", "#EBAB4E 48%", "#EDB559 59%", "#EFC169 78%"],
-      "price": "#F5E3F9", "dailyPrice": "#FDF6E7", "ink": "#6C4474", "dailyInk": "#715B38", "line": "rgba(255,255,255,0.28)",
-      "snow": ["#E5DFF0", "#FBEDDF"],
-      "squares": {"orange": ["#985F33", "#BC8D63", "#F4D6B2", "#E89F6A"], "purple": ["#7940C2", "#9C70D3", "#D2BBEE", "#9B64EF"]}
+      "card": [
+        "#6738A9",
+        "#6D3CAB 17%",
+        "#7742AE 37%",
+        "#854CB1 58%",
+        "#965ABE 78%"
+      ],
+      "daily": [
+        "#E89F42 25%",
+        "#E9A345 37%",
+        "#EBAB4E 48%",
+        "#EDB559 59%",
+        "#EFC169 78%"
+      ],
+      "price": "#F5E3F9",
+      "dailyPrice": "#FDF6E7",
+      "ink": "#6C4474",
+      "dailyInk": "#715B38",
+      "line": "rgba(255,255,255,0.28)",
+      "snow": [
+        "#E5DFF0",
+        "#FBEDDF"
+      ],
+      "squares": {
+        "orange": [
+          "#985F33",
+          "#BC8D63",
+          "#F4D6B2",
+          "#E89F6A"
+        ],
+        "purple": [
+          "#7940C2",
+          "#9C70D3",
+          "#D2BBEE",
+          "#9B64EF"
+        ]
+      }
     },
     "sortOrder": 2
   },
@@ -882,18 +947,40 @@
   {
     "id": "lunar-new-year",
     "category": "special",
-    "color": "#EE5A55",
-    "colorEnd": "#B82E33",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
     "icon": "dragon",
-    "sortOrder": 54
+    "sortOrder": 54,
+    "partsFrom": "2027-01-01",
+    "calendarLines": [
+      "gilded-jade-kasia"
+    ],
+    "tabBand": {
+      "top": "#CA5544",
+      "bottom": "#A23A35",
+      "body": "#3D1A1C",
+      "title": "#FFF3D6",
+      "subtitle": "rgba(255,243,214,0.86)"
+    }
   },
   {
     "id": "valentines",
     "category": "special",
-    "color": "#F28AB4",
-    "colorEnd": "#C94677",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
     "icon": "gift",
-    "sortOrder": 55
+    "sortOrder": 55,
+    "partsFrom": "2027-01-01",
+    "calendarLines": [],
+    "barPattern": "hearts",
+    "tabBand": {
+      "top": "#C2456B",
+      "bottom": "#8F2A4C",
+      "body": "#4A1429",
+      "title": "#FFFFFF",
+      "subtitle": "rgba(255,255,255,0.86)",
+      "pattern": "hearts"
+    }
   },
   {
     "id": "lantern-of-blessings",
@@ -937,7 +1024,13 @@
   },
   {
     "id": "harvest-festival",
-    "tabBand": {"top": "#9F312F", "bottom": "#812524", "body": "#3B2620", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.78)"},
+    "tabBand": {
+      "top": "#9F312F",
+      "bottom": "#812524",
+      "body": "#3B2620",
+      "title": "#FFFFFF",
+      "subtitle": "rgba(255,255,255,0.78)"
+    },
     "category": "special",
     "color": "#E0754A",
     "colorEnd": "#A8432A",
@@ -963,7 +1056,13 @@
   },
   {
     "id": "christmas",
-    "tabBand": {"top": "#FFFFFF", "bottom": "#DCE6F2", "body": "#5E1A22", "title": "#8E1B26", "subtitle": "rgba(142,27,38,0.72)"},
+    "tabBand": {
+      "top": "#FFFFFF",
+      "bottom": "#DCE6F2",
+      "body": "#5E1A22",
+      "title": "#8E1B26",
+      "subtitle": "rgba(142,27,38,0.72)"
+    },
     "barPattern": "snowflakes",
     "category": "special",
     "color": "#E3242B",
@@ -974,11 +1073,20 @@
     "icon": "bell",
     "sortOrder": 62,
     "partsFrom": "2026-01-01",
-    "calendarLines": ["lost-loot"]
+    "calendarLines": [
+      "lost-loot"
+    ]
   },
   {
     "id": "new-year",
-    "tabBand": {"top": "#0E1657", "bottom": "#7654A1", "body": "#301333", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "pattern": "notes"},
+    "tabBand": {
+      "top": "#0E1657",
+      "bottom": "#7654A1",
+      "body": "#301333",
+      "title": "#FFFFFF",
+      "subtitle": "rgba(255,255,255,0.88)",
+      "pattern": "notes"
+    },
     "barPattern": "notes",
     "category": "special",
     "color": "#9A5BD0",
@@ -991,7 +1099,10 @@
   },
   {
     "id": "new-years-prelude",
-    "partDays": [1, 5],
+    "partDays": [
+      1,
+      5
+    ],
     "festivalPart": "pass",
     "category": "special",
     "color": "#9A5BD0",
@@ -1000,7 +1111,11 @@
     "imageFile": "new-years-prelude",
     "partOf": "new-year",
     "sortOrder": 1,
-    "clubMedals": ["items/new-year-harp-bronze", "items/new-year-harp-silver", "items/new-year-harp-gold"]
+    "clubMedals": [
+      "items/new-year-harp-bronze",
+      "items/new-year-harp-silver",
+      "items/new-year-harp-gold"
+    ]
   },
   {
     "id": "hero-ascension-training",
@@ -1079,8 +1194,19 @@
     "imageFile": "packs/dawn-market",
     "sortOrder": 69,
     "packsByVersion": true,
-    "packTierPictures": ["packs/dawn-of-wisdom-crate-grey", "packs/dawn-of-wisdom-crate-silver", "packs/dawn-of-wisdom-crate-gold", "packs/dawn-of-wisdom-crate-red", "packs/dawn-of-wisdom-crate-blue"],
-    "packVersionItems": {"Fire Crystal": "fire-crystal", "Essence": "essence-stones", "Chief Gear": "design-plans", "Hero Gear": "enhancement-xp-component"}
+    "packTierPictures": [
+      "packs/dawn-of-wisdom-crate-grey",
+      "packs/dawn-of-wisdom-crate-silver",
+      "packs/dawn-of-wisdom-crate-gold",
+      "packs/dawn-of-wisdom-crate-red",
+      "packs/dawn-of-wisdom-crate-blue"
+    ],
+    "packVersionItems": {
+      "Fire Crystal": "fire-crystal",
+      "Essence": "essence-stones",
+      "Chief Gear": "design-plans",
+      "Hero Gear": "enhancement-xp-component"
+    }
   },
   {
     "id": "conqueror-pack",
@@ -1147,11 +1273,26 @@
     "imageFile": "packs/dawn-of-wisdom",
     "sortOrder": 75,
     "packsByVersion": true,
-    "packTierPictures": ["packs/dawn-of-wisdom-crate-grey", "packs/dawn-of-wisdom-crate-silver", "packs/dawn-of-wisdom-crate-gold", "packs/dawn-of-wisdom-crate-red", "packs/dawn-of-wisdom-crate-blue"],
-    "packVersionItems": {"Frontier Treks": "frontier-supply", "Affinity": "sail-of-conquest", "Sigils + Books": "common-expert-sigil", "Books + Speeds": "book-of-knowledge"}
+    "packTierPictures": [
+      "packs/dawn-of-wisdom-crate-grey",
+      "packs/dawn-of-wisdom-crate-silver",
+      "packs/dawn-of-wisdom-crate-gold",
+      "packs/dawn-of-wisdom-crate-red",
+      "packs/dawn-of-wisdom-crate-blue"
+    ],
+    "packVersionItems": {
+      "Frontier Treks": "frontier-supply",
+      "Affinity": "sail-of-conquest",
+      "Sigils + Books": "common-expert-sigil",
+      "Books + Speeds": "book-of-knowledge"
+    }
   },
   {
-    "id": "king-of-the-meadows", "partDays": [1, 7],
+    "id": "king-of-the-meadows",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "king",
     "category": "special",
     "color": "#E0A24A",
@@ -1207,7 +1348,11 @@
     "sortOrder": 77
   },
   {
-    "id": "king-of-the-frost", "partDays": [1, 7],
+    "id": "king-of-the-frost",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "king",
     "imageFile": "king-of-the-frost",
     "category": "special",
@@ -1274,12 +1419,18 @@
   },
   {
     "id": "king-of-spring",
-    "subEventNotLinked": true,
     "category": "special",
     "color": "#E0A24A",
     "colorEnd": "#A8662A",
     "icon": "crown",
-    "sortOrder": 85
+    "sortOrder": 4,
+    "partOf": "lunar-new-year",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "king",
+    "rewardListTabs": true
   },
   {
     "id": "chiefs-of-the-dawn",
@@ -1434,7 +1585,11 @@
     "imageFile": "harvest-top-up"
   },
   {
-    "id": "harvest-feast", "partDays": [8, 2],
+    "id": "harvest-feast",
+    "partDays": [
+      8,
+      2
+    ],
     "festivalPart": "finale",
     "category": "special",
     "color": "#E0754A",
@@ -1445,7 +1600,11 @@
     "imageFile": "harvest-festival-feast"
   },
   {
-    "id": "harvest-menu", "partDays": [1, 7],
+    "id": "harvest-menu",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "main-game",
     "festivalGame": "cooking",
     "category": "special",
@@ -1473,7 +1632,11 @@
     ]
   },
   {
-    "id": "penguin-park", "partDays": [1, 7],
+    "id": "penguin-park",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "main-game",
     "festivalGame": "marble",
     "imageFile": "penguin-park",
@@ -1485,7 +1648,11 @@
     "sortOrder": 1
   },
   {
-    "id": "lost-loot", "partDays": [2, 3],
+    "id": "lost-loot",
+    "partDays": [
+      2,
+      3
+    ],
     "festivalPart": "mini-game",
     "festivalGame": "digging",
     "imageFile": "lost-loot",
@@ -1497,7 +1664,11 @@
     "sortOrder": 2
   },
   {
-    "id": "ice-bomb-frenzy", "partDays": [1, 7],
+    "id": "ice-bomb-frenzy",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "pass",
     "imageFile": "ice-bomb-frenzy",
     "category": "special",
@@ -1506,10 +1677,18 @@
     "icon": "snow",
     "partOf": "christmas",
     "sortOrder": 3,
-    "clubMedals": ["items/ice-bomb-frenzy-free", "items/ice-bomb-frenzy-dance-of-dreams", "items/ice-bomb-frenzy-infinite-odyssey"]
+    "clubMedals": [
+      "items/ice-bomb-frenzy-free",
+      "items/ice-bomb-frenzy-dance-of-dreams",
+      "items/ice-bomb-frenzy-infinite-odyssey"
+    ]
   },
   {
-    "id": "penguin-shop", "partDays": [1, 8],
+    "id": "penguin-shop",
+    "partDays": [
+      1,
+      8
+    ],
     "festivalPart": "shop",
     "imageFile": "penguin-shop",
     "category": "special",
@@ -1520,7 +1699,11 @@
     "sortOrder": 5
   },
   {
-    "id": "christmas-symphony", "partDays": [1, 7],
+    "id": "christmas-symphony",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "board",
     "imageFile": "christmas-symphony",
     "category": "special",
@@ -1531,7 +1714,11 @@
     "sortOrder": 6
   },
   {
-    "id": "christmas-top-up", "partDays": [1, 7],
+    "id": "christmas-top-up",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "top-up",
     "imageFile": "christmas-top-up",
     "category": "special",
@@ -1542,7 +1729,11 @@
     "sortOrder": 7
   },
   {
-    "id": "holiday-greetings", "partDays": [1, 7],
+    "id": "holiday-greetings",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "login",
     "imageFile": "holiday-greetings",
     "category": "special",
@@ -1551,10 +1742,17 @@
     "icon": "calendar",
     "partOf": "christmas",
     "sortOrder": 8,
-    "clubNames": ["Free", "Heartfelt Wish"]
+    "clubNames": [
+      "Free",
+      "Heartfelt Wish"
+    ]
   },
   {
-    "id": "find-the-santa", "partDays": [1, 7],
+    "id": "find-the-santa",
+    "partDays": [
+      1,
+      7
+    ],
     "festivalPart": "mini-game",
     "imageFile": "find-the-santa",
     "category": "special",
@@ -1563,5 +1761,208 @@
     "icon": "gift",
     "partOf": "christmas",
     "sortOrder": 9
+  },
+  {
+    "id": "snap-spree",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "main-game",
+    "festivalGame": "snap",
+    "icon": "star",
+    "sortOrder": 1,
+    "category": "special",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
+    "partOf": "valentines"
+  },
+  {
+    "id": "roses-and-love-poems",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "pass",
+    "icon": "flag",
+    "sortOrder": 2,
+    "clubNames": [
+      "Free",
+      "Fragrant Bloom",
+      "Garden of Fragrance"
+    ],
+    "category": "special",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
+    "partOf": "valentines"
+  },
+  {
+    "id": "sweet-dreams-shop",
+    "partDays": [
+      1,
+      8
+    ],
+    "festivalPart": "shop",
+    "icon": "gift",
+    "sortOrder": 3,
+    "category": "special",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
+    "partOf": "valentines",
+    "shopLook": {
+      "card": [
+        "#CB3E6D",
+        "#D0416F 40%",
+        "#D64A78 78%"
+      ],
+      "daily": [
+        "#F1B44C 25%",
+        "#F4C057 50%",
+        "#F8D063 78%"
+      ],
+      "price": "#FBE3EA",
+      "dailyPrice": "#FDF5D2",
+      "ink": "#8C2348",
+      "dailyInk": "#715B38",
+      "line": "rgba(255,255,255,0.28)",
+      "snow": [
+        "#F6E9F0",
+        "#FBEDDF"
+      ]
+    }
+  },
+  {
+    "id": "love-symphony",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "board",
+    "icon": "star",
+    "sortOrder": 4,
+    "category": "special",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
+    "partOf": "valentines",
+    "boardLook": {
+      "frame": "#7A3A35",
+      "cell": [
+        "rgba(255,214,227,0.92)",
+        "rgba(255,176,201,0.88)"
+      ],
+      "line": "rgba(176,52,98,0.32)",
+      "ink": "#B4245A",
+      "band": [
+        "#E0527F",
+        "#A92F57"
+      ]
+    }
+  },
+  {
+    "id": "sweetheart-top-up",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "top-up",
+    "icon": "gift",
+    "sortOrder": 5,
+    "category": "special",
+    "color": "#E0527F",
+    "colorEnd": "#A92F57",
+    "partOf": "valentines"
+  },
+  {
+    "id": "attack-of-the-nian",
+    "partDays": [
+      1,
+      8
+    ],
+    "festivalPart": "main-game",
+    "festivalGame": "boxing",
+    "icon": "dragon",
+    "sortOrder": 1,
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
+  },
+  {
+    "id": "lucky-spring",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "pass",
+    "icon": "flag",
+    "sortOrder": 2,
+    "clubNames": [
+      "Free",
+      "Ripple Romance",
+      "Gilded Blessings"
+    ],
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
+  },
+  {
+    "id": "gilded-jade-kasia",
+    "partDays": [
+      1,
+      6
+    ],
+    "festivalPart": "mini-game",
+    "festivalGame": "wish",
+    "imageFile": "kasias-wish-house",
+    "icon": "star",
+    "sortOrder": 3,
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
+  },
+  {
+    "id": "symphony-of-the-new-year",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "board",
+    "icon": "star",
+    "sortOrder": 5,
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
+  },
+  {
+    "id": "pot-of-fortune",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "mini-game",
+    "festivalGame": "pot",
+    "icon": "target",
+    "sortOrder": 6,
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
+  },
+  {
+    "id": "gilded-jade-top-up",
+    "partDays": [
+      1,
+      7
+    ],
+    "festivalPart": "top-up",
+    "icon": "gift",
+    "sortOrder": 7,
+    "category": "special",
+    "color": "#E2584A",
+    "colorEnd": "#A8322F",
+    "partOf": "lunar-new-year"
   }
 ]

@@ -8,6 +8,8 @@ import { festivePattern } from './festive-patterns.ts';
 import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
+import valentinesData from '../../data/catalog/valentines.json';
+import lunarNewYearData from '../../data/catalog/lunar-new-year.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
   alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChances, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
@@ -431,7 +433,7 @@ const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
   svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark', 'penguin-shop': 'penguin-coin',
-  'silver-shell': 'silver-shell',
+  'silver-shell': 'silver-shell', 'sweet-dreams-shop': 'sweetheart-rose', 'gilded-jade-kasia': 'dream-mark',
   'dragonborn-truck': 'scaled-crystal', 'tyrant-prediction': 'dragon-mark'
 };
 // Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
@@ -1702,16 +1704,14 @@ function festivalPacksPage(eventTypeId: string, runStartMinute: number): string 
 // they get a skin or a card guaranteed at a target point", "and it ... sits at the top").
 // The game's golden band (a target that gives something guaranteed), in the site's glass: the game's orange filling it,
 // the glass edge, light line, blur and a sheen across.
-function bandStyle(): string {
-  const orange = '#F0A63A';
-  const deepOrange = '#D9702A';
+function bandStyle(orange = '#F0A63A', deepOrange = '#D9702A'): string {
   return 'background:linear-gradient(160deg,rgba(255,255,255,0.22),rgba(255,255,255,0) 45%),' +
     `linear-gradient(90deg,${colorWithAlpha(orange, 0.78)},${colorWithAlpha(deepOrange, 0.62)}),var(--glass);` +
     `box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),inset 0 -0.1875rem 0 ${colorWithAlpha(deepOrange, 0.85)},0 0.625rem 1.625rem ${colorWithAlpha(orange, 0.18)};`;
 }
 
 function targetBanner(itemId: string, prize: string, target: number): string {
-  return `<div class="target-banner glass" style="${bandStyle()}">${itemPicture(itemId, 'target-banner-picture')}` +
+  return `<div class="target-banner glass" style="${bandStyle()}">${itemPicture(itemId, 'target-banner-picture') || '<span class="target-banner-picture no-picture">?</span>'}` +
     '<div class="target-banner-words">' +
     `<span>Reach target points requirements for guaranteed <em>Permanent</em> ${escapeForPage(prize)}</span>` +
     `<b>Target Points: ${target.toLocaleString('en-US')}</b></div></div>`;
@@ -1728,6 +1728,8 @@ const KING_PAGES: Record<string, KingPage> = {
   'king-of-the-meadows': { dayPicture: 'items/harvest-day-leaf', colourOf: 'harvest-festival', card: 'meadows-name-card',
     target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
   'king-of-the-frost': { dayPicture: 'items/frost-stocking', dayNumberShift: [-3, 3], colourOf: 'christmas', card: 'dream-express-name-card',
+    target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' },
+  'king-of-spring': { dayPicture: '', colourOf: 'lunar-new-year', card: 'cosmic-riches-name-card',
     target: 40000000, rankingBand: day => day === '4' ? 'Stage IV' : 'Days 1–3, 5–7' }
 };
 
@@ -1736,7 +1738,7 @@ const KING_PAGES: Record<string, KingPage> = {
 // Frost's targets, Penguin Park's Fun Point milestones.
 function targetLine(rows: RewardRow[]): string {
   const targets = rowsByLabel(rows);
-  return targets.length ? '<div class="wish-house"><div class="wish-milestones target-line">' +
+  return targets.length ? `<div class="wish-house"><div class="wish-milestones target-line${targets.length > 7 ? ' many' : ''}">` +
     targets.map(([words, inTarget]) => `<button type="button" class="wish-milestone target-point">` +
       `<img class="target-gift" src="${escapeForPage(imageUrl('packs/gift'))}" alt="">` +
       `<span class="fs-pop"><span class="fs-pop-tiles">${inTarget.map(rewardTile).join('')}</span></span>` +
@@ -1744,10 +1746,16 @@ function targetLine(rows: RewardRow[]): string {
       .join('') + '</div></div>' : '';
 }
 
+// One fact of a game, as a line of the points lists: its words, then its value (with its item's picture when it is paid in one).
+function factLine(words: string, itemId: string, value: string): string {
+  return `<div class="points-row"><span>${escapeForPage(words)}</span><span class="points-value fact-value">` +
+    `${itemId ? itemPicture(itemId, 'fact-picture') : ''}${escapeForPage(value)}</span></div>`;
+}
+
 // Missions one on a line, as the points lists, each paying small icons and their counts (Kasia's Wish House, Roxanne
 // 1 Dec 20:54); Penguin Park's, Lost Loot's and Ice Bomb Frenzy's daily missions the same.
-function missionLines(partId: string): string {
-  return rowsByLabel(rewardsOf(partId, 'missions')).map(([name, rows]) =>
+function missionLines(partId: string, band = ''): string {
+  return rowsByLabel(rewardsOf(partId, 'missions').filter(row => !band || row.band === band)).map(([name, rows]) =>
     `<div class="points-row"><span>${escapeForPage(name)}</span><span class="points-value mission-pay">` +
     // Each reward drawn as its item, the quantity in the square, at the icons' size for now (her, 7 Dec: "just put the
     // item there and the quantity in the square. Do it at this size for now"); an item with no picture yet is a "?" tile.
@@ -1766,7 +1774,13 @@ const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
     leftChest: 'Left and middle column chests', rightChest: 'Right column chest' },
   'christmas-symphony': { missions: christmasData.symphonyMissions, chest: 'items/christmas-symphony-gift', treasurePicture: 'events/christmas-symphony',
     treasure: 'Christmas Treasure', rowChest: 'A row or column gift', leftChest: 'A row or column gift',
-    rightChest: 'A row or column gift' }
+    rightChest: 'A row or column gift' },
+  // Love Symphony's 15 missions are Christmas Symphony's, in the same places. Gilded Jade's are Fertile Symphony's, with
+  // gems in the last place; its row and column chests were not opened in the video.
+  'love-symphony': { missions: christmasData.symphonyMissions, chest: '', treasurePicture: '', treasure: 'Love Treasure',
+    rowChest: 'A row or column chest', leftChest: 'A row or column chest', rightChest: 'A row or column chest' },
+  'symphony-of-the-new-year': { missions: [...FESTIVAL.symphonyMissions.slice(0, 14), christmasData.symphonyMissions[0]], chest: '', treasurePicture: '',
+    treasure: 'Verdant Reliquary', rowChest: '', leftChest: '', rightChest: '' }
 };
 
 // The notes under a festival's track (its points track or its login days), from its rules: only what the track can't
@@ -1776,7 +1790,8 @@ const TRACK_NOTES: Record<string, string[]> = {
   'ice-bomb-frenzy': ['After all the rewards have been claimed', 'Dance of Dreams'],
   'holiday-greetings': ['Heartfelt Wish'],
   'new-years-prelude': ['After all the rewards have been claimed'],
-  'silver-shell': ['kept after the event']
+  'silver-shell': ['kept after the event'],
+  'roses-and-love-poems': ['After all the rewards have been claimed', 'doubles the Daily Mission']
 };
 // What a festival shop's milestones count, for the shops that have them.
 const SHOP_MILESTONE_POINTS: Record<string, string> = { 'silver-shell': 'new-year-points' };
@@ -1888,6 +1903,41 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       { id: 'missions', label: 'Daily Limited Mission', html: page('missions', missionLines(partId)) }
     ];
   }
+  if (kind === 'main-game' && game === 'snap') {
+    // The roses each number of snaps pays with its chance, as Penguin Park's exits; what gives Marvel Points; what the vouchers
+    // used add up to, on the target line. The Sweetheart Chest's chances are in the head's "i".
+    const snaps = '<div class="pp-exits snap-counts">' + rewardsOf(partId, 'exits').map(row =>
+      `<span class="pp-exit${row.quantity === 850 ? ' pp-top' : ''}"><b class="snap-count">×${escapeForPage(row.rowLabel)}</b>${rewardTile(row)}` +
+      `<small>${escapeForPage(row.note)}</small></span>`).join('') + '</div>';
+    const marvel = valentinesData.marvelPoints.map(([words, points]) => factLine(String(words), '', '+' + points)).join('');
+    return [
+      { id: 'snaps', label: eventTypeName(partId), html: page('snap', '<div class="reward-sub">Snaps in a match</div>' + snaps +
+        '<div class="reward-sub">Marvel Points</div>' + marvel +
+        '<p class="points-note part-note">Every 50 Marvel Points open a Sweetheart Chest.</p>' +
+        '<div class="reward-sub">Sweet Vouchers used</div>' + targetLine(rewardsOf(partId, 'targets'))) },
+      { id: 'missions', label: 'Daily Limited Mission', html: page('missions', missionLines(partId)) }
+    ];
+  }
+  if (kind === 'main-game' && game === 'boxing') {
+    // The attacks in the game's own numbers, then the ranking under the City Skin's target (as Harvests' cooking). What each Nian
+    // drops is in the head's "i".
+    const facts = lunarNewYearData.nian.map(([words, itemId, value]) => factLine(words, itemId, value)).join('');
+    return [
+      { id: 'attack', label: 'Attack', html: page('boxing', facts + partNote(partId, 'Lucky Strike') + partNote(partId, 'Frostjade left')) },
+      { id: 'ranking', label: 'Ranking', html: page('boxing', targetBanner('prosperity-city-skin', 'City Skin', 12500) + listPage(partId, view, 'ranking')) }
+    ];
+  }
+  if (kind === 'mini-game' && game === 'pot') {
+    const lines = (rows: string[][]) => rows.map(([words, points]) => factLine(words, '', '+' + points)).join('');
+    const missionsOf = (band: string) => missionLines(partId, band);
+    return [
+      { id: 'pot', label: eventTypeName(partId), html: page('pot', '<div class="reward-sub">Points in a round</div>' + listPage(partId, view, 'targets') +
+        '<div class="reward-sub">Throws</div>' + lines(lunarNewYearData.potThrows) +
+        '<div class="reward-sub">Achievements</div>' + lines(lunarNewYearData.potAchievements) + partNote(partId, 'Leaving before')) },
+      { id: 'missions', label: 'Missions', html: page('missions', '<div class="reward-sub">Daily</div>' + missionsOf('Daily Missions') +
+        '<div class="reward-sub">Whole event</div>' + missionsOf('Seasonal Missions')) }
+    ];
+  }
   if (kind === 'mini-game' && game === 'digging') {
     // The stages, each with its four rewards, as the game's Stage Rewards Preview; then the shovels' daily missions.
     const stages = listPage(partId, view, 'targets');
@@ -1947,8 +1997,11 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     if (missions.length !== 15) return null;
     // Each mission's icon and its words written short, in the board's order (Roxanne, 1 Dec 21:40: two lines at most).
     const shortMissions = symphony.missions;
-    const picture = (file: string, className: string) =>
-      file ? `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">` : '';
+    const look = eventTypeById(partId)?.boardLook;
+    // On a board with its own colours the icon takes the words' colour: the drawing is a mask, not a brown picture.
+    const picture = (file: string, className: string) => !file ? ''
+      : look && className === 'fs-icon' ? `<span class="fs-icon tinted" style="--icon:url('${escapeForPage(imageUrl(file))}')"></span>`
+        : `<img class="${className}" src="${escapeForPage(imageUrl(file))}" alt="">`;
     const pop = (rows: RewardRow[]) => '<span class="fs-pop">' + rows.map(row =>
       `<span class="fs-pop-row">${itemPicture(row.itemId, 'fs-pop-picture')}<span>${escapeForPage(itemName(row.itemId))}</span>` +
       `<b>${escapeForPage(rewardAmount(row.quantity))}</b></span>`).join('') + '</span>';
@@ -1959,7 +2012,7 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
       `${picture(shortMissions[index].icon ? 'festival/missions/' + shortMissions[index].icon + '.svg' : '', 'fs-icon')}` +
       `<span class="fs-words">${escapeForPage(shortMissions[index].words)}</span>${pop(rows)}</button>`;
     const chest = (rows: RewardRow[], kind: string, row: number, column: number, file = symphony.chest) =>
-      `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch')}${pop(rows)}</button>`;
+      `<button type="button" class="fs-chest ${kind}"${place(row, column)}>${picture(file, 'fs-pouch') || '<span class="fs-pouch no-picture">?</span>'}${rows.length ? pop(rows) : ''}</button>`;
     let board = '';
     for (let row = 0; row < 5; row++) {
       board += missions.slice(row * 3, row * 3 + 3).map((one, column) => cell(one, row * 3 + column)).join('') +
@@ -1968,10 +2021,10 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
     board += chest(leftChest, 'fs-column-chest', 6, 1) + chest(leftChest, 'fs-column-chest', 6, 2) +
       chest(rightChest, 'fs-column-chest', 6, 3) + chest(treasure, 'fs-treasure', 6, 4, symphony.treasurePicture);
     // Under the board, the game's golden band: what completing every mission gives (Roxanne, 1 Dec 21:38).
-    const band = treasure.length ? `<div class="target-banner glass fs-band" style="${bandStyle()}">` +
+    const band = treasure.length ? `<div class="target-banner glass fs-band" style="${look ? bandStyle(...look.band) : bandStyle()}">` +
       `<span class="fs-band-words">Complete all missions to obtain <em>${escapeForPage(symphony.treasure)}</em></span>` +
       `<span class="fs-band-tiles">${treasure.map(rewardTile).join('')}</span></div>` : '';
-    return [{ id: 'board', label: eventTypeName(partId), html: page('symphony', `<div class="fs-board"><span class="fs-frame"></span>${board}</div>` + band) }];
+    return [{ id: 'board', label: eventTypeName(partId), html: page('symphony', `<div class="fs-board"${look ? ` style="--board-frame:${look.frame};--cell-top:${look.cell[0]};--cell-low:${look.cell[1]};--cell-line:${look.line};--cell-ink:${look.ink}"` : ''}><span class="fs-frame"></span>${board}</div>` + band) }];
   }
   if (kind === 'top-up') {
     // The game's track: each step says how much to top up in all and what it gives; the last one stands out.
