@@ -103044,13 +103044,13 @@
     "source": "Her game screenshots, 31 Dec 2026"
   },
   {
-    "id": "rw-silver-shell-rates-zenithshell-chest-0-1-silver-shell",
+    "id": "rw-silver-shell-rates-zenithshell-chest-0-1-silver-shells-1k",
     "eventTypeId": "silver-shell",
     "list": "rates",
     "section": "zenithshell-chest",
-    "itemId": "silver-shell",
+    "itemId": "silver-shells-1k",
     "tile": "orange",
-    "quantity": 1000,
+    "quantity": 1,
     "sortOrder": 13273,
     "source": "Her game screenshots, 31 Dec 2026"
   }

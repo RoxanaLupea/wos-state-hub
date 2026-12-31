@@ -1798,6 +1798,10 @@
     "imageFile": "items/silver-shell.png"
   },
   {
+    "id": "silver-shells-1k",
+    "imageFile": "items/silver-shells-1k.png"
+  },
+  {
     "id": "new-year-points",
     "imageFile": "items/new-year-points.png"
   },

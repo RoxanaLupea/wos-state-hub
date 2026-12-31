@@ -485,3 +485,5 @@ Came transparent; only the empty border trimmed: flyaway-choice.png (chest with 
 between two towers), jubilee-pact-avatar-frame.png (waits for its price before it goes in the shop).
 thunder-summon-teleport-skin.png, sword-of-ice-teleport-skin.png: from her zip of 29 Dec (new-year-pictures), transparent. skating-rink.png, ski-resort.png: hers, sent
 31 Dec 03:25, transparent, only the empty border trimmed.
+silver-shells-1k.png: hers, 31 Dec 03:40, transparent, trimmed. The free pack's meat, wood and coal stay single pieces (her, 03:40:
+"there's no need").
