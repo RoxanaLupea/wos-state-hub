@@ -4,14 +4,15 @@
 // and beside that an info view with the notes, the rules, the points and the rewards.
 // The button in the head swaps between the two.
 
+import { festivePattern } from './festive-patterns.ts';
 import './event-panel.css';
 import festivalData from '../../data/catalog/festival.json';
 import christmasData from '../../data/catalog/christmas.json';
 import {
   allianceRequirement, eventNotes, eventOtherName, eventTypeById, partsOf, eventTypeColor, eventTypeColorEnd, eventTypeName, hasLogoColors, logoColors,
-  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
+  alsoStandaloneEventTypeIds, eventTypeLabel, festivalGame, festivalPacks, festivalPackSpan, festivalPartKind, itemChances, itemChoices, itemImageFile, itemLabel, itemName, phaseName, playerRequirement,
   pointSourceDayName, pointSourceTask, pointSourcesForDay, pointSourcesInList, pointsNote,
-  pointsTitle, rewardsOf, type PointSource, type RewardRow
+  pointsTitle, rewardsOf, type ItemChoice, type PointSource, type RewardRow
 , listTitle, seasonOf, buildingsOf, buildingName, buildingDescription, buildingBonusName, membersRewardsTitle,
   dayNameOf
 } from '../data/catalog.ts';
@@ -30,7 +31,7 @@ import {
 } from './reward-names.ts';
 import { colorWithAlpha, hexToHsl, hslToHex, mixColors, darkerFirst } from './colors.ts';
 import { eventCardStyle, tintedPanelStyle } from './next-up.ts';
-import type { FestivalPack } from '../data/catalog.ts';
+import type { FestivalPack, ShopLook } from '../data/catalog.ts';
 import { PIN_ICON } from './edit-forms.ts';
 import type { EventTree } from '../calendar/event-tree.ts';
 import type { Occurrence } from '../calendar/occurrences.ts';
@@ -193,18 +194,27 @@ function plainRewardTile(row: RewardRow, parts: { swap?: boolean } = {}): string
     '</span>';
 }
 
-// A reward tile anywhere on the site: a chest the player picks one item from opens the Reward Rates sheet with its
-// choices (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
+// A reward tile anywhere on the site: a chest opens what is inside it (Roxanne, 2 Dec: "Tapping on the custom skin chest in this event should show the 4 skins and the general shards").
 function rewardTile(row: RewardRow): string {
-  const choices = itemChoices(row.itemId);
-  if (!choices.length) return plainRewardTile(row);
-  const rows = choices.map(choice => ({ ...row, itemId: choice.itemId, quantity: choice.quantity }));
-  return `<button type="button" class="chest-open" data-rates-open aria-label="${escapeForPage(itemName(row.itemId))}">` +
-    plainRewardTile(row) + '</button>' +
-    ratesSheet(itemName(row.itemId), '<p class="rates-intro">Select any item</p>', '<div class="rates-section">' +
-      rows.map(choice => `<div class="rates-row">${plainRewardTile(choice)}` +
-        `<span class="rates-name">${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}</span></div>`)
-        .join('') + '</div>');
+  const inside = (one: ItemChoice): RewardRow => ({ ...row, itemId: one.itemId, quantity: one.quantity, tile: one.tile ?? row.tile, rowLabel: one.chance ?? '' });
+  // What the player picks from, what the chest can pay, or what its event says it can pay. Always the custom packs' own pop-up:
+  // the items as tiles, on the spot, never the sheet from the bottom, which is the "i"'s alone, with the chances (Roxanne,
+  // 31 Dec: "Is that how we display items when we tap on things?", "Why did you just send me an image with the bottom thing again?").
+  const own = itemChoices(row.itemId).concat(itemChances(row.itemId)).map(inside);
+  const contents = own.length ? own : rewardsOf(row.eventTypeId, 'rates').filter(one => one.section === row.itemId);
+  return contents.length ? chestButton(row) + pickBox(itemName(row.itemId), contents.map(one => plainRewardTile(one))) : plainRewardTile(row);
+}
+
+// A chest's tile as a button; what it opens follows it (main.ts).
+function chestButton(row: RewardRow): string {
+  return `<button type="button" class="chest-open" data-chest-open aria-label="${escapeForPage(itemName(row.itemId))}">${plainRewardTile(row)}</button>`;
+}
+
+// The small pop-up of tiles, up to four on a line: a custom pack's choices, or what is inside a chest.
+function pickBox(name: string, tiles: string[]): string {
+  const few = tiles.length < 4;
+  return `<dialog class="pick-box" aria-label="${escapeForPage(name)}"${few ? ' style="width:fit-content"' : ''}>` +
+    `<div class="pick-grid"${few ? ` style="grid-template-columns:repeat(${tiles.length},3.25rem)"` : ''}>${tiles.join('')}</div></dialog>`;
 }
 
 // An event's daily chests in its Rewards tab, a tab per day (Roxanne, 29 Nov: "they shouldn't be in the timeline, we
@@ -421,6 +431,7 @@ const SHOP_CURRENCIES: Record<string, string> = {
   'winter-siege': 'winter-badge', 'flame-and-fang': 'crystallite-core',
   'emporium-of-enigma': 'thorn-of-enigma', 'wander-theater': 'wonderstar-coin', 'wild-brawl': 'pioneer-badge',
   svs: 'sunfire-token', 'trading-station': 'trade-voucher', 'kasias-wish-house': 'dream-mark', 'penguin-shop': 'penguin-coin',
+  'silver-shell': 'silver-shell',
   'dragonborn-truck': 'scaled-crystal', 'tyrant-prediction': 'dragon-mark'
 };
 // Chances are not rewards: every event's chances open from an "i" in the event's head, in a pop-up drawn like the game's
@@ -459,6 +470,14 @@ function ratesSheet(title: string, intro: string, body: string): string {
     `<div class="rates-scroll">${intro}${body}</div></dialog>`;
 }
 
+// Milestones on one line, each its reward over the count that unlocks it, with what is counted: Kasia's wishes, a
+// festival shop's points (the Silverfrost Shop's New Year Points).
+function milestoneLine(milestones: RewardRow[], countedItem: string): string {
+  return milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
+    `<div class="wish-milestone">${rewardTile(row)}<span class="wish-count">${itemPicture(countedItem, 'wish-count-icon')}${escapeForPage(Number(row.rowLabel.replace(/,/g, '')) ? rewardAmount(Number(row.rowLabel.replace(/,/g, ''))) : row.rowLabel)}</span></div>`).join('') +
+    '</div>' : '';
+}
+
 // Kasia's Wish House as the game lays it out (Roxanne, 30 Nov: "The Cassia page is still missing"): the wish milestones on
 // a line, the 12 rewards around the Sincere Wish in the middle, the four rare ones in the corners, and what a wish costs.
 function wishHousePage(eventTypeId: string): string {
@@ -483,9 +502,7 @@ function wishHousePage(eventTypeId: string): string {
       sincere.length ? ratesSections(sincere) : '');
   const grid = '<div class="wish-board">' + SHOP_CAP + cells.slice(0, 4).join('') + cells[4] + middle + cells[5] +
     cells[6] + cells[7] + cells.slice(8).join('') + '</div>';
-  const line = milestones.length ? '<div class="wish-milestones">' + milestones.map(row =>
-    `<div class="wish-milestone">${rewardTile(row)}<span class="wish-count">${itemPicture('wish-voucher', 'wish-count-icon')}${escapeForPage(Number(row.rowLabel.replace(/,/g, '')) ? rewardAmount(Number(row.rowLabel.replace(/,/g, ''))) : row.rowLabel)}</span></div>`).join('') +
-    '</div>' : '';
+  const line = milestoneLine(milestones, 'wish-voucher');
   const style = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
   return `<div class="wish-house" style="${escapeForPage(style)}">` +
     line + grid +
@@ -679,11 +696,13 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     // on event").
     const eventStyle = `--shop-a:${eventTypeColor(eventTypeId)};--shop-b:${eventTypeColorEnd(eventTypeId)}`;
     const ownColors = SHOP_COLORS[eventTypeId];
-    const shopStyle = ownColors ? `--shop-a:${ownColors[0]};--shop-b:${ownColors[1]}` : eventStyle;
+    const look = eventTypeById(eventTypeId)?.shopLook;
+    const shopStyle = (ownColors ? `--shop-a:${ownColors[0]};--shop-b:${ownColors[1]}` : eventStyle) + (look ? ';' + shopLookStyle(eventTypeId, look) : '');
+    const daily = (row: RewardRow) => look && /^Daily Limit/.test(row.note ?? '') ? ' daily' : '';
     // Items only the winner may buy sit first in a gold card with a crown, as the game draws them (Roxanne, 29 Nov:
     // "Merge winner and everyone shop, keep the special format for the winner items").
     const exclusiveFirst = shown.filter(row => row.section === 'exclusive').concat(shown.filter(row => row.section !== 'exclusive'));
-    return `<div class="shop-grid" style="${escapeForPage(shopStyle)}">` + exclusiveFirst.map(row =>
+    return `<div class="shop-grid${look ? ' own-look' : ''}" style="${escapeForPage(shopStyle)}">` + exclusiveFirst.map(row =>
       (row.section === 'exclusive'
         ? `<div class="shop-card exclusive" title="${escapeForPage(SHOP_EXCLUSIVE_TEXT[eventTypeId] ?? 'Exclusive item')}">` + SHOP_CROWN
         // A hero's extra item keeps the event's own colours, so it stands out from the blue cards (Roxanne, 29 Nov:
@@ -691,7 +710,7 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
         : row.section === 'valeria'
           ? `<div class="shop-card hero-item" style="${escapeForPage(eventStyle)}"` +
             ` title="${escapeForPage(`Valeria's Radiant Honor adds this item to the shop from Lv. ${VALERIA_SHOP_LEVELS[row.itemId] ?? 1}`)}">` + SHOP_CAP
-          : '<div class="shop-card">' + SHOP_CAP) +
+          : `<div class="shop-card${daily(row)}">` + (look?.snow ? SHOP_SNOW : SHOP_CAP)) +
       `<span class="shop-item">${rewardTile(row)}</span>` +
       (row.note ? `<span class="shop-limit">${escapeForPage(row.note.replace(/^(Daily Limit|Limit|Stock)\s*/, '$1: '))}</span>` : '') +
       '<span class="shop-price">' +
@@ -706,6 +725,18 @@ function rewardListHtml(list: string, band: string, bandCount: number, shown: Re
     return sectionHeading(list, section) + (inSection.some(row => row.rowLabel)
       ? rewardLines(inSection) : `<div class="reward-flat">${inSection.map(rewardTile).join('')}</div>`);
   }).join('') + (list === 'milestones' && band ? expertChests(eventTypeId, band) : '');
+}
+
+// A shop's own colours as the style its cards read (event-panel.css, .own-look), with the festive pattern of its event.
+function shopLookStyle(eventTypeId: string, look: ShopLook): string {
+  const fade = (colours: string[]) => `linear-gradient(to bottom, ${colours.join(', ')})`;
+  const event = eventTypeById(eventTypeId);
+  const pattern = festivePattern(event?.barPattern ?? eventTypeById(event?.partOf ?? '')?.barPattern);
+  const squares = Object.entries(look.squares ?? {}).map(([grade, [top, middle, low, border]]) =>
+    `--${grade}-top:${top};--${grade}-middle:${middle};--${grade}-low:${low};--${grade}-border:${border}`);
+  return [`--card-fade:${fade(look.card)}`, `--daily-fade:${fade(look.daily)}`, `--price-bar:${look.price}`, `--daily-price-bar:${look.dailyPrice}`,
+    `--price-ink:${look.ink}`, `--daily-price-ink:${look.dailyInk ?? look.ink}`, `--milestone-line:${look.line}`,
+    `--snow:${look.snow?.[0] ?? '#f4fbff'}`, `--daily-snow:${look.snow?.[1] ?? '#f4fbff'}`, `--card-pattern:${pattern?.card ?? 'none'}`, `--daily-pattern:${pattern?.dailyCard ?? pattern?.card ?? 'none'}`, ...squares].join(';');
 }
 
 // A pack on a card like the shop cards (Roxanne, 30 Nov: "try to mimic the visuals in game like you did for the
@@ -745,11 +776,11 @@ const PICK_SHEET_SPLIT = '<!--pick-sheet-->';
 function pickSlots(choices: RewardRow[]): string {
   const slot = plainRewardTile({ ...choices[0], itemId: 'pick-slot', tile: 'none', quantity: 0 });
   const tiles = choices.map(choice => `<button type="button" class="pick-choice" data-pick-choice ` +
-    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice, { swap: true })}</button>`).join('');
+    `aria-label="${escapeForPage(itemName(choice.itemId) + ' ×' + choice.quantity.toLocaleString('en-US'))}">${plainRewardTile(choice, { swap: true })}</button>`);
   return `<span class="pack-line pick-slots" data-pick-slots data-empty-slot="${escapeForPage(slot)}">` +
     [0, 1, 2].map(index => `<button type="button" class="pick-open" data-pick-open="${index}" aria-label="Select an item">${slot}</button>`).join('') +
     '</span>' + PICK_SHEET_SPLIT +
-    '<dialog class="pick-box" aria-label="Select an item"><div class="pick-grid">' + tiles + '</div></dialog>';
+    pickBox('Select an item', tiles);
 }
 
 function packsFold(eventTypeId: string, only: PackChoice = {}): string {
@@ -804,7 +835,8 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
       (picture ? `<img class="pack-version-crate" src="${escapeForPage(picture)}" alt="">` : `<span>${escapeForPage(version)}</span>`) +
       (item ? `<img class="pack-version-item" src="${escapeForPage(item)}" alt="">` : '') + '</label>';
   }).join('') + '</div>';
-  const allRated = bands.every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
+  // A free pack beside them has no grade and leaves theirs (the Silver Shell Packs).
+  const allRated = bands.filter(band => !band.startsWith('Free ')).every(band => PACK_RARITY_COLORS.some(([word]) => new RegExp(`\\b${word}\\b`).test(band)));
   const cards = bands.map(band => {
     const inPack = rows.filter(row => row.band === band);
     const price = inPack.find(row => row.section === 'price');
@@ -824,11 +856,15 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
     // do the same in lines of 4 ("Just show them on 3 lines, and for the one with 13 will be 4x3 and the gems will be on
     // the right"). Otherwise the gems are a tile like the other rewards, as in the game's Mark of Valor packs.
     const count = ordered.length + (gems ? 1 : 0);
-    const layout = count <= 6 ? 'side' : count <= 10 ? 'rows' : 'tall';
-    const gemsBeside = (count === 9 || layout === 'tall') && Boolean(gems);
+    // Every odd pack with gems does as the pack of 9: the gems above the limit, the rest in even lines, 4 for a pack of 5,
+    // 3 and 3 for 7, 4 and 4 for 9 (Roxanne, 29 Dec: "The same for all uneven packs").
+    const isOdd = count > 1 && count % 2 === 1 && Boolean(gems) && !choices.length;
+    const besideCount = isOdd ? count - 1 : count;
+    const layout = count > 10 ? 'tall' : besideCount <= 6 && besideCount !== 4 ? 'side' : isOdd || count > 6 ? 'rows' : 'side';
+    const gemsBeside = (isOdd || layout === 'tall') && Boolean(gems);
     const tiles = gemsBeside || !gems ? ordered : [gems].concat(ordered);
     // At most 4 on a line, so the limit and the price keep their room on the right of every card (Roxanne, 9 Dec, on
-    // the 5x2 packs cut on the laptop: "do we need to make 4 the max and show 3 rows?", then "ok, do it"): a pack of 5
+    // the 5x2 packs cut on the laptop: "do we need to make 4 the max and show 3 rows?", then "ok, do it"): a pack of 5 without gems
     // is 3 and 2 like the other small packs, a pack of 10 is 4, 4 and 2.
     let perLine = layout === 'side' ? 3 : 4;
     const lines: RewardRow[][] = [];
@@ -878,6 +914,9 @@ function packsFold(eventTypeId: string, only: PackChoice = {}): string {
 
 // The snow on top of a shop card, as the game draws it: thicker at the corners, with a drip
 // near each, thin in the middle.
+// The game's snow on New Year's shop: a thin strip along the card's top that drips at its corners, more at the right.
+const SHOP_SNOW = '<svg class="shop-cap thin" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path d="M0 0H100V11.6C96.8 11.6 94.7 10 93.4 6.8C92.6 4.6 91 3.4 89 3.4C86.4 3.4 86.2 6.2 83.4 6.2C80.2 6.2 79 3.4 75 3.4H25C21 3.4 20 5.1 16.6 5.1C13.4 5.1 13 3.4 9.4 3.4C3.6 3.4 3.2 7.6 0 11Z"/></svg>';
 const SHOP_CAP = '<svg class="shop-cap" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">' +
   '<path d="M0 0H100V7.5C97.5 7.5 97 11.5 94.5 11.5C92 11.5 92 6.2 88 5.4C72 4 28 4 12 5.4C8 6.2 8 11.5 5.5 11.5C3 11.5 2.5 7.5 0 7.5Z"/></svg>';
 
@@ -1312,7 +1351,8 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
     const repeatsTime = index > 0 && rows[index - 1].minute === row.minute && !row.isEndRow;
     // Christmas' timeline has white snowflakes for dots, as its bar has (Roxanne, 5 Dec: "snowflakes instead of round
     // dots", "white snowflakes").
-    const snowDots = eventTypeById(mainEventTypeId)?.barPattern === 'snowflakes' ? ' snow' : '';
+    const festive = festivePattern(eventTypeById(mainEventTypeId)?.barPattern);
+    const festiveDot = festive ? ' ' + festive.dotClass : '';
     const isGrowStop = isPlan && !repeatsTime && (row.minute < planEventStart || index === planStartIndex);
     const isEvenStop = dottedFrom >= 0 && index >= dottedFrom;
     const stop = isGrowStop ? ' data-dots="grow"' : isEvenStop ? ' data-dots="even"' : '';
@@ -1320,9 +1360,9 @@ export function renderEventTree(tree: EventTree, firstRow?: FirstRowPlan, timesA
       ` style="--line-above:${lineAbove};--line-below:${lineBelow}">` +
       (repeatsTime ? ''
         : row.isEndRow ? `<span class="tree-cap" style="background:${dotColor}"${stop}></span>`
-        : row.level === 0 ? `<span class="tree-dot${snowDots}" style="background:${snowDots ? '#FFFFFF' : dotColor}"${stop}></span>`
+        : row.level === 0 ? `<span class="tree-dot${festiveDot}" style="background:${festive ? festive.dotColour : dotColor}"${stop}></span>`
         : row.isSideRow ? ''
-        : `<span class="tree-step-dot${snowDots}" style="background:${snowDots ? '#FFFFFF' : dotColor}"${stop}></span>`) + '</span>';
+        : `<span class="tree-step-dot${festiveDot}" style="background:${festive ? festive.dotColour : dotColor}"${stop}></span>`) + '</span>';
 
     let sideCell = '';
     if (side) {
@@ -1647,7 +1687,8 @@ function festivalPacksPage(eventTypeId: string, runStartMinute: number): string 
     return span ? `<p class="pk-dates grade-${index}">${escapeForPage(spanText(span.startMinute, span.endMinute))}</p>` : '';
   }).join('');
   const logo = (path: string | undefined) => path ? `<img src="${escapeForPage(imageUrl(path))}" alt="">` : '';
-  const picker = '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
+  // One kind of pack leaves nothing to pick (New Year's Silver Shell packs).
+  const picker = packs.length < 2 ? '' : '<div class="pack-grades pk-picker">' + packs.map((pack, index) =>
     `<label class="pack-grade"><input type="radio" name="pack-grade-${escapeForPage(eventTypeId)}" class="grade-${index}"${index === 0 ? ' checked' : ''}>` +
     `${logo(pack.logo)}<span>${escapeForPage(pack.name)}</span></label>`).join('') + '</div>';
   const cards = packs.map((pack, index) => packsFold(pack.eventTypeId, { bands: band => !pack.bandStarts || band.startsWith(pack.bandStarts),
@@ -1733,8 +1774,12 @@ const SYMPHONY_PAGES: Record<string, SymphonyPage> = {
 const TRACK_NOTES: Record<string, string[]> = {
   'harvest-gourmet-rally': ['After all the rewards have been claimed'],
   'ice-bomb-frenzy': ['After all the rewards have been claimed', 'Dance of Dreams'],
-  'holiday-greetings': ['Heartfelt Wish']
+  'holiday-greetings': ['Heartfelt Wish'],
+  'new-years-prelude': ['After all the rewards have been claimed'],
+  'silver-shell': ['kept after the event']
 };
+// What a festival shop's milestones count, for the shops that have them.
+const SHOP_MILESTONE_POINTS: Record<string, string> = { 'silver-shell': 'new-year-points' };
 
 // The special-event base (Roxanne, 5 Dec; notes/standards/special-events.md): every festival is built from the same
 // kinds of part (catalog festivalPart), each drawn here once for every festival. A festival gives only its own values:
@@ -1865,6 +1910,18 @@ function festivalPartTabs(partId: string, options: { dayOfEvent: number; rewardV
   }
 
   const defaults = partTabs(partId, options);
+  if (kind === 'shop' && SHOP_MILESTONE_POINTS[partId]) {
+    // A shop with milestones (the Silverfrost Shop): its milestones on a line over the cards, as the game shows them, then
+    // its notes; its packs in their own tab after it, as Kasia's Wish House.
+    const look = eventTypeById(partId)?.shopLook;
+    const milestones = milestoneLine(rewardsOf(partId, 'wish-milestones'), SHOP_MILESTONE_POINTS[partId]);
+    const notes = (TRACK_NOTES[partId] ?? []).map(words => partNote(partId, words)).join('');
+    const shop = defaults.find(one => one.id === 'merchant');
+    return [
+      ...(shop ? [{ ...shop, html: page('shop', `<div class="wish-house${look ? ' own-look' : ''}"${look ? ` style="${escapeForPage(shopLookStyle(partId, look))}"` : ''}>${milestones}</div>` + shop.html + notes) }] : []),
+      ...defaults.filter(one => one.id === 'pack')
+    ];
+  }
   if (kind === 'mini-game' && game === 'wish') {
     // Wish House first: the milestones and the Make a Wish board, then only the two notes the page can't draw, no rules
     // (Roxanne, 1 Dec 20:54). Missions one on a line, as the points lists, each paying a small icon and its count: they
@@ -2154,6 +2211,9 @@ export function eventPanel(occurrence: Occurrence, options: EventPanelOptions): 
   // part, only what we hold for it. The open tab is kept as "part:<part>|<tab>".
   const parts = isSpecialWhole
     ? partsOf(eventTypeId).map(partId => ({ id: partId, tabs: festivalPartTabs(partId, options) ?? partTabs(partId, options) }))
+      // Packs shown on the festival's own Packs page are not shown again under their part.
+      .map(part => festivalPacks(eventTypeId).some(pack => pack.eventTypeId === part.id)
+        ? { ...part, tabs: part.tabs.filter(tab => tab.id !== 'pack') } : part)
       .filter(part => part.tabs.length)
     : [];
   // The festival's own Timeline and Packs come first in the parts' row, as icons, the open one with its name

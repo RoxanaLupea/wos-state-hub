@@ -853,10 +853,23 @@
   },
   {
     "id": "silver-shell",
-    "category": "deals",
-    "color": "#A9B8C9",
-    "icon": "star",
-    "sortOrder": 44
+    "partDays": [1, 5],
+    "festivalPart": "shop",
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "gift",
+    "imageFile": "items/silver-shell",
+    "partOf": "new-year",
+    "alsoStandalone": true,
+    "shopLook": {
+      "card": ["#6738A9", "#6D3CAB 17%", "#7742AE 37%", "#854CB1 58%", "#965ABE 78%"],
+      "daily": ["#E89F42 25%", "#E9A345 37%", "#EBAB4E 48%", "#EDB559 59%", "#EFC169 78%"],
+      "price": "#F5E3F9", "dailyPrice": "#FDF6E7", "ink": "#6C4474", "dailyInk": "#715B38", "line": "rgba(255,255,255,0.28)",
+      "snow": ["#E5DFF0", "#FBEDDF"],
+      "squares": {"orange": ["#985F33", "#BC8D63", "#F4D6B2", "#E89F6A"], "purple": ["#7940C2", "#9C70D3", "#D2BBEE", "#9B64EF"]}
+    },
+    "sortOrder": 2
   },
   {
     "id": "transfer",
@@ -962,6 +975,32 @@
     "sortOrder": 62,
     "partsFrom": "2026-01-01",
     "calendarLines": ["lost-loot"]
+  },
+  {
+    "id": "new-year",
+    "tabBand": {"top": "#0E1657", "bottom": "#7654A1", "body": "#301333", "title": "#FFFFFF", "subtitle": "rgba(255,255,255,0.88)", "pattern": "notes"},
+    "barPattern": "notes",
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "star",
+    "imageFile": "new-year",
+    "sortOrder": 62.5,
+    "partsFrom": "2026-12-01",
+    "calendarLines": []
+  },
+  {
+    "id": "new-years-prelude",
+    "partDays": [1, 5],
+    "festivalPart": "pass",
+    "category": "special",
+    "color": "#9A5BD0",
+    "colorEnd": "#5B2C8C",
+    "icon": "flag",
+    "imageFile": "new-years-prelude",
+    "partOf": "new-year",
+    "sortOrder": 1,
+    "clubMedals": ["items/new-year-harp-bronze", "items/new-year-harp-silver", "items/new-year-harp-gold"]
   },
   {
     "id": "hero-ascension-training",

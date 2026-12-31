@@ -486,3 +486,11 @@ Her own, transparent, border trimmed; originals on the screenshots branch, her-p
 items/harmony-points.png, events/new-year.png (the train: New Year's logo and the Silverfrost Shop's), events/new-years-prelude.png (gramophone).
 From WoSTools as they are, border trimmed (her: "when they're out there, why not?"): items/new-year-points, silvershell-chest, zenithshell-chest,
 polar-hothouse, snowdrift-dreamland, nice-job-emote, memories-of-time-nameplate, memories-of-time-avatar-frame, flyaway-choice, general-master-fragment.
+
+# New Year's shop, her three pictures (31 Dec 2026, 03:00), in public/images/items/
+Came transparent; only the empty border trimmed: flyaway-choice.png (chest with the purple tree), new-year-2026-decoration.png (bell
+between two towers), jubilee-pact-avatar-frame.png (waits for its price before it goes in the shop).
+thunder-summon-teleport-skin.png, sword-of-ice-teleport-skin.png: from her zip of 29 Dec (new-year-pictures), transparent. skating-rink.png, ski-resort.png: hers, sent
+31 Dec 03:25, transparent, only the empty border trimmed.
+silver-shells-1k.png: hers, 31 Dec 03:40, transparent, trimmed. The free pack's meat, wood and coal stay single pieces (her, 03:40:
+"there's no need").

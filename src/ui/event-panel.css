@@ -97,6 +97,10 @@
   mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cg%20stroke%3D%27black%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M0%20-10.5V10.5M-9.1%20-5.25L9.1%205.25M-9.1%205.25L9.1%20-5.25%27%2F%3E%3Cpath%20d%3D%27M-3%20-8L0%20-5L3%20-8M-3%208L0%205L3%208M-8.4%20-1.4L-4.3%20-2.5L-5.4%20-6.6M8.4%201.4L4.3%202.5L5.4%206.6M-8.4%201.4L-4.3%202.5L-5.4%206.6M8.4%20-1.4L4.3%20-2.5L5.4%20-6.6%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat; }
 .tree-dot.snow { width: 1.0625rem; height: 1.0625rem; margin: -2px; }
 .tree-step-dot.snow { width: 0.8125rem; height: 0.8125rem; margin: -2px; }
+/* New Year's: musical notes, as its bar has (Roxanne, 29 Dec). */
+.tree-dot.note, .tree-step-dot.note { border-radius: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cellipse%20cx%3D%27-3.2%27%20cy%3D%277%27%20rx%3D%274.4%27%20ry%3D%273.3%27%20transform%3D%27rotate%28-20%20-3.2%207%29%27/%3E%3Cpath%20d%3D%27M-0.9%206.4V-10.5C1.2%20-6%207%20-5%205.6%202C4.8%20-1.6%202.4%20-2.4%201.4%20-2.8V6.4Z%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%27-12%20-12%2024%2024%27%3E%3Cellipse%20cx%3D%27-3.2%27%20cy%3D%277%27%20rx%3D%274.4%27%20ry%3D%273.3%27%20transform%3D%27rotate%28-20%20-3.2%207%29%27/%3E%3Cpath%20d%3D%27M-0.9%206.4V-10.5C1.2%20-6%207%20-5%205.6%202C4.8%20-1.6%202.4%20-2.4%201.4%20-2.8V6.4Z%27/%3E%3C/svg%3E") center / contain no-repeat; }
+.tree-dot.note { width: 1.1875rem; height: 1.1875rem; margin: -3px; }
+.tree-step-dot.note { width: 0.875rem; height: 0.875rem; margin: -2px; }
 .tree-when { text-align: right; padding-right: 0.5rem; line-height: 1.2; }
 .tree-when b { display: block; font-size: 0.875rem; font-weight: 700; white-space: nowrap; }
 .tree-when span { display: block; font-size: 0.8125rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
@@ -377,7 +381,13 @@
   .club-cell { padding-top: 0.1875rem; padding-bottom: 0.1875rem; }
   .club-cell.head img { width: 1.875rem; height: 1.875rem; }
 }
-.reward-tile img[src*="fishing-mockup"] { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+/* Pictures that fill their square, as in the game: the mockup skins, and teleport skins (Roxanne, 31 Dec: "they kind of take up
+   all the space"). */
+.reward-tile img[src*="fishing-mockup"], .reward-tile img[src*="thunder-summon"], .reward-tile img[src*="sword-of-ice"] { inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+/* The pile of shells is as wide in its square as in the game, its top just under the "1 K". */
+.reward-tile img[src*="silver-shells-1k"] { inset: 7% 4.5%; width: 91%; height: 86%; }
+/* And only its "1 K", as in the game, without the 1 of its amount (Roxanne, 31 Dec: "Why are we displaying 1 and then 1000 at the top?"). */
+.reward-tile:has(img[src*="silver-shells-1k"]) .tile-qty { display: none; }
 .reward-tabs { display: grid; gap: 0.25rem; padding: 0.1875rem; margin: 0.125rem 0 0.625rem; border-radius: 0.625rem; background: rgba(255, 255, 255, 0.06); }
 .reward-tab { border: none; background: none; padding: 0.4375rem 0.125rem; border-radius: 0.5rem; font: inherit; font-size: 0.78125rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
 .reward-tab.on { background: rgba(255, 255, 255, 0.14); color: var(--text); }
@@ -439,6 +449,23 @@
   backdrop-filter: blur(0.25rem);
   font-size: 0.875rem; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 1px 0.125rem rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.4); white-space: nowrap; }
 .shop-price img { width: 1rem; height: 1rem; object-fit: contain; }
+/* A shop with its own colours from the game (catalog, shopLook; New Year's Silverfrost Shop): the same cards, with the game's
+   fades, its festive pattern faint on them, its price bars and its item squares. */
+.own-look .shop-card { background: var(--card-pattern), var(--card-fade); box-shadow: inset 0 0 0.375rem rgba(66, 18, 160, 0.55), 0 0.125rem 0.25rem rgba(20, 0, 8, 0.35); }
+.own-look .shop-card.daily { background: var(--daily-pattern), var(--daily-fade); box-shadow: inset 0 0 0.375rem rgba(226, 136, 30, 0.6), 0 0.125rem 0.25rem rgba(20, 0, 8, 0.35); }
+.own-look .shop-price { background: var(--price-bar); box-shadow: none; backdrop-filter: none; color: var(--price-ink); text-shadow: none; }
+.own-look .shop-card.daily .shop-price { background: var(--daily-price-bar); color: var(--daily-price-ink); }
+.own-look .shop-cap.thin { height: 0.6875rem; fill: var(--snow); }
+.own-look .shop-card.daily .shop-cap.thin { fill: var(--daily-snow); }
+/* The points: the bar runs from the middle of the first dot to the middle of the last (Roxanne, 31 Dec: "starts from the first
+   dot and ends at the last dot, no other space"), so every point is as wide as its square, and there is room under them. */
+.wish-house.own-look { margin-bottom: 0.625rem; }
+.wish-house.own-look .wish-milestones .wish-milestone { width: 11.5cqw; white-space: nowrap; }
+.wish-house.own-look .wish-milestones::after { left: 5.75cqw; right: 5.75cqw; }
+/* The squares in the game's own fade, without the deeper top the site's tiles have: nothing is written there. */
+.own-look .reward-tile { background: linear-gradient(to bottom, var(--tile-top), var(--tile-middle) 55%, var(--tile-low)); }
+.own-look .tile-orange { --tile-top: var(--orange-top, #8B562E); --tile-middle: var(--orange-middle, #C98A57); --tile-low: var(--orange-low, #F0D1AD); --tile-border: var(--orange-border, #E89F6A); }
+.own-look .tile-purple { --tile-top: var(--purple-top, #6E39B0); --tile-middle: var(--purple-middle, #9A6FD6); --tile-low: var(--purple-low, #CFB7EC); --tile-border: var(--purple-border, #9B64EF); }
 /* A pack on the shop card's glass (Roxanne, 30 Nov: "I like your card, it's cleaner"): its rewards 3 or 4 to a line
    (pack-per-3, -4), by how many it has (packsFold), and the limit and the price on the right. */
 .pack-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0.875rem; }
@@ -480,8 +507,9 @@
 .pack-limit-words { white-space: nowrap; } /* "Remaining: 1" stays on one line */
 .pack-price { height: 1.5625rem; margin: 0 0.5rem; font-size: 0.875rem; }
 .pack-price img { width: 1.125rem; height: 1.125rem; }
-/* The gems written on the right over the limit, on the 9 and on more than 10. */
-.pack-gems { display: flex; align-items: center; gap: 0.375rem; font-family: Montserrat, Roboto, sans-serif; font-weight: 900;
+/* The gems written on the right over the limit, on the odd packs and on more than 10. Weight 700, as it always showed: the
+   heavier one came in by itself with the site's own fonts on 11 Dec (Roxanne, 29 Dec: "that font is ridiculous"). */
+.pack-gems { display: flex; align-items: center; gap: 0.375rem; font-family: Montserrat, Roboto, sans-serif; font-weight: 700;
   color: #fff; text-shadow: 0 0.125rem 0 rgba(0, 0, 0, 0.45), 0 0 0.25rem rgba(0, 0, 0, 0.35); }
 .pack-gems img { object-fit: contain; }
 /* 9 with gems: the gems written on the right over the limit, centred with the price button (Roxanne, 30 Nov: "The gems
@@ -1140,8 +1168,10 @@
    "it's the chance of getting each one, that can be in a "i" for information, try to mimic the ui there"). */
 .rates-i { display: inline-flex; padding: 0; align-items: center; justify-content: center; width: 1.875rem; height: 1.875rem; border-radius: 50%;
   box-sizing: border-box; border: 0.125rem solid color-mix(in srgb, var(--event-color) 70%, white); cursor: pointer;
-  font: italic 800 1.0625rem/1 Georgia, 'Times New Roman', serif; color: var(--text); background: rgba(255, 255, 255, 0.08); }
+  font: italic 800 1.0625rem/1 Georgia, 'Times New Roman', serif; color: var(--band-title, var(--text)); background: rgba(255, 255, 255, 0.08); }
 .rates-i:hover { background: rgba(255, 255, 255, 0.16); }
+/* Over a shop with its own colours the ring is in the title's colour, as its letter. */
+.band-card:has(.own-look) .event-page-head .rates-i { border-color: var(--band-title, var(--text)); }
 .rates-box { --section: var(--event-color); position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 82vh;
   margin: 0; flex-direction: column; padding: 0 0.875rem 0.875rem; box-sizing: border-box; color: var(--text); overflow: hidden;
   border-radius: 1.375rem 1.375rem 0 0; border: 1px solid var(--glass-border); border-bottom: none;
@@ -1479,7 +1509,7 @@
 /* Kasia's milestones (mockup, 1 Dec 20:59): a solid bar with room above and below it, a dot on it under each reward,
    and under the dot the wishes it takes, with the Wish Voucher a wish costs. */
 .wish-house:not(:has(.target-line)) .wish-milestone { gap: 7cqw; }
-.wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: #6E6A7E; }
+.wish-house:not(:has(.target-line)) .wish-milestones::after { bottom: 10.9cqw; background: var(--milestone-line, #6E6A7E); }
 .wish-house:not(:has(.target-line)) .wish-milestone::after { content: ''; position: absolute; left: 50%; bottom: 7.1cqw;
   width: 2.8cqw; height: 2.8cqw; margin-left: -1.4cqw; border-radius: 50%; background: #F3E3C8; }
 .wish-count { display: inline-flex; align-items: center; gap: 0.6cqw; }
@@ -1510,7 +1540,7 @@
 .event-tree.has-packs { margin-top: 0.75rem; }
 
 /* A chest the player picks one item from: its tile is a button that opens the Reward Rates sheet with the choices. */
-.chest-open { display: inline-flex; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.chest-open { display: inline-flex; vertical-align: top; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 
 /* A custom chest's pick slots: buttons with the "+" until a pick fills them; a filled slot carries the swap mark in its
    bottom left corner, as in the game. */
@@ -1526,7 +1556,8 @@
 .pick-box::backdrop { background: rgba(5, 8, 16, 0.35); }
 .pick-box:focus { outline: none; }
 .pick-grid { display: grid; grid-template-columns: repeat(4, 3.25rem); gap: 0.5rem; }
-.pick-grid .reward-tile { width: 3.25rem; height: 3.25rem; border-radius: 0.625rem; border-width: 0.125rem; }
+.pick-grid .reward-tile, .wish-house:not(:has(.target-line)) .wish-milestone .pick-grid .reward-tile {
+  width: 3.25rem; height: 3.25rem; border-radius: 0.625rem; border-width: 0.125rem; }
 .pick-choice:focus, .pick-open:focus { outline: none; }
 
 /* The swap mark shows once the tile is a pick in a slot, not in the pop-up. */

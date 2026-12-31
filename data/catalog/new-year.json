@@ -1,0 +1,11 @@
+{
+  "_source": "New Year 2027: data/captures/new-year.md",
+  "packs": [
+    {
+      "name": "Silver Shell Packs",
+      "logo": "items/silver-shell",
+      "eventTypeId": "silver-shell",
+      "bandStarts": ""
+    }
+  ]
+}

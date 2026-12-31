@@ -61,3 +61,23 @@ G = gems, chest = the grey "?" gear chest, frame = 2025 avatar frame, NYP = New 
   Rink or Ski Resort.
 - Tab logos: a gramophone (Prelude), the train (Silverfrost Shop).
 - Also looked at: -Kw-P6aYlws, RXrUfitk5Qk (they show only the sneak peek and WoSTools' page).
+
+## 31 Dec 2026, the event itself (her 16 screenshots, 02:26): the game is right, everything above it is older
+- Open 31 Dec 00:00 UTC, ends 5 Jan 00:00. The whole Prelude track, missions, shop, milestones, shell packs and chest rates checked.
+- Shop has two more than WoSTools: a 2026 decoration (limit 21, 100 shells) after the nameplate, name not seen; Jubilee Pact Avatar
+  Frame (Permanent), Troops' Defense +2%, 60 shells, limit 1, right after the nameplate for a player
+  without it (her, 03:23); last and Owned on hers. The Flyaway chest shows a purple tree.
+- The packs from 2,500 up end with the snowflake chest (grey, green, blue, purple, gold), and the top-up points are 2,500 to 50,000
+  (her screenshot, 03:44). The Prelude's two paid columns are not packs (her, 02:59).
+- Colours measured on these screenshots replace the video's: purple card #6738A9 to #9A5BB8, gold #E89F42 to #EFC169, points strip
+  #D48267 to #B34C4C, body #521B25 in the game; ours is the purple curtain behind the musicians, #301333, plain (her, 31 Dec 02:30 and 03:06), snow #E5DFF0 and #FBEDDF.
+
+## The game's colours, read from a frame of the 4K video itself (YouTube 6NIhjErhNGM, 12.9 s; read 30 Dec 2026)
+Never from a video's cover picture: those are brightened (30 Dec 01:14, her: "The colors are wrong").
+- The night sky behind the train, at the top of the event: #0E1657, #322D63, #504272, #7654A1 near the snow. The top of our card.
+- Purple tile, top to bottom: #713BB5, #7842B8, #8A4BBB, #9754BE, #A95FC3; its price strip #FBE6FF.
+- Gold tile (daily items): #FF9C11 to the middle, #FFA41C, #FFAD2E, #FFB63E, #FFC452; its price strip #FFF5E1.
+- Points strip: #EE7B54, #E56847, #DD5E45, #D65443, #D34E41, #D64B42; its bar #7E312E.
+- Orange item square: #9A4F16, #AB5F24, #C57D43, #DD9E68, #F3BA89, #FFD4A5.
+- Behind the tiles #55161C / #4F151A; behind the tabs #50161D; closed tab #8A272E; open tab and frame #FFF1E2.
+- Awning: red #520F0A to #CC4640, gold #602A0E to #F0924A.

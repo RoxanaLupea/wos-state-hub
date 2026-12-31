@@ -18,9 +18,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   list: tried as each of them, works.
 - Admin > Compare opens for every R4 too: LIVE 30 Dec 11:04 (her, 10:58 and "Live"). Database done (supabase/compare-states.sql,
   compares_states()). R4s see the Admin tab with Compare alone; the pair of states is still one for everyone.
-- New Year (branch new-year-event, a833c5d0): the site's own cards and tabs with the game's colours, points strip, stripes, thin snow
-  and notes (her, 30 Dec 01:27: "we are still using the objects we already have"; no awning, frame or other new shapes). Pictures of
-  all pages sent 30 Dec night; WAITS on her yes to the look, then preview or live, then its dates in the database. Opens 31 Dec 00:00 UTC.
+- New Year: LIVE 31 Dec (her, 13:55: "Push it to the live"), dates in the database (sp-new-year-yearly, confirmed for 2026). Facts from her
+  screenshots of the event; from guides only: what the five shop chests hold, the names Echoes of Time and Flyaway. Every chest on the site
+  opens the custom packs' pop-up of tiles.
 
 ## Now: New Year (her, 29 Dec 17:23: "we need to build the new year's event") - branch new-year-event, NOT on preview, NOT live
 - On the festival base: New Year's Prelude (pass), Silverfrost Shop (shop, also standalone; the old silver-shell event). New in

@@ -12,6 +12,7 @@ import buildingRows from '../../data/catalog/event-buildings.json' with { type: 
 import englishText from '../../data/text/en.json' with { type: 'json' };
 import harvestFestivalData from '../../data/catalog/festival.json' with { type: 'json' };
 import christmasFestivalData from '../../data/catalog/christmas.json' with { type: 'json' };
+import newYearFestivalData from '../../data/catalog/new-year.json' with { type: 'json' };
 import type { EventPhase } from '../calendar/bars.ts';
 import type { EventStep } from '../calendar/day-timeline.ts';
 import { todayNumber } from '../calendar/days.ts';
@@ -23,10 +24,23 @@ export interface TabBand {
   body: string;         // the card under the band, also what shows in the open tab
   title: string;        // the event's name on the band's colour
   subtitle: string;     // the dates under it
+  pattern?: 'snowflakes' | 'notes'; // the event's festive pattern over the band's colour (festive-patterns.ts)
+}
+
+// A shop's own colours, read from the game's screen, on the same cards every shop has: the fades of its cards and of its
+// daily cards from top to bottom, the price bars, the price's ink, and the item squares' fades (Roxanne, 30 Dec: "we are
+// gonna use what we have already set ... but with these colors, with these effects ... add the notes").
+export interface ShopLook {
+  card: string[]; daily: string[];
+  price: string; dailyPrice: string; ink: string; dailyInk?: string;
+  line: string;                              // the points' line over the shop
+  snow?: [string, string];                   // the game's thin snow, dripping at the right corner: on the cards, on the daily ones
+  squares?: Record<string, string[]>;        // by grade: top, middle, low, border
 }
 
 export interface EventType {
   id: string;
+  shopLook?: ShopLook;
   category: string;
   color?: string;
   colorEnd?: string;
@@ -56,7 +70,7 @@ export interface EventType {
   festivalGame?: string;
   // A festive pattern over the bar's usual fade (Christmas: snowflakes; Roxanne, 5 Dec: "Make it red and put like
   // snowflakes or whatever, make it festive, but make it pretty and consistent with the site").
-  barPattern?: 'snowflakes';
+  barPattern?: 'snowflakes' | 'notes';
   // A card background of the event's own, laid over the glass, where its colour alone turns brown or purple over
   // the dark blue page (Christmas, Roxanne 5 Dec: red at the top, a soft pink in the middle of the right side, a
   // golden feel low in the middle of the left side, red again at the bottom).
@@ -389,7 +403,8 @@ export function festivalPackSpan(pack: FestivalPack, runStartMinute: number): { 
 }
 const FESTIVAL_PACKS: Record<string, FestivalPack[]> = {
   'harvest-festival': (harvestFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
-  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
+  christmas: (christmasFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? [],
+  'new-year': (newYearFestivalData as unknown as { packs?: FestivalPack[] }).packs ?? []
 };
 export function festivalPacks(eventTypeId: string): FestivalPack[] {
   return FESTIVAL_PACKS[eventTypeId] ?? [];
@@ -705,14 +720,21 @@ export function itemLabel(itemId: string): string {
   return fillGeneration(text['item.' + itemId + '.label'] ?? '', todayNumber());
 }
 
-export interface ItemChoice { itemId: string; quantity: number }
+// What a chest holds: an item, how many, its square's colour when it is not the chest's own, and its chance when the chest
+// pays one at random instead of letting the player pick.
+export interface ItemChoice { itemId: string; quantity: number; tile?: string; chance?: string }
 
-const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string; choices?: ItemChoice[] }[])
+const itemsById = new Map((itemRows as { id: string; imageFile?: string; kind?: string; choices?: ItemChoice[]; chances?: ItemChoice[] }[])
   .map(item => [item.id, item]));
 
 // A chest the player opens to pick one item (Custom City Skin: Harvest): what it offers, in the game's order.
 export function itemChoices(itemId: string): ItemChoice[] {
   return itemsById.get(itemId)?.choices ?? [];
+}
+
+// A chest that pays one item at random (Lucky Hero Gear Chest): what it can pay, with the chances.
+export function itemChances(itemId: string): ItemChoice[] {
+  return itemsById.get(itemId)?.chances ?? [];
 }
 
 // A hero's shards without an item of their own use the hero's shard picture.

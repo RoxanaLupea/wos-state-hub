@@ -1,3 +1,4 @@
+import { festivePattern } from './ui/festive-patterns';
 import { closeInbox, inboxPage, inboxWindow, openInboxWindow, type InboxContext } from './ui/inbox.ts';
 import { prepClick, prepCloseLayer, prepControls, prepOpenLayers, prepPage, type PrepSource } from './ui/svs-prep.ts';
 import { bugReportClick, bugReportPop, bugReportsWaiting, type BugData } from './ui/bug-report.ts';
@@ -3613,6 +3614,26 @@ function watchTableEdges(app: HTMLElement): void {
 const FADING_BOXES = '.event-page-body, .rates-scroll, .day-panel, .calendar-panel, .calendar-panel .weeks, .admin-page, .filters-scroll, .fort-board.fort-season, .season-merge .fp-side, .work-page';
 
 // Reward Rates (Kasia's Wish House): the "i" opens its dialog; the cross or a tap outside it closes it.
+// The small pop-up of tiles, under what was tapped on every screen (above it when there is no room under), in its card's own
+// colours (Roxanne, 2 Dec: "show it on the phone as we do on the laptop too in this case, the popup has to match the colours
+// of the pack").
+function showPickBox(box: HTMLDialogElement, tapped: HTMLElement): void {
+  const card = tapped.closest<HTMLElement>('.pack-card, .shop-card');
+  const place = tapped.getBoundingClientRect();
+  // The card's fade alone: the last of its layers, without a pattern over it.
+  // Off a card (a shop's points line) it takes the shop's card fade, or the site's pop-up glass.
+  const layers = card ? getComputedStyle(card).backgroundImage : getComputedStyle(tapped).getPropertyValue('--card-fade').trim() || 'var(--popup-glass)';
+  box.style.background = layers.includes('url(') ? layers.slice(layers.lastIndexOf('linear-gradient(')) : layers;
+  box.showModal();
+  // Inside the event's panel, never past its edges (Roxanne, 31 Dec: "Why is the first one getting outside of the panel area").
+  const panel = tapped.closest<HTMLElement>('.event-page')?.getBoundingClientRect();
+  const from = Math.max(8, (panel?.left ?? 0) + 8), to = Math.min(window.innerWidth, panel?.right ?? window.innerWidth) - 8;
+  const left = Math.max(from, Math.min(place.left, to - box.offsetWidth));
+  const under = place.bottom + 6;
+  const top = under + box.offsetHeight + 8 > window.innerHeight ? Math.max(8, place.top - box.offsetHeight - 6) : under;
+  Object.assign(box.style, { left: left + 'px', top: top + 'px' });
+}
+
 document.addEventListener('click', event => {
   const target = event.target as HTMLElement;
   // A custom chest: a slot opens the small pop-up of its choices under it; one tap on a choice puts it in that slot with
@@ -3621,14 +3642,12 @@ document.addEventListener('click', event => {
   const pickBox = pickSlot?.closest('.pack-card')?.nextElementSibling;
   if (pickSlot && pickBox instanceof HTMLDialogElement) {
     pickBox.dataset.slot = pickSlot.dataset.pickOpen ?? '0';
-    // Under the slot on every screen, in the pack card's own colours (Roxanne, 2 Dec: "show it on the phone as we do on
-    // the laptop too in this case, the popup has to match the colours of the pack").
-    const card = pickSlot.closest<HTMLElement>('.pack-card');
-    const place = pickSlot.getBoundingClientRect();
-    pickBox.style.background = card ? getComputedStyle(card).backgroundImage : '';
-    pickBox.showModal();
-    const left = Math.max(8, Math.min(place.left, window.innerWidth - pickBox.offsetWidth - 8));
-    Object.assign(pickBox.style, { left: left + 'px', top: place.bottom + 6 + 'px' });
+    showPickBox(pickBox, pickSlot);
+    return;
+  }
+  const chest = target.closest<HTMLElement>('[data-chest-open]');
+  if (chest?.nextElementSibling instanceof HTMLDialogElement) {
+    showPickBox(chest.nextElementSibling, chest);
     return;
   }
   const reset = target.closest<HTMLElement>('[data-pick-reset]');
@@ -3775,7 +3794,12 @@ function drawTabBands(app: HTMLElement): void {
     card.classList.add('band-card');
     const head = card.querySelector<HTMLElement>('.event-page-head');
     if (head && !bandHeads.has(head)) { bandHeads.add(head); bandHeadWatch.observe(head); }
-    card.style.background = `linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)`;
+    // The event's pattern runs over the header and the band as one drawing: the header's part on the card, the band's part
+    // in the row's own picture.
+    const scatter = festivePattern(band.pattern)?.scatter?.(Math.max(width, card.offsetWidth), bandTop + height) ?? '';
+    const onHeader = scatter ? `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' ` +
+      `width='${card.offsetWidth}' height='${bandTop}'>${scatter}</svg>`)}") no-repeat 0 0,` : '';
+    card.style.background = `${onHeader}linear-gradient(180deg,${band.top} 0,${atBandTop} ${bandTop}px,${band.body} ${bandTop}px)${scatter ? ` repeat-x ${band.body}` : ''}`;
     card.style.setProperty('--band-title', band.title);
     card.style.setProperty('--band-subtitle', band.subtitle);
     let outline = `M0 0H${width}V${height}H0Z`;
@@ -3791,7 +3815,9 @@ function drawTabBands(app: HTMLElement): void {
     }
     const picture = `<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>` +
       `<defs><linearGradient id='band' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${atBandTop}'/>` +
-      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient></defs><path fill='url(#band)' d='${outline}'/></svg>`;
+      `<stop offset='1' stop-color='${band.bottom}'/></linearGradient>` +
+      (scatter ? `<clipPath id='shape'><path d='${outline}'/></clipPath>` : '') + '</defs>' +
+      `<path fill='url(#band)' d='${outline}'/>` + (scatter ? `<g clip-path='url(#shape)'><g transform='translate(0 ${-bandTop})'>${scatter}</g></g>` : '') + '</svg>';
     row.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(picture)}")`;
     row.style.backgroundSize = `${width}px ${height}px`;
   }
