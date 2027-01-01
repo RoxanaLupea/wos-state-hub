@@ -417,3 +417,6 @@ Mistakes: 50
   on its own branch, on neither the preview nor live; she had to ask where it was. What she approves goes up the same day.
 - 29 Dec 22:45: chose New Year's colours without looking at the game's own screens. Look at the game first, then build.
 - 31 Dec 03:17: chests' contents were built as a big sheet with a list, copied from one chest, while the site had a pop-up of tiles for it (custom packs). Her: "How the fuck did you build something before looking? You are not allowed to create new things unless I am not happy with what we already have." Before building anything that opens, picks or shows, list how the site already does it and use that.
+- 1 Jan 17:05: Canyon's card went live with the players' pictures at full size over the rows: the render's copy has no player pictures and no
+  member lists, only letters, and the letters sitting in the corner were not followed up. Result cards are rendered with pictures and members
+  in the data before they are shown or released.

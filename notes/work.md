@@ -10,6 +10,12 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Canyon's results in the Canyon event itself, LIVE 1 Jan (her, 15:23: "make the fix for Canyon. It has to show the results itself too"):
   a tab per legion as Foundry's, the same card; its run date is the legions' battle day (resultRunDate, LEGION_EVENTS). Editing it keeps
   the members, totals and names, which the form does not ask.
+- Result cards, LIVE 1 Jan (her, 17:05: "Let's fix the appearance first"): Canyon's MVP pictures stay in their place (they showed at full
+  size); an open Members list makes only its own card taller (layOutInOrder; the phone stacks cards by their own height); alliance names on
+  the podium and the MVPs' names are written smaller until they fit (fitNames).
+- Older Canyon fights: none saved and no screenshots of them (site, screenshots branch and Drive searched 1 Jan; Foundry's, Showdown's and Winter
+  Siege's came from her Battle Record screenshots of 13 Dec). She is reminded on Sun 24 Jan 11:00, after the Canyon of 23 Jan (her, 17:08).
+- Asked, not answered: in the event, the legion is on the tab and again under the podium; remove the second one?
 - Calendar, 21-27 Dec: no other DVL event of that week keeps results on the site. Frostdragon Tyrant (state, ended 22 Dec) has none recorded.
 - The prep results are to be discussed with her next.
 
