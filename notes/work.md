@@ -39,6 +39,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Frosty is linked (1 Jan 18:24). SAVING since 18:3x (supabase/svs-prep-live.sql, applied): svs_prep_seasons, svs_prep_reads, svs_prep_points, closed to the
   site until the page is decided; the job svs-prep-live reads every 2 minutes, a line only when points or alliance change, each list until it is final.
   Her, 18:07: no counting of moved points "until we have all the data". 31 Dec is the day half of Tokemi Don's points went to DVL (her yes).
+- Her, 19:28: for this prep (SvS of 2 Jan) how much a visitor made in the alliance he visited cannot be known; say so, do not estimate it or ask players.
+  Her, 19:27: points "don't count twice" in the game; the risk is ours, adding to one alliance without taking from the other. Not explained: every
+  day our alliances added together have more than the state's score (31 Dec: 38M).
 - Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
 
 ## Now: training speed not typed counts as 202% (1 Jan)
