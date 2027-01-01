@@ -34,6 +34,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her, 18:03: for a visitor's day, his points can be added to his own alliance but what to take from the other is not known. Day 5 at 16:01 UTC, 1 Jan (free page,
   top 200 of both states; its alliance tags): Tokemi Don in DVL 21,755,712; Feeds96 in DVL 9,973,416; L ELF 15,287,172 and ViVi 仙女姊姊要睡覺 20,369,904
   still shown in TOP. By our rosters, at 15:10 UTC L ELF went to DVL and 7 TOP players to RUU. DVL's roster of 31 Dec had Tokemi Don as its only visitor.
+- Her, 18:04: on day 5 Tokemi Don "moved to dvl only for buffs and left, his points were not counted for DVL". So the alliance shown beside a player is not
+  proof of where his points went: a visit counts only when his points rise while he is there, checked against the alliance's own total.
 - Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
 
 ## Now: training speed not typed counts as 202% (1 Jan)
