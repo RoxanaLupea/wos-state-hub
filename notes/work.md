@@ -47,6 +47,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 19:27: points "don't count twice" in the game; the risk is ours, adding to one alliance without taking from the other. Not explained: every
   day our alliances added together have more than the state's score (31 Dec: 38M).
 - Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
+- Her, 2 Jan 01:35: "an alliance and player ranking, which includes farm points, but at the percentages they count for prep"; "We need a page for it";
+  "Not in the stupid card, state results". Mockup sent 01:5x: its own page in State, Results, Players and Alliances; waits for her yes, nothing built.
+  Counted by furnace: FC4 and up all, FC2-FC3 half, lower none. Farms only as linked on the site (game_accounts); main and academy alliance as one.
+  Other alliances below the top 200 are not known: "+" = at least. 92.8M of the difference has no known account yet.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
