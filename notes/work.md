@@ -36,6 +36,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   still shown in TOP. By our rosters, at 15:10 UTC L ELF went to DVL and 7 TOP players to RUU. DVL's roster of 31 Dec had Tokemi Don as its only visitor.
 - Her, 18:04: on day 5 Tokemi Don "moved to dvl only for buffs and left, his points were not counted for DVL". So the alliance shown beside a player is not
   proof of where his points went: a visit counts only when his points rise while he is there, checked against the alliance's own total.
+- Frosty is linked (1 Jan 18:24). SAVING since 18:3x (supabase/svs-prep-live.sql, applied): svs_prep_seasons, svs_prep_reads, svs_prep_points, closed to the
+  site until the page is decided; the job svs-prep-live reads every 2 minutes, a line only when points or alliance change, each list until it is final.
+  Her, 18:07: no counting of moved points "until we have all the data". 31 Dec is the day half of Tokemi Don's points went to DVL (her yes).
 - Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
 
 ## Now: training speed not typed counts as 202% (1 Jan)
