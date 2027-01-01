@@ -31,6 +31,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   &scope=pair&limit=200 (both states' top 200 together). Without Frosty: 403. /svs/history is free, past SvS only, exact days (7 Nov too).
 - Her: the daily top 200s together have more players than the total's; people move for a day (TOP to CAT on beast day, some to DVL for troops) and
   their points must count for their own alliance. Every snapshot has each player's alliance at that moment, so a gain can be given to both.
+- Her, 18:03: for a visitor's day, his points can be added to his own alliance but what to take from the other is not known. Day 5 at 16:01 UTC, 1 Jan (free page,
+  top 200 of both states; its alliance tags): Tokemi Don in DVL 21,755,712; Feeds96 in DVL 9,973,416; L ELF 15,287,172 and ViVi 仙女姊姊要睡覺 20,369,904
+  still shown in TOP. By our rosters, at 15:10 UTC L ELF went to DVL and 7 TOP players to RUU. DVL's roster of 31 Dec had Tokemi Don as its only visitor.
 - Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
 
 ## Now: training speed not typed counts as 202% (1 Jan)
