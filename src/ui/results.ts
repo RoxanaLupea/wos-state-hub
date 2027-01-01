@@ -199,7 +199,7 @@ export function addResultsHead(options: ResultsOptions): string {
     if (missing.length) return options.canRecord ? addResultsButton(resultsKey(options) + '|' + missing[0]) : '';
     // Once every legion has its results, Edit takes Add results' place in the head, for the legion shown, not on the
     // legions' line (her, 14 Dec 11:10: "If add results is at the top, that's where edit goes").
-    const shown = changesKept(options) ? foundryLegionShown(options) : '';
+    const shown = changesKept(options) ? legionShown(options) : '';
     return shown ? editResultsButton(resultsKey(options) + '|' + shown) : '';
   }
   if (!options.canRecord || isEditing(options)) return '';
@@ -527,7 +527,7 @@ export function championshipStars(tier: string, rank: number | null): number {
 // The rounds of a Championship group: each alliance meets the other 5, one round each.
 const CHAMPIONSHIP_ROUNDS = 5;
 // Foundry and Canyon are recorded per legion.
-const LEGION_EVENTS = ['foundry', 'canyon'];
+export const LEGION_EVENTS = ['foundry', 'canyon'];
 
 const FOUNDRY_MAIL: [string, string][] = [
   ['our_points', 'Our Arsenal Points'], ['their_points', 'Their Arsenal Points'],
@@ -665,6 +665,7 @@ function allianceResults(options: ResultsOptions): string {
   if (eventTypeId === 'alliance-championship') return championshipResults(options, allianceId, recorded);
   if (eventTypeId === 'foundry') return foundryResults(options, allianceId, recorded);
   if (eventTypeId === 'showdown') return showdownResults(options, allianceId, recorded);
+  if (eventTypeId === 'canyon' && !isEditing(options)) return canyonResults(options, allianceId);
   if (eventTypeId === 'winter-siege' && !isEditing(options)) {
     const run = recorded.find(one => one.row.event_date === options.runDate && one.row.alliance_id === allianceId);
     if (run) {
@@ -689,6 +690,10 @@ function allianceResults(options: ResultsOptions): string {
       if (existing && !changesKept(options)) return '';
       const fields = allianceResultFields(eventTypeId, allianceId, existing);
       if (legion) fields.unshift({ name: 'detail_legion', label: 'Legion', kind: 'hidden', value: legion });
+      // Saving writes the details again from the form: what the form does not ask (members, totals, names) goes with it.
+      existing?.details.forEach((value, key) => {
+        if (!fields.some(field => field.name === 'detail_' + key)) fields.push({ name: 'detail_' + key, label: '', kind: 'hidden', value });
+      });
       return rowForm({
         form: 'result', key: formKey(eventTypeId, options.runDate, allianceId, existing),
         title: legion ? `${runTitle} · Legion ${legion}` : runTitle, fields, canCancel: true,
@@ -1096,16 +1101,16 @@ function championshipTabActions(options: ResultsOptions): string {
 // ---------------------------------------------------------------------------
 
 // Our alliance's results of this run, by legion.
-function foundryRunResults(options: ResultsOptions): Map<string, ResultView> {
+function legionRunResults(options: ResultsOptions): Map<string, ResultView> {
   const allianceId = options.context.myAllianceId;
-  const recorded = resultsOf(options.context, 'foundry') ?? [];
+  const recorded = resultsOf(options.context, options.eventTypeId) ?? [];
   return new Map(recorded.filter(one => one.row.alliance_id === allianceId && one.row.event_date === options.runDate)
     .map(one => [one.details.get('legion') || '1', one]));
 }
 
 // The legions played this run that have no result yet.
 function foundryLegionsMissing(options: ResultsOptions): string[] {
-  const results = foundryRunResults(options);
+  const results = legionRunResults(options);
   return (options.legionsPlayed ?? []).filter(legion => !results.has(legion));
 }
 
@@ -1117,26 +1122,40 @@ function foundryLegionEdited(options: ResultsOptions): string {
 }
 
 // The legion whose result is shown: the one picked on its tab, else the first with results.
-function foundryLegionShown(options: ResultsOptions): string {
-  const legions = Array.from(foundryRunResults(options).keys()).sort();
-  const picked = options.context.choiceOf('foundry-legion');
+function legionShown(options: ResultsOptions): string {
+  const legions = Array.from(legionRunResults(options).keys()).sort();
+  const picked = options.context.choiceOf(options.eventTypeId + '-legion');
   return legions.includes(picked) ? picked : legions[0] ?? '';
+}
+
+// A tab per legion with results, inside the Results tab: Foundry's and Canyon's.
+function legionTabs(options: ResultsOptions, allianceId: string, legions: string[], shown: string): string {
+  return `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist">` + legions.map(legion =>
+    `<button type="button" class="info-tab" role="tab" aria-selected="${legion === shown}" data-work-choice="${options.eventTypeId}-legion|${escapeForPage(legion)}">` +
+    `${escapeForPage(allianceTag(allianceId))} · Legion ${escapeForPage(legion)}</button>`).join('') + '</div>';
+}
+
+// Canyon: one result per legion, each its own card as on My alliance › Results, picked on the legions' tabs as Foundry's.
+function canyonResults(options: ResultsOptions, allianceId: string): string {
+  const results = legionRunResults(options);
+  const shown = legionShown(options);
+  const one = results.get(shown);
+  return one ? `<div class="foundry-result"><div class="fb-tab-line">${legionTabs(options, allianceId, Array.from(results.keys()).sort(), shown)}</div></div>` +
+    resultCard(options.context, options.stateNumber, allianceId, 'canyon', one) : '';
 }
 
 function foundryResults(options: ResultsOptions, allianceId: string, recorded: ResultView[]): string {
   const { context } = options;
-  const results = foundryRunResults(options);
+  const results = legionRunResults(options);
   const beingEdited = isEditing(options) && mayRecord(options) ? foundryLegionEdited(options) : '';
   const edited = beingEdited && results.has(beingEdited) && !changesKept(options) ? '' : beingEdited;
-  const shown = edited || foundryLegionShown(options);
+  const shown = edited || legionShown(options);
   if (!shown) return '';
   const tag = allianceTag(allianceId);
   // A tab per legion with results (one Results tab, a tab per legion inside it); while one is
   // edited, only its own.
   const legions = edited ? [edited] : Array.from(results.keys()).sort();
-  const tabs = `<div class="info-tabs rank-tabs sub-tabs legion-tabs" role="tablist">` + legions.map(legion =>
-    `<button type="button" class="info-tab" role="tab" aria-selected="${legion === shown}" data-work-choice="foundry-legion|${escapeForPage(legion)}">` +
-    `${escapeForPage(tag)} · Legion ${escapeForPage(legion)}</button>`).join('') + '</div>';
+  const tabs = legionTabs(options, allianceId, legions, shown);
   const existing = results.get(shown);
   const opponent = existing?.opponents.find(one => Number(one.slot) === 1);
   const alliance = context.alliances.find(one => one.id === allianceId);

@@ -7,8 +7,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Saved, results 141-145, all DVL: Championship 21-25 Dec (1st; the lane lost in rounds 2, 3 and 4 is not on the screens, the third is
   marked), Canyon 26 Dec (Legion 1 1st, Legion 2 2nd), Foundry 27 Dec (Legion 1 won, Legion 2 lost; legions by the mails' hour; the
   opponent's rewards of Legion 2 were not in the screenshots). SvS 2 Jan (result 140): prep days I-IV; day V waits until it ends.
-- Canyon's card shows on My alliance > Results, not in the Canyon event itself: resultRunDate (main.ts) gives the week's Monday, and only
-  Foundry uses its legions' day. Told her.
+- Canyon's results in the Canyon event itself, LIVE 1 Jan (her, 15:23: "make the fix for Canyon. It has to show the results itself too"):
+  a tab per legion as Foundry's, the same card; its run date is the legions' battle day (resultRunDate, LEGION_EVENTS). Editing it keeps
+  the members, totals and names, which the form does not ask.
+- Calendar, 21-27 Dec: no other DVL event of that week keeps results on the site. Frostdragon Tyrant (state, ended 22 Dec) has none recorded.
 - The prep results are to be discussed with her next.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
