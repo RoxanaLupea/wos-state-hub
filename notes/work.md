@@ -3,6 +3,14 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: results from her Drive screenshots (1 Jan 15:12: "What I want is to have results on the sites")
+- Saved, results 141-145, all DVL: Championship 21-25 Dec (1st; the lane lost in rounds 2, 3 and 4 is not on the screens, the third is
+  marked), Canyon 26 Dec (Legion 1 1st, Legion 2 2nd), Foundry 27 Dec (Legion 1 won, Legion 2 lost; legions by the mails' hour; the
+  opponent's rewards of Legion 2 were not in the screenshots). SvS 2 Jan (result 140): prep days I-IV; day V waits until it ends.
+- Canyon's card shows on My alliance > Results, not in the Canyon event itself: resultRunDate (main.ts) gives the week's Monday, and only
+  Foundry uses its legions' day. Told her.
+- The prep results are to be discussed with her next.
+
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
   too. countedAmounts in src/ui/svs-prep-plan.ts: none typed = 202, and less than 202 with T11 or T12 = 202; points then keep the "about" sign.
