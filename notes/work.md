@@ -3,6 +3,12 @@
 Only what is open, a few lines each. Detail lives in notes/events, notes/pages and notes/standards; what was done is
 in git log and notes/work-history.md (the old version of this file, kept in case it is needed).
 
+## Now: training speed not typed counts as 202% (1 Jan)
+- LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
+  too. countedAmounts in src/ui/svs-prep-plan.ts: none typed = 202, and less than 202 with T11 or T12 = 202; points then keep the "about" sign.
+  The page reads only the person's own accounts' troops, so another player's tier comes from his plan.
+- Exalted skills filled from a player's list, 1 Jan: data/captures/exalted-skills-list.md. 45 players with T12 still have none there.
+
 ## Now: the globe on the Training calculator (31 Dec evening)
 - LIVE 31 Dec 20:15 (her, 19:24: "we need one option for globes buffs too, we should be able to set the level of the globe"; 20:13: "Yes, put
   it live"; branch globe-buff), preview has it too. Percentages from a guide, data/captures/svs-prep-buffs.md. Pictures of globes IV to VI missing: III is shown.

@@ -262,6 +262,19 @@ export function outcomes(amounts: Amounts, plans: Plans, trainingTitle: number =
   return worked as Outcomes;
 }
 
+// The training speed of an account with its normal research maxed: Trainer Tools I to VII together. Guide:
+// whiteoutsurvival-community.com's research database, read 31 Dec 2026; not yet checked in the game.
+export const RESEARCHED_TRAINING = 202;
+const RESEARCHED_FROM_TIER = 11;
+// The amounts with the training speed that is counted (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it
+// in"): none typed counts as the maxed research's, and so does less than that from an account with T11 or T12 troops. What
+// the player typed is kept as he typed it.
+export function countedAmounts(amounts: Amounts, tier: number): Amounts {
+  const typed = amounts.trainingSpeed || 0;
+  const low = typed < RESEARCHED_TRAINING && (!typed || tier >= RESEARCHED_FROM_TIER);
+  return low ? { ...amounts, trainingSpeed: RESEARCHED_TRAINING } : amounts;
+}
+
 // Training not calculated, guessed in points from its days of speedups (her, 25 Dec 03:31: the estimate is points, with the
 // sign for about; 04:33: "we know their troop tier ... we're gonna estimate points"): troops of the account's tier trained
 // with all those days, at the speed the calculator's own rows use, with everything the player set or switched off (31 Dec:
