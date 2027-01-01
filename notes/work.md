@@ -10,6 +10,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Canyon's results in the Canyon event itself, LIVE 1 Jan (her, 15:23: "make the fix for Canyon. It has to show the results itself too"):
   a tab per legion as Foundry's, the same card; its run date is the legions' battle day (resultRunDate, LEGION_EVENTS). Editing it keeps
   the members, totals and names, which the form does not ask.
+- Championship 28 Dec - 1 Jan saved (1st, 15 points, 13 flags): lost only the middle lane in rounds 1 and 4. Which lane was lost is on the
+  round's Replay (Battle Report), a tab per lane; the earlier runs (7, 14, 21 Dec) have the third marked without having seen it.
 - Result cards, LIVE 1 Jan (her, 17:05: "Let's fix the appearance first"): Canyon's MVP pictures stay in their place (they showed at full
   size); an open Members list makes only its own card taller (layOutInOrder; the phone stacks cards by their own height); alliance names on
   the podium and the MVPs' names are written smaller until they fit (fitNames).
