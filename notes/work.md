@@ -12,6 +12,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the members, totals and names, which the form does not ask.
 - Championship 28 Dec - 1 Jan saved (1st, 15 points, 13 flags): lost only the middle lane in rounds 1 and 4. Which lane was lost is on the
   round's Replay (Battle Report), a tab per lane; the earlier runs (7, 14, 21 Dec) have the third marked without having seen it.
+- DVL's Championship Stars: 27 in the game on 1 Jan 17:20, after the week of 28 Dec (her screenshot; the number on the trophy's base, not the
+  five stars above it). The site had 5; set to 27.
 - Result cards, LIVE 1 Jan (her, 17:05: "Let's fix the appearance first"): Canyon's MVP pictures stay in their place (they showed at full
   size); an open Members list makes only its own card taller (layOutInOrder; the phone stacks cards by their own height); alliance names on
   the podium and the MVPs' names are written smaller until they fit (fitNames).
