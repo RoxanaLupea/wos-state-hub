@@ -114,7 +114,7 @@ import {
   compareBoxesMarkup, startBoardDrag, versusMarkup, type Board
 } from './ui/state-leaderboards.ts';
 import {
-  ALLIANCE_RESULT_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
+  ALLIANCE_RESULT_EVENTS, LEGION_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
   svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS, submittedResultCard, submittedVerdict
 } from './ui/results.ts';
 import { seasonPrepOrder, seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
@@ -2807,10 +2807,11 @@ function resultRunDate(occurrence: Occurrence, nearby: Occurrence[]): string {
       .sort((left, right) => left.startDay - right.startDay)[0];
     if (battle) return textFromDay(battle.startDay);
   }
-  // Foundry's results are kept on its legions' battle day: the state's Foundry week (Monday to Sunday) shows the results of
-  // the day our legions fought in it (her, 14 Dec 04:41: the 13 Dec result was missing from the calendar's card).
-  if (occurrence.eventTypeId === 'foundry' && occurrence.endDay > occurrence.startDay) {
-    const legion = nearby.find(one => one.eventTypeId === 'foundry' && one.startDay === one.endDay &&
+  // Foundry's and Canyon's results are kept on their legions' battle day: the state's week of the event shows the results of
+  // the day our legions fought in it (her, 14 Dec 04:41: the 13 Dec result was missing from the calendar's card; 1 Jan
+  // 15:23: "make the fix for Canyon. It has to show the results itself too").
+  if (LEGION_EVENTS.includes(occurrence.eventTypeId) && occurrence.endDay > occurrence.startDay) {
+    const legion = nearby.find(one => one.eventTypeId === occurrence.eventTypeId && one.startDay === one.endDay &&
       one.startDay >= occurrence.startDay && one.startDay <= occurrence.endDay && one.allianceIds.includes(view.myAllianceId ?? ''));
     return textFromDay(legion ? legion.startDay : occurrence.endDay);
   }
