@@ -23,6 +23,16 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Calendar, 21-27 Dec: no other DVL event of that week keeps results on the site. Frostdragon Tyrant (state, ended 22 Dec) has none recorded.
 - The prep results are to be discussed with her next.
 
+## Now: live SvS prep page, being discussed (1 Jan 17:27-17:50), nothing built
+- Her: "we need to have all the points recorded, for players, their farms, alliances"; "since getting frosty means we see the results live, I would
+  build a page to keep track of all of it", "everything about svs". She is getting Frosty (Whiteout Stats, $4 a month); results of the other events it or
+  the free key gives (Officer Project, Armament Competition, King of Icefield, Brothers in Arms: top 100) are to be saved too.
+- API (api.whiteoutstats.com docs, read 1 Jan): /states/{kid}/svs, /svs/scores (every 5 minutes), /svs/ranks?type=players|alliances&phase=overall|day_1..day_5
+  &scope=pair&limit=200 (both states' top 200 together). Without Frosty: 403. /svs/history is free, past SvS only, exact days (7 Nov too).
+- Her: the daily top 200s together have more players than the total's; people move for a day (TOP to CAT on beast day, some to DVL for troops) and
+  their points must count for their own alliance. Every snapshot has each player's alliance at that moment, so a gain can be given to both.
+- Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
+
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
   too. countedAmounts in src/ui/svs-prep-plan.ts: none typed = 202, and less than 202 with T11 or T12 = 202; points then keep the "about" sign.
