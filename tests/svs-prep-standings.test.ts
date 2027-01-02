@@ -34,8 +34,9 @@ test('an academy and CAT count for their main alliance', () => {
   assert.equal(hmbOrTop.points, 155);
   assert.deepEqual(standings.alliances.places({ day: 3, withAdded: false, state: null, tag: null }).map(one => one.standing.name), ['Meowwww', 'TOP']);
 });
-test('a deleted alliance is not in the game\'s list of all days', () => {
-  assert.deepEqual(standings.alliances.places({ day: 0, withAdded: false, state: 1458, tag: null }).map(one => one.standing.name), ['TOP', 'TOPacademy']);
+test('an alliance that is gone has its days as its total', () => {
+  assert.deepEqual(standings.alliances.places({ day: 0, withAdded: false, state: 1458, tag: null }).map(one => [one.standing.name, one.points]),
+    [['TOP', 100], ['TOPacademy', 30], ['Meowwww', 25]]);
 });
 test('beside the points stands what they hold: the farms that count, the academies by their tags', () => {
   const [main] = standings.players.places({ day: 0, withAdded: true, state: 1458, tag: null });

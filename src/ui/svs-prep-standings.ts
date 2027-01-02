@@ -95,6 +95,11 @@ export class AllianceStanding extends Standing {
     this.picture = logo || null;
   }
   override tagOn(): string { return this.tag; }
+  // The game lists every alliance every day, so the sum of its days is its total: an alliance that is gone (CAT) has one too.
+  override own(day: number): Amount | null {
+    const own = super.own(day);
+    return own && { points: own.points, isWhole: true };
+  }
 
   includes(day: number): string {
     return this.countedOn(day).map(one => one.tagOn(day)).join(' ');
