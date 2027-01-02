@@ -87,16 +87,20 @@ TAGS={'DVL':['dvl'],'TOP':['top','CAT'],'RUU':['ruu'],'SKY':['abc']}
 def tags(p,day=0):
     more=[t for t in TAGS[p['t']] if not(day and t=='CAT')] if 'logo' in p and p.get('add') else []
     return p['t']+''.join(f'<em>{t}</em>' for t in more)
+def named(p,day=0):
+    nm='' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>'
+    ac=' '.join(t for t in TAGS[p['t']] if not(day and t=='CAT')) if p.get('add') else ''
+    return f'<b class="mt">{p["t"]}</b>{nm}'+(f'<small class="ac">{ac}</small>' if ac else '')
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
         p=R[k]; add=p.get('add',''); more=''
-        tag='' if p.get('logo','x') is None else f'<span class="crn">{tags(p,day)}</span>'
-        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx"><b>{e(p["n"])}</b>{more}<strong>{p["own"]:,}</strong></div></div>'
+        tag='' if 'logo' in p else f'<span class="crn">{tags(p,day)}</span>'
+        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx">{'<div class="al1">'+named(p,day)+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p,day=0):
     al='logo' in p; add=p.get('add',''); who=tags(p,day)
-    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b></span><small class="tg">{who}</small><strong>{p["own"]:,}</strong></div>'
+    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="tg">{"" if al else who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99,day=0): return podium3(R,al,0,day)+'<div class="ls">'+''.join(line(k,p,day) for k,p in enumerate(R[3:],4))+'</div>'
 PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
@@ -217,6 +221,9 @@ CSS+="""
 .pz3>div{height:5.5rem}.pz3>.s1x{height:6.5625rem}.ls,.g4 section:first-child .ls{height:29.5rem}
 .ti{align-items:center!important;column-gap:.75rem!important}.ti .lg{width:3.25rem;height:3.25rem}.ti .what{display:block;margin:.125rem 0 .0625rem;font-size:.875rem;font-weight:800;color:#fff;line-height:1.2}.ti small{display:block;line-height:1.2}
 .hero strong{font-size:1.375rem}.hero em{font-size:1.125rem}
+.rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 0 6.125rem!important}.rr.al .nn{gap:.375rem;align-items:baseline!important}.rr.al .mt{min-width:2.125rem}
+.sm .mt{font-size:.90625rem;font-weight:900;color:#9DBDF5}.sm .them .mt{color:#F2A0A3}.rr .nn .an{font-size:.8125rem;font-weight:700;color:#fff}.sm .ac{font-size:.75rem;font-weight:700;color:#9DBDF5;opacity:.85}
+.pz3 .tx .al1{display:flex;align-items:baseline;justify-content:center;gap:.25rem;white-space:nowrap}.pz3 .tx .mt{font-size:.875rem}.pz3 .tx .an{font-size:.6875rem;font-weight:700}.pz3 .tx .ac{font-size:.6875rem;line-height:1}.pz3 .s1x .tx .mt{font-size:1rem}.pz3 .s1x .tx .an{font-size:.71875rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
@@ -227,7 +234,7 @@ with sync_playwright() as pw:
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)
         pg.evaluate("h=>{const s=document.querySelector('.state-results');const l=s.querySelector('.history-head img')?.src||'';s.className='sm dz';s.innerHTML=h.replace('LOGO',l)}",body); pg.wait_for_timeout(600); pg.clock.run_for(300)
         pg.screenshot(path='/tmp/out/warm.png'); pg.evaluate("()=>document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(1500); pg.screenshot(path='/tmp/out/warm.png')
-        pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{const b=n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=14.5;while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
+        pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{const b=n.querySelector('.an')||n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=parseFloat(getComputedStyle(b).fontSize);while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
         print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.pz3>div,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.no,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
         print('scrolls',pg.evaluate("[...document.querySelectorAll('.ls')].map(l=>{l.scrollTop=999;const t=l.scrollTop;const g=l.getBoundingClientRect();const r=l.lastElementChild.getBoundingClientRect();l.scrollTop=0;return [Math.round(t),Math.round(g.top),Math.round(g.bottom),r.bottom<=g.bottom+1]})"))
         pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=999)"); pg.screenshot(path='/tmp/out/scrolled.png'); pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=0)")

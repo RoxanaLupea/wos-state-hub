@@ -114,6 +114,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the tag's place; nothing by the players for farms; the podium is two lines of text again. Waits for her yes.
   Her, 05:41: "Svs preparation is written there weirdly, the total numbers are slightly too big": SvS Preparation stands under the states' line, then the dates, all beside the picture;
   the total's numbers a step smaller. Waits for her yes.
+  Her, 05:43: "The tag of the main alliance should be first with the name in a smaller font, then the academies, having them like this looks like we have 2 alliances": alliances are
+  written tag (large, the side's colour), name (smaller), academies (small): "RUU name ruu"; a name that is only the tag again is not repeated (TOP top CAT). Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
