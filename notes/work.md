@@ -94,6 +94,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   and who is in it stands beside the name ("DVL + dvl", "DVL + 7 farms"); off, only their own. Her own card: her points, and right under them the farms' points in full. Waits for her yes.
   Her, 04:45: "How is TOP + top the same as delivempire": every alliance is written the same way, its name, then its tags in their own column (TOP: TOP + top + CAT), also when
   name and tag are the same word. Waits for her yes.
+  Her, 04:49: "Does run + x farms make sense?": farms belong to the player, so "+ 6 farms" stands by the name and the alliance's tag in its own column (top 3: a pill on the
+  picture). The number counts only farms whose points are in the total shown (FC2 and up, with points that day). The drawing's script lists any texts that touch or leave their card. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

@@ -68,12 +68,12 @@ def joined(R,day=0):
 def podium3(R,al,H=0):
     o='<div class="stg">'
     for k in (1,0,2):
-        p=R[k]; who=p['t']+(' '+p['add'] if p.get('add') else '')
-        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}</div><span class="plc">{k+1}</span><div class="nm5"><b>{e(p["n"])}</b></div><small class="tg wh">{who or "&nbsp;"}</small><strong>{p["own"]:,}</strong></div>'
+        p=R[k]; al='logo' in p; add=p.get('add',''); under=(p['t']+' '+add) if al else add
+        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}{"" if al else "<span class=crn>"+p["t"]+"</span>"}</div><span class="plc">{k+1}</span><div class="in"><div class="nm5"><b>{e(p["n"])}</b></div>{f"<small class='tg wh{'' if al else ' fm'}'>{under}</small>" if under else ""}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p):
-    al='logo' in p; who=p['t']+(' '+p['add'] if p.get('add') else '')
-    return f'<div class="rr {side(p)}{" al" if al else ""}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{"" if al else f"<small class=tg>{who}</small>"}</span><small class="{"tg" if al else "pls"}">{who if al else ""}</small><strong>{p["own"]:,}</strong></div>'
+    al='logo' in p; add=p.get('add',''); who=p['t']+(' '+add if al and add else '')
+    return f'<div class="rr {side(p)} {"al" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{"" if al or not add else f"<small class=fm>{add}</small>"}</span><small class="tg">{who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
 def score(d):
     a,b=ST[d]; df=a-b; sg="+" if df>0 else "−"
@@ -92,7 +92,7 @@ words=lambda w:'<span class="sc">'+''.join(f'<span class="{"on" if k==0 else ""}
 sw=lambda w,on:f'<label class="sw {"on" if on else ""}">{w}<i><i></i></i></label>'
 LOGO='<img class="lg" src="LOGO">'
 body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><small>Sat 2 Jan</small></div><div class="ph">SvS Preparation</div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
-body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<span class="nf">7 farms</span><button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
+body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<span class="nf">Farms</span><button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
 def withfarms(R,G):
     have={p['n']:p for p in R}
     for n,t,own,farm,nf in G:
@@ -101,8 +101,8 @@ def withfarms(R,G):
         p['own']=own+farm; p['add']=f'+ {nf} farms' if nf>1 else '+ 1 farm'
     for p in R: p['plus']=0
     return sorted([p for p in R if p['t']!='dvl'],key=lambda p:-p['own'])
-P0=withfarms(parse(PL[0],0,0),[('Mr Boombastic','DVL',101784044,492661419,9),('DATE army 主 DATE','RUU',124675514,439530720,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',251133229,87918039,4),('Mistress Rox','DVL',131790319,142176564,7)])
-P5=withfarms(parse(PL[5],5,0),[('Mr Boombastic','DVL',4577479,41659298,9),('DATE army 主 DATE','RUU',7166352,20443855,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',28628160,10274005,4)])
+P0=withfarms(parse(PL[0],0,0),[('Mr Boombastic','DVL',101784044,492661419,9),('DATE army 主 DATE','RUU',124675514,439530720,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',251133229,87918039,3),('Mistress Rox','DVL',131790319,142176564,6)])
+P5=withfarms(parse(PL[5],5,0),[('Mr Boombastic','DVL',4577479,41659298,7),('DATE army 主 DATE','RUU',7166352,20443855,3),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',28628160,10274005,1)])
 AT=joined(parse(AD[0],0,1)); AV5=joined(parse(AD[5],5,1),5)
 body+=f'<div class="g4"><section><header><h3>Alliances</h3>{sw("With academy",1)}</header><h5>Total</h5>{lst(AT,1,10)}<h5>Day V<small>Power Boost</small></h5>{"".join(line(k,p) for k,p in enumerate(AV5[:6],1))}</section><section class="w2"><header><h3>Players</h3>{words(["All","#1458","DVL"])}{sw("With farms",1)}</header><div><div><h5>Total</h5>{lst(P0,0,17)}</div><div><h5>Day V<small>Power Boost</small></h5>{lst(P5,0,17)}</div></div></section><section class="be"><header><h3>Battle</h3></header>{battle}</section></div>'
 CSS+="""
@@ -140,6 +140,12 @@ CSS+="""
 .stg{grid-template-columns:1fr 1.1fr 1fr!important}.wh{font-size:.75rem;font-weight:700;line-height:1.1;margin:.0625rem 0 .125rem;white-space:nowrap}.sd{padding-left:0;padding-right:0}.sd .nm5 b{letter-spacing:-.01em}.nm5{margin-top:.3125rem!important}.nn{white-space:nowrap}.nn small{flex:none}.g2 .nf{margin-left:.875rem}.g2 .my b,.g2 .my strong{min-width:0}.g2 .d5 .my{grid-template-columns:2.5rem 5.5rem}.g2 .d5 .my b{text-align:right}
 .g4 section:first-child .sd.d1>strong{font-size:1.0938rem}
 .rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 4rem 6.375rem!important}.rr.al>.tg{white-space:nowrap}
+.rr.pl{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 2.125rem 5.375rem!important}.rr .fm,.sm .wh.fm{color:#D5DEEE!important;font-size:.75rem;font-weight:700}.crn{position:absolute;right:.5rem;top:.5rem;font-size:.75rem;font-weight:800;line-height:1;color:#9DBDF5}.them .crn{color:#F2A0A3}
+.sm .sd{padding:0 0 .1875rem!important;height:6.125rem}.sm .sd.d1{height:7.375rem}.in{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}.in>strong{font-size:.90625rem;font-weight:800;line-height:1.2;color:#fff}.d1 .in>strong{font-size:1.1875rem;font-weight:900}.g4 section:first-child .d1 .in>strong{font-size:1.0938rem}.in .nm5{margin-top:0!important}.w2 .in{padding-top:.375rem}
+.crn{right:auto;top:auto;left:50%;bottom:-.4375rem;transform:translateX(-50%);padding:.1875rem .5rem;border-radius:1rem;color:#fff!important;background:var(--ours-deep);font-size:.6875rem;box-shadow:0 .0625rem .25rem rgba(0,0,0,.5);z-index:2}.them .crn{background:var(--theirs-deep)}
+.sm .plc{left:.4375rem;top:.375rem;font-size:1.1875rem}.sm .d1 .plc{font-size:1.4375rem}
+.rr.pl{column-gap:.375rem!important;grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 1.9375rem 5.5rem!important}.rr.pl .fm{font-size:.6875rem}.rr.pl .nn{gap:.3125rem;padding-left:.125rem}
+.stg .fa .sm-pic.logo{height:4rem!important}.stg .d1 .fa .sm-pic.logo{height:5rem!important}.g4 section:first-child .d1 .fa .sm-pic.logo img{transform:scale(1.06)}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
@@ -150,4 +156,5 @@ with sync_playwright() as pw:
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)
         pg.evaluate("h=>{const s=document.querySelector('.state-results');const l=s.querySelector('.history-head img')?.src||'';s.className='sm dz';s.innerHTML=h.replace('LOGO',l)}",body); pg.wait_for_timeout(600); pg.clock.run_for(300)
         pg.screenshot(path=f'/tmp/out/svs-prep-{n}.png',full_page=False)
+        print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.sd,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.plc,.crn,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+2&&B.left<A.right+2&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
         print(n,pg.evaluate("[document.documentElement.scrollWidth,innerWidth,[...document.querySelectorAll('.sm b,.sm strong,.sm small')].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!='inline').map(e=>e.textContent)]"))
