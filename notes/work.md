@@ -116,6 +116,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the total's numbers a step smaller. Waits for her yes.
   Her, 05:43: "The tag of the main alliance should be first with the name in a smaller font, then the academies, having them like this looks like we have 2 alliances": alliances are
   written tag (large, the side's colour), name (smaller), academies (small): "RUU name ruu"; a name that is only the tag again is not repeated (TOP top CAT). Waits for her yes.
+  Her, 05:45: "Why are they doubled?" (a tile with the tag beside the tag): no pictures in the alliance list, tag, name, academies; logos on the podium only, and there an alliance
+  without a logo has its tag in the picture's place and only the name under it. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

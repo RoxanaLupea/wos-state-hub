@@ -87,20 +87,20 @@ TAGS={'DVL':['dvl'],'TOP':['top','CAT'],'RUU':['ruu'],'SKY':['abc']}
 def tags(p,day=0):
     more=[t for t in TAGS[p['t']] if not(day and t=='CAT')] if 'logo' in p and p.get('add') else []
     return p['t']+''.join(f'<em>{t}</em>' for t in more)
-def named(p,day=0):
+def named(p,day=0,lone=False):
     nm='' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>'
     ac=' '.join(t for t in TAGS[p['t']] if not(day and t=='CAT')) if p.get('add') else ''
-    return f'<b class="mt">{p["t"]}</b>{nm}'+(f'<small class="ac">{ac}</small>' if ac else '')
+    return ('' if lone and nm else f'<b class="mt">{p["t"]}</b>')+nm+(f'<small class="ac">{ac}</small>' if ac else '')
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
         p=R[k]; add=p.get('add',''); more=''
         tag='' if 'logo' in p else f'<span class="crn">{tags(p,day)}</span>'
-        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx">{'<div class="al1">'+named(p,day)+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
+        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx">{'<div class="al1">'+named(p,day,not p.get('logo'))+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p,day=0):
     al='logo' in p; add=p.get('add',''); who=tags(p,day)
-    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="tg">{"" if al else who}</small><strong>{p["own"]:,}</strong></div>'
+    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{"" if al else pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="tg">{"" if al else who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99,day=0): return podium3(R,al,0,day)+'<div class="ls">'+''.join(line(k,p,day) for k,p in enumerate(R[3:],4))+'</div>'
 PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
@@ -224,6 +224,7 @@ CSS+="""
 .rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 0 6.125rem!important}.rr.al .nn{gap:.375rem;align-items:baseline!important}.rr.al .mt{min-width:2.125rem}
 .sm .mt{font-size:.90625rem;font-weight:900;color:#9DBDF5}.sm .them .mt{color:#F2A0A3}.rr .nn .an{font-size:.8125rem;font-weight:700;color:#fff}.sm .ac{font-size:.75rem;font-weight:700;color:#9DBDF5;opacity:.85}
 .pz3 .tx .al1{display:flex;align-items:baseline;justify-content:center;gap:.25rem;white-space:nowrap}.pz3 .tx .mt{font-size:.875rem}.pz3 .tx .an{font-size:.6875rem;font-weight:700}.pz3 .tx .ac{font-size:.6875rem;line-height:1}.pz3 .s1x .tx .mt{font-size:1rem}.pz3 .s1x .tx .an{font-size:.71875rem}
+.rr.al{grid-template-columns:1.375rem minmax(0,1fr) 0 6.125rem!important}.rr.al .nn{padding-left:.25rem}.rr.al .mt{min-width:2.25rem}.pz3 .tx .an:first-child{font-size:.78125rem;font-weight:800}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
