@@ -89,7 +89,7 @@ def tags(p,day=0):
     return p['t']+''.join(f'<em>{t}</em>' for t in more)
 def named(p,day=0,lone=False):
     ac=' '.join(t for t in TAGS[p['t']] if not(day and t=='CAT')) if p.get('add') else ''
-    return f'<b class="mt">{p["t"]}</b>'+(f'<small class="ac">{ac}</small>' if ac else '')
+    return f'<b class="mt">{p["t"]}</b>'+(f'<small class="ac">{ac}</small>' if ac else '')+('' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>')
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
@@ -227,6 +227,8 @@ CSS+="""
 .pz3 .tx .an{font-size:.75rem}.pz3 .s1x .tx .an{font-size:.8125rem}
 .rr.al .mt{min-width:0;font-size:.9375rem}.rr.al .nn{gap:.4375rem}.sm .rr.al .ac{font-size:.8125rem}
 .pz3 .tx .mt{font-size:.9375rem;line-height:1.1}.pz3 .s1x .tx .mt{font-size:1.125rem}.pz3 .tx .ac{font-size:.75rem}.pz3 .s1x .tx .ac{font-size:.8125rem}.pz3 .tx .al1{gap:.3125rem}.g4 section:first-child .pz3 .sm-pic i{font-size:.9375rem!important}
+.rr.al .nn{gap:.375rem}.rr.al .an{margin-left:.125rem;color:#D5DEEE!important}.pz3 .tx .al1{gap:.25rem}.pz3 .tx .mt{font-size:.8125rem}.pz3 .s1x .tx .mt{font-size:.9375rem}.pz3 .tx .ac{font-size:.6875rem}.pz3 .s1x .tx .ac{font-size:.75rem}.pz3 .tx .an,.pz3 .s1x .tx .an{font-size:.6875rem;color:#D5DEEE}
+.rr.al .mt{width:2.25rem;min-width:2.25rem;flex:none}.rr.al .ac{width:1.75rem;flex:none}.rr.al .mt+.an{margin-left:2.125rem}.rr.al .nn{gap:.25rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:

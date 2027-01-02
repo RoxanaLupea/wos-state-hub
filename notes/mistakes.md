@@ -428,3 +428,4 @@ Mistakes: 50
 - 2 Jan 04:49: wrote farms after the alliance ("RUU + 13 farms") as if they were the alliance's, with the count of linked farms instead of counted ones, and asked her before fixing it: "Did I not ask you to think?"
 - 2 Jan 04:52: the preparation page said "Sat 2 Jan", the battle's day, for a prep that runs Mon 28 Dec to Sat 2 Jan; missed in the review too.
 - 2 Jan 05:45: alliances without a logo had their tag twice, as a tile and as text ("Nothing shown twice" is on the checklist); seen and sent anyway.
+- 2 Jan 05:48: she asked why the included tags were missing; I deleted the names instead of adding the tags. A question is answered, not turned into the opposite change.
