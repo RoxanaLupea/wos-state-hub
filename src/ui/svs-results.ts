@@ -87,7 +87,7 @@ export function shortPoints(value: number): string {
   return value.toLocaleString('en-US');
 }
 
-function outcomeWord(outcome: Outcome): string {
+export function outcomeWord(outcome: Outcome): string {
   return outcome === 'win' ? 'Win' : outcome === 'loss' ? 'Loss' : outcome === 'draw' ? 'Draw' : '';
 }
 
@@ -149,18 +149,27 @@ export function holdTime(seconds: number): string {
 }
 
 // The game's Occupation Ranking: who held the castle and for how long.
-function battlePart(run: SvsRun): string {
-  if (!run.battle && !run.holds.length) return '';
-  const longest = Math.max(1, ...run.holds.map(hold => hold.seconds));
-  const rows = run.holds.map((hold, index) =>
+export function holdRows(holds: SvsHold[]): string {
+  const longest = Math.max(1, ...holds.map(hold => hold.seconds));
+  return holds.length ? '<div class="svs-holds">' + holds.map((hold, index) =>
     `<div class="svs-hold ${hold.side}${index === 0 ? ' first' : ''}">` +
       `<span class="svs-rank">${index + 1}</span>` +
       `<span class="fort-spot-tag svs-pill ${hold.side}">${escapeForPage(hold.tag)}</span>` +
       `<span class="svs-track"><i style="--share:${((100 * hold.seconds) / longest).toFixed(1)}"></i></span>` +
       `<time>${holdTime(hold.seconds)}</time>` +
-    '</div>').join('');
-  return '<section class="svs-part battle">' + partTitle('Battle', run.battle) +
-    (rows ? `<div class="svs-holds">${rows}</div>` : '') + '</section>';
+    '</div>').join('') + '</div>' : '';
+}
+
+function battlePart(run: SvsRun): string {
+  if (!run.battle && !run.holds.length) return '';
+  return '<section class="svs-part battle">' + partTitle('Battle', run.battle) + holdRows(run.holds) + '</section>';
+}
+
+// Who the president is called and whose side they are from: Supreme when one state won both parts.
+export function presidency(run: SvsRun): { title: string; icon: string; side: Side } {
+  const isSupreme = !!run.preparation && run.preparation === run.battle;
+  return { title: isSupreme ? 'Supreme President' : 'President', icon: isSupreme ? 'supreme-president' : 'president',
+    side: run.preparation === 'loss' && run.battle === 'loss' ? 'theirs' : 'ours' };
 }
 
 // The president is always known from our castle records: when we win both parts ours
@@ -170,11 +179,9 @@ function stateOfPowerPart(run: SvsRun): string {
   if (!run.result && !run.president) return '';
   let president = '';
   if (run.president) {
-    const isSupreme = !!run.preparation && run.preparation === run.battle;
-    const side: Side = run.preparation === 'loss' && run.battle === 'loss' ? 'theirs' : 'ours';
-    const title = isSupreme ? 'Supreme President' : 'President';
+    const { title, icon, side } = presidency(run);
     president = '<div class="svs-president">' +
-      `<img src="${imageUrl(isSupreme ? 'supreme-president' : 'president')}" alt="${title}" title="${title}">` +
+      `<img src="${imageUrl(icon)}" alt="${title}" title="${title}">` +
       `<span class="${side}">[${escapeForPage(run.president.tag)}]${escapeForPage(run.president.name)}</span></div>`;
   }
   return '<section class="svs-part state-of-power">' + partTitle('State of Power', run.result) + president + '</section>';
