@@ -101,6 +101,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 04:53: "Day 5 is not giving us the option to select the days", "I hope all lists scroll": Day I II III IV V over both day lists, the picked one lit as All / #1458 / DVL (one
   choice for the page; the days on top pick it too); each of the four lists scrolls by itself, no scrollbar, a fade at the end, top 3 and heads stay. Names too long for their place get
   smaller, never cut. Waits for her yes.
+  Her, 04:59: "Not with farm. It's add farm(s) points": the switches say Add farm points, Add academy points. "DVL + dvl, is that the best we can do?": written as the farms,
+  "DEVILEMPIRE + academy" (TOP: + academy + CAT), the tag in its column. 05:00: "The podium takes too much space and has too much empty space around": no podium: 1st one wide card
+  (picture, name, big points), 2nd and 3rd side by side right under it. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
