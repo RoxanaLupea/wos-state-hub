@@ -98,6 +98,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   picture). The number counts only farms whose points are in the total shown (FC2 and up, with points that day). The drawing's script lists any texts that touch or leave their card. Waits for her yes.
   Her, 04:52: "The prep is not one day, it's a period": the head says Mon 28 Dec – Sat 2 Jan (the calendar's svs-prep run, spanDaysText). The built page on the preview still
   writes the battle's day (main.ts prepPointsMarkup, dateText): to change when the computer design is built.
+  Her, 04:53: "Day 5 is not giving us the option to select the days", "I hope all lists scroll": Day I II III IV V over both day lists, the picked one lit as All / #1458 / DVL (one
+  choice for the page; the days on top pick it too); each of the four lists scrolls by itself, no scrollbar, a fade at the end, top 3 and heads stay. Names too long for their place get
+  smaller, never cut. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
