@@ -66,16 +66,20 @@ def joined(R,day=0):
         if p['plus']: p['own']+=p['plus']; p['plus']=0; p['add']=WITH[p['t']].replace(' + CAT','') if day else WITH[p['t']]
     return sorted(R,key=lambda p:-p['own'])
 def podium3(R,al,H=0):
-    o='<div class="t3">'
-    for k in (0,1,2):
-        p=R[k]; add=p.get('add',''); tag='' if p.get('logo','x') is None else f'<span class="crn">{p["t"]}</span>'
-        name=f'<b>{e(p["n"])}</b>'; more=f'<small class="fm">{add}</small>' if add else ''
-        o+=f'<div class="w{k+1}x {side(p)}"><div class="fa">{pic(p)}<span class="md">{k+1}</span>{tag}</div><div class="tx"><div>{name}</div>{more}{"" if k==0 else f"<strong>{p['own']:,}</strong>"}</div>{f"<strong>{p['own']:,}</strong>" if k==0 else ""}</div>'
+    o='<div class="pd">'
+    for k in (1,0,2):
+        p=R[k]; add=p.get('add',''); more=f'<small class="fm">{add}</small>' if add else ''
+        lone=p.get('logo','x') is None
+        art='art logo' if p.get('logo') else 'art' if p.get('av') else 'art word'
+        src=LG(p['logo']) if p.get('logo') else AV(p['av']) if p.get('av') else ''
+        ini=p['t'] if 'logo' in p else next(x for x in p['n'] if x.isalnum()).upper()
+        o+=f'<div class="v{k+1} {side(p)}"><div class="{art}">{f"<img src={src}>" if src else f"<i>{e(ini)}</i>"}</div><span class="md">{k+1}</span>{"" if lone else "<span class=crn>"+p["t"]+"</span>"}<div class="tx"><b>{e(p["n"])}</b>{more}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p):
     al='logo' in p; add=p.get('add',''); who=p['t']
     return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{f"<small class=fm>{add}</small>" if add else ""}</span><small class="tg">{who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+'<div class="ls">'+''.join(line(k,p) for k,p in enumerate(R[3:],4))+'</div>'
+PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
 def score(d):
     a,b=ST[d]; df=a-b; sg="+" if df>0 else "−"
@@ -106,7 +110,7 @@ def withfarms(R,G):
 P0=withfarms(parse(PL[0],0,0),[('Mr Boombastic','DVL',101784044,492661419,9),('DATE army 主 DATE','RUU',124675514,439530720,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',251133229,87918039,3),('Mistress Rox','DVL',131790319,142176564,6)])
 P5=withfarms(parse(PL[5],5,0),[('Mr Boombastic','DVL',4577479,41659298,7),('DATE army 主 DATE','RUU',7166352,20443855,3),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',28628160,10274005,1)])
 AT=joined(parse(AD[0],0,1)); AV5=joined(parse(AD[5],5,1),5)
-body+=f'<div class="g4"><section><header><h3>Alliances</h3>{sw("Add academy points",1)}</header><h5>Total</h5>{lst(AT,1,10)}{DAYS}<div class="ls l5">{"".join(line(k,p) for k,p in enumerate(AV5,1))}</div></section><section class="w2"><header><h3>Players</h3>{words(["All","#1458","DVL"])}{sw("Add farm points",1)}</header><div><div><h5>Total</h5>{lst(P0,0,17)}</div><div>{DAYS}{lst(P5,0,17)}</div></div></section><section class="be"><header><h3>Battle</h3></header>{battle}</section></div>'
+body+=f'<div class="g4"><section><header><h3>Alliances</h3>{sw("Add academy points",1)}</header>{PICKS}{lst(AT,1,10)}</section><section class="w2"><header><h3>Players</h3>{words(["All","#1458","DVL"])}{sw("Add farm points",1)}</header><div><div><h5>Total</h5>{lst(P0,0,17)}</div><div>{DAYS}{lst(P5,0,17)}</div></div></section><section class="be"><header><h3>Battle</h3></header>{battle}</section></div>'
 CSS+="""
 .sm.dz{display:block}.sm .mini{height:.25rem;border-radius:1rem;background:linear-gradient(90deg,var(--ours-deep),var(--ours) var(--s),var(--theirs) var(--s),var(--theirs-deep))}.won em{color:#9DBDF5}.lost em{color:#F2A0A3}.sm strong{font-variant-numeric:tabular-nums}
 .g1,.g2{display:grid;grid-template-columns:15rem 24.5rem minmax(0,1fr);column-gap:1.25rem;align-items:center}.d5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:.375rem}
@@ -164,6 +168,14 @@ CSS+="""
 .md{left:-.1875rem;top:-.1875rem;min-width:1.0625rem;height:1.0625rem;font-size:.75rem}.w1x .md{min-width:1.3125rem;height:1.3125rem;font-size:.875rem}.t3 .crn{bottom:-.125rem}.tx .fm{line-height:1.1!important}.tx strong{line-height:1.2}.w1x .tx .fm{margin-top:.125rem}
 .ls{height:29.5rem}.g4 section:first-child .ls{height:14rem}.g4 section:first-child .l5{height:13.5625rem}
 .t3>.w2x,.t3>.w3x{gap:.5rem;padding-right:.25rem}.w2x .tx b,.w3x .tx b{font-size:.8125rem}
+.g4 section:first-child .ls{height:29.5rem}.dp .tot:first-of-type{margin-left:0;padding-left:0;padding-right:0}
+.pd{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;column-gap:.25rem;margin:.4375rem 0 .5rem}.pd>div{--m:201,214,238;position:relative;height:7.375rem;border-radius:.875rem;overflow:hidden;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(var(--m),.22),rgba(var(--m),.10)),#141d33}.pd>div::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(var(--m),.45),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -.1875rem 0 rgb(var(--m))}
+.pd>.v1{--m:244,207,99;height:8.25rem}.pd>.v3{--m:226,160,112}
+.art{position:absolute;left:0;right:0;top:0;height:5.25rem;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}.v1 .art{height:6.125rem}.art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.art.logo{-webkit-mask-image:none;mask-image:none;display:flex;justify-content:center;padding-top:.375rem;box-sizing:border-box;height:4.25rem}.v1 .art.logo{height:5.0625rem}.art.logo img{width:auto;object-fit:contain;filter:drop-shadow(0 .1875rem .375rem rgba(0,0,0,.5))}
+.art.word{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--ours),var(--ours-deep))}.them .art.word{background:linear-gradient(160deg,var(--theirs),var(--theirs-deep))}.art.word i{font-style:normal;font-size:1.75rem;font-weight:900;color:#fff;margin-bottom:1rem}
+.pd .tx{position:relative;z-index:1;flex:1;align-items:center;justify-content:flex-end;text-align:center;padding:0 0 .4375rem;text-shadow:0 1px .1875rem rgba(0,0,0,.85)}.pd .tx b{font-size:.8125rem;white-space:nowrap;line-height:1.15}.pd .tx .fm{font-size:.6875rem!important;line-height:1.1!important;margin:0!important}.pd .tx strong{font-size:.90625rem;line-height:1.2}.pd .v1 .tx b{font-size:.9375rem;font-weight:900}.pd .v1 .tx strong{font-size:1.1875rem;font-weight:900;line-height:1.15}
+.pd .md{left:.3125rem;top:.3125rem;min-width:1.25rem;height:1.25rem;font-size:.8125rem;z-index:2}.pd .v1 .md{min-width:1.5rem;height:1.5rem;font-size:1rem}.pd .crn{left:auto;right:.3125rem;top:.3125rem;bottom:auto;transform:none;font-size:.625rem;padding:.1875rem .375rem}
+.art.word,.them .art.word{background:linear-gradient(160deg,#35507f,#22345a)}.them .art.word{background:linear-gradient(160deg,#7d3541,#55222d)}.art.logo{height:3.75rem;padding-top:.3125rem}.v1 .art.logo{height:4.8125rem}.g4 section:first-child .pd .v1 .tx strong{font-size:1.09375rem}.pd .v2 .tx b,.pd .v3 .tx b{font-size:.78125rem;letter-spacing:-.01em}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
@@ -175,7 +187,7 @@ with sync_playwright() as pw:
         pg.evaluate("h=>{const s=document.querySelector('.state-results');const l=s.querySelector('.history-head img')?.src||'';s.className='sm dz';s.innerHTML=h.replace('LOGO',l)}",body); pg.wait_for_timeout(600); pg.clock.run_for(300)
         pg.screenshot(path='/tmp/out/warm.png'); pg.evaluate("()=>document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(1500); pg.screenshot(path='/tmp/out/warm.png')
         pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{const b=n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=14.5;while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
-        print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.w1x,.w2x,.w3x,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.plc,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
+        print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.pd>div,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.plc,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
         print('scrolls',pg.evaluate("[...document.querySelectorAll('.ls')].map(l=>{l.scrollTop=999;const t=l.scrollTop;const g=l.getBoundingClientRect();const r=l.lastElementChild.getBoundingClientRect();l.scrollTop=0;return [Math.round(t),Math.round(g.top),Math.round(g.bottom),r.bottom<=g.bottom+1]})"))
         pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=999)"); pg.screenshot(path='/tmp/out/scrolled.png'); pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=0)")
         pg.screenshot(path=f'/tmp/out/svs-prep-{n}.png',full_page=False)
