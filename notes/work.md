@@ -120,6 +120,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   without a logo has its tag in the picture's place and only the name under it. Waits for her yes.
   Her, 05:47: "DVL DEVILEMPIRE dvl / Does that make sense? Then for top?": the academies are not written any more, the switch Add academy points says it, as for the farms: DVL DEVILEMPIRE, TOP.
   CAT's day III points stay in TOP with the switch on. Waits for her yes.
+  Her, 05:48: "Why are we writing the name but not the other tags included?": tags only, the main one large, the ones added to it small after it (DVL dvl, TOP top CAT), no names;
+  on the podium an alliance without a logo has its state's number in the picture's place. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
