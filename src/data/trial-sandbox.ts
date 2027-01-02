@@ -99,7 +99,7 @@ function laidOverRead(table: string, query: any, filters: Filters): any {
 
 // The database functions that only read, asked of the database as they are.
 const READS = new Set(['is_state_member', 'is_trial_admin', 'transfer_dates', 'site_player_ids', 'look_up_game_account', 'game_state_ranks',
-  'game_rosters', 'edits_battle_rules', 'compare_states', 'battle_work_started', 'battle_attendance']);
+  'game_rosters', 'edits_battle_rules', 'compare_states', 'battle_work_started', 'battle_attendance', 'svs_prep_dates', 'svs_prep_view']);
 
 function keptRpc(name: string, args: Row, userId: string): { data: unknown; error: null } {
   const draftTable = name.includes('fort') ? 'fort_drafts' : 'battle_drafts';
