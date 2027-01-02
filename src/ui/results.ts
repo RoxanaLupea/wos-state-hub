@@ -254,10 +254,16 @@ function outcomeMark(value: unknown): string {
 }
 
 const runOf = (row: Row) => row.run as SvsRun;
-const SVS_COLUMNS: Column[] = [
+const PREP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+function prepCell(row: Row, prepDates: string[]): string {
+  const outcome = outcomeMark(runOf(row).preparation);
+  if (!prepDates.includes(String(row.date))) return outcome;
+  return `<button type="button" class="opens-prep" data-result-history="svs:${escapeForPage(String(row.date))}">${PREP_ICON}${outcome === '—' ? 'Points' : outcome}</button>`;
+}
+const svsColumns = (prepDates: string[]): Column[] => [
   { label: 'Date', cell: row => dateCell(row.date) },
   { label: 'Opponent', cell: row => runOf(row).opponentState ? '#' + runOf(row).opponentState : '—', isCentred: true },
-  { label: 'Prep', cell: row => outcomeMark(runOf(row).preparation), isCentred: true },
+  { label: 'Prep', cell: row => prepCell(row, prepDates), isCentred: true },
   { label: 'Battle', cell: row => outcomeMark(runOf(row).battle), isCentred: true },
   { label: 'Total', cell: row => outcomeMark(runOf(row).result), isCentred: true },
   { label: 'President', cell: row => presidentCell(runOf(row)) }
@@ -279,12 +285,13 @@ export function tyrantHistorySection(context: WorkContext): string {
 }
 
 // The whole SvS history, for the State page.
-export function svsHistorySection(context: WorkContext): string {
+// An SvS whose preparation points are saved opens them from its Prep cell.
+export function svsHistorySection(context: WorkContext, prepDates: string[] = []): string {
   const rows = svsRows(context);
   // Under the history, its own panel: the preparation ranking of the last two months (her, 16 Dec).
   const ranking = prepRankingMarkup(context) ?? '<p class="work-empty">Loading…</p>';
   return historyPanel('svs', 'svs-history',
-    rows ? dataTable(SVS_COLUMNS, rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>',
+    rows ? dataTable(svsColumns(prepDates), rows, 'No SvS is recorded yet.') : '<p class="work-empty">Loading…</p>',
     `<div class="history-panel glass prep-panel"><h3 class="prep-title">Preparation ranking</h3>${ranking}</div>`);
 }
 

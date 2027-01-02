@@ -108,6 +108,9 @@ import {
   accountColour, stillUpdating, accountMenu, accountQuestion, playerProfile, deviceZone, type PersonDetails, filterFoundryPower, fitPlayerPage, foundryText, filterId, gameReadOf, idProblem, rosterEntriesOf, stateBoardsOf, TROOP_KINDS,
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
+import { readPrepDates, readPrepView, type PrepView } from './data/svs-prep-points.ts';
+import { SvsPrepPage } from './ui/svs-prep-page.ts';
+import { PrepStandings } from './ui/svs-prep-standings.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, readKeptBirthday, setPlayerAlliance, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
   LABYRINTH_STAGES, boardDragActive, boardsFrom, endBoardDrag, leaderboardsControls, leaderboardsPage, moveBoardDrag, orderedBoardKeys,
@@ -2197,6 +2200,65 @@ function allianceLogoOf(tag: string): string {
 // State > Leaderboards shows our boards alone; SvS > Side by side shows the opponent's beside them; Admin > Compare shows
 // the pair typed in last, by anyone (one state alone until a second is typed).
 type BoardsMode = 'state' | 'svs' | 'compare';
+
+// State > Results > an SvS's preparation (svs-prep-page.ts). The dates that have points are asked for once; the points
+// of the open one are read again every two minutes while its preparation runs, as often as the database reads the game.
+const PREP_OPENER = 'svs:';
+const PREP_READ_AGAIN = 2 * 60_000;
+let prepDates: string[] | null = null;
+let prepDatesAsked = false;
+const prepViews = new Map<string, { standings: PrepStandings | null; view: PrepView | null; readAt: number }>();
+const prepViewsBeingRead = new Set<string>();
+
+function openPrepDate(): string {
+  return view.openPage === 'state' && openSubPageId() === 'results' && view.resultHistory.startsWith(PREP_OPENER)
+    ? view.resultHistory.slice(PREP_OPENER.length) : '';
+}
+
+function prepDatesNow(): string[] {
+  if (!prepDatesAsked && person) {
+    prepDatesAsked = true;
+    readPrepDates().then(dates => { prepDates = dates; drawSoon(); }).catch(() => { prepDatesAsked = false; });
+  }
+  return prepDates ?? [];
+}
+
+function readPrepPoints(date: string): void {
+  if (prepViewsBeingRead.has(date)) return;
+  prepViewsBeingRead.add(date);
+  readPrepView(date).then(read => {
+    prepViews.set(date, { view: read, readAt: Date.now(), standings: null });
+    if (read?.live) window.setTimeout(() => { if (openPrepDate() === date) readPrepPoints(date); }, PREP_READ_AGAIN);
+  }).catch(() => {
+    window.setTimeout(() => { if (openPrepDate() === date) readPrepPoints(date); }, PREP_READ_AGAIN);
+  }).finally(() => { prepViewsBeingRead.delete(date); drawSoon(true); });
+}
+
+function prepPointsMarkup(date: string): string {
+  const kept = prepViews.get(date);
+  if (!kept || (kept.view?.live && Date.now() - kept.readAt > PREP_READ_AGAIN)) readPrepPoints(date);
+  const here = alliancesStillHere(alliances);
+  if (kept?.view && !kept.standings) {
+    kept.standings = new PrepStandings(kept.view, here.map(one => ({ tag: one.tag, logo: allianceLogoOf(one.tag),
+      mainTag: one.mainAllianceId ? here.find(main => main.id === one.mainAllianceId)?.tag ?? null : null })));
+  }
+  const choiceOf = (name: string) => workChoices.get('prep-page-' + name) ?? '';
+  const accounts = person ? allMyAccounts() : [];
+  const active = person ? myAccountRow() : null;
+  const main = accounts.find(one => one.kind === 'main') ?? active;
+  const faceOf = (row: Row) => ({ name: accountNameOf(row), picture: barAccountOf(row).avatar ?? null });
+  const scope = choiceOf('scope');
+  return new SvsPrepPage({
+    standings: kept?.standings ?? null, dateText: shortDayText(dayFromText(date)),
+    dayName: day => dayNameOf('svs-prep', day) || '',
+    choices: { day: Number(choiceOf('day')) || 0, list: choiceOf('list') === 'alliances' ? 'alliances' : 'players',
+      scope: scope === 'state' || scope === 'alliance' ? scope : 'all', withFarms: choiceOf('farms') === 'on',
+      withAcademy: choiceOf('academy') !== 'off', showsAll: choiceOf('all') === 'on' },
+    mine: main ? { id: String(main.in_game_id ?? ''), ...faceOf(main), farms: accounts.filter(one => one.kind === 'farm').map(faceOf) } : null,
+    myTag: here.find(one => one.id === view.myAllianceId)?.tag ?? ''
+  }).markup();
+}
+
 function leaderboardsMarkup(mode: BoardsMode): string {
   const home = Number(STATE_NUMBER);
   if (mode === 'compare') {
@@ -4133,7 +4195,8 @@ function drawPage(app: HTMLElement): void {
       view.openPage === 'event' && subPage === 'side-by-side' && currentEventTypeId() === 'svs' ? leaderboardsMarkup('svs') :
       view.openPage === 'admin' && subPage === 'compare' && comparesStates(person) ? leaderboardsMarkup('compare') :
       view.openPage === 'state' && subPage === 'results'
-        ? '<div class="state-results">' + svsHistorySection(workContext()) + sunfireHistorySection(workContext()) + tyrantHistorySection(workContext()) + '</div>' :
+        ? openPrepDate() ? prepPointsMarkup(openPrepDate()) :
+          '<div class="state-results">' + svsHistorySection(workContext(), prepDatesNow()) + sunfireHistorySection(workContext()) + tyrantHistorySection(workContext()) + '</div>' :
       view.openPage === 'state' && subPage === 'map' ? workingPageMarkup('state', 'map') :
       view.openPage === 'state'
         ? '<div class="work-page state-overview">' + statePage({ alliances: alliancesStillHere(alliances), schedules,
@@ -4865,6 +4928,15 @@ function handleClicks(event: MouseEvent): void {
   }
   // My alliance › Results: a result opens its event's history; Back (an empty value) returns to the latest results.
   // A tap on a button, link or field inside a card does its own thing instead.
+  // State > Results > an SvS's preparation: a day, a list, whose, and the switches.
+  const prepChoice = target.closest<HTMLElement>('[data-prep-page]');
+  if (prepChoice) {
+    const [name, value] = String(prepChoice.dataset.prepPage).split(':');
+    workChoices.set('prep-page-' + name, value);
+    if (name !== 'all') workChoices.delete('prep-page-all');
+    draw();
+    return;
+  }
   const historyOpener = target.closest<HTMLElement>('[data-result-history]');
   if (historyOpener && (historyOpener.tagName === 'BUTTON' || !target.closest('button, a, summary, input, select, label, textarea'))) {
     view.resultHistory = historyOpener.dataset.resultHistory ?? '';
@@ -6903,6 +6975,8 @@ function handlePlayerPicks(target: HTMLElement): boolean {
     leaveParts(PLAYER_PARTS, () => {
       closePlayerParts();
       openListed = 'new';
+      // "Add farm" on an SvS's preparation: the kind is already picked.
+      if (addButton.dataset.addAccount) listedDraft.kind = addButton.dataset.addAccount;
       playerEditing.add('listed');
       view.openPage = 'player';
       view.openSubPage = '';
@@ -7688,6 +7762,7 @@ function backLevel(): number {
   if (isOnInvitesOrRecords()) return invitesOverlayCount();
   // The leaderboards' list is one step above the page.
   if (isOnLeaderboards()) return view.filtersOpen ? 1 : 0;
+  if (view.openPage === 'state' && view.openSubPage === 'results') return view.resultHistory ? 1 : 0;
   if (view.openPage === 'alliance' && view.openSubPage === 'results') return (view.resultHistory ? 1 : 0) + (view.filtersOpen ? 1 : 0);
   if (view.openPage === 'submissions') return view.openSubmission ? 1 : 0;
   // SvS Preparation: the calculator opened over the screen and each pop-up are steps (her, 26 Dec 00:28).
