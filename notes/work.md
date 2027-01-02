@@ -65,6 +65,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - BUILT 2 Jan, pushed to PREVIEW (src/ui/svs-prep-page.ts, svs-prep-standings.ts, src/data/svs-prep-points.ts; a test). Opens from the Prep cell of the SvS in
   State, Results. WAITS FOR HER YES: supabase/svs-prep-page.sql (the page may read the points, members only; players' picture addresses kept). Until it is
   applied nothing shows on the preview. Tried on the real database and undone: nobody signed in gets nothing, a member 506 players, 56 alliances.
+- Her, 2 Jan 03:43-03:49: "how is the scroll working on 2 columns?" (the built computer page breaks with Show all); "How is that a good idea?" (places left to
+  right); "Look for actual solutions on the Internet"; "If anything we can have it by day and total". Mockup sent: on the computer one ranking, a column for
+  the total and each day with the place and points, a tap on a column's head orders by it, own line under the heads, the heads stay (as CrossFit's
+  leaderboard; NN/g: freeze the heads). Drawing: tools/render/mockups/svs-prep-by-day.py. Waits for her yes; the phone stays as built.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
