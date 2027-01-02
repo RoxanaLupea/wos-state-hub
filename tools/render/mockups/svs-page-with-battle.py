@@ -96,12 +96,12 @@ def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
         p=R[k]; add=p.get('add',''); more=''
-        tag='' if 'logo' in p else f'<span class="crn">{tags(p,day)}</span>'
-        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span>{"<span class=inc>"+"<br>".join(incl(p,day))+"</span>" if al else ""}<div class="tx">{'<div class="al1">'+named(p,day,not p.get('logo'))+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
+        tag='' if 'logo' in p else (f'<span class="crn">{add.replace("+ ","")}</span>' if add else '')
+        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span>{"" if al else "<span class=inc>"+p["t"]+"</span>"}<div class="tx">{'<div class="al1">'+named(p,day,not p.get('logo'))+"</div>"+("<small class=und>"+" ".join(incl(p,day))+"</small>" if incl(p,day) else "") if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p,day=0):
     al='logo' in p; add=p.get('add',''); who=tags(p,day)
-    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{"" if al else pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="{"ac" if al else "tg"}">{" ".join(incl(p,day)) if al else who}</small><strong>{p["own"]:,}</strong></div>'
+    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{"" if al else pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span>{"" if al else f'<small class="tg">{p["t"]}</small>'}<small class="ac">{" ".join(incl(p,day)) if al else p.get("add","").replace("+ ","")}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99,day=0): return podium3(R,al,0,day)+'<div class="ls">'+''.join(line(k,p,day) for k,p in enumerate(R[3:],4))+'</div>'
 PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
@@ -234,6 +234,9 @@ CSS+="""
 .rr.al{grid-template-columns:1.375rem minmax(0,1fr) auto auto!important;column-gap:.5rem!important}.rr.al .ac{width:auto}.rr.al .mt+.an{margin-left:0}.rr.al .nn{gap:.375rem}.rr.al .an,.pz3 .tx .an,.pz3 .s1x .tx .an{color:#fff!important}
 .pz3 .tx .an:first-child{font-size:.78125rem}.pz3 .tx .mt{font-size:.875rem}.pz3 .s1x .tx .mt{font-size:1rem}.pz3 .s1x .tx .an{font-size:.8125rem}
 .inc{position:absolute;right:.5rem;top:.5625rem;font-size:.75rem;font-weight:700;line-height:1.15;text-align:right;color:#9DBDF5}.g4 section:first-child .pz3 .sm-pic i{font-size:1.125rem!important}
+.rr.pl:not(.al){grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 1.9375rem 2.875rem 5.375rem!important}.rr.pl:not(.al) .ac{text-align:right;white-space:nowrap}.w2 .inc{right:.3125rem;font-size:.6875rem}.sm .rr .ac{font-size:.75rem}
+.w2 .inc{right:.4375rem;top:.5625rem;font-size:.75rem;font-weight:800}.w2 .them .inc{color:#F2A0A3}.w2 .pz3 .crn{background:#33456d!important;font-size:.6875rem}
+.und{font-size:.6875rem;font-weight:700;line-height:1;color:#9DBDF5;margin:-.0625rem 0 .0625rem}.w2 .inc{font-size:.625rem;right:.1875rem;letter-spacing:-.01em}.g4 section:first-child .pz3 .fa:has(.logo){top:-1.6875rem}.g4 section:first-child .pz3 .s1x .fa:has(.logo){top:-1.875rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
@@ -244,7 +247,7 @@ with sync_playwright() as pw:
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)
         pg.evaluate("h=>{const s=document.querySelector('.state-results');const l=s.querySelector('.history-head img')?.src||'';s.className='sm dz';s.innerHTML=h.replace('LOGO',l)}",body); pg.wait_for_timeout(600); pg.clock.run_for(300)
         pg.screenshot(path='/tmp/out/warm.png'); pg.evaluate("()=>document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(1500); pg.screenshot(path='/tmp/out/warm.png')
-        pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{const b=n.querySelector('.an')||n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=parseFloat(getComputedStyle(b).fontSize);while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
+        pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{if(!n.nextElementSibling)return;const b=n.querySelector('.an')||n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=parseFloat(getComputedStyle(b).fontSize);while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
         print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.pz3>div,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.no,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
         print('scrolls',pg.evaluate("[...document.querySelectorAll('.ls')].map(l=>{l.scrollTop=999;const t=l.scrollTop;const g=l.getBoundingClientRect();const r=l.lastElementChild.getBoundingClientRect();l.scrollTop=0;return [Math.round(t),Math.round(g.top),Math.round(g.bottom),r.bottom<=g.bottom+1]})"))
         pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=999)"); pg.screenshot(path='/tmp/out/scrolled.png'); pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=0)")
