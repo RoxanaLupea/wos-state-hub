@@ -81,6 +81,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 04:16: "Please make a analysis of how you utilise the space in that page, I need a competent critique"; 04:18, on the proposal: "Give it a go". Redrawn:
   the score biggest, days beside it and the only place to pick the day, one alliance list with Total and the day, players Total and the day, the number beside
   the name and the bar after it, DVL tinted, own place and points together. Drawing: tools/render/mockups/svs-prep-score-leads.py. Waits for her yes.
+  Her, 04:26: "I like the top bar, I mentioned the battle and I still see no space for it / This is not really easy to read or even understand"; 04:27: "it's
+  because how wide they are and because of how number are displayed on 2 rows". Redrawn: narrow lists, one line and one number each, columns Alliances (Total,
+  the day under it), Players Total, Players the day, Battle (castle, holds, president; drawn with 5 Dec's numbers). Drawing: tools/render/mockups/svs-page-with-battle.py.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
