@@ -50,17 +50,20 @@ def parse(txt,d,al):
         o.append(p)
     return o
 def lst(R,al):
-    val=lambda p:p['own']+(p['plus'] if al else 0); top=max(val(p) for p in R); o='<div class="pd3">'
+    val=lambda p:p['own']+(p['plus'] if al else 0); top=max(val(p) for p in R); o=f'<div class="pd3 {"al3" if al else ""}">'
     plus=lambda p:f'<small class="pl">+{p["plus"]/1e6:.1f}M</small>' if p['plus'] else ''
     for k in (1,0,2):
-        p=R[k]; o+=f'<div class="{side(p)} q{k+1}"><b>{e(p["n"])}</b>{pic(p)}<div class="st" style="height:{max(2.5,val(p)/top*3.75):.2f}rem"><i>{k+1}</i><strong>{p["own"]:,}</strong>{plus(p)}</div></div>'
+        p=R[k]; o+=f'<div class="{side(p)} q{k+1}"><b>{e(p["n"])}</b><span class="pw">{pic(p)}<i>{k+1}</i></span><div class="st" style="height:{1.875+val(p)/top*.375:.2f}rem"><strong>{p["own"]:,}</strong>{plus(p)}</div></div>'
     o+='</div>'
     for k,p in enumerate(R[3:],4):
         o+=f'<div class="ln {side(p)}{" me" if p["n"]=="Mistress Rox" else ""}"><u style="width:{val(p)/top*100:.1f}%"></u><span class="rk">{k}</span>{pic(p)}<b>{e(p["n"])}</b><small class="tg">{p["t"]}</small>{plus(p)}<strong>{p["own"]:,}</strong></div>'
     return o
 def tile(d):
     a,b=ST[d]; df=a-b; rk,own,fa=ME[d]
-    return f'<div class="tl {"won" if df>0 else "lost"}{" on" if d==5 else ""}{" tt" if d==0 else ""}"><h4>{"Total" if d==0 else RO[d]}{"<i class=live></i>" if d==5 else ""}<small>{DAY[d] if d else ""}</small></h4><div class="pr"><span class="{"led" if df>0 else ""}">{a:,}</span><span class="{"led" if df<0 else ""}">{b:,}</span></div><div class="mini" style="--s:{a/(a+b)*100:.1f}%"></div><em>{"+" if df>0 else "−"}{abs(df):,}</em><div class="mi"><b>{f"#{rk}" if rk else "–"}</b><strong>{f"{own:,}" if own else "–"}</strong><small>farms {fa:,}</small></div></div>'
+    return f'<div class="tl {"won" if df>0 else "lost"}{" on" if d==5 else ""}{" tt" if d==0 else ""}"><h4>{"Total" if d==0 else RO[d]}{"<i class=live></i>" if d==5 else ""}<small>{DAY[d] if d else ""}</small></h4><div class="pr"><span class="{"led" if df>0 else ""}">{a:,}</span><span class="{"led" if df<0 else ""}">{b:,}</span></div><div class="mini" style="--s:{a/(a+b)*100:.1f}%"></div><em>{"+" if df>0 else "−"}{abs(df):,}</em></div>'
+def mine(d):
+    rk,own,fa=ME[d]
+    return f'<div class="mi"><b>{f"#{rk}" if rk else "–"}</b><strong>{f"{own:,}" if own else "–"}</strong><small>farms {fa:,}</small></div>'
 def ctl(tab,wf,scope='All',tabs=True):
     return f'<div class="sm-ctl">'+(f'<div class="tabs"><span class="{"on" if tab=="p" else ""}">Players</span><span class="{"on" if tab=="a" else ""}">Alliances</span></div>' if tabs else '')+f'<div class="sc">'+''.join(f'<span class="{"on" if s==scope else ""}">{s}</span>' for s in ('All','#1458','DVL'))+f'</div><label class="sw {"on" if wf else ""}">{"With farms" if tab=="p" else "With academy"}<i><i></i></i></label></div>'
 CSS=open('/tmp/out/sm3.css').read()
@@ -76,13 +79,30 @@ CSS+="""
 """
 head=lambda:'<div class="sm-head"><img src="LOGO"><h2><em>#1458</em> vs <u>#1550</u></h2><small>SvS Preparation · Sat 2 Jan</small></div>'
 foxes=('sleepy','grumpy','doc','happy','sneezy','bashful','dopey')
-left=head()+f'<div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>'
-col=lambda t,sub,R,al:f'<div class="lc"><h5>{t}<small>{sub}</small></h5>{lst(R,al)}</div>'
-body=f'<div class="bd"><div class="lf">{left}</div>{"".join(tile(d) for d in range(6))}</div><div class="ft"><div class="hh"><h3>Players</h3>{ctl("p",0,tabs=False)}</div><div class="hh"><h3>Alliances</h3>{ctl("a",1,tabs=False).replace('<span class="">DVL</span>',"")}</div>'+col('Total','',parse(PL[0],0,0),0)+col('Day V','Power Boost',parse(PL[5],5,0),0)+col('Total','',parse(AD[0],0,1),1)+col('Day V','Power Boost',parse(AD[5],5,1),1)+'</div>'
+left=head()+'<div class="ph"><span class="on">Preparation</span><span>Battle</span></div>'
+who=f'<div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>'
+days='<span class="dp">'+''.join(f'<span class="{"on" if k==5 else ""}">{RO[k]}{"<i class=live></i>" if k==5 else ""}</span>' for k in range(1,6))+'</span>'
+tot='<span class="dp"><span class="on">Total</span></span>'
+def scp(words): return '<span class="sc">'+''.join(f'<span class="{"on" if k==0 else ""}">{w}</span>' for k,w in enumerate(words))+'</span>'
+sw=lambda w,on:f'<label class="sw {"on" if on else ""}">{w}<i><i></i></i></label>'
+def col(day,R,al):
+    hd=f'{days}{sw("With academy",1) if al else sw("With farms",0)}' if day else f'<strong class="nm3">{"Alliances" if al else "Players"}</strong>{tot}{scp(["All","#1458"] if al else ["All","#1458","DVL"])}'
+    return f'<div class="lc"><h5>{hd}</h5>{lst(R,al)}</div>'
+al_ctl=ctl("a",1,tabs=False).replace('<span class="">DVL</span>',"")
+body=f'<div class="bd"><div class="lf">{left}</div>{"".join(tile(d) for d in range(6))}</div><div class="bd mc">{who}{"".join(mine(d) for d in range(6))}</div><div class="ft">'+col(0,parse(AD[0],0,1),1)+col(5,parse(AD[5],5,1),1)+col(0,parse(PL[0],0,0),0)+col(5,parse(PL[5],5,0),0)+'</div>'
+CSS+="""
+.mi{display:grid;grid-template-columns:auto 1fr;align-items:baseline}.mi strong{text-align:right;font-size:.9375rem;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.mi small{grid-column:1/-1;text-align:right;font-size:.75rem;font-weight:600;color:#A9C6F7;font-variant-numeric:tabular-nums}.mi b{font-weight:900;color:#F4CF63}
+.sm .lc h5{display:flex;align-items:baseline;gap:1rem}.nm3{font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--section)}.lc h5 .sc{margin-left:auto;gap:.875rem;font-size:.84375rem}.lc h5 .sw{font-size:.84375rem;align-self:center}
+.tl{padding-bottom:.4375rem}.tl.tt{background:none}.bd .lf{gap:.375rem;justify-content:center}.ph{display:flex;gap:1.25rem;font-size:.9375rem;font-weight:800;color:var(--text-muted);padding-left:3.125rem}.ph .on{color:#fff;box-shadow:0 .1875rem 0 -.0625rem var(--section)}
+.mc{margin-top:.375rem;padding:.25rem 0;border-radius:.875rem;background:linear-gradient(100deg,rgba(154,108,207,.42),rgba(92,143,232,.26));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}.mc .mw{padding-left:.5rem}.bd .mw .sm-pic.mb{width:2.5rem;height:2.5rem}.mc .mi:nth-child(n+3){box-shadow:inset .0625rem 0 0 rgba(255,255,255,.14)}.mc .mi{margin:0;padding:0 .5rem;background:none;align-content:center}.mc .mi small{line-height:1.2}.mi b{font-size:1.0625rem}
+.ft{margin-top:.5rem}.lc h5{margin:.25rem 0 0;padding-bottom:.1875rem}.dp{display:inline-flex;gap:1.125rem;color:var(--text-muted);font-weight:800}.dp .on{color:#fff;font-weight:900}.dp .live{position:static;display:inline-block;margin-left:.1875rem;vertical-align:.3125rem}.dp+small{float:right}.lc h5 .dp span.on{box-shadow:0 .3125rem 0 -.0625rem #fff}
+.pd3{margin:.375rem 0 .25rem}.pw{position:relative;display:block;z-index:1;line-height:0}.pd3 .sm-pic,.pd3 .q1 .sm-pic{margin-bottom:-1.1875rem}.pd3 .pw i{position:absolute;left:-.375rem;top:-.25rem;min-width:1.25rem;height:1.25rem;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:.8125rem;font-weight:900;line-height:1;color:#1b1a22;background:#D5DEEE;z-index:2}.pd3 .q1 .pw i{background:#F4CF63;min-width:1.4375rem;height:1.4375rem;font-size:.9375rem}.pd3 .q3 .pw i{background:#E3A77C}.pd3 .sm-pic i{position:static!important;background:none!important;color:#fff!important;font-size:.8125rem!important}.pd3 .st strong{padding-left:0!important}.pd3 .st{padding-bottom:.125rem}
+.pd3 .sm-pic{margin-bottom:-.875rem!important}.pd3 .st{flex-direction:row;align-items:flex-end;justify-content:center;gap:.25rem;padding-bottom:.0625rem}.pd3 .st strong{font-size:.875rem;line-height:1.25}.pd3 .st .pl{font-size:.6875rem;line-height:1.45;font-weight:700}.al3{grid-template-columns:1fr 1fr 1fr!important;gap:.25rem!important}.al3 .st strong{font-size:.8125rem;letter-spacing:-.01em}.al3 .st{gap:.1875rem}.al3 .st .pl{font-size:.65625rem;letter-spacing:-.02em}.pd3 b{margin-bottom:.125rem}
+"""
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    V=[('laptop-dense',1864,950,1,body)]
+    V=[('laptop-four',1864,950,1,body)]
     for n,w,h,sc,body in V:
         pg=page.open_site(b,port,w,h,sc); pg.evaluate("v=>localStorage.setItem('stateHub.preferences',v)",json.dumps(PREFS)); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000); pg.evaluate(L)
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)

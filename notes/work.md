@@ -75,6 +75,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   into their steps, the lists start exactly where they did (tools/render/mockups/svs-prep-phone-bigger.css); the built page on the preview still has to get it.
 - Sent 04:1x for the computer: four rankings on one screen (players Total and the day, alliances Total and the day), 17 places each, and the own place and
   farms per day in the days' tiles. Drawing: tools/render/mockups/svs-prep-four-lists.py. Waits for her yes, and so does supabase/svs-prep-page.sql.
+  Her, 04:11: no space for #1, all higher, "too much empty blue, the pics can overlap with it more", "we should be able to pick the days", alliances on the
+  left, her points not in the total's card, "we might consider that we want to keep the battle results here too". Redrawn so, with Preparation / Battle under
+  the title; what the Battle part shows is hers to say (saved per SvS: who won, who held the castle and how long, the president).
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
