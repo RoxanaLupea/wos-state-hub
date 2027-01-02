@@ -66,14 +66,11 @@ def joined(R,day=0):
         if p['plus']: p['own']+=p['plus']; p['plus']=0; p['add']=WITH[p['t']].replace(' + CAT','') if day else WITH[p['t']]
     return sorted(R,key=lambda p:-p['own'])
 def podium3(R,al,H=0):
-    o='<div class="pd">'
+    o='<div class="pz3">'
     for k in (1,0,2):
         p=R[k]; add=p.get('add',''); more=f'<small class="fm">{add}</small>' if add else ''
-        lone=p.get('logo','x') is None
-        art='art logo' if p.get('logo') else 'art' if p.get('av') else 'art word'
-        src=LG(p['logo']) if p.get('logo') else AV(p['av']) if p.get('av') else ''
-        ini=p['t'] if 'logo' in p else next(x for x in p['n'] if x.isalnum()).upper()
-        o+=f'<div class="v{k+1} {side(p)}"><div class="{art}">{f"<img src={src}>" if src else f"<i>{e(ini)}</i>"}</div><span class="md">{k+1}</span>{"" if lone else "<span class=crn>"+p["t"]+"</span>"}<div class="tx"><b>{e(p["n"])}</b>{more}<strong>{p["own"]:,}</strong></div></div>'
+        tag='' if p.get('logo','x') is None else f'<span class="crn">{p["t"]}</span>'
+        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx"><b>{e(p["n"])}</b>{more}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p):
     al='logo' in p; add=p.get('add',''); who=p['t']
@@ -176,6 +173,17 @@ CSS+="""
 .pd .tx{position:relative;z-index:1;flex:1;align-items:center;justify-content:flex-end;text-align:center;padding:0 0 .4375rem;text-shadow:0 1px .1875rem rgba(0,0,0,.85)}.pd .tx b{font-size:.8125rem;white-space:nowrap;line-height:1.15}.pd .tx .fm{font-size:.6875rem!important;line-height:1.1!important;margin:0!important}.pd .tx strong{font-size:.90625rem;line-height:1.2}.pd .v1 .tx b{font-size:.9375rem;font-weight:900}.pd .v1 .tx strong{font-size:1.1875rem;font-weight:900;line-height:1.15}
 .pd .md{left:.3125rem;top:.3125rem;min-width:1.25rem;height:1.25rem;font-size:.8125rem;z-index:2}.pd .v1 .md{min-width:1.5rem;height:1.5rem;font-size:1rem}.pd .crn{left:auto;right:.3125rem;top:.3125rem;bottom:auto;transform:none;font-size:.625rem;padding:.1875rem .375rem}
 .art.word,.them .art.word{background:linear-gradient(160deg,#35507f,#22345a)}.them .art.word{background:linear-gradient(160deg,#7d3541,#55222d)}.art.logo{height:3.75rem;padding-top:.3125rem}.v1 .art.logo{height:4.8125rem}.g4 section:first-child .pd .v1 .tx strong{font-size:1.09375rem}.pd .v2 .tx b,.pd .v3 .tx b{font-size:.78125rem;letter-spacing:-.01em}
+.pz3{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:end;margin:.375rem 0 .5rem;filter:drop-shadow(0 .375rem .75rem rgba(0,0,0,.28))}
+.pz3>div{--m:201,214,238;position:relative;display:flex;flex-direction:column;align-items:center;height:5.625rem;background:radial-gradient(75% 90% at 50% 0,rgba(var(--m),.38),transparent 75%),linear-gradient(180deg,rgba(var(--m),.20),rgba(var(--m),.07)),#1a2540;box-shadow:inset 0 1px 0 rgba(var(--m),.75),inset 0 -.1875rem 0 rgb(var(--m))}
+.pz3>.s1x{--m:244,207,99;height:6.625rem;border-radius:.875rem .875rem 0 0;z-index:1;box-shadow:inset 0 1px 0 rgba(var(--m),.9),inset 1px 0 0 rgba(var(--m),.35),inset -1px 0 0 rgba(var(--m),.35),inset 0 -.1875rem 0 rgb(var(--m))}.pz3>.s2x{border-radius:.875rem 0 0 .875rem}.pz3>.s3x{--m:226,160,112;border-radius:0 .875rem .875rem 0}
+.pz3 .fa{position:absolute!important;top:-1.5rem;margin:0!important;line-height:0}.pz3 .fa .sm-pic{width:4rem!important;height:4rem!important}.pz3 .s1x .fa{top:-1.75rem}.pz3 .s1x .fa .sm-pic{width:4.875rem!important;height:4.875rem!important}.pz3{padding-top:1.75rem}
+.pz3 .fa .sm-pic:not(.logo){box-shadow:0 0 0 .125rem rgb(var(--m)),0 .25rem .625rem rgba(0,0,0,.5)!important}.pz3 .fa .sm-pic i{font-size:1.125rem}.pz3 .s1x .fa .sm-pic i{font-size:1.375rem}
+.pz3 .crn{bottom:-.3125rem;font-size:.625rem;padding:.15625rem .4375rem}
+.pz3 .no{position:absolute;left:.5rem;top:.5rem;font-size:1.25rem;font-weight:900;line-height:1;color:rgb(var(--m))}.pz3 .s1x .no{left:.5rem;top:.5625rem;font-size:1.625rem}
+.pz3 .tx{position:absolute;left:0;right:0;bottom:.375rem;height:2.6875rem;align-items:center;justify-content:center;text-align:center}.pz3 .s1x .tx{height:3.0625rem}.pz3 .tx b{font-size:.78125rem;letter-spacing:-.01em;white-space:nowrap;line-height:1.15}.pz3 .tx .fm{font-size:.6875rem!important;line-height:1.05!important;margin:0!important}.pz3 .tx strong{font-size:.90625rem;line-height:1.15}.pz3 .s1x .tx b{font-size:.90625rem;font-weight:900}.pz3 .s1x .tx strong{font-size:1.1875rem;font-weight:900;line-height:1.1}.g4 section:first-child .pz3 .s1x .tx strong{font-size:1.125rem}
+.pz3>div{height:5.9375rem}.pz3>.s1x{height:7rem}.pz3 .tx,.pz3 .s1x .tx{justify-content:flex-end;height:auto;bottom:.4375rem}.pz3 .fa .crn{bottom:-.1875rem}.pz3 .tx .fm{margin:.0625rem 0!important}
+.ls,.g4 section:first-child .ls{height:29.125rem}
+.pz3>div{height:6.1875rem}.pz3>.s1x{height:7.1875rem}.ls,.g4 section:first-child .ls{height:28.875rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
@@ -187,7 +195,7 @@ with sync_playwright() as pw:
         pg.evaluate("h=>{const s=document.querySelector('.state-results');const l=s.querySelector('.history-head img')?.src||'';s.className='sm dz';s.innerHTML=h.replace('LOGO',l)}",body); pg.wait_for_timeout(600); pg.clock.run_for(300)
         pg.screenshot(path='/tmp/out/warm.png'); pg.evaluate("()=>document.fonts.ready.then(()=>1)"); pg.wait_for_timeout(1500); pg.screenshot(path='/tmp/out/warm.png')
         pg.evaluate("""()=>document.querySelectorAll('.rr .nn').forEach(n=>{const b=n.querySelector('b'),tag=n.nextElementSibling;const end=()=>{const g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().right};let f=14.5;while(end()>tag.getBoundingClientRect().left-(/[^\\x00-\\x7f]/.test(b.textContent)?8:6)&&f>10)b.style.fontSize=(f-=.25)+'px'})""")
-        print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.pd>div,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.plc,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
+        print(pg.evaluate('''()=>{const o=[];for(const c of document.querySelectorAll('.rr,.pz3>div,.my,.dy')){const t=[...c.querySelectorAll('b,strong,small,.rk,.no,em')].filter(x=>x.textContent.trim()).map(x=>{const g=document.createRange();g.selectNodeContents(x);return [x.textContent,g.getBoundingClientRect()]});const q=c.getBoundingClientRect();for(const[a,A]of t){if(A.left<q.left+2||A.right>q.right-2)o.push('outside: '+a+' '+Math.round(Math.min(A.left-q.left,q.right-A.right)));for(const[b,B]of t)if(a<b&&A.left<B.right+4&&B.left<A.right+4&&A.top<B.bottom-4&&B.top<A.bottom-4)o.push('touch: '+a+' | '+b)}}return o}'''))
         print('scrolls',pg.evaluate("[...document.querySelectorAll('.ls')].map(l=>{l.scrollTop=999;const t=l.scrollTop;const g=l.getBoundingClientRect();const r=l.lastElementChild.getBoundingClientRect();l.scrollTop=0;return [Math.round(t),Math.round(g.top),Math.round(g.bottom),r.bottom<=g.bottom+1]})"))
         pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=999)"); pg.screenshot(path='/tmp/out/scrolled.png'); pg.evaluate("document.querySelectorAll('.ls').forEach(l=>l.scrollTop=0)")
         pg.screenshot(path=f'/tmp/out/svs-prep-{n}.png',full_page=False)

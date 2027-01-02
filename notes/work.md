@@ -105,7 +105,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   "DEVILEMPIRE + academy" (TOP: + academy + CAT), the tag in its column. 05:00: "The podium takes too much space and has too much empty space around": no podium: 1st one wide card
   (picture, name, big points), 2nd and 3rd side by side right under it. REFUSED 05:02.
   Her, 05:02: "we don't need the alliance list split in half, total is an option": one alliance list, Total I II III IV V over it. "No, I want the podium but drawn better": 2-1-3 in glass
-  cards the picture fills, name, farms and points over its lower part, medal edge, place and tag in the corners, 1st only a little higher. Waits for her yes.
+  cards the picture fills, name, farms and points over its lower part, medal edge, place and tag in the corners, 1st only a little higher. REFUSED 05:03 ("No").
+  Then: one connected glass podium (2-1-3, 1st raised), whole pictures with a medal ring standing half out of it, place in the corner, tag on the picture's edge, name, farms and points
+  at the bottom. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
