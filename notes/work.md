@@ -68,7 +68,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her, 2 Jan 03:43-03:49: "how is the scroll working on 2 columns?" (the built computer page breaks with Show all); "How is that a good idea?" (places left to
   right); "Look for actual solutions on the Internet"; "If anything we can have it by day and total". Mockup sent: on the computer one ranking, a column for
   the total and each day with the place and points, a tap on a column's head orders by it, own line under the heads, the heads stay (as CrossFit's
-  leaderboard; NN/g: freeze the heads). Drawing: tools/render/mockups/svs-prep-by-day.py. Waits for her yes; the phone stays as built.
+  leaderboard; NN/g: freeze the heads). REFUSED 03:56: "No, I still want the alliance scores, I just wanted a better use of space, now this is hard to read".
+  Then sent: the approved design with its two player columns as Total and the picked day (the running one first), alliances beside them with Total / Day.
+  Each goes straight down. Drawing: tools/render/mockups/svs-prep-total-and-day.py. Waits for her yes; the phone stays as built.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
