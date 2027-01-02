@@ -10,8 +10,58 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Canyon's results in the Canyon event itself, LIVE 1 Jan (her, 15:23: "make the fix for Canyon. It has to show the results itself too"):
   a tab per legion as Foundry's, the same card; its run date is the legions' battle day (resultRunDate, LEGION_EVENTS). Editing it keeps
   the members, totals and names, which the form does not ask.
+- Championship 28 Dec - 1 Jan saved (1st, 15 points, 13 flags): lost only the middle lane in rounds 1 and 4. Which lane was lost is on the
+  round's Replay (Battle Report), a tab per lane; the earlier runs (7, 14, 21 Dec) have the third marked without having seen it.
+- DVL's Championship Stars: 27 in the game on 1 Jan 17:20, after the week of 28 Dec (her screenshot; the number on the trophy's base, not the
+  five stars above it). The site had 5; set to 27.
+- Result cards, LIVE 1 Jan (her, 17:05: "Let's fix the appearance first"): Canyon's MVP pictures stay in their place (they showed at full
+  size); an open Members list makes only its own card taller (layOutInOrder; the phone stacks cards by their own height); alliance names on
+  the podium and the MVPs' names are written smaller until they fit (fitNames).
+- Older Canyon fights: none saved and no screenshots of them (site, screenshots branch and Drive searched 1 Jan; Foundry's, Showdown's and Winter
+  Siege's came from her Battle Record screenshots of 13 Dec). She is reminded on Sun 24 Jan 11:00, after the Canyon of 23 Jan (her, 17:08).
+- Asked, not answered: in the event, the legion is on the tab and again under the podium; remove the second one?
 - Calendar, 21-27 Dec: no other DVL event of that week keeps results on the site. Frostdragon Tyrant (state, ended 22 Dec) has none recorded.
 - The prep results are to be discussed with her next.
+
+## Now: live SvS prep page, being discussed (1 Jan 17:27-17:50), nothing built
+- Her: "we need to have all the points recorded, for players, their farms, alliances"; "since getting frosty means we see the results live, I would
+  build a page to keep track of all of it", "everything about svs". She is getting Frosty (Whiteout Stats, $4 a month); results of the other events it or
+  the free key gives (Officer Project, Armament Competition, King of Icefield, Brothers in Arms: top 100) are to be saved too.
+- API (api.whiteoutstats.com docs, read 1 Jan): /states/{kid}/svs, /svs/scores (every 5 minutes), /svs/ranks?type=players|alliances&phase=overall|day_1..day_5
+  &scope=pair&limit=200 (both states' top 200 together). Without Frosty: 403. /svs/history is free, past SvS only, exact days (7 Nov too).
+- Her: the daily top 200s together have more players than the total's; people move for a day (TOP to CAT on beast day, some to DVL for troops) and
+  their points must count for their own alliance. Every snapshot has each player's alliance at that moment, so a gain can be given to both.
+- Her, 18:03: for a visitor's day, his points can be added to his own alliance but what to take from the other is not known. Day 5 at 16:01 UTC, 1 Jan (free page,
+  top 200 of both states; its alliance tags): Tokemi Don in DVL 21,755,712; Feeds96 in DVL 9,973,416; L ELF 15,287,172 and ViVi 仙女姊姊要睡覺 20,369,904
+  still shown in TOP. By our rosters, at 15:10 UTC L ELF went to DVL and 7 TOP players to RUU. DVL's roster of 31 Dec had Tokemi Don as its only visitor.
+- Her, 18:04: on day 5 Tokemi Don "moved to dvl only for buffs and left, his points were not counted for DVL". So the alliance shown beside a player is not
+  proof of where his points went: a visit counts only when his points rise while he is there, checked against the alliance's own total.
+- Frosty is linked (1 Jan 18:24). SAVING since 18:3x (supabase/svs-prep-live.sql, applied): svs_prep_seasons, svs_prep_reads, svs_prep_points, closed to the
+  site until the page is decided; the job svs-prep-live reads every 2 minutes, a line only when points or alliance change, each list until it is final.
+  Her, 18:07: no counting of moved points "until we have all the data". 31 Dec is the day half of Tokemi Don's points went to DVL (her yes).
+- Members below the top 200 (her, 1 Jan 22:08: "I want these stored as our members points, I'll try to get one before the event ends"):
+  read from her two videos of the game's Personal Point Ranking, Current Alliance, all days together: dvl 64 accounts (20:50), DVL 95
+  (22:05). In svs_prep_points, phase 0; lines without power are from the videos. Only the top 200 updates by itself, so these stay
+  as in the video until her next one, before the prep ends (2 Jan 12:00). Only totals, no days. BDSMgranny_Norr_ = XXXmas_Terry, renamed.
+- Her, 19:28: for this prep (SvS of 2 Jan) how much a visitor made in the alliance he visited cannot be known; say so, do not estimate it or ask players.
+  Her, 19:27: points "don't count twice" in the game; the risk is ours, adding to one alliance without taking from the other. Not explained: every
+  day our alliances added together have more than the state's score (31 Dec: 38M).
+- Mockups sent 17:36 (live days and ranking in the event's Results), she said "Yes, but" a page. Asked: a player's own alliance = the one at prep's start?
+- Her, 2 Jan 01:35: "an alliance and player ranking, which includes farm points, but at the percentages they count for prep"; "We need a page for it";
+  "Not in the stupid card, state results". Mockup sent 01:5x: its own page in State, Results, Players and Alliances; waits for her yes, nothing built.
+  Counted by furnace: FC4 and up all, FC2-FC3 half, lower none. Farms only as linked on the site (game_accounts); main and academy alliance as one.
+  Other alliances below the top 200 are not known: "+" = at least. 92.8M of the difference has no known account yet.
+- Her, 2 Jan 02:34: "the actual points and the under the farm total contribution"; 02:41: "all the views, per day, totals, as they are in the game,
+  alliance and players ... a way to swap between the order based on mains and then mains with farms ... a shortcut for people to be able to add their
+  farms to their profiles ... smart ... follow our style, just lists are basic". Second mockup sent: score and split bar, a strip All, I-V with each day's
+  lead, your own block (place, days, farms, Add farm), Players and Alliances, All / #1458 / alliance as the game's filter, switch With farms (off: as in
+  the game, farms on their own rows), podium by size, rows with a bar. Waits for her yes; nothing built.
+- Her, 2 Jan 03:18: "We're wasting a lot of space on the left side": on the computer the score, days and own block are one band on top, the rankings
+  under it over the whole width. 03:20: "CAT counts for top": CAT's 314,860,173 of day III is added to TOP (with top) when farms and academies are counted.
+- Her, 2 Jan 03:22: "The day be day needs to have the points for each day, the - under, and the total the same, so all will go": days I-V show both
+  states' points with the difference under, the total on top the same and tapped for all days, no All tile. 03:23: "The rank for the players should be
+  without farms": opens by own points, the rank is always the game's, farms' total under; With farms only reorders. Alliances: With academy, CAT in TOP.
+  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

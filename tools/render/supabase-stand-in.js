@@ -147,6 +147,8 @@ const auth = {
 async function rpc(name, args) {
   if (/^(set_|start_|publish_|mark_|ask_)/.test(name)) (window.__standInWrites = window.__standInWrites ?? []).push('rpc ' + name);
   const players = tables.game_players ?? [];
+  if (name === 'svs_prep_dates') return { data: tables.svs_prep_view ? [tables.svs_prep_view.date] : [], error: null };
+  if (name === 'svs_prep_view') return { data: tables.svs_prep_view ?? null, error: null };
   // The attendance answers with each player's troops (add-test-tyrant.py puts made-up ones in the copy).
   // Tyrant: an alliance's Level 6 reached, as supabase/tyrant-level-six.sql does.
   if (name === 'set_roster_level_six') {

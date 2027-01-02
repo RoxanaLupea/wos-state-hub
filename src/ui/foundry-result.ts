@@ -277,12 +277,30 @@ export function podiumShields(places: PodiumPlace[]): string {
   return `<div class="cc-shields">${shield(places[1], 2)}${shield(places[0], 1)}${shield(places[2], 3)}</div>`;
 }
 
+// Names always whole (her, 28 Dec: "make sure the names fit"): one wider than its place is written smaller until it fits,
+// down to LEAST_NAME_SIZE of its size; longer still, it goes on two lines. Read first, then written, as the banners.
+const LEAST_NAME_SIZE = 0.72;
+function fitNames(root: ParentNode): void {
+  const names = Array.from(root.querySelectorAll<HTMLElement>('.cc-in small, .fb-mvp .name')).filter(name => !name.querySelector('input'));
+  for (const name of names) { name.style.fontSize = ''; name.style.lineHeight = ''; name.classList.remove('two-lines'); }
+  const fits = names.map(name => ({ size: parseFloat(getComputedStyle(name).fontSize), line: getComputedStyle(name).lineHeight, share: name.clientWidth / (name.scrollWidth || 1) }));
+  names.forEach((name, index) => {
+    const { size, line, share } = fits[index];
+    if (!share || share >= 1) return;
+    name.style.fontSize = size * Math.max(LEAST_NAME_SIZE, share * 0.98) + 'px';
+    // One line keeps its height, so the number under it stays level with the others.
+    if (share * 0.98 >= LEAST_NAME_SIZE) name.style.lineHeight = line;
+    name.classList.toggle('two-lines', share * 0.98 < LEAST_NAME_SIZE);
+  });
+}
+
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
 // laid out (and again when the window changes size), from the measurements of the game's own screen.
 let bannerCount = 0;
 // All the banners at once, in steps that first read the page and then write it, so the page is measured a few times
 // instead of several times per banner (a history of 100 cards opened slowly, her 14 Dec 04:34).
 export function drawFoundryResults(root: ParentNode): void {
+  fitNames(root);
   const banners = Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'));
   const widths = banners.map(banner => banner.clientWidth);
   banners.forEach((banner, index) => { if (widths[index]) startBanner(banner, widths[index]); });
@@ -395,29 +413,43 @@ export function layOutResultPanels(root: ParentNode, redraw = true): void {
 // (data-day-part) go side by side when two neighbouring columns are equally filled, with their date once over both;
 // otherwise each carries its own date (03:57).
 const LEAST_GAP_BETWEEN_SHORT = 8;
+const LEAST_GAP_ON_PHONE = 20;
 function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number, panelWidth: number, gap: number, inset = 0): void {
   for (const panel of panels) {
     const head = panel.querySelector<HTMLElement>(':scope > .history-head');
     if (head) { head.style.width = ''; head.style.visibility = ''; }
   }
   const sizes = panels.map(panel => panel.offsetHeight);
-  const shortest = Math.min(...sizes);
-  const isFull = sizes.map(size => size > shortest * 1.5);
-  const tallestShort = Math.max(...sizes.filter((_, index) => !isFull[index]), 0);
-  const tallestFull = Math.max(...sizes.filter((_, index) => isFull[index]), 0);
+  // One column (the phone): each card right under the one before it, by its own height.
+  if (columns === 1) {
+    const space = Math.max(gap, LEAST_GAP_ON_PHONE);
+    let top = 0;
+    panels.forEach((panel, index) => {
+      panel.style.left = inset + 'px';
+      panel.style.top = top + 'px';
+      top += sizes[index] + space;
+    });
+    box.style.height = Math.max(0, top - space) + 'px';
+    return;
+  }
+  // The rows are as tall as the cards with their lists closed; an open list (Members) makes only its own row taller.
+  const closed = panels.map((panel, index) => sizes[index] - Array.from(panel.querySelectorAll<HTMLDetailsElement>('details[open]')).reduce((sum, list) =>
+    sum + list.getBoundingClientRect().height - (list.querySelector('summary')?.getBoundingClientRect().height ?? 0), 0));
+  const shortest = Math.min(...closed);
+  const isFull = closed.map(size => size > shortest * 1.5);
+  const tallestShort = Math.max(...closed.filter((_, index) => !isFull[index]), 0);
+  const tallestFull = Math.max(...closed.filter((_, index) => isFull[index]), 0);
   // One row: a full card, or two short cards with at least a small gap between them.
   const rowHeight = Math.max(tallestFull, 2 * tallestShort + (tallestFull ? LEAST_GAP_BETWEEN_SHORT : gap));
   // Each column counts halves of a row; a full card takes two halves and starts at a row's top.
   const halves = new Array<number>(columns).fill(0);
   const needs = (index: number) => isFull[index] ? 2 : 1;
   const startOf = (column: number, index: number) => isFull[index] && halves[column] % 2 ? halves[column] + 1 : halves[column];
+  const starts = new Array<number>(panels.length).fill(0);
   const place = (index: number, column: number) => {
-    const start = startOf(column, index);
-    const rowTop = Math.floor(start / 2) * (rowHeight + gap);
-    const top = start % 2 ? rowTop + rowHeight - sizes[index] : rowTop;
+    starts[index] = startOf(column, index);
     panels[index].style.left = inset + column * (panelWidth + gap) + 'px';
-    panels[index].style.top = top + 'px';
-    halves[column] = start + needs(index);
+    halves[column] = starts[index] + needs(index);
   };
   const lowest = (index: number) => {
     let best = 0;
@@ -443,8 +475,17 @@ function layOutInOrder(box: HTMLElement, panels: HTMLElement[], columns: number,
       index++;
     } else place(index, column);
   }
-  const rows = Math.ceil(Math.max(...halves) / 2);
-  box.style.height = Math.max(0, rows * (rowHeight + gap) - gap) + 'px';
+  const rowHeights = new Array<number>(Math.ceil(Math.max(...halves) / 2)).fill(rowHeight);
+  starts.forEach((start, index) => {
+    const row = Math.floor(start / 2);
+    rowHeights[row] = Math.max(rowHeights[row], rowHeight + sizes[index] - closed[index]);
+  });
+  const rowTops = rowHeights.map((_, row) => rowHeights.slice(0, row).reduce((sum, height) => sum + height + gap, 0));
+  panels.forEach((panel, index) => {
+    const row = Math.floor(starts[index] / 2);
+    panel.style.top = (starts[index] % 2 ? rowTops[row] + rowHeight - closed[index] : rowTops[row]) + 'px';
+  });
+  box.style.height = Math.max(0, rowHeights.reduce((sum, height) => sum + height + gap, 0) - gap) + 'px';
 }
 
 function roundedPath(points: number[][], radii: number[]): string {
