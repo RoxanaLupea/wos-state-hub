@@ -58,6 +58,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the game, farms on their own rows), podium by size, rows with a bar. Waits for her yes; nothing built.
 - Her, 2 Jan 03:18: "We're wasting a lot of space on the left side": on the computer the score, days and own block are one band on top, the rankings
   under it over the whole width. 03:20: "CAT counts for top": CAT's 314,860,173 of day III is added to TOP (with top) when farms and academies are counted.
+- Her, 2 Jan 03:22: "The day be day needs to have the points for each day, the - under, and the total the same, so all will go": days I-V show both
+  states' points with the difference under, the total on top the same and tapped for all days, no All tile. 03:23: "The rank for the players should be
+  without farms": opens by own points, the rank is always the game's, farms' total under; With farms only reorders. Alliances: With academy, CAT in TOP.
+  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
