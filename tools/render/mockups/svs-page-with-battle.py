@@ -116,7 +116,7 @@ battle=f'<div class="bt"><div class="cs"><img src="{IM("map/sunfire-castle.webp"
 words=lambda w:'<span class="sc">'+''.join(f'<span class="{"on" if k==0 else ""}">{x}</span>' for k,x in enumerate(w))+'</span>'
 sw=lambda w,on:f'<label class="sw {"on" if on else ""}">{w}<i><i></i></i></label>'
 LOGO='<img class="lg" src="LOGO">'
-body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><small>Mon 28 Dec – Sat 2 Jan</small></div><div class="ph">SvS Preparation</div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
+body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><b class="what">SvS Preparation</b><small>Mon 28 Dec – Sat 2 Jan</small></div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
 body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx"><span class="fcs me" style="width:122px">{"".join(f"<i style='left:{k*17}px;z-index:{9-k}'><img src='{small(f'/tmp/out/av/{f}.png')}'></i>" for k,f in enumerate(foxes))}</span><button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
 def withfarms(R,G):
     have={p['n']:p for p in R}
@@ -215,6 +215,8 @@ CSS+="""
 .crn{white-space:nowrap}.crn em,.rr>.tg em{font-style:normal;margin-left:.25rem;color:inherit;opacity:.8;font-size:inherit;font-weight:700}
 .rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 3.375rem 6.125rem!important}.rr>.tg{white-space:nowrap}
 .pz3>div{height:5.5rem}.pz3>.s1x{height:6.5625rem}.ls,.g4 section:first-child .ls{height:29.5rem}
+.ti{align-items:center!important;column-gap:.75rem!important}.ti .lg{width:3.25rem;height:3.25rem}.ti .what{display:block;margin:.125rem 0 .0625rem;font-size:.875rem;font-weight:800;color:#fff;line-height:1.2}.ti small{display:block;line-height:1.2}
+.hero strong{font-size:1.375rem}.hero em{font-size:1.125rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:

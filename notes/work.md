@@ -112,6 +112,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   then a tile with how many in all), the academies' logos the same way (ruu and CAT have no logo: a tile with the tag); her card's farm points without the +. REFUSED 05:38.
   Her, 05:38: "Just write the tags instead of the logos of academies, no pics for the farms, it creates an extra row that's not necessary": tags side by side (DVL dvl, TOP top CAT) in
   the tag's place; nothing by the players for farms; the podium is two lines of text again. Waits for her yes.
+  Her, 05:41: "Svs preparation is written there weirdly, the total numbers are slightly too big": SvS Preparation stands under the states' line, then the dates, all beside the picture;
+  the total's numbers a step smaller. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
