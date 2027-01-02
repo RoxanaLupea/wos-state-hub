@@ -61,7 +61,76 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her, 2 Jan 03:22: "The day be day needs to have the points for each day, the - under, and the total the same, so all will go": days I-V show both
   states' points with the difference under, the total on top the same and tapped for all days, no All tile. 03:23: "The rank for the players should be
   without farms": opens by own points, the rank is always the game's, farms' total under; With farms only reorders. Alliances: With academy, CAT in TOP.
-  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Waits for her yes.
+  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Her yes 03:27, with bigger pictures on the podium.
+- BUILT 2 Jan, pushed to PREVIEW (src/ui/svs-prep-page.ts, svs-prep-standings.ts, src/data/svs-prep-points.ts; a test). Opens from the Prep cell of the SvS in
+  State, Results. WAITS FOR HER YES: supabase/svs-prep-page.sql (the page may read the points, members only; players' picture addresses kept). Until it is
+  applied nothing shows on the preview. Tried on the real database and undone: nobody signed in gets nothing, a member 506 players, 56 alliances.
+- Her, 2 Jan 03:43-03:49: "how is the scroll working on 2 columns?" (the built computer page breaks with Show all); "How is that a good idea?" (places left to
+  right); "Look for actual solutions on the Internet"; "If anything we can have it by day and total". Mockup sent: on the computer one ranking, a column for
+  the total and each day with the place and points, a tap on a column's head orders by it, own line under the heads, the heads stay (as CrossFit's
+  leaderboard; NN/g: freeze the heads). REFUSED 03:56: "No, I still want the alliance scores, I just wanted a better use of space, now this is hard to read".
+  Then sent: the approved design with its two player columns as Total and the picked day (the running one first), alliances beside them with Total / Day.
+  Each goes straight down. REFUSED 04:01: "This has very little information".
+- Her, 04:02: "When i asked for bigger pics i said nothing should change ... you made them bigger and shifted everything lower": on the phone the pictures sink
+  into their steps, the lists start exactly where they did (tools/render/mockups/svs-prep-phone-bigger.css); the built page on the preview still has to get it.
+- Sent 04:1x for the computer: four rankings on one screen (players Total and the day, alliances Total and the day), 17 places each, and the own place and
+  farms per day in the days' tiles. Drawing: tools/render/mockups/svs-prep-four-lists.py. Waits for her yes, and so does supabase/svs-prep-page.sql.
+  Her, 04:11: no space for #1, all higher, "too much empty blue, the pics can overlap with it more", "we should be able to pick the days", alliances on the
+  left, her points not in the total's card, "we might consider that we want to keep the battle results here too". Redrawn so, with Preparation / Battle under
+  the title; what the Battle part shows is hers to say (saved per SvS: who won, who held the castle and how long, the president).
+  Her, 04:16: "Please make a analysis of how you utilise the space in that page, I need a competent critique"; 04:18, on the proposal: "Give it a go". Redrawn:
+  the score biggest, days beside it and the only place to pick the day, one alliance list with Total and the day, players Total and the day, the number beside
+  the name and the bar after it, DVL tinted, own place and points together. Drawing: tools/render/mockups/svs-prep-score-leads.py. Waits for her yes.
+  Her, 04:26: "I like the top bar, I mentioned the battle and I still see no space for it / This is not really easy to read or even understand"; 04:27: "it's
+  because how wide they are and because of how number are displayed on 2 rows". Redrawn: narrow lists, one line and one number each, columns Alliances (Total,
+  the day under it), Players Total, Players the day, Battle (castle, holds, president; drawn with 5 Dec's numbers). Drawing: tools/render/mockups/svs-page-with-battle.py.
+  Her, 04:31: "The podium is shit, that is not good design, why is 1st so bad?": the top 3 are now her own shields (results/podium-1..3, as on Championship and
+  Canyon) with the face or logo inside, name and points under. Same drawing. Waits for her yes; the phone page would take the shields too, if she says so.
+  Her, 04:34, on the shields: "this is a million times worse" (refused). Redrawn from real leaderboards: three steps that touch, with a lit top and only the place
+  number on them, fading into the list; the person stands on the step with name and points under the picture, ring in the state's colour, 1st bigger with a crown.
+  Her, 04:36: "Better, but that drawing does not match our style, it shouldn't be a literal podium": now three glass cards with the panels' light edge, in gold,
+  silver and bronze, the picture over the card's top edge, place in the corner, 1st wider, higher and with the biggest number; no steps, no crown. Waits for her yes.
+  Her, 04:40: "The points from the academies are hard to read or understand", "Farms too": no more "+619.8M". With the switch on there is one number, all added together,
+  and who is in it stands beside the name ("DVL + dvl", "DVL + 7 farms"); off, only their own. Her own card: her points, and right under them the farms' points in full. Waits for her yes.
+  Her, 04:45: "How is TOP + top the same as delivempire": every alliance is written the same way, its name, then its tags in their own column (TOP: TOP + top + CAT), also when
+  name and tag are the same word. Waits for her yes.
+  Her, 04:49: "Does run + x farms make sense?": farms belong to the player, so "+ 6 farms" stands by the name and the alliance's tag in its own column (top 3: a pill on the
+  picture). The number counts only farms whose points are in the total shown (FC2 and up, with points that day). The drawing's script lists any texts that touch or leave their card. Waits for her yes.
+  Her, 04:52: "The prep is not one day, it's a period": the head says Mon 28 Dec – Sat 2 Jan (the calendar's svs-prep run, spanDaysText). The built page on the preview still
+  writes the battle's day (main.ts prepPointsMarkup, dateText): to change when the computer design is built.
+  Her, 04:53: "Day 5 is not giving us the option to select the days", "I hope all lists scroll": Day I II III IV V over both day lists, the picked one lit as All / #1458 / DVL (one
+  choice for the page; the days on top pick it too); each of the four lists scrolls by itself, no scrollbar, a fade at the end, top 3 and heads stay. Names too long for their place get
+  smaller, never cut. Waits for her yes.
+  Her, 04:59: "Not with farm. It's add farm(s) points": the switches say Add farm points, Add academy points. "DVL + dvl, is that the best we can do?": written as the farms,
+  "DEVILEMPIRE + academy" (TOP: + academy + CAT), the tag in its column. 05:00: "The podium takes too much space and has too much empty space around": no podium: 1st one wide card
+  (picture, name, big points), 2nd and 3rd side by side right under it. REFUSED 05:02.
+  Her, 05:02: "we don't need the alliance list split in half, total is an option": one alliance list, Total I II III IV V over it. "No, I want the podium but drawn better": 2-1-3 in glass
+  cards the picture fills, name, farms and points over its lower part, medal edge, place and tag in the corners, 1st only a little higher. REFUSED 05:03 ("No").
+  Then: one connected glass podium (2-1-3, 1st raised), whole pictures with a medal ring standing half out of it, place in the corner, tag on the picture's edge, name, farms and points
+  at the bottom. Waits for her yes.
+  Her, 05:07: "No, I hate that all we can do is write +": no more "+ academy" / "+ 6 farms": the farms' own small pictures after the name, most points first (as many as fit,
+  then a tile with how many in all), the academies' logos the same way (ruu and CAT have no logo: a tile with the tag); her card's farm points without the +. REFUSED 05:38.
+  Her, 05:38: "Just write the tags instead of the logos of academies, no pics for the farms, it creates an extra row that's not necessary": tags side by side (DVL dvl, TOP top CAT) in
+  the tag's place; nothing by the players for farms; the podium is two lines of text again. Waits for her yes.
+  Her, 05:41: "Svs preparation is written there weirdly, the total numbers are slightly too big": SvS Preparation stands under the states' line, then the dates, all beside the picture;
+  the total's numbers a step smaller. Waits for her yes.
+  Her, 05:43: "The tag of the main alliance should be first with the name in a smaller font, then the academies, having them like this looks like we have 2 alliances": alliances are
+  written tag (large, the side's colour), name (smaller), academies (small): "RUU name ruu"; a name that is only the tag again is not repeated (TOP top CAT). Waits for her yes.
+  Her, 05:45: "Why are they doubled?" (a tile with the tag beside the tag): no pictures in the alliance list, tag, name, academies; logos on the podium only, and there an alliance
+  without a logo has its tag in the picture's place and only the name under it. Waits for her yes.
+  Her, 05:47: "DVL DEVILEMPIRE dvl / Does that make sense? Then for top?": the academies are not written any more, the switch Add academy points says it, as for the farms: DVL DEVILEMPIRE, TOP.
+  CAT's day III points stay in TOP with the switch on. Waits for her yes.
+  Her, 05:48: "Why are we writing the name but not the other tags included?": tags only, the main one large, the ones added to it small after it (DVL dvl, TOP top CAT), no names;
+  on the podium an alliance without a logo has its state's number in the picture's place. Waits for her yes.
+  Her, 05:50: "Fix it, put the names back, put the academis included in the points there": main tag large, the academies in the points small after it, then the name small, in columns:
+  DVL dvl DEVILEMPIRE; TOP top CAT. Waits for her yes.
+  Her, 05:52: "stop and think cause I'm tired of going in circles". ALL she said on the alliances, together: main tag first, name smaller, academies not beside the tag (looks like two
+  alliances), but shown, no +, no logos for them, no extra row, nothing twice. So: tag and name on the left, the academies small right beside the points they are in; on the podium in the
+  corner across from the place. HMB (no logo): its tag in the picture's place, its name under it. Waits for her yes.
+  Her, 05:53: "If the academies are not included they should be in the ranking": with the switch off every academy and CAT (Meowwww) has its own place (drawn: svs-page-with-battle-switches-off.py).
+  "At least say how many farms the players used to get the points": "6 farms" beside the points in the lists, on the podium on the picture's lower edge with the alliance in the corner.
+  05:54: "Cat top and dvl can be under the main alliance, just don't screw everything because of it": on the podium a small line under the main tag, the podium's height unchanged. Waits for her yes.
+  Her, 06:00: "There's not even a little space between lines": 4px between the rows of every list, 3px between the podium's lines (the podium 9px taller for it). Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
