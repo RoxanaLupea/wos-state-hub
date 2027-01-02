@@ -1,0 +1,16 @@
+diff --git a/src/ui/svs-prep-page.css b/src/ui/svs-prep-page.css
+index 23f52af5..b324a7b0 100644
+--- a/src/ui/svs-prep-page.css
++++ b/src/ui/svs-prep-page.css
+@@ -146,6 +146,11 @@
+ .prep-president .prep-tag { font-size: 0.875rem; }
+ 
+ @media (max-width: 999px) {
++  .prep-days { gap: 0.125rem; margin: 0.5rem -0.125rem 0; }
++  .prep-days .prep-score { padding: 0.4375rem 0.25rem; }
++  .prep-days .prep-pair { flex-direction: row; justify-content: space-between; font-size: 0.65625rem; letter-spacing: -0.01em; }
++  .prep-days .prep-split { margin: 0.25rem 0 0.3125rem; }
++  .prep-days em { font-size: 0.6875rem; }
+   .prep-points .prep-score.on { background: linear-gradient(90deg, rgba(92, 143, 232, 0.34), rgba(224, 106, 110, 0.30)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+   .shows-players .prep-list:not(.players), .shows-alliances .prep-list:not(.alliances), .shows-battle .prep-list:not(.battle) { display: none; }
+   .in-all .prep-one-day, .prep-points:not(.in-all) .prep-all-days { display: none; }
