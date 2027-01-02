@@ -124,6 +124,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   on the podium an alliance without a logo has its state's number in the picture's place. Waits for her yes.
   Her, 05:50: "Fix it, put the names back, put the academis included in the points there": main tag large, the academies in the points small after it, then the name small, in columns:
   DVL dvl DEVILEMPIRE; TOP top CAT. Waits for her yes.
+  Her, 05:52: "stop and think cause I'm tired of going in circles". ALL she said on the alliances, together: main tag first, name smaller, academies not beside the tag (looks like two
+  alliances), but shown, no +, no logos for them, no extra row, nothing twice. So: tag and name on the left, the academies small right beside the points they are in; on the podium in the
+  corner across from the place. HMB (no logo): its tag in the picture's place, its name under it. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

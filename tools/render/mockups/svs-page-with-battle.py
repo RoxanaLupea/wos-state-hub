@@ -87,19 +87,21 @@ TAGS={'DVL':['dvl'],'TOP':['top','CAT'],'RUU':['ruu'],'SKY':['abc']}
 def tags(p,day=0):
     more=[t for t in TAGS[p['t']] if not(day and t=='CAT')] if 'logo' in p and p.get('add') else []
     return p['t']+''.join(f'<em>{t}</em>' for t in more)
+def incl(p,day=0):
+    return [t for t in TAGS[p['t']] if not(day and t=='CAT')] if p.get('add') else []
 def named(p,day=0,lone=False):
-    ac=' '.join(t for t in TAGS[p['t']] if not(day and t=='CAT')) if p.get('add') else ''
-    return f'<b class="mt">{p["t"]}</b>'+(f'<small class="ac">{ac}</small>' if ac else '')+('' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>')
+    nm='' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>'
+    return ('' if lone and nm else f'<b class="mt">{p["t"]}</b>')+nm
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
         p=R[k]; add=p.get('add',''); more=''
         tag='' if 'logo' in p else f'<span class="crn">{tags(p,day)}</span>'
-        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p) if p.get("logo") or not al else f"<span class=sm-pic><i>#{p[chr(115)]}</i></span>"}{tag}</div><span class="no">{k+1}</span><div class="tx">{'<div class="al1">'+named(p,day,not p.get('logo'))+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
+        o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span>{"<span class=inc>"+"<br>".join(incl(p,day))+"</span>" if al else ""}<div class="tx">{'<div class="al1">'+named(p,day,not p.get('logo'))+"</div>" if al else "<b>"+e(p["n"])+"</b>"}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p,day=0):
     al='logo' in p; add=p.get('add',''); who=tags(p,day)
-    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{"" if al else pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="tg">{"" if al else who}</small><strong>{p["own"]:,}</strong></div>'
+    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{"" if al else pic(p)}<span class="nn">{named(p,day) if al else "<b>"+e(p["n"])+"</b>"}</span><small class="{"ac" if al else "tg"}">{" ".join(incl(p,day)) if al else who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99,day=0): return podium3(R,al,0,day)+'<div class="ls">'+''.join(line(k,p,day) for k,p in enumerate(R[3:],4))+'</div>'
 PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
@@ -229,6 +231,9 @@ CSS+="""
 .pz3 .tx .mt{font-size:.9375rem;line-height:1.1}.pz3 .s1x .tx .mt{font-size:1.125rem}.pz3 .tx .ac{font-size:.75rem}.pz3 .s1x .tx .ac{font-size:.8125rem}.pz3 .tx .al1{gap:.3125rem}.g4 section:first-child .pz3 .sm-pic i{font-size:.9375rem!important}
 .rr.al .nn{gap:.375rem}.rr.al .an{margin-left:.125rem;color:#D5DEEE!important}.pz3 .tx .al1{gap:.25rem}.pz3 .tx .mt{font-size:.8125rem}.pz3 .s1x .tx .mt{font-size:.9375rem}.pz3 .tx .ac{font-size:.6875rem}.pz3 .s1x .tx .ac{font-size:.75rem}.pz3 .tx .an,.pz3 .s1x .tx .an{font-size:.6875rem;color:#D5DEEE}
 .rr.al .mt{width:2.25rem;min-width:2.25rem;flex:none}.rr.al .ac{width:1.75rem;flex:none}.rr.al .mt+.an{margin-left:2.125rem}.rr.al .nn{gap:.25rem}
+.rr.al{grid-template-columns:1.375rem minmax(0,1fr) auto auto!important;column-gap:.5rem!important}.rr.al .ac{width:auto}.rr.al .mt+.an{margin-left:0}.rr.al .nn{gap:.375rem}.rr.al .an,.pz3 .tx .an,.pz3 .s1x .tx .an{color:#fff!important}
+.pz3 .tx .an:first-child{font-size:.78125rem}.pz3 .tx .mt{font-size:.875rem}.pz3 .s1x .tx .mt{font-size:1rem}.pz3 .s1x .tx .an{font-size:.8125rem}
+.inc{position:absolute;right:.5rem;top:.5625rem;font-size:.75rem;font-weight:700;line-height:1.15;text-align:right;color:#9DBDF5}.g4 section:first-child .pz3 .sm-pic i{font-size:1.125rem!important}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
