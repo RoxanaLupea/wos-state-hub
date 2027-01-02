@@ -130,6 +130,7 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 05:53: "If the academies are not included they should be in the ranking": with the switch off every academy and CAT (Meowwww) has its own place (drawn: svs-page-with-battle-switches-off.py).
   "At least say how many farms the players used to get the points": "6 farms" beside the points in the lists, on the podium on the picture's lower edge with the alliance in the corner.
   05:54: "Cat top and dvl can be under the main alliance, just don't screw everything because of it": on the podium a small line under the main tag, the podium's height unchanged. Waits for her yes.
+  Her, 06:00: "There's not even a little space between lines": 4px between the rows of every list, 3px between the podium's lines (the podium 9px taller for it). Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

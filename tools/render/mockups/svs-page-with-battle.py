@@ -237,6 +237,8 @@ CSS+="""
 .rr.pl:not(.al){grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 1.9375rem 2.875rem 5.375rem!important}.rr.pl:not(.al) .ac{text-align:right;white-space:nowrap}.w2 .inc{right:.3125rem;font-size:.6875rem}.sm .rr .ac{font-size:.75rem}
 .w2 .inc{right:.4375rem;top:.5625rem;font-size:.75rem;font-weight:800}.w2 .them .inc{color:#F2A0A3}.w2 .pz3 .crn{background:#33456d!important;font-size:.6875rem}
 .und{font-size:.6875rem;font-weight:700;line-height:1;color:#9DBDF5;margin:-.0625rem 0 .0625rem}.w2 .inc{font-size:.625rem;right:.1875rem;letter-spacing:-.01em}.g4 section:first-child .pz3 .fa:has(.logo){top:-1.6875rem}.g4 section:first-child .pz3 .s1x .fa:has(.logo){top:-1.875rem}
+.rr{height:1.875rem;margin-bottom:.25rem}
+.pz3>div{height:6rem}.pz3>.s1x{height:7.125rem}.pz3 .tx,.pz3 .s1x .tx{gap:.1875rem;bottom:.5rem}.und{margin:0}.ls,.g4 section:first-child .ls{height:28.9375rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:

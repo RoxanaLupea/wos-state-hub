@@ -430,3 +430,4 @@ Mistakes: 50
 - 2 Jan 05:45: alliances without a logo had their tag twice, as a tile and as text ("Nothing shown twice" is on the checklist); seen and sent anyway.
 - 2 Jan 05:48: she asked why the included tags were missing; I deleted the names instead of adding the tags. A question is answered, not turned into the opposite change.
 - 2 Jan 05:38-05:52: seven drawings of the alliance line in a row, each fixing her last words and breaking the ones before. Before redrawing: list everything she said about that part and check the drawing against all of it.
+- 2 Jan 06:00: rows and the podium's lines touched ("Items never touch" is on the checklist).
