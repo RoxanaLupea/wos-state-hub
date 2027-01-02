@@ -59,13 +59,12 @@ def dayl(p):
     d=ALD.get(p['t']+str(p['s'])); return f'<div class="dl">{"<small>"+M1(d["plus"])+"</small>" if d["plus"] else ""}<strong>{d["own"]:,}</strong></div>' if d else ''
 
 SH={k:'data:image/png;base64,'+base64.b64encode(open(f'/home/claude/wos-state-hub/public/images/results/podium-{k}.png','rb').read()).decode() for k in (1,2,3)}
+CROWN='<svg class="cw" viewBox="0 0 32 20"><path d="M3 18 1 5l8 5.5L16 1l7 9.5L31 5l-2 13z" fill="#F4CF63" stroke="#8A5A12" stroke-width="1.2" stroke-linejoin="round"/></svg>'
 def podium3(R,al,H=0):
-    o=f'<div class="shs{" al3s" if al else ""}">'
+    o='<div class="stg">'
     for k in (1,0,2):
-        p=R[k]; src=LG(p['logo']) if p.get('logo') else AV(p['av']) if p['av'] else ''
-        face=f'<img src="{src}">' if src else f'<b>{e(p["t"] if al else next(x for x in p["n"] if x.isalnum()).upper())}</b>'
-        extra=f'<small class="plus">{M1(p["plus"])}</small>' if p['plus'] else ('' if p['t']==p['n'] else f'<small class="tg">{p["t"]}</small>')
-        o+=f'<div class="sh s{k+1} {side(p)}"><div class="fr"><img class="bg" src="{SH[k+1]}"><div class="fc{" lg2" if p.get("logo") else ""}">{face}</div></div><div class="nm4"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong></div>'
+        p=R[k]; extra=f'<small class="plus">{M1(p["plus"])}</small>' if p['plus'] else ('' if p['t']==p['n'] or al else f'<small class="tg">{p["t"]}</small>')
+        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{CROWN if k==0 else ""}{pic(p)}</div><div class="nm5"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong><div class="blk"><span>{k+1}</span></div></div>'
     return o+'</div>'
 def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
@@ -112,11 +111,16 @@ CSS+="""
 .cs{display:flex;align-items:center;gap:1rem;margin-top:.5rem}.cs img{width:9.5rem;height:auto;filter:drop-shadow(0 .25rem .5rem rgba(0,0,0,.5))}.cs .win{font-size:2rem;font-weight:900;color:#9DBDF5;line-height:1}.bt .svs-holds{margin-top:.5rem;gap:.625rem}.bt h5{margin-top:1rem!important}.pz{display:flex;align-items:center;gap:.625rem;margin-top:.375rem}.pz img{height:2.75rem}.pz b{font-size:1.0625rem;font-weight:800;color:#fff}.pz .tg{color:#9DBDF5;font-size:.875rem}
 .shs{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;margin:-.875rem -.375rem .5rem;column-gap:0}.sh{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}.fr{position:relative;width:7.125rem}.s1 .fr{width:9.5rem;z-index:2}.fr .bg{display:block;width:100%;filter:drop-shadow(0 .25rem .375rem rgba(0,0,0,.5))}.fc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;clip-path:polygon(20% 15%,33% 15%,39% 27%,61% 27%,67% 15%,80% 15%,80.5% 82%,50% 92.5%,19.5% 82%)}.s1 .fc{clip-path:polygon(23.5% 15%,38.5% 15%,43% 25.5%,57.5% 25.5%,62% 15%,76% 15%,76% 82%,50% 92%,23.5% 82%)}.fc img{position:absolute;left:18%;top:14%;width:64%;height:79%;object-fit:cover}.s1 .fc img{left:22.5%;top:14%;width:55%;height:79%}.fc.lg2{clip-path:none}.fc.lg2 img,.s1 .fc.lg2 img{position:static;width:auto;height:60%;margin-top:11%;object-fit:contain;filter:drop-shadow(0 .125rem .25rem rgba(0,0,0,.6))}.fc b{margin-top:14%;font-size:1.25rem;font-weight:900;color:#fff;text-shadow:0 1px .1875rem rgba(0,0,0,.6)}.s1 .fc b{font-size:1.625rem}
 .nm4{display:flex;align-items:baseline;justify-content:center;gap:.3125rem;max-width:100%;margin-top:.1875rem;white-space:nowrap;line-height:1.2}.nm4{letter-spacing:-.005em}.nm4 b{font-size:.8125rem;font-weight:800;color:#fff}.nm4 small{font-size:.71875rem;font-weight:700}.nm4 .plus{color:#A9C6F7}.sh>strong{font-size:.9375rem;font-weight:800;line-height:1.2;color:#9DBDF5}.sh.them>strong{color:#F2A0A3}.s1 .nm4 b{font-size:.90625rem}.al3s .sh:not(.s1) .tg{display:none}.s1>strong{font-size:1.125rem;font-weight:900}
+.stg{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;margin:-.75rem 0 .25rem}.sd{--m:201,214,238;display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}.sd.d1{--m:244,207,99}.sd.d3{--m:226,160,112}
+.fa{position:relative}.fa .sm-pic{width:4rem;height:4rem;box-shadow:0 0 0 .125rem #0f1626,0 0 0 .25rem var(--ours),0 .375rem .75rem rgba(0,0,0,.5)}.them .fa .sm-pic{box-shadow:0 0 0 .125rem #0f1626,0 0 0 .25rem var(--theirs),0 .375rem .75rem rgba(0,0,0,.5)}.d1 .fa .sm-pic{width:5rem;height:5rem}.fa .sm-pic.logo{height:4.5rem}.d1 .fa .sm-pic.logo{height:5.25rem}.fa .sm-pic.logo{box-shadow:none;filter:drop-shadow(0 .25rem .375rem rgba(0,0,0,.5))}.fa .sm-pic i{font-size:1.125rem}.cw{position:absolute;left:50%;top:-.9375rem;width:1.875rem;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 .0625rem .125rem rgba(0,0,0,.6))}
+.nm5{display:flex;align-items:baseline;justify-content:center;gap:.3125rem;max-width:100%;margin-top:.4375rem;white-space:nowrap;line-height:1.2}.nm5 b{font-size:.84375rem;font-weight:800;color:#fff}.nm5 small{font-size:.71875rem;font-weight:700}.nm5 .plus{color:#A9C6F7}.d1 .nm5 b{font-size:.9375rem}.sd>strong{font-size:.90625rem;font-weight:800;line-height:1.2;color:#fff}.d1>strong{font-size:1.0625rem;font-weight:900}
+.blk{position:relative;width:100%;margin-top:.75rem;display:flex;justify-content:center;background:linear-gradient(180deg,rgba(var(--m),.34),rgba(var(--m),.04))}.blk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:.4375rem;background:rgba(var(--m),.72)}.blk span{font-weight:900;line-height:1;color:rgb(var(--m));text-shadow:0 .125rem .25rem rgba(0,0,0,.45)}
+.d1 .blk{height:3.125rem;box-shadow:0 -.5rem 1.5rem -.5rem rgba(244,207,99,.35)}.d1 .blk span{font-size:2.5rem;margin-top:.3125rem}.d1 .blk::before{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}.d2 .blk{height:2.125rem}.d2 .blk span{font-size:1.625rem;margin-top:.25rem}.d2 .blk::before{clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}.d3 .blk{height:1.625rem}.d3 .blk span{font-size:1.3125rem;margin-top:.1875rem}.d3 .blk::before{clip-path:polygon(0 0,90% 0,100% 100%,0 100%)}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    V=[('laptop-shields',1864,950,1,body)]
+    V=[('laptop-podium',1864,950,1,body)]
     for n,w,h,sc,body in V:
         pg=page.open_site(b,port,w,h,sc); pg.evaluate("v=>localStorage.setItem('stateHub.preferences',v)",json.dumps(PREFS)); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000); pg.evaluate(L)
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)

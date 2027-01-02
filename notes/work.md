@@ -86,6 +86,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the day under it), Players Total, Players the day, Battle (castle, holds, president; drawn with 5 Dec's numbers). Drawing: tools/render/mockups/svs-page-with-battle.py.
   Her, 04:31: "The podium is shit, that is not good design, why is 1st so bad?": the top 3 are now her own shields (results/podium-1..3, as on Championship and
   Canyon) with the face or logo inside, name and points under. Same drawing. Waits for her yes; the phone page would take the shields too, if she says so.
+  Her, 04:34, on the shields: "this is a million times worse" (refused). Redrawn from real leaderboards: three steps that touch, with a lit top and only the place
+  number on them, fading into the list; the person stands on the step with name and points under the picture, ring in the state's colour, 1st bigger with a crown.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
