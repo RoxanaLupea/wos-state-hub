@@ -56,6 +56,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   farms to their profiles ... smart ... follow our style, just lists are basic". Second mockup sent: score and split bar, a strip All, I-V with each day's
   lead, your own block (place, days, farms, Add farm), Players and Alliances, All / #1458 / alliance as the game's filter, switch With farms (off: as in
   the game, farms on their own rows), podium by size, rows with a bar. Waits for her yes; nothing built.
+- Her, 2 Jan 03:18: "We're wasting a lot of space on the left side": on the computer the score, days and own block are one band on top, the rankings
+  under it over the whole width. 03:20: "CAT counts for top": CAT's 314,860,173 of day III is added to TOP (with top) when farms and academies are counted.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
