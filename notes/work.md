@@ -61,7 +61,10 @@ in git log and notes/work-history.md (the old version of this file, kept in case
 - Her, 2 Jan 03:22: "The day be day needs to have the points for each day, the - under, and the total the same, so all will go": days I-V show both
   states' points with the difference under, the total on top the same and tapped for all days, no All tile. 03:23: "The rank for the players should be
   without farms": opens by own points, the rank is always the game's, farms' total under; With farms only reorders. Alliances: With academy, CAT in TOP.
-  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Waits for her yes.
+  The drawing: tools/render/mockups/svs-prep-page.py (and .css). Her yes 03:27, with bigger pictures on the podium.
+- BUILT 2 Jan, pushed to PREVIEW (src/ui/svs-prep-page.ts, svs-prep-standings.ts, src/data/svs-prep-points.ts; a test). Opens from the Prep cell of the SvS in
+  State, Results. WAITS FOR HER YES: supabase/svs-prep-page.sql (the page may read the points, members only; players' picture addresses kept). Until it is
+  applied nothing shows on the preview. Tried on the real database and undone: nobody signed in gets nothing, a member 506 players, 56 alliances.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
