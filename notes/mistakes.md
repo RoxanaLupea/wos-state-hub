@@ -422,3 +422,5 @@ Mistakes: 50
   in the data before they are shown or released.
 - 2 Jan 04:02: asked only for bigger pictures on the podium, made them bigger and let them push every list lower ("i said nothing should change"). An "ok, but X" changes X alone:
   measure that everything else stays where it was before showing it.
+- 2 Jan 04:31: drew a podium of plain blue and red boxes for the SvS page through many versions, with her own podium shields already the site's standard on
+  Championship and Canyon. Before drawing any element, look for it on the site first (standards first).

@@ -84,6 +84,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 04:26: "I like the top bar, I mentioned the battle and I still see no space for it / This is not really easy to read or even understand"; 04:27: "it's
   because how wide they are and because of how number are displayed on 2 rows". Redrawn: narrow lists, one line and one number each, columns Alliances (Total,
   the day under it), Players Total, Players the day, Battle (castle, holds, president; drawn with 5 Dec's numbers). Drawing: tools/render/mockups/svs-page-with-battle.py.
+  Her, 04:31: "The podium is shit, that is not good design, why is 1st so bad?": the top 3 are now her own shields (results/podium-1..3, as on Championship and
+  Canyon) with the face or logo inside, name and points under. Same drawing. Waits for her yes; the phone page would take the shields too, if she says so.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

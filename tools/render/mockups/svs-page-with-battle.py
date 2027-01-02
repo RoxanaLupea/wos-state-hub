@@ -58,11 +58,14 @@ tg=lambda p:'' if p['t']==p['n'] else f'<small class="tg">{p["t"]}</small>'
 def dayl(p):
     d=ALD.get(p['t']+str(p['s'])); return f'<div class="dl">{"<small>"+M1(d["plus"])+"</small>" if d["plus"] else ""}<strong>{d["own"]:,}</strong></div>' if d else ''
 
-def podium3(R,al,H=3.1):
-    val=lambda p:p['own']+(p['plus'] if al else 0); top=val(R[0]); o='<div class="pp3">'
+SH={k:'data:image/png;base64,'+base64.b64encode(open(f'/home/claude/wos-state-hub/public/images/results/podium-{k}.png','rb').read()).decode() for k in (1,2,3)}
+def podium3(R,al,H=0):
+    o=f'<div class="shs{" al3s" if al else ""}">'
     for k in (1,0,2):
-        p=R[k]; h=max(1.5,val(p)/top*H)
-        o+=f'<div class="{side(p)} q{k+1}"><b>{e(p["n"])}</b><small class="tg">{p["t"]}{" <i>"+M1(p["plus"])+"</i>" if p["plus"] else ""}</small><span class="pw">{pic(p)}<i>{k+1}</i></span><div class="sp" style="height:{h:.2f}rem"><strong>{p["own"]:,}</strong></div></div>'
+        p=R[k]; src=LG(p['logo']) if p.get('logo') else AV(p['av']) if p['av'] else ''
+        face=f'<img src="{src}">' if src else f'<b>{e(p["t"] if al else next(x for x in p["n"] if x.isalnum()).upper())}</b>'
+        extra=f'<small class="plus">{M1(p["plus"])}</small>' if p['plus'] else ('' if p['t']==p['n'] else f'<small class="tg">{p["t"]}</small>')
+        o+=f'<div class="sh s{k+1} {side(p)}"><div class="fr"><img class="bg" src="{SH[k+1]}"><div class="fc{" lg2" if p.get("logo") else ""}">{face}</div></div><div class="nm4"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong></div>'
     return o+'</div>'
 def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
@@ -107,11 +110,13 @@ CSS+="""
 .pp3 .sp{width:100%;justify-content:center;padding:0 0 .125rem;margin-top:0;min-height:2.25rem;border-radius:.5rem .5rem .1875rem .1875rem}.pp3 .sp strong,.pp3 .q1 .sp strong{margin:0;font-size:.9375rem!important;line-height:1.2}.pp3 .q1 .sp strong{font-size:1rem!important}
 .rr{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) auto auto!important;column-gap:.5rem;height:1.9375rem;padding-right:.375rem}.rr .pls{font-size:.75rem;font-weight:700;color:#A9C6F7}.rr>strong{font-size:.9375rem}
 .cs{display:flex;align-items:center;gap:1rem;margin-top:.5rem}.cs img{width:9.5rem;height:auto;filter:drop-shadow(0 .25rem .5rem rgba(0,0,0,.5))}.cs .win{font-size:2rem;font-weight:900;color:#9DBDF5;line-height:1}.bt .svs-holds{margin-top:.5rem;gap:.625rem}.bt h5{margin-top:1rem!important}.pz{display:flex;align-items:center;gap:.625rem;margin-top:.375rem}.pz img{height:2.75rem}.pz b{font-size:1.0625rem;font-weight:800;color:#fff}.pz .tg{color:#9DBDF5;font-size:.875rem}
+.shs{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;margin:-.875rem -.375rem .5rem;column-gap:0}.sh{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}.fr{position:relative;width:7.125rem}.s1 .fr{width:9.5rem;z-index:2}.fr .bg{display:block;width:100%;filter:drop-shadow(0 .25rem .375rem rgba(0,0,0,.5))}.fc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;clip-path:polygon(20% 15%,33% 15%,39% 27%,61% 27%,67% 15%,80% 15%,80.5% 82%,50% 92.5%,19.5% 82%)}.s1 .fc{clip-path:polygon(23.5% 15%,38.5% 15%,43% 25.5%,57.5% 25.5%,62% 15%,76% 15%,76% 82%,50% 92%,23.5% 82%)}.fc img{position:absolute;left:18%;top:14%;width:64%;height:79%;object-fit:cover}.s1 .fc img{left:22.5%;top:14%;width:55%;height:79%}.fc.lg2{clip-path:none}.fc.lg2 img,.s1 .fc.lg2 img{position:static;width:auto;height:60%;margin-top:11%;object-fit:contain;filter:drop-shadow(0 .125rem .25rem rgba(0,0,0,.6))}.fc b{margin-top:14%;font-size:1.25rem;font-weight:900;color:#fff;text-shadow:0 1px .1875rem rgba(0,0,0,.6)}.s1 .fc b{font-size:1.625rem}
+.nm4{display:flex;align-items:baseline;justify-content:center;gap:.3125rem;max-width:100%;margin-top:.1875rem;white-space:nowrap;line-height:1.2}.nm4{letter-spacing:-.005em}.nm4 b{font-size:.8125rem;font-weight:800;color:#fff}.nm4 small{font-size:.71875rem;font-weight:700}.nm4 .plus{color:#A9C6F7}.sh>strong{font-size:.9375rem;font-weight:800;line-height:1.2;color:#9DBDF5}.sh.them>strong{color:#F2A0A3}.s1 .nm4 b{font-size:.90625rem}.al3s .sh:not(.s1) .tg{display:none}.s1>strong{font-size:1.125rem;font-weight:900}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    V=[('laptop-with-battle',1864,950,1,body)]
+    V=[('laptop-shields',1864,950,1,body)]
     for n,w,h,sc,body in V:
         pg=page.open_site(b,port,w,h,sc); pg.evaluate("v=>localStorage.setItem('stateHub.preferences',v)",json.dumps(PREFS)); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000); pg.evaluate(L)
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)
