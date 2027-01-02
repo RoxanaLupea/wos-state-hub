@@ -91,7 +91,7 @@ battle=f'<div class="bt"><div class="cs"><img src="{IM("map/sunfire-castle.webp"
 words=lambda w:'<span class="sc">'+''.join(f'<span class="{"on" if k==0 else ""}">{x}</span>' for k,x in enumerate(w))+'</span>'
 sw=lambda w,on:f'<label class="sw {"on" if on else ""}">{w}<i><i></i></i></label>'
 LOGO='<img class="lg" src="LOGO">'
-body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><small>Sat 2 Jan</small></div><div class="ph">SvS Preparation</div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
+body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><small>Mon 28 Dec – Sat 2 Jan</small></div><div class="ph">SvS Preparation</div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
 body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<span class="nf">Farms</span><button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
 def withfarms(R,G):
     have={p['n']:p for p in R}

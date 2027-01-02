@@ -426,3 +426,4 @@ Mistakes: 50
   Championship and Canyon. Before drawing any element, look for it on the site first (standards first).
 - 2 Jan 04:45: TOP was written differently from every other alliance (its tag left out because it equals the name) and sent without noticing; then asked her whether to fix it instead of fixing it.
 - 2 Jan 04:49: wrote farms after the alliance ("RUU + 13 farms") as if they were the alliance's, with the count of linked farms instead of counted ones, and asked her before fixing it: "Did I not ask you to think?"
+- 2 Jan 04:52: the preparation page said "Sat 2 Jan", the battle's day, for a prep that runs Mon 28 Dec to Sat 2 Jan; missed in the review too.
