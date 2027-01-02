@@ -60,13 +60,18 @@ def dayl(p):
 
 SH={k:'data:image/png;base64,'+base64.b64encode(open(f'/home/claude/wos-state-hub/public/images/results/podium-{k}.png','rb').read()).decode() for k in (1,2,3)}
 CROWN='<svg class="cw" viewBox="0 0 32 20"><path d="M3 18 1 5l8 5.5L16 1l7 9.5L31 5l-2 13z" fill="#F4CF63" stroke="#8A5A12" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+WITH={'DVL':'+ dvl','TOP':'+ top + CAT','RUU':'+ ruu','SKY':'+ abc'}
+def joined(R,day=0):
+    for p in R:
+        if p['plus']: p['own']+=p['plus']; p['plus']=0; p['add']=WITH[p['t']].replace(' + CAT','') if day else WITH[p['t']]
+    return sorted(R,key=lambda p:-p['own'])
 def podium3(R,al,H=0):
     o='<div class="stg">'
     for k in (1,0,2):
-        p=R[k]; extra=f'<small class="plus">{M1(p["plus"])}</small>' if p['plus'] else ('' if p['t']==p['n'] or al else f'<small class="tg">{p["t"]}</small>')
-        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}</div><span class="plc">{k+1}</span><div class="nm5"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong></div>'
+        p=R[k]; who=('' if p['t']==p['n'] else p['t'])+(' '+p['add'] if p.get('add') else '')
+        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}</div><span class="plc">{k+1}</span><div class="nm5"><b>{e(p["n"])}</b></div><small class="tg wh">{who or "&nbsp;"}</small><strong>{p["own"]:,}</strong></div>'
     return o+'</div>'
-def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
+def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}{"<small class=tg>"+p["add"]+"</small>" if p.get("add") else ""}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
 def score(d):
     a,b=ST[d]; df=a-b; sg="+" if df>0 else "−"
@@ -75,7 +80,7 @@ def score(d):
     return f'<div class="dy {"won" if df>0 else "lost"}{" on" if d==5 else ""}"><h4>{RO[d]}{"<i class=live></i>" if d==5 else ""}<small>{DAY[d]}</small></h4>{inner}</div>'
 def my(d):
     rk,own,fa=ME[d]
-    return f'<div class="my"><b>{f"#{rk}" if rk else "–"}</b><strong>{f"{own:,}" if own else ""}</strong><small>{M1(fa)}</small></div>'
+    return f'<div class="my"><b>{f"#{rk}" if rk else "–"}</b><strong>{f"{own:,}" if own else "&nbsp;"}</strong><small>+{fa:,}</small></div>'
 HOLDS=[('ours','DVL',14015),('theirs','THE',3606),('ours','ICE',367)]
 t=lambda x:f'{x//3600:02d}:{x%3600//60:02d}:{x%60:02d}'
 EV='file:///home/claude/wos-state-hub/public/images/'
@@ -85,9 +90,19 @@ words=lambda w:'<span class="sc">'+''.join(f'<span class="{"on" if k==0 else ""}
 sw=lambda w,on:f'<label class="sw {"on" if on else ""}">{w}<i><i></i></i></label>'
 LOGO='<img class="lg" src="LOGO">'
 body=f'<div class="g1"><div class="ti">{LOGO}<div><h2><em>#1458</em> vs <u>#1550</u></h2><small>Sat 2 Jan</small></div><div class="ph">SvS Preparation</div></div>{score(0)}<div class="d5">{"".join(score(d) for d in range(1,6))}</div></div>'
-body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
-AT=parse(AD[0],0,1); AV5=parse(AD[5],5,1)
-body+=f'<div class="g4"><section><header><h3>Alliances</h3>{sw("With academy",1)}</header><h5>Total</h5>{lst(AT,1,10)}<h5>Day V<small>Power Boost</small></h5>{"".join(line(k,p) for k,p in enumerate(AV5[:7],1))}</section><section class="w2"><header><h3>Players</h3>{words(["All","#1458","DVL"])}{sw("With farms",0)}</header><div><div><h5>Total</h5>{lst(parse(PL[0],0,0),0)}</div><div><h5>Day V<small>Power Boost</small></h5>{lst(parse(PL[5],5,0),0)}</div></div></section><section class="be"><header><h3>Battle</h3></header>{battle}</section></div>'
+body+=f'<div class="g2"><div class="mw">{pic(dict(n="M",av="rox"),"mb")}<div><b>Mistress Rox</b><div class="fx">{"".join(pic(dict(n=f,av=f),"tiny") for f in foxes)}<span class="nf">7 farms</span><button class="add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Add farm</button></div></div></div>{my(0)}<div class="d5">{"".join(my(d) for d in range(1,6))}</div></div>'
+def withfarms(R,G):
+    have={p['n']:p for p in R}
+    for n,t,own,farm,nf in G:
+        p=have.get(n) or dict(n=n,t=t,s=US,own=own,plus=0,av='boombastic' if 'Boomb' in n else None)
+        if n not in have: R.append(p)
+        p['own']=own+farm; p['add']=f'+ {nf} farms' if nf>1 else '+ 1 farm'
+    for p in R: p['plus']=0
+    return sorted([p for p in R if p['t']!='dvl'],key=lambda p:-p['own'])
+P0=withfarms(parse(PL[0],0,0),[('Mr Boombastic','DVL',101784044,492661419,9),('DATE army 主 DATE','RUU',124675514,439530720,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',251133229,87918039,4),('Mistress Rox','DVL',131790319,142176564,7)])
+P5=withfarms(parse(PL[5],5,0),[('Mr Boombastic','DVL',4577479,41659298,9),('DATE army 主 DATE','RUU',7166352,20443855,13),('Lȏ̈яᴅ DαԀԀყ Tıғ','DVL',28628160,10274005,4)])
+AT=joined(parse(AD[0],0,1)); AV5=joined(parse(AD[5],5,1),5)
+body+=f'<div class="g4"><section><header><h3>Alliances</h3>{sw("With academy",1)}</header><h5>Total</h5>{lst(AT,1,10)}<h5>Day V<small>Power Boost</small></h5>{"".join(line(k,p) for k,p in enumerate(AV5[:6],1))}</section><section class="w2"><header><h3>Players</h3>{words(["All","#1458","DVL"])}{sw("With farms",1)}</header><div><div><h5>Total</h5>{lst(P0,0,17)}</div><div><h5>Day V<small>Power Boost</small></h5>{lst(P5,0,17)}</div></div></section><section class="be"><header><h3>Battle</h3></header>{battle}</section></div>'
 CSS+="""
 .sm.dz{display:block}.sm .mini{height:.25rem;border-radius:1rem;background:linear-gradient(90deg,var(--ours-deep),var(--ours) var(--s),var(--theirs) var(--s),var(--theirs-deep))}.won em{color:#9DBDF5}.lost em{color:#F2A0A3}.sm strong{font-variant-numeric:tabular-nums}
 .g1,.g2{display:grid;grid-template-columns:15rem 24.5rem minmax(0,1fr);column-gap:1.25rem;align-items:center}.d5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:.375rem}
@@ -119,6 +134,9 @@ CSS+="""
 .stg{grid-template-columns:1fr 1.32fr 1fr!important;column-gap:.3125rem!important;margin:-.625rem 0 .625rem}.sd{position:relative;padding:0 .25rem .4375rem;border-radius:1rem;background:linear-gradient(165deg,rgba(var(--m),.30),rgba(var(--m),.06) 62%),rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(var(--m),.26),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -.1875rem 0 rgba(var(--m),.75),0 .5rem 1.25rem rgba(0,0,0,.22)}
 .fa{margin-top:-2rem}.d1 .fa{margin-top:-2.5rem}.fa .sm-pic,.them .fa .sm-pic{box-shadow:0 .25rem .625rem rgba(0,0,0,.45)!important}.fa .sm-pic.logo{box-shadow:none!important}.sd.d1{padding-bottom:.8125rem}.sd .nm5 b{font-size:.8125rem}.sd.d1 .nm5 b{font-size:.875rem;letter-spacing:-.005em}.nm5 .plus{letter-spacing:-.01em}.sd.d1>strong{font-size:1.1875rem}.sd.d2{padding-bottom:.5625rem}
 .plc{position:absolute;left:.625rem;top:.3125rem;font-size:1.25rem;font-weight:900;line-height:1;color:rgb(var(--m))}.d1 .plc{font-size:1.625rem;top:.375rem}.nm5{margin-top:.375rem}.stg{padding-top:2.5rem}.d1 .nm5{margin-top:.5rem}
+.g2 .my{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.4375rem;row-gap:.1875rem;align-items:baseline}.g2 .my small{grid-column:2;text-align:right;font-size:.8125rem;font-weight:800;color:#A9C6F7;line-height:1.25rem}.g2>.my small{font-size:1rem}.g2 .my strong{min-height:1.25rem;text-align:right}.g2 .my b{line-height:1.25rem}.g2 .my strong{line-height:1.25rem}.nf{margin-left:.5rem;font-size:.8125rem;font-weight:800;color:#A9C6F7;white-space:nowrap}.g2 .mw b{line-height:1.25rem}.g2 .fx{margin-top:.1875rem;height:1.25rem}.g2 .add{margin-left:.625rem!important;white-space:nowrap}.g2 .sm-pic.tiny{width:1.125rem;height:1.125rem}
+.stg{grid-template-columns:1fr 1.1fr 1fr!important}.wh{font-size:.75rem;font-weight:700;line-height:1.1;margin:.0625rem 0 .125rem;white-space:nowrap}.sd{padding-left:0;padding-right:0}.sd .nm5 b{letter-spacing:-.01em}.nm5{margin-top:.3125rem!important}.nn{white-space:nowrap}.nn small{flex:none}.g2 .nf{margin-left:.875rem}.g2 .my b,.g2 .my strong{min-width:0}.g2 .d5 .my{grid-template-columns:2.5rem 5.5rem}.g2 .d5 .my b{text-align:right}
+.g4 section:first-child .sd.d1>strong{font-size:1.0938rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:

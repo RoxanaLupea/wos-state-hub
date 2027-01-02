@@ -90,6 +90,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   number on them, fading into the list; the person stands on the step with name and points under the picture, ring in the state's colour, 1st bigger with a crown.
   Her, 04:36: "Better, but that drawing does not match our style, it shouldn't be a literal podium": now three glass cards with the panels' light edge, in gold,
   silver and bronze, the picture over the card's top edge, place in the corner, 1st wider, higher and with the biggest number; no steps, no crown. Waits for her yes.
+  Her, 04:40: "The points from the academies are hard to read or understand", "Farms too": no more "+619.8M". With the switch on there is one number, all added together,
+  and who is in it stands beside the name ("DVL + dvl", "DVL + 7 farms"); off, only their own. Her own card: her points, and right under them the farms' points in full. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
