@@ -51,6 +51,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   "Not in the stupid card, state results". Mockup sent 01:5x: its own page in State, Results, Players and Alliances; waits for her yes, nothing built.
   Counted by furnace: FC4 and up all, FC2-FC3 half, lower none. Farms only as linked on the site (game_accounts); main and academy alliance as one.
   Other alliances below the top 200 are not known: "+" = at least. 92.8M of the difference has no known account yet.
+- Her, 2 Jan 02:34: "the actual points and the under the farm total contribution"; 02:41: "all the views, per day, totals, as they are in the game,
+  alliance and players ... a way to swap between the order based on mains and then mains with farms ... a shortcut for people to be able to add their
+  farms to their profiles ... smart ... follow our style, just lists are basic". Second mockup sent: score and split bar, a strip All, I-V with each day's
+  lead, your own block (place, days, farms, Add farm), Players and Alliances, All / #1458 / alliance as the game's filter, switch With farms (off: as in
+  the game, farms on their own rows), podium by size, rows with a bar. Waits for her yes; nothing built.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
