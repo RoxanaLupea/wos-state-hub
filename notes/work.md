@@ -118,6 +118,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   written tag (large, the side's colour), name (smaller), academies (small): "RUU name ruu"; a name that is only the tag again is not repeated (TOP top CAT). Waits for her yes.
   Her, 05:45: "Why are they doubled?" (a tile with the tag beside the tag): no pictures in the alliance list, tag, name, academies; logos on the podium only, and there an alliance
   without a logo has its tag in the picture's place and only the name under it. Waits for her yes.
+  Her, 05:47: "DVL DEVILEMPIRE dvl / Does that make sense? Then for top?": the academies are not written any more, the switch Add academy points says it, as for the farms: DVL DEVILEMPIRE, TOP.
+  CAT's day III points stay in TOP with the switch on. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

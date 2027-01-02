@@ -89,7 +89,7 @@ def tags(p,day=0):
     return p['t']+''.join(f'<em>{t}</em>' for t in more)
 def named(p,day=0,lone=False):
     nm='' if p['n']==p['t'] else f'<b class="an">{e(p["n"])}</b>'
-    ac=' '.join(t for t in TAGS[p['t']] if not(day and t=='CAT')) if p.get('add') else ''
+    ac=''
     return ('' if lone and nm else f'<b class="mt">{p["t"]}</b>')+nm+(f'<small class="ac">{ac}</small>' if ac else '')
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
@@ -225,6 +225,7 @@ CSS+="""
 .sm .mt{font-size:.90625rem;font-weight:900;color:#9DBDF5}.sm .them .mt{color:#F2A0A3}.rr .nn .an{font-size:.8125rem;font-weight:700;color:#fff}.sm .ac{font-size:.75rem;font-weight:700;color:#9DBDF5;opacity:.85}
 .pz3 .tx .al1{display:flex;align-items:baseline;justify-content:center;gap:.25rem;white-space:nowrap}.pz3 .tx .mt{font-size:.875rem}.pz3 .tx .an{font-size:.6875rem;font-weight:700}.pz3 .tx .ac{font-size:.6875rem;line-height:1}.pz3 .s1x .tx .mt{font-size:1rem}.pz3 .s1x .tx .an{font-size:.71875rem}
 .rr.al{grid-template-columns:1.375rem minmax(0,1fr) 0 6.125rem!important}.rr.al .nn{padding-left:.25rem}.rr.al .mt{min-width:2.25rem}.pz3 .tx .an:first-child{font-size:.78125rem;font-weight:800}
+.pz3 .tx .an{font-size:.75rem}.pz3 .s1x .tx .an{font-size:.8125rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
