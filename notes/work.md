@@ -78,6 +78,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 04:11: no space for #1, all higher, "too much empty blue, the pics can overlap with it more", "we should be able to pick the days", alliances on the
   left, her points not in the total's card, "we might consider that we want to keep the battle results here too". Redrawn so, with Preparation / Battle under
   the title; what the Battle part shows is hers to say (saved per SvS: who won, who held the castle and how long, the president).
+  Her, 04:16: "Please make a analysis of how you utilise the space in that page, I need a competent critique"; 04:18, on the proposal: "Give it a go". Redrawn:
+  the score biggest, days beside it and the only place to pick the day, one alliance list with Total and the day, players Total and the day, the number beside
+  the name and the bar after it, DVL tinted, own place and points together. Drawing: tools/render/mockups/svs-prep-score-leads.py. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
