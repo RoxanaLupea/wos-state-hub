@@ -424,3 +424,4 @@ Mistakes: 50
   measure that everything else stays where it was before showing it.
 - 2 Jan 04:31: drew a podium of plain blue and red boxes for the SvS page through many versions, with her own podium shields already the site's standard on
   Championship and Canyon. Before drawing any element, look for it on the site first (standards first).
+- 2 Jan 04:45: TOP was written differently from every other alliance (its tag left out because it equals the name) and sent without noticing; then asked her whether to fix it instead of fixing it.

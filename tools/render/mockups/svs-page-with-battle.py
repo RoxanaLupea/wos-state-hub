@@ -68,10 +68,12 @@ def joined(R,day=0):
 def podium3(R,al,H=0):
     o='<div class="stg">'
     for k in (1,0,2):
-        p=R[k]; who=('' if p['t']==p['n'] else p['t'])+(' '+p['add'] if p.get('add') else '')
+        p=R[k]; who=p['t']+(' '+p['add'] if p.get('add') else '')
         o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}</div><span class="plc">{k+1}</span><div class="nm5"><b>{e(p["n"])}</b></div><small class="tg wh">{who or "&nbsp;"}</small><strong>{p["own"]:,}</strong></div>'
     return o+'</div>'
-def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}{"<small class=tg>"+p["add"]+"</small>" if p.get("add") else ""}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
+def line(k,p):
+    al='logo' in p; who=p['t']+(' '+p['add'] if p.get('add') else '')
+    return f'<div class="rr {side(p)}{" al" if al else ""}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{"" if al else f"<small class=tg>{who}</small>"}</span><small class="{"tg" if al else "pls"}">{who if al else ""}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
 def score(d):
     a,b=ST[d]; df=a-b; sg="+" if df>0 else "−"
@@ -137,6 +139,7 @@ CSS+="""
 .g2 .my{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.4375rem;row-gap:.1875rem;align-items:baseline}.g2 .my small{grid-column:2;text-align:right;font-size:.8125rem;font-weight:800;color:#A9C6F7;line-height:1.25rem}.g2>.my small{font-size:1rem}.g2 .my strong{min-height:1.25rem;text-align:right}.g2 .my b{line-height:1.25rem}.g2 .my strong{line-height:1.25rem}.nf{margin-left:.5rem;font-size:.8125rem;font-weight:800;color:#A9C6F7;white-space:nowrap}.g2 .mw b{line-height:1.25rem}.g2 .fx{margin-top:.1875rem;height:1.25rem}.g2 .add{margin-left:.625rem!important;white-space:nowrap}.g2 .sm-pic.tiny{width:1.125rem;height:1.125rem}
 .stg{grid-template-columns:1fr 1.1fr 1fr!important}.wh{font-size:.75rem;font-weight:700;line-height:1.1;margin:.0625rem 0 .125rem;white-space:nowrap}.sd{padding-left:0;padding-right:0}.sd .nm5 b{letter-spacing:-.01em}.nm5{margin-top:.3125rem!important}.nn{white-space:nowrap}.nn small{flex:none}.g2 .nf{margin-left:.875rem}.g2 .my b,.g2 .my strong{min-width:0}.g2 .d5 .my{grid-template-columns:2.5rem 5.5rem}.g2 .d5 .my b{text-align:right}
 .g4 section:first-child .sd.d1>strong{font-size:1.0938rem}
+.rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 4rem 6.375rem!important}.rr.al>.tg{white-space:nowrap}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
