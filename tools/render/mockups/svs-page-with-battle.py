@@ -83,16 +83,20 @@ def faces(p,day,room,al):
     w=20 if al else 18; st=23 if al else 14; n=len(L); fit=int((room-w)//st)+1
     if not al and n>fit: L=L[:fit-1]+[str(n)]
     return f'<span class="fcs {"ac" if al else ""}" style="width:{w+st*(len(L)-1):.1f}px">'+''.join(f'<i style="left:{k*st:.1f}px;z-index:{len(L)-k}">'+(f'<img src="{x}">' if x.startswith('data') else f'<u class="{"ct" if x.isdigit() else ""}">{x}</u>')+'</i>' for k,x in enumerate(L))+'</span>'
+TAGS={'DVL':['dvl'],'TOP':['top','CAT'],'RUU':['ruu'],'SKY':['abc']}
+def tags(p,day=0):
+    more=[t for t in TAGS[p['t']] if not(day and t=='CAT')] if 'logo' in p and p.get('add') else []
+    return p['t']+''.join(f'<em>{t}</em>' for t in more)
 def podium3(R,al,H=0,day=0):
     o='<div class="pz3">'
     for k in (1,0,2):
-        p=R[k]; add=p.get('add',''); more=faces(p,day,104 if k else 118,al)
-        tag='' if p.get('logo','x') is None else f'<span class="crn">{p["t"]}</span>'
+        p=R[k]; add=p.get('add',''); more=''
+        tag='' if p.get('logo','x') is None else f'<span class="crn">{tags(p,day)}</span>'
         o+=f'<div class="s{k+1}x {side(p)}"><div class="fa">{pic(p)}{tag}</div><span class="no">{k+1}</span><div class="tx"><b>{e(p["n"])}</b>{more}<strong>{p["own"]:,}</strong></div></div>'
     return o+'</div>'
 def line(k,p,day=0):
-    al='logo' in p; add=p.get('add',''); who=p['t']
-    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{faces(p,day,max(46,min(102,168-len(p['n'])*7.7)),al)}</span><small class="tg">{who}</small><strong>{p["own"]:,}</strong></div>'
+    al='logo' in p; add=p.get('add',''); who=tags(p,day)
+    return f'<div class="rr {side(p)} {"al pl" if al else "pl"}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b></span><small class="tg">{who}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99,day=0): return podium3(R,al,0,day)+'<div class="ls">'+''.join(line(k,p,day) for k,p in enumerate(R[3:],4))+'</div>'
 PICKS='<h5 class="dp"><button class="on tot">Total</button>'+''.join(f'<button>{RO[d]}</button>' for d in range(1,6))+'</h5>'
 DAYS='<h5 class="dp">Day'+''.join(f'<button class="{"on" if d==5 else ""}">{RO[d]}</button>' for d in range(1,6))+'<small>Power Boost</small></h5>'
@@ -208,6 +212,9 @@ CSS+="""
 .fcs u.ct{font-size:10px;font-weight:900;background:#33456d}.pz3 .fcs{margin:.1875rem 0 .125rem}.pz3>div{height:6.6875rem}.pz3>.s1x{height:7.6875rem}.ls,.g4 section:first-child .ls{height:28.375rem}
 .g2 .sm-pic.tiny{margin-left:-.3125rem}.g2 .sm-pic.tiny:first-child{margin-left:0}
 .fcs.me{height:20px}.fcs.me i{width:20px;height:20px}.pz3 .tx .fcs+strong{margin-top:.125rem}.pz3>div{height:6.8125rem}.pz3>.s1x{height:7.8125rem}.ls,.g4 section:first-child .ls{height:28.25rem}
+.crn{white-space:nowrap}.crn em,.rr>.tg em{font-style:normal;margin-left:.25rem;color:inherit;opacity:.8;font-size:inherit;font-weight:700}
+.rr.al{grid-template-columns:1.375rem 1.625rem minmax(0,1fr) 3.375rem 6.125rem!important}.rr>.tg{white-space:nowrap}
+.pz3>div{height:5.5rem}.pz3>.s1x{height:6.5625rem}.ls,.g4 section:first-child .ls{height:29.5rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:

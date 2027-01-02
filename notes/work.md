@@ -109,7 +109,9 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Then: one connected glass podium (2-1-3, 1st raised), whole pictures with a medal ring standing half out of it, place in the corner, tag on the picture's edge, name, farms and points
   at the bottom. Waits for her yes.
   Her, 05:07: "No, I hate that all we can do is write +": no more "+ academy" / "+ 6 farms": the farms' own small pictures after the name, most points first (as many as fit,
-  then a tile with how many in all), the academies' logos the same way (ruu and CAT have no logo: a tile with the tag); her card's farm points without the +. Waits for her yes.
+  then a tile with how many in all), the academies' logos the same way (ruu and CAT have no logo: a tile with the tag); her card's farm points without the +. REFUSED 05:38.
+  Her, 05:38: "Just write the tags instead of the logos of academies, no pics for the farms, it creates an extra row that's not necessary": tags side by side (DVL dvl, TOP top CAT) in
+  the tag's place; nothing by the players for farms; the podium is two lines of text again. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
