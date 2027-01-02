@@ -3,6 +3,7 @@
 // glass halves with VS between the alliances, the two totals, the five reward rows, then the MVPs
 // as players. Edit puts a small box on each value in the same layout (the site's editing rule);
 // Cancel and Save sit on the tab line. It is also the template for Tundra Arms League's games.
+import { fitNames } from './fit-names.ts';
 import { currentName, currentTag } from '../data/current-players.ts';
 import './foundry-result.css';
 import { escapeForPage } from './escape.ts';
@@ -277,30 +278,13 @@ export function podiumShields(places: PodiumPlace[]): string {
   return `<div class="cc-shields">${shield(places[1], 2)}${shield(places[0], 1)}${shield(places[2], 3)}</div>`;
 }
 
-// Names always whole (her, 28 Dec: "make sure the names fit"): one wider than its place is written smaller until it fits,
-// down to LEAST_NAME_SIZE of its size; longer still, it goes on two lines. Read first, then written, as the banners.
-const LEAST_NAME_SIZE = 0.72;
-function fitNames(root: ParentNode): void {
-  const names = Array.from(root.querySelectorAll<HTMLElement>('.cc-in small, .fb-mvp .name')).filter(name => !name.querySelector('input'));
-  for (const name of names) { name.style.fontSize = ''; name.style.lineHeight = ''; name.classList.remove('two-lines'); }
-  const fits = names.map(name => ({ size: parseFloat(getComputedStyle(name).fontSize), line: getComputedStyle(name).lineHeight, share: name.clientWidth / (name.scrollWidth || 1) }));
-  names.forEach((name, index) => {
-    const { size, line, share } = fits[index];
-    if (!share || share >= 1) return;
-    name.style.fontSize = size * Math.max(LEAST_NAME_SIZE, share * 0.98) + 'px';
-    // One line keeps its height, so the number under it stays level with the others.
-    if (share * 0.98 >= LEAST_NAME_SIZE) name.style.lineHeight = line;
-    name.classList.toggle('two-lines', share * 0.98 < LEAST_NAME_SIZE);
-  });
-}
-
 // The banner's glass halves and its sizes depend on its width, so they are drawn once the page is
 // laid out (and again when the window changes size), from the measurements of the game's own screen.
 let bannerCount = 0;
 // All the banners at once, in steps that first read the page and then write it, so the page is measured a few times
 // instead of several times per banner (a history of 100 cards opened slowly, her 14 Dec 04:34).
 export function drawFoundryResults(root: ParentNode): void {
-  fitNames(root);
+  fitNames(Array.from(root.querySelectorAll<HTMLElement>('.cc-in small, .fb-mvp .name')).filter(name => !name.querySelector('input')));
   const banners = Array.from(root.querySelectorAll<HTMLElement>('.foundry-result .fb'));
   const widths = banners.map(banner => banner.clientWidth);
   banners.forEach((banner, index) => { if (widths[index]) startBanner(banner, widths[index]); });

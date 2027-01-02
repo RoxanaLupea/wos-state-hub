@@ -27,8 +27,8 @@ export abstract class Standing {
   constructor(name: string, state: number, byDay: PointsByDay) { this.name = name; this.state = state; this.byDay = byDay; }
 
   abstract readonly picture: string | null;
-  // What is written before the added points ("7 farms").
-  abstract addedLines(day: number): { label: string; amount: Amount }[];
+  // What the points hold besides its own, as written beside them ("6 farms", "top CAT"); empty when nothing was added.
+  abstract includes(day: number): string;
   // How much of its points count when it is added under another.
   protected get share(): number { return 1; }
 
@@ -50,6 +50,12 @@ export abstract class Standing {
   counted(day: number): Amount | null {
     const own = this.own(day);
     return own && { points: Math.round(own.points * this.share), isWhole: own.isWhole };
+  }
+
+  // Those whose points that day count, the most points first.
+  protected countedOn(day: number): Standing[] {
+    const pointsOf = (one: Standing) => one.counted(day)?.points ?? 0;
+    return this.added.filter(one => pointsOf(one) > 0).sort((left, right) => pointsOf(right) - pointsOf(left));
   }
 
   addedOn(day: number): Amount {
@@ -74,10 +80,9 @@ export class PlayerStanding extends Standing {
   get isMain(): boolean { return this.row.person === null || this.row.kind === 'main'; }
   protected override get share(): number { return shareForState(this.row.furnace); }
 
-  addedLines(day: number): { label: string; amount: Amount }[] {
-    const amount = this.addedOn(day);
-    if (!amount.points) return [];
-    return [{ label: `${this.added.length} ${this.added.length === 1 ? 'farm' : 'farms'}`, amount }];
+  includes(day: number): string {
+    const farms = this.countedOn(day).length;
+    return farms ? `${farms} ${farms === 1 ? 'farm' : 'farms'}` : '';
   }
 }
 
@@ -91,12 +96,8 @@ export class AllianceStanding extends Standing {
   }
   override tagOn(): string { return this.tag; }
 
-  addedLines(day: number): { label: string; amount: Amount }[] {
-    return this.added.flatMap(one => {
-      const amount = one.counted(day);
-      // The sum of its days is whole for an alliance: the game lists every alliance every day.
-      return amount?.points ? [{ label: one.tagOn(day), amount: { ...amount, isWhole: true } }] : [];
-    });
+  includes(day: number): string {
+    return this.countedOn(day).map(one => one.tagOn(day)).join(' ');
   }
 }
 
@@ -131,6 +132,7 @@ export class PrepStandings {
   readonly players: Ranking;
   readonly alliances: Ranking;
   private readonly accounts: PlayerStanding[];
+  private readonly ownPlaces = new Map<number, Map<Standing, number | null>>();
 
   readonly view: PrepView;
   constructor(view: PrepView, families: AllianceFamily[]) {
@@ -168,6 +170,19 @@ export class PrepStandings {
     const of = (state: number) => this.view.states.find(one => one[0] === day && one[1] === state)?.[2];
     const ours = of(this.view.ours), theirs = of(this.view.theirs);
     return ours === undefined || theirs === undefined ? null : { ours: Number(ours), theirs: Number(theirs) };
+  }
+
+  // The day that is running; once it is over, the last one with points.
+  lastDay(): number {
+    return this.view.live ?? [...PREP_DAYS].reverse().find(day => this.score(day)) ?? 1;
+  }
+
+  // An account's place among all accounts, without farms, as the game gives it.
+  placeOf(account: PlayerStanding, day: number): number | null {
+    if (!this.ownPlaces.has(day)) {
+      this.ownPlaces.set(day, new Map(this.players.places({ day, withAdded: false, state: null, tag: null }).map(one => [one.standing, one.place])));
+    }
+    return this.ownPlaces.get(day)?.get(account) ?? null;
   }
 
   account(id: string): PlayerStanding | null {

@@ -79,7 +79,7 @@ import { SHOWDOWN_RESULT_FORM_ID, updateShowdownForm } from './ui/showdown-resul
 import { fortFullName } from './calendar/fort-season.ts';
 import { buildEventTree, familyOccurrences, type EventTree } from './calendar/event-tree.ts';
 import { clockText, currentTimeMode, gameClockText, nowMinute, setTimeMode, shownDayOf, type TimeMode } from './calendar/time-mode.ts';
-import { dayRangeText, spanText } from './calendar/spans.ts';
+import { dayRangeText, spanDaysText, spanText } from './calendar/spans.ts';
 import { longDayText, shortDayText } from './ui/day-names.ts';
 import { availabilityAsk, startTimes, watchAvailabilitySlider, type AskAccount, type AskState } from './ui/availability-ask.ts';
 import { attendancePage, type AttendanceSort } from './ui/attendance-page.ts';
@@ -109,7 +109,7 @@ import {
   type AllianceMove, type BarAccount, type BoardEntry, type GameRead, type LookUpState, type RosterEntry, type SkillLevels, type TroopKind
 } from './ui/player-profile.ts';
 import { readPrepDates, readPrepView, type PrepView } from './data/svs-prep-points.ts';
-import { SvsPrepPage } from './ui/svs-prep-page.ts';
+import { SvsPrepPage, fitPrepNames } from './ui/svs-prep-page.ts';
 import { PrepStandings } from './ui/svs-prep-standings.ts';
 import { askComparison, askGameRefresh, lookUpGameAccount, readComparison, readGamePictures, readGamePlayers, readGameRosters, readMapCities, saveCastleSkin, readPlayerAlliances, readStateBoards, readStateRanks, readSkillLevels, readKeptBirthday, setPlayerAlliance, setSkillLevel, settleAllianceMove } from './data/game-data.ts';
 import {
@@ -118,7 +118,7 @@ import {
 } from './ui/state-leaderboards.ts';
 import {
   ALLIANCE_RESULT_EVENTS, LEGION_EVENTS, addResultsHead, allianceResultsPage, championshipStars, opponentNotesPage, resultsTab, resultsTabActions,
-  svsHistorySection, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS, submittedResultCard, submittedVerdict
+  svsHistorySection, svsRunOn, sunfireHistorySection, tyrantHistorySection, allianceResultsControls, EVENTS_WITH_RESULT_SETTINGS, submittedResultCard, submittedVerdict
 } from './ui/results.ts';
 import { seasonPrepOrder, seasonPrepRankingMarkup } from './ui/svs-prep-ranking.ts';
 import { FOUNDRY_RESULT_FORM_ID, drawFoundryResults, foundryMemberRow, layOutResultPanels, usePlayerPictures } from './ui/foundry-result.ts';
@@ -2247,15 +2247,19 @@ function prepPointsMarkup(date: string): string {
   const active = person ? myAccountRow() : null;
   const main = accounts.find(one => one.kind === 'main') ?? active;
   const faceOf = (row: Row) => ({ name: accountNameOf(row), picture: barAccountOf(row).avatar ?? null });
-  const scope = choiceOf('scope');
+  const scope = choiceOf('scope'), list = choiceOf('list');
+  const battleDay = dayFromText(date);
+  const prep = runsBetween(battleDay - 7, battleDay).find(one => one.eventTypeId === 'svs-prep' && one.startDay < battleDay);
+  const mineIs = here.find(one => one.id === view.myAllianceId);
   return new SvsPrepPage({
-    standings: kept?.standings ?? null, dateText: shortDayText(dayFromText(date)),
+    standings: kept?.standings ?? null, dateText: prep ? spanDaysText(prep.startMinute, prep.endMinute) : shortDayText(battleDay),
     dayName: day => dayNameOf('svs-prep', day) || '',
-    choices: { day: Number(choiceOf('day')) || 0, list: choiceOf('list') === 'alliances' ? 'alliances' : 'players',
+    choices: { day: Number(choiceOf('day')) || 0, alliancesDay: Number(choiceOf('alliances-day')) || 0,
+      list: list === 'alliances' || list === 'battle' ? list : 'players',
       scope: scope === 'state' || scope === 'alliance' ? scope : 'all', withFarms: choiceOf('farms') === 'on',
-      withAcademy: choiceOf('academy') !== 'off', showsAll: choiceOf('all') === 'on' },
+      withAcademy: choiceOf('academy') === 'on', showsAll: choiceOf('all') === 'on' },
     mine: main ? { id: String(main.in_game_id ?? ''), ...faceOf(main), farms: accounts.filter(one => one.kind === 'farm').map(faceOf) } : null,
-    myTag: here.find(one => one.id === view.myAllianceId)?.tag ?? ''
+    myTag: mineIs?.tag ?? '', myColour: mineIs?.baseColor ?? '', run: svsRunOn(workContext(), date)
   }).markup();
 }
 
@@ -3120,7 +3124,7 @@ const startAtTop = { calendar: false, panel: false, wholePage: false };
 // lists, Records, a profile, the New group list, the filters, a pop-up's list, and a
 // working page on a computer. Each is put back where it was after a drawing.
 const KEPT_BOXES = '.inv .lists, .inv .rscroll, .inv .prof-card, .inv .sheet, .inv .ng-list, .inv .ng-who, ' +
-  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page, .sp-spots, .sp-forms, .sp-bscroll, .sp-trees, .sp-tree-slot, .sp-export-view';
+  '.filters-scroll, .leave-prompt-box, .fort-board.fort-season, .season-merge .fp-side, .work-page, .admin-page, .sp-spots, .sp-forms, .sp-bscroll, .sp-trees, .sp-tree-slot, .sp-export-view, .prep-rows';
 
 // The kept boxes, each named by its classes (the ones that change with what is shown,
 // like the faded edges, left out) and its place among the boxes named the same.
@@ -3397,6 +3401,7 @@ function draw(): void {
   watchScrollEdges(app);
   layOutTimelineDots(app);
   drawFoundryResults(app);
+  fitPrepNames(app);
   layOutResultPanels(app);
   // An event's results history in the event's colour: the tabs, the gear, everything (her, 15 Dec 05:03).
   const historyColour = app.querySelector<HTMLElement>('.result-history')?.dataset.colour ?? '';
@@ -4932,7 +4937,8 @@ function handleClicks(event: MouseEvent): void {
   const prepChoice = target.closest<HTMLElement>('[data-prep-page]');
   if (prepChoice) {
     const [name, value] = String(prepChoice.dataset.prepPage).split(':');
-    workChoices.set('prep-page-' + name, value);
+    // The days on top pick for the players and the alliances together.
+    for (const one of name === 'both' ? ['day', 'alliances-day'] : [name]) workChoices.set('prep-page-' + one, value);
     if (name !== 'all') workChoices.delete('prep-page-all');
     draw();
     return;
@@ -8439,7 +8445,7 @@ function startListening(): void {
       if (box?.parentElement) layOutResultPanels(box.parentElement, false);
     }, true);
     // The dots between a timeline's points follow its rows' heights.
-    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
+    window.addEventListener('resize', () => { layOutTimelineDots(document); drawFoundryResults(document); fitPrepNames(document); layOutResultPanels(document); sizeLabelSlots(document); fitRewardLabels(document.body); placeRewardLines(document); });
     void document.fonts?.ready.then(() => layOutTimelineDots(document));
     // On a phone the day names stay under the top bar while the weeks scroll; they take
     // the bar's tone only once they are held there.

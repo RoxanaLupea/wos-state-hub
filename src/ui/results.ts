@@ -236,6 +236,12 @@ function svsRows(context: WorkContext): Row[] | null {
     .sort((left, right) => String(right.date).localeCompare(String(left.date)));
 }
 
+// One SvS as recorded, by its battle's date; null until it is.
+export function svsRunOn(context: WorkContext, date: string): SvsRun | null {
+  const row = (svsRows(context) ?? []).find(one => one.date === date);
+  return row ? row.run as SvsRun : null;
+}
+
 // The president as the game writes it, blue for ours and red for theirs (the invader,
 // when they won both parts), after the game's president or Supreme President logo.
 function presidentCell(run: SvsRun): string {
