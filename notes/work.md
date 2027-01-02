@@ -133,8 +133,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Her, 06:00: "There's not even a little space between lines": 4px between the rows of every list, 3px between the podium's lines (the podium 9px taller for it). Her yes 06:02: "Ok, build it"; 06:07: "Live".
 - LIVE 2 Jan 06:11 (2db4bea5, then 02cc9aa9: CAT has its days as its total): the SvS preparation page, phone and computer (src/ui/svs-prep-page.ts, svs-prep-standings.ts, fit-names.ts). supabase/svs-prep-page.sql
   APPLIED 06:06. Both switches start off (her, 06:08). The Battle column shows once that SvS's battle is recorded in its result. No pictures are made up for #1550: the feed's are kept in svs_prep_pictures.
-  Her, 06:10: "The daily breakdown for the days is stupid on the phone, you can use smaller fonts": the two states' points side by side over the bar, as on the computer, smaller. Drawn, waits for
-  her yes: tools/render/mockups/svs-prep-phone-days.patch (git apply it on main).
+  Her, 06:10: "The daily breakdown for the days is stupid on the phone, you can use smaller fonts": the two states' points side by side over the bar, as on the computer, smaller. Her yes
+  06:22, LIVE.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview
