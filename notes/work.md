@@ -88,6 +88,8 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   Canyon) with the face or logo inside, name and points under. Same drawing. Waits for her yes; the phone page would take the shields too, if she says so.
   Her, 04:34, on the shields: "this is a million times worse" (refused). Redrawn from real leaderboards: three steps that touch, with a lit top and only the place
   number on them, fading into the list; the person stands on the step with name and points under the picture, ring in the state's colour, 1st bigger with a crown.
+  Her, 04:36: "Better, but that drawing does not match our style, it shouldn't be a literal podium": now three glass cards with the panels' light edge, in gold,
+  silver and bronze, the picture over the card's top edge, place in the corner, 1st wider, higher and with the biggest number; no steps, no crown. Waits for her yes.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

@@ -64,7 +64,7 @@ def podium3(R,al,H=0):
     o='<div class="stg">'
     for k in (1,0,2):
         p=R[k]; extra=f'<small class="plus">{M1(p["plus"])}</small>' if p['plus'] else ('' if p['t']==p['n'] or al else f'<small class="tg">{p["t"]}</small>')
-        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{CROWN if k==0 else ""}{pic(p)}</div><div class="nm5"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong><div class="blk"><span>{k+1}</span></div></div>'
+        o+=f'<div class="sd d{k+1} {side(p)}"><div class="fa">{pic(p)}</div><span class="plc">{k+1}</span><div class="nm5"><b>{e(p["n"])}</b>{extra}</div><strong>{p["own"]:,}</strong></div>'
     return o+'</div>'
 def line(k,p): return f'<div class="rr {side(p)}{" mine" if p["t"]=="DVL" else ""}"><span class="rk">{k}</span>{pic(p)}<span class="nn"><b>{e(p["n"])}</b>{tg(p)}</span><small class="pls">{M1(p["plus"]) if p["plus"] else ""}</small><strong>{p["own"]:,}</strong></div>'
 def lst(R,al,n=99): return podium3(R,al)+''.join(line(k,p) for k,p in enumerate(R[3:n],4))
@@ -116,11 +116,14 @@ CSS+="""
 .nm5{display:flex;align-items:baseline;justify-content:center;gap:.3125rem;max-width:100%;margin-top:.4375rem;white-space:nowrap;line-height:1.2}.nm5 b{font-size:.84375rem;font-weight:800;color:#fff}.nm5 small{font-size:.71875rem;font-weight:700}.nm5 .plus{color:#A9C6F7}.d1 .nm5 b{font-size:.9375rem}.sd>strong{font-size:.90625rem;font-weight:800;line-height:1.2;color:#fff}.d1>strong{font-size:1.0625rem;font-weight:900}
 .blk{position:relative;width:100%;margin-top:.75rem;display:flex;justify-content:center;background:linear-gradient(180deg,rgba(var(--m),.34),rgba(var(--m),.04))}.blk::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:.4375rem;background:rgba(var(--m),.72)}.blk span{font-weight:900;line-height:1;color:rgb(var(--m));text-shadow:0 .125rem .25rem rgba(0,0,0,.45)}
 .d1 .blk{height:3.125rem;box-shadow:0 -.5rem 1.5rem -.5rem rgba(244,207,99,.35)}.d1 .blk span{font-size:2.5rem;margin-top:.3125rem}.d1 .blk::before{clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}.d2 .blk{height:2.125rem}.d2 .blk span{font-size:1.625rem;margin-top:.25rem}.d2 .blk::before{clip-path:polygon(10% 0,100% 0,100% 100%,0 100%)}.d3 .blk{height:1.625rem}.d3 .blk span{font-size:1.3125rem;margin-top:.1875rem}.d3 .blk::before{clip-path:polygon(0 0,90% 0,100% 100%,0 100%)}
+.stg{grid-template-columns:1fr 1.32fr 1fr!important;column-gap:.3125rem!important;margin:-.625rem 0 .625rem}.sd{position:relative;padding:0 .25rem .4375rem;border-radius:1rem;background:linear-gradient(165deg,rgba(var(--m),.30),rgba(var(--m),.06) 62%),rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(var(--m),.26),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -.1875rem 0 rgba(var(--m),.75),0 .5rem 1.25rem rgba(0,0,0,.22)}
+.fa{margin-top:-2rem}.d1 .fa{margin-top:-2.5rem}.fa .sm-pic,.them .fa .sm-pic{box-shadow:0 .25rem .625rem rgba(0,0,0,.45)!important}.fa .sm-pic.logo{box-shadow:none!important}.sd.d1{padding-bottom:.8125rem}.sd .nm5 b{font-size:.8125rem}.sd.d1 .nm5 b{font-size:.875rem;letter-spacing:-.005em}.nm5 .plus{letter-spacing:-.01em}.sd.d1>strong{font-size:1.1875rem}.sd.d2{padding-bottom:.5625rem}
+.plc{position:absolute;left:.625rem;top:.3125rem;font-size:1.25rem;font-weight:900;line-height:1;color:rgb(var(--m))}.d1 .plc{font-size:1.625rem;top:.375rem}.nm5{margin-top:.375rem}.stg{padding-top:2.5rem}.d1 .nm5{margin-top:.5rem}
 """
 port=8900+os.getpid()%90; shoot.serve('/tmp/rb',port)
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    V=[('laptop-podium',1864,950,1,body)]
+    V=[('laptop-glass',1864,950,1,body)]
     for n,w,h,sc,body in V:
         pg=page.open_site(b,port,w,h,sc); pg.evaluate("v=>localStorage.setItem('stateHub.preferences',v)",json.dumps(PREFS)); pg.reload(); pg.clock.run_for(3000); pg.wait_for_selector('.calendar-panel'); pg.clock.run_for(2000); pg.evaluate(L)
         pg.evaluate("()=>document.querySelector('[data-page=state]')?.click()"); pg.clock.run_for(1200); pg.evaluate("()=>document.querySelector('[data-sub-page=results],[data-subpage=results]')?.click()"); pg.clock.run_for(1500); pg.evaluate(L); pg.clock.run_for(600); pg.add_style_tag(content=CSS)
