@@ -70,7 +70,11 @@ in git log and notes/work-history.md (the old version of this file, kept in case
   the total and each day with the place and points, a tap on a column's head orders by it, own line under the heads, the heads stay (as CrossFit's
   leaderboard; NN/g: freeze the heads). REFUSED 03:56: "No, I still want the alliance scores, I just wanted a better use of space, now this is hard to read".
   Then sent: the approved design with its two player columns as Total and the picked day (the running one first), alliances beside them with Total / Day.
-  Each goes straight down. Drawing: tools/render/mockups/svs-prep-total-and-day.py. Waits for her yes; the phone stays as built.
+  Each goes straight down. REFUSED 04:01: "This has very little information".
+- Her, 04:02: "When i asked for bigger pics i said nothing should change ... you made them bigger and shifted everything lower": on the phone the pictures sink
+  into their steps, the lists start exactly where they did (tools/render/mockups/svs-prep-phone-bigger.css); the built page on the preview still has to get it.
+- Sent 04:1x for the computer: four rankings on one screen (players Total and the day, alliances Total and the day), 17 places each, and the own place and
+  farms per day in the days' tiles. Drawing: tools/render/mockups/svs-prep-four-lists.py. Waits for her yes, and so does supabase/svs-prep-page.sql.
 
 ## Now: training speed not typed counts as 202% (1 Jan)
 - LIVE 1 Jan 15:10 (her, 31 Dec 21:44: "202 as a base for everyone who doesn't have it in"; 1 Jan 15:08: "let's push all of it on live"), preview

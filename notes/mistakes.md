@@ -420,3 +420,5 @@ Mistakes: 50
 - 1 Jan 17:05: Canyon's card went live with the players' pictures at full size over the rows: the render's copy has no player pictures and no
   member lists, only letters, and the letters sitting in the corner were not followed up. Result cards are rendered with pictures and members
   in the data before they are shown or released.
+- 2 Jan 04:02: asked only for bigger pictures on the podium, made them bigger and let them push every list lower ("i said nothing should change"). An "ok, but X" changes X alone:
+  measure that everything else stays where it was before showing it.
